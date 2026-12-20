@@ -87,6 +87,17 @@ reset role;
 
 -- 7. Le journal d'audit a enregistré les créations de compte
 do $$ begin assert (select count(*) from public.audit_log where action='tenant.create') = 2, 'audit'; end $$;
+-- 7b. Bob ne peut pas écrire dans le journal du compte d'Alice
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+\set ON_ERROR_STOP off
+select public.log_action(:'ta', 'forged', 'x');
+\set ON_ERROR_STOP on
+select public.log_action(:'tb', 'ok', 'x');
+reset role;
+do $$ begin
+  assert (select count(*) from public.audit_log where action='forged') = 0, 'pas de faux journal';
+  assert (select count(*) from public.audit_log where action='ok') = 1, 'journal de son compte';
+end $$;
 -- 8. Invitations : Alice invite dave@a.fr ; Bob ne peut pas l'utiliser ; Dave l'accepte une seule fois
 insert into auth.users(id,email) values ('00000000-0000-0000-0000-00000000000d','dave@a.fr');
 do $$ begin assert (select count(*) from public.profiles) = 4, 'profils créés par trigger'; end $$;
