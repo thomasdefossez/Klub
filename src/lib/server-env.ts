@@ -15,5 +15,7 @@ export function serverEnv<K extends keyof ServerEnv>(key: K): ServerEnv[K] {
   return parsed.data as ServerEnv[K];
 }
 
-export const stripeConfigured = () =>
-  ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "SUPABASE_SECRET_KEY"].every((k) => !!process.env[k]);
+// Noms des variables manquantes ou mal formées (jamais leur valeur), pour le diagnostic.
+export const missingServerVars = () =>
+  (Object.keys(schema.shape) as (keyof ServerEnv)[]).filter((k) => !schema.shape[k].safeParse(process.env[k]).success);
+export const stripeConfigured = () => missingServerVars().length === 0;

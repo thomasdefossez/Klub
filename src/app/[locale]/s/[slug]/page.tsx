@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale, intlLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
-import { stripeConfigured } from "@/lib/server-env";
+import { missingServerVars, stripeConfigured } from "@/lib/server-env";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { LangSwitch } from "@/components/LangSwitch";
 
@@ -12,11 +12,16 @@ export const metadata: Metadata = { robots: { index: false } };
 // Page d'abonnement publique d'un client. Lecture serveur strictement limitée au nom et aux formules actives.
 export default async function PublicPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ok?: string }> }) {
   const { locale, slug } = await params;
-  if (!isLocale(locale) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || !stripeConfigured()) notFound();
+  if (!isLocale(locale) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) notFound();
+  if (!stripeConfigured()) {
+    console.error("public page: payments not configured, missing", missingServerVars().join(", "));
+    notFound();
+  }
   const { ok } = await searchParams;
   const t = await getTranslations({ locale });
   const db = adminClient();
-  const { data: tenant } = await db.from("tenants").select("id, name").eq("slug", slug).maybeSingle();
+  const { data: tenant, error } = await db.from("tenants").select("id, name").eq("slug", slug).maybeSingle();
+  if (error) console.error("public page: tenant lookup failed", error.code, error.message);
   if (!tenant) notFound();
   const tid = (tenant as { id: string }).id;
   const [{ data: acc }, { data: offers }] = await Promise.all([
