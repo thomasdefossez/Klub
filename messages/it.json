@@ -47,7 +47,22 @@
   "checkEmail": "Controlla la posta: se questo indirizzo è valido, ti abbiamo inviato un link per continuare.",
   "invalid": "Email o password errati.",
   "fixFields": "Controlla i campi evidenziati.",
-  "tooMany": "Troppi tentativi. Attendi un minuto e riprova."
+  "tooMany": "Troppi tentativi. Attendi un minuto e riprova.",
+  "forgotLink": "Password dimenticata?",
+  "forgotTitle": "Password dimenticata? Nessun problema.",
+  "forgotLead": "Inserisci la tua email e ti inviamo un link per sceglierne una nuova.",
+  "forgotSend": "Inviami il link →",
+  "backToLogin": "Torna all’accesso",
+  "expired": "Questo link è scaduto o è stato aperto in un altro browser. Richiedine uno nuovo.",
+  "forgotAgain": "Ricevi un nuovo link",
+  "resetTitle": "Scegli una nuova password.",
+  "resetLead": "Una volta salvata, gli altri dispositivi verranno disconnessi.",
+  "newPassword": "Nuova password (minimo 12 caratteri)",
+  "confirmPassword": "Conferma la nuova password",
+  "resetSave": "Salva la password →",
+  "mismatch": "Le due password non coincidono.",
+  "samePassword": "È la tua password attuale. Scegline un’altra.",
+  "weakPassword": "Questa password è troppo facile da indovinare. Provane una più lunga."
  },
  "onb": {
   "step": "Passo {n} di {total}",

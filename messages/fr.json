@@ -47,7 +47,22 @@
   "checkEmail": "Regarde ta boîte mail : si cette adresse peut être utilisée, on t’a envoyé un lien pour continuer.",
   "invalid": "Email ou mot de passe incorrect.",
   "fixFields": "Vérifie les champs indiqués.",
-  "tooMany": "Trop de tentatives. Attends une minute et réessaie."
+  "tooMany": "Trop de tentatives. Attends une minute et réessaie.",
+  "forgotLink": "Mot de passe oublié ?",
+  "forgotTitle": "Mot de passe oublié ? Pas de souci.",
+  "forgotLead": "Indique ton email, on t’envoie un lien pour en choisir un nouveau.",
+  "forgotSend": "Recevoir le lien →",
+  "backToLogin": "Retour à la connexion",
+  "expired": "Ce lien a expiré ou a été ouvert dans un autre navigateur. Demandes-en un nouveau.",
+  "forgotAgain": "Recevoir un nouveau lien",
+  "resetTitle": "Choisis un nouveau mot de passe.",
+  "resetLead": "Une fois enregistré, tes autres appareils seront déconnectés.",
+  "newPassword": "Nouveau mot de passe (12 caractères minimum)",
+  "confirmPassword": "Confirme le nouveau mot de passe",
+  "resetSave": "Enregistrer mon mot de passe →",
+  "mismatch": "Les deux mots de passe ne sont pas identiques.",
+  "samePassword": "C’est ton mot de passe actuel. Choisis-en un autre.",
+  "weakPassword": "Ce mot de passe est trop facile à deviner. Essaie plus long."
  },
  "onb": {
   "step": "Étape {n} sur {total}",

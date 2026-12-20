@@ -3,9 +3,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { env } from "@/lib/env";
 import { isLocale, defaultLocale } from "@/i18n/routing";
-import { emailSchema, loginSchema, signupSchema } from "@/lib/validation";
+import { emailSchema, loginSchema, newPasswordSchema, signupSchema } from "@/lib/validation";
 
-export type AuthState = { ok?: boolean; error?: "fixFields" | "invalid" | "tooMany" | "genericError"; fields?: string[] } | undefined;
+export type AuthState = { ok?: boolean; error?: "fixFields" | "invalid" | "tooMany" | "genericError" | "mismatch" | "samePassword" | "weakPassword" | "expired"; fields?: string[] } | undefined;
 
 const loc = (fd: FormData) => {
   const l = fd.get("locale");
@@ -48,6 +48,39 @@ export async function magicLink(_: AuthState, fd: FormData): Promise<AuthState> 
   const { error } = await supabase.auth.signInWithOtp({ email: parsed.data, options: { shouldCreateUser: false, emailRedirectTo: callback(loc(fd), "/app") } });
   if (error && error.status === 429) return mapError(429);
   return { ok: true };
+}
+
+// Mot de passe oublié : même réponse que le compte existe ou non (AUTH-10)
+export async function forgotPassword(_: AuthState, fd: FormData): Promise<AuthState> {
+  const parsed = emailSchema.safeParse(fd.get("email"));
+  if (!parsed.success) return { error: "fixFields", fields: ["email"] };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data, { redirectTo: callback(loc(fd), "/reset") });
+  if (error && error.status === 429) return mapError(429);
+  return { ok: true };
+}
+
+// Nouveau mot de passe, après le lien reçu par e-mail (la session vient du callback)
+export async function resetPassword(_: AuthState, fd: FormData): Promise<AuthState> {
+  const parsed = newPasswordSchema.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) {
+    const mismatch = parsed.error.issues.some((i) => i.path[0] === "confirm" && i.code === "custom");
+    return mismatch ? { error: "mismatch", fields: ["confirm"] } : { error: "fixFields", fields: parsed.error.issues.map((i) => String(i.path[0])) };
+  }
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims?.sub) return { error: "expired" };
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) {
+    if (error.status === 429) return mapError(429);
+    if (error.code === "same_password") return { error: "samePassword", fields: ["password"] };
+    if (error.code === "weak_password") return { error: "weakPassword", fields: ["password"] };
+    if (error.code === "reauthentication_needed" || error.status === 401) return { error: "expired" };
+    return mapError(error.status);
+  }
+  // Les autres appareils connectés sont déconnectés (si quelqu'un avait volé une session)
+  await supabase.auth.signOut({ scope: "others" });
+  redirect(`/${loc(fd)}/app`);
 }
 
 export async function google(fd: FormData) {

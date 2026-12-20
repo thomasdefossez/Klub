@@ -14,5 +14,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(`${base}${next}`);
   }
+  // Lien expiré ou ouvert dans un autre navigateur
+  if (next.slice(3).startsWith("/reset")) return NextResponse.redirect(`${base}${next.slice(0, 3)}/forgot?e=1`);
   return NextResponse.redirect(`${base}${next.slice(0, 3)}/login`);
 }

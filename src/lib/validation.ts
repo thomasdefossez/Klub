@@ -8,6 +8,9 @@ export const signupSchema = z.object({
   password: z.string().min(12).max(128),
   terms: z.literal("on"),
 });
+export const newPasswordSchema = z
+  .object({ password: z.string().min(12).max(128), confirm: z.string().max(128) })
+  .refine((v) => v.password === v.confirm, { path: ["confirm"] });
 export const loginSchema = z.object({ email: emailSchema, password: z.string().min(1).max(128) });
 export const kinds = ["media", "soft", "sport", "box", "learn", "asso"] as const;
 export const brandSchema = z.object({ name: z.string().trim().min(2).max(60), kind: z.enum(kinds) });

@@ -86,9 +86,9 @@ export async function proxy(request: NextRequest) {
   }
 
   const section = pathname.split("/")[2];
-  if (isLocale(first) && (section === "app" || section === "onboarding") && !userId) {
+  if (isLocale(first) && (section === "app" || section === "onboarding" || section === "reset") && !userId) {
     const url = request.nextUrl.clone();
-    url.pathname = `/${first}/login`;
+    url.pathname = section === "reset" ? `/${first}/forgot` : `/${first}/login`;
     url.search = "";
     return NextResponse.redirect(url);
   }

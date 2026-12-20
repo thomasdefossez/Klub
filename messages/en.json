@@ -47,7 +47,22 @@
   "checkEmail": "Check your inbox: if this address can be used, we’ve sent you a link to continue.",
   "invalid": "Wrong email or password.",
   "fixFields": "Please check the highlighted fields.",
-  "tooMany": "Too many attempts. Wait a minute and try again."
+  "tooMany": "Too many attempts. Wait a minute and try again.",
+  "forgotLink": "Forgot your password?",
+  "forgotTitle": "Forgot your password? No worries.",
+  "forgotLead": "Enter your email and we’ll send you a link to choose a new one.",
+  "forgotSend": "Send me a reset link →",
+  "backToLogin": "Back to sign in",
+  "expired": "This link has expired or was opened in another browser. Ask for a new one.",
+  "forgotAgain": "Get a new link",
+  "resetTitle": "Choose a new password.",
+  "resetLead": "Once saved, your other devices will be signed out.",
+  "newPassword": "New password (12 characters minimum)",
+  "confirmPassword": "Confirm the new password",
+  "resetSave": "Save my password →",
+  "mismatch": "The two passwords don’t match.",
+  "samePassword": "That’s your current password. Pick a different one.",
+  "weakPassword": "This password is too easy to guess. Try a longer one."
  },
  "onb": {
   "step": "Step {n} of {total}",

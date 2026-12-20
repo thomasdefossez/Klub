@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { google, login, magicLink, signup, type AuthState } from "./actions";
+import { forgotPassword, google, login, magicLink, resetPassword, signup, type AuthState } from "./actions";
 import { Submit } from "@/components/Submit";
 
 function Message({ state }: { state: AuthState }) {
@@ -65,6 +65,7 @@ export function LoginForm() {
         <label className="f">{t("passwordLogin")}<input type="password" name="password" maxLength={128} autoComplete="current-password" required /></label>
         <Message state={state} />
         <Submit>{t("login")}</Submit>
+        <Link href={`/${locale}/forgot`}>{t("forgotLink")}</Link>
       </form>
       <form action={mAction} className="row">
         <input type="hidden" name="locale" value={locale} />
@@ -75,5 +76,41 @@ export function LoginForm() {
       <Message state={mState} />
       <Link href={`/${locale}/signup`}>{t("toSignup")}</Link>
     </div>
+  );
+}
+
+export function ForgotForm({ expired }: { expired?: boolean }) {
+  const t = useTranslations("auth");
+  const locale = useLocale();
+  const [state, action] = useActionState(forgotPassword, undefined);
+  if (state?.ok) return <Message state={state} />;
+  return (
+    <div className="form">
+      {expired && <p className="msg err" role="alert">{t("expired")}</p>}
+      <form action={action} className="form" noValidate>
+        <input type="hidden" name="locale" value={locale} />
+        <label className="f">{t("email")}<input type="email" name="email" maxLength={120} autoComplete="email" required aria-invalid={state?.fields?.includes("email") || undefined} /></label>
+        <Message state={state} />
+        <Submit>{t("forgotSend")}</Submit>
+      </form>
+      <Link href={`/${locale}/login`}>{t("backToLogin")}</Link>
+    </div>
+  );
+}
+
+export function ResetForm() {
+  const t = useTranslations("auth");
+  const locale = useLocale();
+  const [state, action] = useActionState(resetPassword, undefined);
+  const bad = (f: string) => state?.fields?.includes(f) || undefined;
+  return (
+    <form action={action} className="form" noValidate>
+      <input type="hidden" name="locale" value={locale} />
+      <label className="f">{t("newPassword")}<input type="password" name="password" minLength={12} maxLength={128} autoComplete="new-password" required aria-invalid={bad("password")} /></label>
+      <label className="f">{t("confirmPassword")}<input type="password" name="confirm" minLength={12} maxLength={128} autoComplete="new-password" required aria-invalid={bad("confirm")} /></label>
+      <Message state={state} />
+      {state?.error === "expired" && <Link href={`/${locale}/forgot`}>{t("forgotAgain")}</Link>}
+      <Submit>{t("resetSave")}</Submit>
+    </form>
   );
 }

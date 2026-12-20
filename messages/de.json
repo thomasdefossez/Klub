@@ -47,7 +47,22 @@
   "checkEmail": "Schau in dein Postfach: Wenn diese Adresse nutzbar ist, haben wir dir einen Link geschickt.",
   "invalid": "E-Mail oder Passwort falsch.",
   "fixFields": "Bitte prüfe die markierten Felder.",
-  "tooMany": "Zu viele Versuche. Warte eine Minute und versuche es erneut."
+  "tooMany": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+  "forgotLink": "Passwort vergessen?",
+  "forgotTitle": "Passwort vergessen? Kein Problem.",
+  "forgotLead": "Gib deine E-Mail ein, wir schicken dir einen Link für ein neues.",
+  "forgotSend": "Link senden →",
+  "backToLogin": "Zurück zur Anmeldung",
+  "expired": "Dieser Link ist abgelaufen oder wurde in einem anderen Browser geöffnet. Fordere einen neuen an.",
+  "forgotAgain": "Neuen Link anfordern",
+  "resetTitle": "Wähle ein neues Passwort.",
+  "resetLead": "Danach wirst du auf deinen anderen Geräten abgemeldet.",
+  "newPassword": "Neues Passwort (mindestens 12 Zeichen)",
+  "confirmPassword": "Neues Passwort bestätigen",
+  "resetSave": "Passwort speichern →",
+  "mismatch": "Die beiden Passwörter stimmen nicht überein.",
+  "samePassword": "Das ist dein aktuelles Passwort. Wähle ein anderes.",
+  "weakPassword": "Dieses Passwort ist zu leicht zu erraten. Versuche ein längeres."
  },
  "onb": {
   "step": "Schritt {n} von {total}",

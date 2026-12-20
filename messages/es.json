@@ -47,7 +47,22 @@
   "checkEmail": "Revisa tu correo: si esta dirección se puede usar, te hemos enviado un enlace para continuar.",
   "invalid": "Email o contraseña incorrectos.",
   "fixFields": "Revisa los campos indicados.",
-  "tooMany": "Demasiados intentos. Espera un minuto e inténtalo de nuevo."
+  "tooMany": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+  "forgotLink": "¿Olvidaste tu contraseña?",
+  "forgotTitle": "¿Olvidaste tu contraseña? Sin problema.",
+  "forgotLead": "Escribe tu email y te enviamos un enlace para elegir una nueva.",
+  "forgotSend": "Enviarme el enlace →",
+  "backToLogin": "Volver a iniciar sesión",
+  "expired": "Este enlace ha caducado o se abrió en otro navegador. Pide uno nuevo.",
+  "forgotAgain": "Recibir un nuevo enlace",
+  "resetTitle": "Elige una nueva contraseña.",
+  "resetLead": "Una vez guardada, se cerrará la sesión en tus otros dispositivos.",
+  "newPassword": "Nueva contraseña (mínimo 12 caracteres)",
+  "confirmPassword": "Confirma la nueva contraseña",
+  "resetSave": "Guardar mi contraseña →",
+  "mismatch": "Las dos contraseñas no coinciden.",
+  "samePassword": "Es tu contraseña actual. Elige otra.",
+  "weakPassword": "Esta contraseña es demasiado fácil de adivinar. Prueba una más larga."
  },
  "onb": {
   "step": "Paso {n} de {total}",
