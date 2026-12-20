@@ -8,11 +8,15 @@ import { BrandForm } from "@/components/BrandForm";
 import { OffersForm } from "@/components/OffersForm";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
+import { StripeConnect } from "@/components/StripeConnect";
+import { stripe, syncAccount } from "@/lib/stripe";
+import { stripeConfigured } from "@/lib/server-env";
 
-const TOTAL = 3;
+const TOTAL = 4;
 
-export default async function Onboarding({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Onboarding({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ stripe?: string }> }) {
   const { locale } = await params;
+  const { stripe: back } = await searchParams;
   if (!isLocale(locale)) notFound();
   await requireUser(locale);
   const t = await getTranslations({ locale });
@@ -26,7 +30,26 @@ export default async function Onboarding({ params }: { params: Promise<{ locale:
     const { data } = await supabase.from("offers").select("kind, price_cents, active").eq("tenant_id", m!.tenant.id);
     body = (<><h1>{t("onb.offersTitle")}</h1><p className="lead">{t("onb.offersLead")}</p><OffersForm offers={data ?? []} submitLabel={t("onb.next")} /></>);
   } else {
-    body = (<><h1>{t("onb.payTitle")}</h1><p className="lead">{t("onb.payLead")}</p><div><Link className="btn" href={`/${locale}/app`}>{t("onb.toDashboard")}</Link></div></>);
+    const supabase = await createClient();
+    let { data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).maybeSingle();
+    // Retour de Stripe : l'état est relu chez Stripe, jamais déduit de l'URL.
+    if (back === "return" && acc && stripeConfigured()) {
+      try {
+        await syncAccount(await stripe().accounts.retrieve(acc.account_id));
+        ({ data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).maybeSingle());
+      } catch { /* le webhook account.updated prendra le relais */ }
+    }
+    const page = `/${locale}/s/${m!.tenant.slug}`;
+    if (acc?.details_submitted) {
+      body = (<><h1>{t("stripe.doneTitle")}</h1>
+        <p className="lead">{acc.charges_enabled ? t("stripe.doneLead") : t("stripe.pendingLead")}</p>
+        <p className="msg">{t("stripe.yourPage")} <Link href={page}>{page}</Link></p>
+        <div><Link className="btn" href={`/${locale}/app`}>{t("onb.toDashboard")}</Link></div></>);
+    } else {
+      body = (<><h1>{t("onb.payTitle")}</h1><p className="lead">{t("stripe.lead")}</p>
+        {m!.role === "owner" ? <StripeConnect started={!!acc} /> : <p className="msg">{t("stripe.err.ownerOnly")}</p>}
+        <div><Link className="ghost" href={`/${locale}/app`}>{t("stripe.later")}</Link></div></>);
+    }
   }
   return (
     <div className="wrap">

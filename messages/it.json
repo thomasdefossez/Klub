@@ -170,5 +170,35 @@
   "lead": "Accedi con l’indirizzo che ha ricevuto l’invito, poi conferma.",
   "accept": "Accetta l’invito →",
   "invalid": "Questo invito non è valido, è scaduto o è destinato a un altro indirizzo."
+ },
+ "stripe": {
+  "line": "Carta, Apple Pay, Google Pay, addebito SEPA",
+  "lead": "Collega il tuo account Stripe: i pagamenti arrivano direttamente a te, Klubo non tocca mai i tuoi soldi.",
+  "explain": "Stripe ti chiederà i dati della tua azienda e il tuo IBAN. Circa 5 minuti. Puoi fermarti e riprendere quando vuoi.",
+  "connect": "Collega Stripe →",
+  "resume": "Riprendi la configurazione Stripe →",
+  "later": "Lo farò dopo, vai alla dashboard",
+  "doneTitle": "I pagamenti sono attivi.",
+  "doneLead": "I tuoi abbonati ora possono pagare con carta. Condividi la tua pagina di abbonamento.",
+  "pendingLead": "Stripe sta verificando i tuoi dati. La tua pagina accetterà pagamenti appena finito.",
+  "yourPage": "La tua pagina di abbonamento:",
+  "err": {
+   "ownerOnly": "Solo il proprietario dell’account può collegare i pagamenti.",
+   "verify": "Conferma prima il tuo indirizzo email.",
+   "notReady": "I pagamenti non sono ancora disponibili sulla piattaforma. Riprova presto.",
+   "genericError": "Si è verificato un errore. Riprova."
+  }
+ },
+ "pub": {
+  "title": "Abbonati a {brand}",
+  "lead": "Scegli il tuo piano. Puoi disdire quando vuoi.",
+  "subscribe": "Abbonati →",
+  "perMonth": "/ mese",
+  "perYear": "/ anno",
+  "secure": "Pagamento sicuro con Stripe.",
+  "soon": "Gli abbonamenti aprono a breve.",
+  "unavailable": "Questo piano non è disponibile al momento.",
+  "thanksTitle": "Benvenuto a bordo!",
+  "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella."
  }
 }

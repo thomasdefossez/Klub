@@ -170,5 +170,35 @@
   "lead": "Connecte-toi avec l’adresse qui a reçu l’invitation, puis confirme.",
   "accept": "Accepter l’invitation →",
   "invalid": "Cette invitation est invalide, expirée ou destinée à une autre adresse."
+ },
+ "stripe": {
+  "line": "Carte, Apple Pay, Google Pay, prélèvement SEPA",
+  "lead": "Connecte ton compte Stripe : les paiements arrivent directement chez toi, Klubo ne touche jamais ton argent.",
+  "explain": "Stripe va te demander les infos de ta société et ton RIB. Compte 5 minutes environ. Tu peux t’arrêter et reprendre quand tu veux.",
+  "connect": "Connecter Stripe →",
+  "resume": "Reprendre la configuration Stripe →",
+  "later": "Le faire plus tard, aller au tableau de bord",
+  "doneTitle": "Les paiements sont branchés.",
+  "doneLead": "Tes abonnés peuvent maintenant payer par carte. Partage ta page d’abonnement.",
+  "pendingLead": "Stripe vérifie tes informations. Ta page s’ouvrira aux paiements dès que c’est fait.",
+  "yourPage": "Ta page d’abonnement :",
+  "err": {
+   "ownerOnly": "Seul le propriétaire du compte peut brancher les paiements.",
+   "verify": "Confirme d’abord ton adresse email.",
+   "notReady": "Les paiements ne sont pas encore disponibles sur la plateforme. Réessaie bientôt.",
+   "genericError": "Une erreur est survenue. Réessaie."
+  }
+ },
+ "pub": {
+  "title": "Abonne-toi à {brand}",
+  "lead": "Choisis ta formule. Tu peux résilier quand tu veux.",
+  "subscribe": "S’abonner →",
+  "perMonth": "/ mois",
+  "perYear": "/ an",
+  "secure": "Paiement sécurisé par Stripe.",
+  "soon": "Les abonnements ouvrent très bientôt.",
+  "unavailable": "Cette formule n’est pas disponible pour le moment.",
+  "thanksTitle": "Bienvenue à bord !",
+  "thanksLead": "Ton abonnement est actif. Un reçu arrive dans ta boîte mail."
  }
 }

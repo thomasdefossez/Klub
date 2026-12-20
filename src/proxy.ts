@@ -46,6 +46,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // API (webhooks signés, retours Stripe) : pas de langue, pas de CSP HTML, pas de session.
+  if (pathname.startsWith("/api/")) return NextResponse.next();
+
   if (!isLocale(first) && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
     url.pathname = `/${pickLocale(request)}${pathname === "/" ? "" : pathname}`;

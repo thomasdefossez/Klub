@@ -1,0 +1,54 @@
+"use server";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { isLocale, defaultLocale } from "@/i18n/routing";
+import { adminClient } from "@/lib/supabase/admin";
+import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
+import { env } from "@/lib/env";
+
+export type CheckoutState = { error?: "unavailable" | "genericError" } | undefined;
+const input = z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60), kind: z.enum(["month", "year"]) });
+
+/**
+ * Un visiteur choisit une formule : on crée une session Stripe Checkout sur le compte du client.
+ * Le prix est TOUJOURS relu en base (jamais pris dans le formulaire, PAY-03) ; Stripe gère la carte et 3-D Secure.
+ */
+export async function startCheckout(_: CheckoutState, fd: FormData): Promise<CheckoutState> {
+  const l = fd.get("locale");
+  const locale = isLocale(l) ? l : defaultLocale;
+  const parsed = input.safeParse({ slug: fd.get("slug"), kind: fd.get("kind") });
+  if (!parsed.success) return { error: "unavailable" };
+  const db = adminClient();
+  let url: string | null = null;
+  try {
+    const { data: t } = await db.from("tenants").select("id, name, slug").eq("slug", parsed.data.slug).maybeSingle();
+    const tenant = t as { id: string; name: string; slug: string } | null;
+    if (!tenant) return { error: "unavailable" };
+    const [{ data: acc }, { data: off }] = await Promise.all([
+      db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
+      db.from("offers").select("id, kind, price_cents, active, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),
+    ]);
+    const account = acc as { account_id: string; charges_enabled: boolean } | null;
+    const offer = off as { id: string; kind: SellableKind; price_cents: number; active: boolean; stripe_price_id: string | null; stripe_price_cents: number | null } | null;
+    if (!account?.charges_enabled || !offer?.active || offer.price_cents <= 0) return { error: "unavailable" };
+    const price = await ensurePrice(offer, account.account_id, tenant.name);
+    const base = `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`;
+    const session = await stripe().checkout.sessions.create(
+      {
+        mode: "subscription",
+        line_items: [{ price, quantity: 1 }],
+        success_url: `${base}?ok=1`,
+        cancel_url: base,
+        locale: locale,
+        metadata: { klubo_offer_id: offer.id },
+        subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id } },
+      },
+      { stripeAccount: account.account_id },
+    );
+    url = session.url;
+  } catch {
+    return { error: "genericError" };
+  }
+  if (!url) return { error: "genericError" };
+  redirect(url);
+}

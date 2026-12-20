@@ -128,4 +128,20 @@ do $$ begin
   assert (select count(*) from public.invitations where role='owner') = 0, 'pas d''invitation propriétaire';
 end $$;
 
+
+-- 10. Stripe : un membre ne peut ni écrire l'identifiant de prix Stripe, ni voir le compte Stripe d'un autre client
+insert into public.stripe_accounts(tenant_id, account_id) values (:'ta', 'acct_A1');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+\set ON_ERROR_STOP off
+update public.offers set stripe_price_id = 'price_pirate';
+insert into public.webhook_events(provider, event_id, type) values ('stripe','evt_x','x');
+\set ON_ERROR_STOP on
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b');
+do $$ begin assert (select count(*) from public.stripe_accounts) = 0, 'Bob ne voit pas le compte Stripe d''Alice'; end $$;
+reset role;
+do $$ begin
+  assert (select count(*) from public.offers where stripe_price_id is not null) = 0, 'prix Stripe non modifiable';
+  assert (select count(*) from public.webhook_events) = 0, 'webhook_events fermé';
+end $$;
 select 'ALL RLS TESTS PASSED' as result;

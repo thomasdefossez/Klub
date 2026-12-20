@@ -170,5 +170,35 @@
   "lead": "Melde dich mit der eingeladenen Adresse an und bestätige.",
   "accept": "Einladung annehmen →",
   "invalid": "Diese Einladung ist ungültig, abgelaufen oder für eine andere Adresse bestimmt."
+ },
+ "stripe": {
+  "line": "Karte, Apple Pay, Google Pay, SEPA-Lastschrift",
+  "lead": "Verbinde dein Stripe-Konto: Zahlungen gehen direkt an dich, Klubo berührt nie dein Geld.",
+  "explain": "Stripe fragt nach deinen Firmendaten und deiner Bankverbindung. Etwa 5 Minuten. Du kannst jederzeit pausieren und weitermachen.",
+  "connect": "Stripe verbinden →",
+  "resume": "Stripe-Einrichtung fortsetzen →",
+  "later": "Später erledigen, zum Dashboard",
+  "doneTitle": "Zahlungen sind aktiv.",
+  "doneLead": "Deine Abonnenten können jetzt per Karte zahlen. Teile deine Abo-Seite.",
+  "pendingLead": "Stripe prüft deine Angaben. Deine Seite nimmt Zahlungen an, sobald das erledigt ist.",
+  "yourPage": "Deine Abo-Seite:",
+  "err": {
+   "ownerOnly": "Nur der Kontoinhaber kann Zahlungen verbinden.",
+   "verify": "Bestätige zuerst deine E-Mail-Adresse.",
+   "notReady": "Zahlungen sind auf der Plattform noch nicht verfügbar. Versuche es bald wieder.",
+   "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  }
+ },
+ "pub": {
+  "title": "Abonniere {brand}",
+  "lead": "Wähle deinen Tarif. Jederzeit kündbar.",
+  "subscribe": "Abonnieren →",
+  "perMonth": "/ Monat",
+  "perYear": "/ Jahr",
+  "secure": "Sichere Zahlung über Stripe.",
+  "soon": "Abos sind bald verfügbar.",
+  "unavailable": "Dieser Tarif ist gerade nicht verfügbar.",
+  "thanksTitle": "Willkommen an Bord!",
+  "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach."
  }
 }

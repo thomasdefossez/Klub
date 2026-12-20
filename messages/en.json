@@ -170,5 +170,35 @@
   "lead": "Sign in with the email address that received the invitation, then confirm.",
   "accept": "Accept the invitation →",
   "invalid": "This invitation is invalid, expired or meant for another email address."
+ },
+ "stripe": {
+  "line": "Card, Apple Pay, Google Pay, SEPA Direct Debit",
+  "lead": "Connect your Stripe account: payments go straight to you, Klubo never holds your money.",
+  "explain": "Stripe will ask for your company details and bank account. It takes about 5 minutes. You can stop and resume at any time.",
+  "connect": "Connect Stripe →",
+  "resume": "Resume Stripe setup →",
+  "later": "Do it later, go to my dashboard",
+  "doneTitle": "Payments are on.",
+  "doneLead": "Your subscribers can now pay by card. Share your subscription page.",
+  "pendingLead": "Stripe is checking your details. Your page will open to payments as soon as it’s done.",
+  "yourPage": "Your subscription page:",
+  "err": {
+   "ownerOnly": "Only the account owner can connect payments.",
+   "verify": "Confirm your email address first.",
+   "notReady": "Payments aren’t available yet on this platform. Try again soon.",
+   "genericError": "Something went wrong. Please try again."
+  }
+ },
+ "pub": {
+  "title": "Subscribe to {brand}",
+  "lead": "Pick your plan. You can cancel anytime.",
+  "subscribe": "Subscribe →",
+  "perMonth": "/ month",
+  "perYear": "/ year",
+  "secure": "Secure payment by Stripe.",
+  "soon": "Subscriptions open very soon.",
+  "unavailable": "This plan isn’t available right now.",
+  "thanksTitle": "Welcome aboard!",
+  "thanksLead": "Your subscription is active. A receipt is on its way to your inbox."
  }
 }
