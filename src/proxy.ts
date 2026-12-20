@@ -37,6 +37,15 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const first = pathname.split("/")[1];
 
+  // Filet de sécurité : si Supabase renvoie le code sur la racine (redirection non autorisée), on le passe au callback.
+  const code = request.nextUrl.searchParams.get("code");
+  if (pathname === "/" && code) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    url.search = new URLSearchParams({ code, next: `/${pickLocale(request)}/onboarding` }).toString();
+    return NextResponse.redirect(url);
+  }
+
   if (!isLocale(first) && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
     url.pathname = `/${pickLocale(request)}${pathname === "/" ? "" : pathname}`;
