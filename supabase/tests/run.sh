@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Lance les tests RLS sur un Postgres local jetable. Usage : supabase/tests/run.sh
+set -euo pipefail
+DB=${KLUBO_TEST_DB:-klubo_test}
+PSQL="psql -v ON_ERROR_STOP=1 -X -q ${PGURL:-}"
+$PSQL -d postgres -c "drop database if exists $DB" -c "create database $DB"
+for r in anon authenticated; do $PSQL -d postgres -c "do \$\$ begin if not exists (select 1 from pg_roles where rolname='$r') then execute 'create role $r nologin'; end if; end \$\$"; done
+DIR=$(cd "$(dirname "$0")" && pwd)
+sed '/^create role/d' "$DIR/supabase_shim.sql" | $PSQL -d $DB
+for f in "$DIR"/../migrations/*.sql; do $PSQL -d $DB -f "$f"; done
+$PSQL -d $DB -f "$DIR/rls_test.sql"

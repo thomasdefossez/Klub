@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "title": "Klubo, lance tes abonnements"
+ },
+ "common": {
+  "back": "← Retour",
+  "save": "Enregistrer",
+  "language": "Langue",
+  "signOut": "Se déconnecter",
+  "genericError": "Une erreur est survenue. Réessaie.",
+  "perMonth": "/ mois"
+ },
+ "hook": {
+  "kicker": "Pour les médias, les apps, le sport, les box, la formation…",
+  "title": "Lance tes abonnements en 10 minutes.",
+  "lead": "Tu paramètres tout seul : moyens de paiement, formules, page d’abonnement. Gratuit jusqu’à {free} abonnés, ensuite tu ne paies qu’à l’abonné actif.",
+  "perk1": "Sans carte bancaire",
+  "perk2": "Sans engagement",
+  "perk3": "Données hébergées en Europe",
+  "cta": "Créer mon compte gratuit →",
+  "login": "J’ai déjà un compte"
+ },
+ "sim": {
+  "howMany": "Combien d’abonnés actifs ?",
+  "free": "Gratuit tant que tu es sous {free} abonnés",
+  "perSub": "soit {amount} par abonné",
+  "tierFree": "offert",
+  "andUp": "{from} et plus",
+  "note": "Tarifs par abonné actif et par mois, dégressifs et sans plafond."
+ },
+ "auth": {
+  "signupTitle": "Crée ton compte, c’est parti.",
+  "signupLead": "30 secondes. Tu pourras inviter ton équipe plus tard.",
+  "loginTitle": "Content de te revoir.",
+  "google": "Continuer avec Google",
+  "or": "ou avec ton email",
+  "firstName": "Prénom",
+  "email": "Email professionnel",
+  "password": "Mot de passe (12 caractères minimum)",
+  "passwordLogin": "Mot de passe",
+  "terms": "J’accepte les conditions d’utilisation et l’accord de traitement des données.",
+  "create": "Créer mon compte →",
+  "login": "Se connecter →",
+  "magic": "Recevoir un lien de connexion",
+  "toLogin": "Déjà un compte ? Se connecter",
+  "toSignup": "Nouveau ? Créer un compte",
+  "checkEmail": "Regarde ta boîte mail : si cette adresse peut être utilisée, on t’a envoyé un lien pour continuer.",
+  "invalid": "Email ou mot de passe incorrect.",
+  "fixFields": "Vérifie les champs indiqués.",
+  "tooMany": "Trop de tentatives. Attends une minute et réessaie."
+ },
+ "onb": {
+  "step": "Étape {n} sur {total}",
+  "brandTitle": "Tout commence par un nom.",
+  "brandName": "Nom de ta marque",
+  "kindLabel": "Ton activité",
+  "kind": {
+   "media": "Média",
+   "soft": "Logiciel",
+   "sport": "Sport & bien-être",
+   "box": "Box & produits",
+   "learn": "Formation",
+   "asso": "Association"
+  },
+  "next": "Étape suivante →",
+  "offersTitle": "Fixe tes formules.",
+  "offersLead": "Saisis tes propres prix. Désactive une formule si tu n’en as pas besoin.",
+  "priceInvalid": "Saisis un prix entre 0 et 10 000 € pour chaque formule active.",
+  "needOne": "Garde au moins une formule.",
+  "payTitle": "Comment tes abonnés vont-ils payer ?",
+  "payLead": "La connexion au prestataire de paiement (Stripe d’abord) arrive dans la prochaine version. Tu peux déjà découvrir ton tableau de bord.",
+  "toDashboard": "Aller à mon tableau de bord →"
+ },
+ "offer": {
+  "month": "Mensuel",
+  "year": "Annuel",
+  "trial": "Essai",
+  "duo": "Option duo",
+  "price": "Prix (€)",
+  "active": "Active"
+ },
+ "offerDesc": {
+  "month": "Sans engagement, renouvelé chaque mois.",
+  "year": "Payé en une fois pour l’année.",
+  "trial": "Premier mois à petit prix, puis mensuel.",
+  "duo": "Une option en plus : papier, livraison, séance…"
+ },
+ "nav": {
+  "dash": "Tableau de bord",
+  "subs": "Abonnés",
+  "offers": "Offres",
+  "account": "Mon compte"
+ },
+ "dash": {
+  "hello": "Salut {name} ! Voici {brand}.",
+  "active": "Abonnés actifs",
+  "revenue": "Revenus du mois",
+  "churn": "Résiliations (30 jours)",
+  "latest": "Derniers abonnés",
+  "seeAll": "Tout voir",
+  "empty": "Pas encore d’abonnés. Ils apparaîtront ici dès que ta page sera en ligne.",
+  "plan": "Ton offre Klubo",
+  "gauge": "{n} abonnés actifs sur {free} gratuits",
+  "left": "Encore {n} abonnés avant la première facture.",
+  "over": "Tu as dépassé le seuil gratuit.",
+  "finish": "Terminer la configuration"
+ },
+ "subs": {
+  "search": "Rechercher un abonné",
+  "none": "Aucun abonné trouvé.",
+  "status": {
+   "active": "Actif",
+   "paused": "Suspendu",
+   "cancelled": "Résilié"
+  },
+  "all": "← Tous les abonnés",
+  "since": "abonné depuis le {date}",
+  "plan": "Formule",
+  "amount": "Montant",
+  "pause": "Suspendre",
+  "reactivate": "Réactiver",
+  "cancel": "Résilier",
+  "confirmCancel": "Confirmer la résiliation",
+  "payments": "Historique des paiements",
+  "noPayments": "Aucun paiement pour l’instant.",
+  "notes": "Notes internes",
+  "notesHint": "Visibles par ton équipe uniquement.",
+  "readonly": "Ton rôle est en lecture seule."
+ },
+ "pay": {
+  "paid": "Payé",
+  "failed": "Échoué",
+  "refunded": "Remboursé",
+  "pending": "En attente"
+ },
+ "offers": {
+  "edit": "Modifier mes formules",
+  "count": "{n, plural, one {# abonné} other {# abonnés}}",
+  "saved": "Formules enregistrées."
+ },
+ "acc": {
+  "lead": "Ton espace : ton abonnement, tes factures et ton équipe.",
+  "sub": "Ton abonnement Klubo",
+  "freePlan": "Offre gratuite",
+  "payg": "À l’usage",
+  "activeMonth": "Abonnés actifs ce mois",
+  "nextInvoice": "Prochaine facture (estimation)",
+  "invoices": "Factures",
+  "noInvoices": "Pas encore de facture : tu es dans l’offre gratuite.",
+  "team": "Utilisateurs",
+  "you": "(toi)",
+  "invite": "Inviter quelqu’un",
+  "inviteBtn": "Inviter",
+  "inviteEmail": "Email de la personne à inviter",
+  "role": "Rôle",
+  "pending": "Invitation en attente",
+  "inviteLink": "Envoie ce lien à {email}. Il marche une seule fois et expire dans 7 jours :",
+  "remove": "Retirer",
+  "revoke": "Annuler",
+  "ownerOnly": "Seuls le propriétaire et les admins gèrent l’équipe. Seul le propriétaire gère la facturation."
+ },
+ "role": {
+  "owner": "Propriétaire",
+  "admin": "Administrateur",
+  "manager": "Gestion des abonnés",
+  "viewer": "Lecture seule"
+ },
+ "join": {
+  "title": "Rejoindre l’équipe",
+  "lead": "Connecte-toi avec l’adresse qui a reçu l’invitation, puis confirme.",
+  "accept": "Accepter l’invitation →",
+  "invalid": "Cette invitation est invalide, expirée ou destinée à une autre adresse."
+ }
+}

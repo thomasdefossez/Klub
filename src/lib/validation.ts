@@ -1,0 +1,32 @@
+import { z } from "zod";
+
+// Schémas de validation serveur (INP-01). Les champs inconnus sont ignorés, les longueurs bornées.
+export const emailSchema = z.string().trim().toLowerCase().max(120).email();
+export const signupSchema = z.object({
+  firstName: z.string().trim().min(1).max(40),
+  email: emailSchema,
+  password: z.string().min(12).max(128),
+  terms: z.literal("on"),
+});
+export const loginSchema = z.object({ email: emailSchema, password: z.string().min(1).max(128) });
+export const kinds = ["media", "soft", "sport", "box", "learn", "asso"] as const;
+export const brandSchema = z.object({ name: z.string().trim().min(2).max(60), kind: z.enum(kinds) });
+export const offerKinds = ["month", "year", "trial", "duo"] as const;
+export type OfferKind = (typeof offerKinds)[number];
+
+// "7,99" ou "7.99" -> 799 centimes ; refuse au-delà de 2 décimales ou de 10 000 €
+export function parsePriceCents(raw: unknown): number | null {
+  if (typeof raw !== "string") return null;
+  const v = raw.trim().replace(",", ".");
+  if (!/^\d{1,5}(\.\d{1,2})?$/.test(v)) return null;
+  const cents = Math.round(Number(v) * 100);
+  return cents >= 0 && cents <= 1_000_000 ? cents : null;
+}
+export const roleSchema = z.enum(["admin", "manager", "viewer"]);
+export const uuidSchema = z.string().uuid();
+export const statusSchema = z.enum(["active", "paused", "cancelled"]);
+
+// Recherche : on neutralise les jokers LIKE pour qu'un "%" saisi ne liste pas tout
+export function likeSafe(q: string) {
+  return q.trim().slice(0, 60).replace(/[\\%_]/g, (c) => "\\" + c);
+}

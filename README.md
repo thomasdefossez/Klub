@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Klubo
 
-## Getting Started
+SaaS d'abonnements clé en main : un client (média, salle de sport, association…) crée son compte, configure ses formules et gère ses abonnés. Interface en 5 langues (EN par défaut, FR, IT, ES, DE).
 
-First, run the development server:
+## Pile technique
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Rôle | Service |
+| --- | --- |
+| Application | Next.js 16 (App Router, Server Actions), TypeScript |
+| Authentification | Supabase Auth (email + mot de passe, lien magique, Google, 2FA) |
+| Base de données | Supabase Postgres, région UE, isolation par client via Row Level Security |
+| Hébergement | Vercel, région Paris (`cdg1`) |
+| Langues | next-intl, textes dans `scripts/messages.py` → `messages/*.json` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Démarrer
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Créer un projet Supabase dans une région UE (Paris ou Francfort).
+2. Appliquer les migrations de `supabase/migrations/` (SQL Editor ou `supabase db push`).
+3. Dans Supabase > Authentication :
+   - Site URL = l'URL de l'app ; Redirect URLs = `https://<app>/auth/callback` (et `http://localhost:3000/auth/callback` en dev).
+   - Activer « Leaked password protection », la confirmation d'e-mail et la MFA TOTP.
+   - Fournisseur Google : renseigner l'ID client OAuth.
+   - Configurer un SMTP (les e-mails par défaut de Supabase sont limités).
+4. `cp .env.example .env.local` puis renseigner l'URL et la clé publiable Supabase.
+5. `npm install && npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Vérifications
 
-## Learn More
+- `npm run lint`, `npm run typecheck`, `npm run build`
+- `npm run test:db` : tests d'isolation entre clients sur un Postgres local (voir `supabase/tests/`).
+- La CI GitHub lance tout cela, plus `npm audit` et gitleaks (secrets dans l'historique git).
 
-To learn more about Next.js, take a look at the following resources:
+## Sécurité (résumé)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Aucune clé secrète dans le code : seules l'URL et la clé publiable Supabase sont côté navigateur.
+- Chaque table métier porte `tenant_id` ; la RLS refuse tout accès hors de son compte, même en cas de bug applicatif.
+- Rôles : propriétaire, administrateur, gestion des abonnés, lecture seule.
+- Validation serveur (zod) de chaque formulaire ; prix vérifiés aussi par contraintes SQL.
+- CSP stricte avec nonce, HSTS, `X-Frame-Options: DENY`, `nosniff`, cookies de session HttpOnly/Secure gérés par Supabase.
+- Journal d'audit en ajout seul pour les actions sensibles.
+- Invitations : jeton aléatoire stocké haché, usage unique, expiration 7 jours, e-mail vérifié.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Voir le cahier des charges sécurité pour la liste complète des exigences.
 
-## Deploy on Vercel
+## Prochaines étapes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.
+- Envoi des e-mails d'invitation, 2FA dans l'interface, journal d'audit consultable.
+- Autres prestataires (Adyen, Lyra, Stancer, GoCardless), lien avec le socle print.

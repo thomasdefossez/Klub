@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/i18n/routing";
+import { canEditSubscribers, requireTenant } from "@/lib/dal";
+import { createClient } from "@/lib/supabase/server";
+import { uuidSchema } from "@/lib/validation";
+import { saveNote, setStatus } from "@/lib/actions/subscribers";
+import { initials } from "@/lib/initials";
+
+function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
+  return (
+    <form action={setStatus}><input type="hidden" name="id" value={id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="status" value={to} /><button className={cls} type="submit">{label}</button></form>
+  );
+}
+
+export default async function Subscriber({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ confirm?: string }> }) {
+  const { locale, id } = await params;
+  if (!isLocale(locale) || !uuidSchema.safeParse(id).success) notFound();
+  const { confirm } = await searchParams;
+  const { tenant, role } = await requireTenant(locale);
+  const t = await getTranslations({ locale });
+  const f = await getFormatter({ locale });
+  const supabase = await createClient();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, note, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  if (!s) notFound();
+  const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
+  const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
+  const name = [s.first_name, s.last_name].filter(Boolean).join(" ") || s.email;
+  const eur = (c: number) => f.number(c / 100, { style: "currency", currency: "EUR" });
+  const edit = canEditSubscribers(role);
+  return (
+    <>
+      <div><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("subs.all")}</Link></div>
+      <section className="box">
+        <div className="row">
+          <span className="av" style={{ width: 64, height: 64, fontSize: 22 }}>{initials(name)}</span>
+          <span style={{ flex: 1 }}><h1 style={{ fontSize: "clamp(24px,3vw,34px)" }}>{name}</h1><span className="s">{s.email} · {t("subs.since", { date: f.dateTime(new Date(s.started_at), { dateStyle: "long" }) })}</span></span>
+          <span className={`tag ${s.status}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`subs.status.${s.status}`)}</span>
+        </div>
+        <div className="facts">
+          <div className="fact"><span className="s">{t("subs.plan")}</span><b>{offer ? t(`offer.${offer.kind}`) : "·"}</b></div>
+          <div className="fact"><span className="s">{t("subs.amount")}</span><b>{offer ? eur(offer.price_cents) : "·"}</b></div>
+        </div>
+        {edit ? (
+          <div className="row">
+            {s.status === "paused" && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
+            {s.status === "active" && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
+            {s.status === "cancelled" ? <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /> : confirm === "1" ? <StatusBtn id={s.id} locale={locale} to="cancelled" label={t("subs.confirmCancel")} cls="ghost danger" /> : <Link className="ghost danger" href={`?confirm=1`}>{t("subs.cancel")}</Link>}
+          </div>
+        ) : <p className="note">{t("subs.readonly")}</p>}
+      </section>
+      <div className="duo">
+        <section className="box">
+          <h2>{t("subs.payments")}</h2>
+          {pays?.length ? pays.map((p) => (
+            <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}</span><span>{eur(p.amount_cents)}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
+          )) : <p className="note">{t("subs.noPayments")}</p>}
+        </section>
+        <section className="box">
+          <h2>{t("subs.notes")}</h2>
+          <form action={saveNote} className="stack">
+            <input type="hidden" name="id" value={s.id} /><input type="hidden" name="locale" value={locale} />
+            <label className="sr" htmlFor="note">{t("subs.notes")}</label>
+            <textarea id="note" name="note" maxLength={1000} defaultValue={s.note ?? ""} readOnly={!edit} />
+            <span className="note">{t("subs.notesHint")}</span>
+            {edit && <div><button className="ghost" type="submit">{t("common.save")}</button></div>}
+          </form>
+        </section>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "title": "Klubo, launch your subscriptions"
+ },
+ "common": {
+  "back": "← Back",
+  "save": "Save",
+  "language": "Language",
+  "signOut": "Sign out",
+  "genericError": "Something went wrong. Please try again.",
+  "perMonth": "/ month"
+ },
+ "hook": {
+  "kicker": "For media, apps, sport, boxes, learning…",
+  "title": "Launch your subscriptions in 10 minutes.",
+  "lead": "Set everything up yourself: payment methods, plans, subscription page. Free up to {free} subscribers, then you only pay per active subscriber.",
+  "perk1": "No card needed",
+  "perk2": "No commitment",
+  "perk3": "Data hosted in Europe",
+  "cta": "Create my free account →",
+  "login": "I already have an account"
+ },
+ "sim": {
+  "howMany": "How many active subscribers?",
+  "free": "Free while you’re under {free} subscribers",
+  "perSub": "that’s {amount} per subscriber",
+  "tierFree": "free",
+  "andUp": "{from} and up",
+  "note": "Prices per active subscriber per month, lower with volume and uncapped."
+ },
+ "auth": {
+  "signupTitle": "Create your account and off you go.",
+  "signupLead": "30 seconds. You can invite your team later.",
+  "loginTitle": "Welcome back.",
+  "google": "Continue with Google",
+  "or": "or with your email",
+  "firstName": "First name",
+  "email": "Work email",
+  "password": "Password (12 characters minimum)",
+  "passwordLogin": "Password",
+  "terms": "I accept the terms of use and the data processing agreement.",
+  "create": "Create my account →",
+  "login": "Sign in →",
+  "magic": "Email me a sign-in link",
+  "toLogin": "Already have an account? Sign in",
+  "toSignup": "New here? Create an account",
+  "checkEmail": "Check your inbox: if this address can be used, we’ve sent you a link to continue.",
+  "invalid": "Wrong email or password.",
+  "fixFields": "Please check the highlighted fields.",
+  "tooMany": "Too many attempts. Wait a minute and try again."
+ },
+ "onb": {
+  "step": "Step {n} of {total}",
+  "brandTitle": "It all starts with a name.",
+  "brandName": "Your brand name",
+  "kindLabel": "Your business",
+  "kind": {
+   "media": "Media",
+   "soft": "Software",
+   "sport": "Sport & wellness",
+   "box": "Boxes & products",
+   "learn": "Learning",
+   "asso": "Non-profit"
+  },
+  "next": "Next step →",
+  "offersTitle": "Set your plans.",
+  "offersLead": "Enter your own prices. Leave a plan off if you don’t need it.",
+  "priceInvalid": "Enter a price between 0 and 10,000 € for each active plan.",
+  "needOne": "Keep at least one plan.",
+  "payTitle": "How will your subscribers pay?",
+  "payLead": "Payment provider connection (Stripe first) arrives in the next version. You can already explore your dashboard.",
+  "toDashboard": "Go to my dashboard →"
+ },
+ "offer": {
+  "month": "Monthly",
+  "year": "Yearly",
+  "trial": "Trial",
+  "duo": "Duo option",
+  "price": "Price (€)",
+  "active": "Active"
+ },
+ "offerDesc": {
+  "month": "No commitment, renews every month.",
+  "year": "Paid upfront for the year.",
+  "trial": "Low-price first month, then monthly.",
+  "duo": "An extra option: print, delivery, session…"
+ },
+ "nav": {
+  "dash": "Dashboard",
+  "subs": "Subscribers",
+  "offers": "Plans",
+  "account": "My account"
+ },
+ "dash": {
+  "hello": "Hi {name}! Here’s {brand}.",
+  "active": "Active subscribers",
+  "revenue": "Revenue this month",
+  "churn": "Cancellations (30 days)",
+  "latest": "Latest subscribers",
+  "seeAll": "See all",
+  "empty": "No subscribers yet. They’ll show up here as soon as your page is live.",
+  "plan": "Your Klubo plan",
+  "gauge": "{n} active subscribers out of {free} free",
+  "left": "{n} more subscribers before your first invoice.",
+  "over": "You’ve passed the free threshold.",
+  "finish": "Finish setting up"
+ },
+ "subs": {
+  "search": "Search subscribers",
+  "none": "No subscriber found.",
+  "status": {
+   "active": "Active",
+   "paused": "Paused",
+   "cancelled": "Cancelled"
+  },
+  "all": "← All subscribers",
+  "since": "subscriber since {date}",
+  "plan": "Plan",
+  "amount": "Amount",
+  "pause": "Pause",
+  "reactivate": "Reactivate",
+  "cancel": "Cancel subscription",
+  "confirmCancel": "Confirm cancellation",
+  "payments": "Payment history",
+  "noPayments": "No payments yet.",
+  "notes": "Internal notes",
+  "notesHint": "Visible to your team only.",
+  "readonly": "Your role is read-only."
+ },
+ "pay": {
+  "paid": "Paid",
+  "failed": "Failed",
+  "refunded": "Refunded",
+  "pending": "Pending"
+ },
+ "offers": {
+  "edit": "Edit my plans",
+  "count": "{n, plural, one {# subscriber} other {# subscribers}}",
+  "saved": "Plans saved."
+ },
+ "acc": {
+  "lead": "Your space: your plan, your invoices and your team.",
+  "sub": "Your Klubo subscription",
+  "freePlan": "Free plan",
+  "payg": "Pay as you go",
+  "activeMonth": "Active subscribers this month",
+  "nextInvoice": "Next invoice (estimate)",
+  "invoices": "Invoices",
+  "noInvoices": "No invoices yet: you’re within the free plan.",
+  "team": "Users",
+  "you": "(you)",
+  "invite": "Invite someone",
+  "inviteBtn": "Invite",
+  "inviteEmail": "Email of the person to invite",
+  "role": "Role",
+  "pending": "Invite pending",
+  "inviteLink": "Send this link to {email}. It works once and expires in 7 days:",
+  "remove": "Remove",
+  "revoke": "Revoke",
+  "ownerOnly": "Only the owner and admins manage the team. Only the owner manages billing."
+ },
+ "role": {
+  "owner": "Owner",
+  "admin": "Admin",
+  "manager": "Subscriber manager",
+  "viewer": "Read only"
+ },
+ "join": {
+  "title": "Join the team",
+  "lead": "Sign in with the email address that received the invitation, then confirm.",
+  "accept": "Accept the invitation →",
+  "invalid": "This invitation is invalid, expired or meant for another email address."
+ }
+}

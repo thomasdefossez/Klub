@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "title": "Klubo, lanza tus suscripciones"
+ },
+ "common": {
+  "back": "← Atrás",
+  "save": "Guardar",
+  "language": "Idioma",
+  "signOut": "Cerrar sesión",
+  "genericError": "Algo ha fallado. Inténtalo de nuevo.",
+  "perMonth": "/ mes"
+ },
+ "hook": {
+  "kicker": "Para medios, apps, deporte, cajas, formación…",
+  "title": "Lanza tus suscripciones en 10 minutos.",
+  "lead": "Lo configuras todo tú: métodos de pago, planes, página de suscripción. Gratis hasta {free} suscriptores, luego solo pagas por suscriptor activo.",
+  "perk1": "Sin tarjeta",
+  "perk2": "Sin compromiso",
+  "perk3": "Datos alojados en Europa",
+  "cta": "Crear mi cuenta gratuita →",
+  "login": "Ya tengo una cuenta"
+ },
+ "sim": {
+  "howMany": "¿Cuántos suscriptores activos?",
+  "free": "Gratis mientras tengas menos de {free} suscriptores",
+  "perSub": "o sea {amount} por suscriptor",
+  "tierFree": "gratis",
+  "andUp": "{from} y más",
+  "note": "Tarifas por suscriptor activo y mes, decrecientes y sin tope."
+ },
+ "auth": {
+  "signupTitle": "Crea tu cuenta y en marcha.",
+  "signupLead": "30 segundos. Podrás invitar a tu equipo después.",
+  "loginTitle": "Qué bien verte de nuevo.",
+  "google": "Continuar con Google",
+  "or": "o con tu email",
+  "firstName": "Nombre",
+  "email": "Email profesional",
+  "password": "Contraseña (mínimo 12 caracteres)",
+  "passwordLogin": "Contraseña",
+  "terms": "Acepto las condiciones de uso y el acuerdo de tratamiento de datos.",
+  "create": "Crear mi cuenta →",
+  "login": "Iniciar sesión →",
+  "magic": "Envíame un enlace de acceso",
+  "toLogin": "¿Ya tienes cuenta? Inicia sesión",
+  "toSignup": "¿Nuevo? Crea una cuenta",
+  "checkEmail": "Revisa tu correo: si esta dirección se puede usar, te hemos enviado un enlace para continuar.",
+  "invalid": "Email o contraseña incorrectos.",
+  "fixFields": "Revisa los campos indicados.",
+  "tooMany": "Demasiados intentos. Espera un minuto e inténtalo de nuevo."
+ },
+ "onb": {
+  "step": "Paso {n} de {total}",
+  "brandTitle": "Todo empieza con un nombre.",
+  "brandName": "Nombre de tu marca",
+  "kindLabel": "Tu actividad",
+  "kind": {
+   "media": "Medios",
+   "soft": "Software",
+   "sport": "Deporte y bienestar",
+   "box": "Cajas y productos",
+   "learn": "Formación",
+   "asso": "Asociación"
+  },
+  "next": "Siguiente paso →",
+  "offersTitle": "Define tus planes.",
+  "offersLead": "Introduce tus precios. Desactiva un plan si no lo necesitas.",
+  "priceInvalid": "Introduce un precio entre 0 y 10.000 € para cada plan activo.",
+  "needOne": "Mantén al menos un plan.",
+  "payTitle": "¿Cómo pagarán tus suscriptores?",
+  "payLead": "La conexión con el proveedor de pagos (primero Stripe) llega en la próxima versión. Ya puedes explorar tu panel.",
+  "toDashboard": "Ir a mi panel →"
+ },
+ "offer": {
+  "month": "Mensual",
+  "year": "Anual",
+  "trial": "Prueba",
+  "duo": "Opción dúo",
+  "price": "Precio (€)",
+  "active": "Activo"
+ },
+ "offerDesc": {
+  "month": "Sin compromiso, se renueva cada mes.",
+  "year": "Pago único para el año.",
+  "trial": "Primer mes a precio reducido, luego mensual.",
+  "duo": "Una opción extra: papel, envío, sesión…"
+ },
+ "nav": {
+  "dash": "Panel",
+  "subs": "Suscriptores",
+  "offers": "Ofertas",
+  "account": "Mi cuenta"
+ },
+ "dash": {
+  "hello": "¡Hola {name}! Aquí está {brand}.",
+  "active": "Suscriptores activos",
+  "revenue": "Ingresos del mes",
+  "churn": "Bajas (30 días)",
+  "latest": "Últimos suscriptores",
+  "seeAll": "Ver todos",
+  "empty": "Aún no hay suscriptores. Aparecerán aquí en cuanto tu página esté en línea.",
+  "plan": "Tu plan Klubo",
+  "gauge": "{n} suscriptores activos de {free} gratis",
+  "left": "Faltan {n} suscriptores para la primera factura.",
+  "over": "Has superado el umbral gratuito.",
+  "finish": "Terminar la configuración"
+ },
+ "subs": {
+  "search": "Buscar un suscriptor",
+  "none": "Ningún suscriptor encontrado.",
+  "status": {
+   "active": "Activo",
+   "paused": "Pausado",
+   "cancelled": "Cancelado"
+  },
+  "all": "← Todos los suscriptores",
+  "since": "suscriptor desde el {date}",
+  "plan": "Plan",
+  "amount": "Importe",
+  "pause": "Pausar",
+  "reactivate": "Reactivar",
+  "cancel": "Cancelar suscripción",
+  "confirmCancel": "Confirmar la cancelación",
+  "payments": "Historial de pagos",
+  "noPayments": "Aún no hay pagos.",
+  "notes": "Notas internas",
+  "notesHint": "Visibles solo para tu equipo.",
+  "readonly": "Tu rol es de solo lectura."
+ },
+ "pay": {
+  "paid": "Pagado",
+  "failed": "Fallido",
+  "refunded": "Reembolsado",
+  "pending": "Pendiente"
+ },
+ "offers": {
+  "edit": "Editar mis planes",
+  "count": "{n, plural, one {# suscriptor} other {# suscriptores}}",
+  "saved": "Planes guardados."
+ },
+ "acc": {
+  "lead": "Tu espacio: tu plan, tus facturas y tu equipo.",
+  "sub": "Tu suscripción Klubo",
+  "freePlan": "Plan gratuito",
+  "payg": "Según uso",
+  "activeMonth": "Suscriptores activos este mes",
+  "nextInvoice": "Próxima factura (estimación)",
+  "invoices": "Facturas",
+  "noInvoices": "Aún no hay facturas: estás en el plan gratuito.",
+  "team": "Usuarios",
+  "you": "(tú)",
+  "invite": "Invitar a alguien",
+  "inviteBtn": "Invitar",
+  "inviteEmail": "Email de la persona a invitar",
+  "role": "Rol",
+  "pending": "Invitación pendiente",
+  "inviteLink": "Envía este enlace a {email}. Funciona una sola vez y caduca en 7 días:",
+  "remove": "Quitar",
+  "revoke": "Revocar",
+  "ownerOnly": "Solo el propietario y los administradores gestionan el equipo. Solo el propietario gestiona la facturación."
+ },
+ "role": {
+  "owner": "Propietario",
+  "admin": "Administrador",
+  "manager": "Gestión de suscriptores",
+  "viewer": "Solo lectura"
+ },
+ "join": {
+  "title": "Unirse al equipo",
+  "lead": "Inicia sesión con la dirección que recibió la invitación y confirma.",
+  "accept": "Aceptar la invitación →",
+  "invalid": "Esta invitación no es válida, ha caducado o es para otra dirección."
+ }
+}

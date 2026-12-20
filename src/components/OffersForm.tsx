@@ -1,0 +1,43 @@
+"use client";
+import { useActionState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { saveOffers } from "@/lib/actions/tenant";
+import { Submit } from "@/components/Submit";
+
+type Offer = { kind: "month" | "year" | "trial" | "duo"; price_cents: number; active: boolean };
+const KINDS = ["month", "year", "trial", "duo"] as const;
+const DEFAULTS: Record<string, string> = { month: "7.99", year: "79", trial: "1", duo: "3" };
+
+export function OffersForm({ offers, submitLabel, canEdit = true }: { offers: Offer[]; submitLabel: string; canEdit?: boolean }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const [state, action] = useActionState(saveOffers, undefined);
+  const byKind = Object.fromEntries(offers.map((o) => [o.kind, o]));
+  return (
+    <form action={action} className="stack">
+      <input type="hidden" name="locale" value={locale} />
+      <fieldset disabled={!canEdit} style={{ border: 0, padding: 0, margin: 0 }}>
+        <div className="offers">
+          {KINDS.map((k) => {
+            const o = byKind[k];
+            const on = o ? o.active : k === "month" || k === "year";
+            const price = o ? (o.price_cents / 100).toString() : DEFAULTS[k];
+            return (
+              <div className="offer" key={k}>
+                <label className="row between" style={{ fontWeight: 700 }}>
+                  <span className="u">{t(`offer.${k}`)}</span>
+                  <span className="row" style={{ gap: 6 }}><span className="s">{t("offer.active")}</span><input type="checkbox" name={`active_${k}`} defaultChecked={on} style={{ width: 22, height: 22, accentColor: "#1B1238" }} /></span>
+                </label>
+                <span className="s">{t(`offerDesc.${k}`)}</span>
+                <label className="f">{t("offer.price")}<input type="text" inputMode="decimal" name={`price_${k}`} defaultValue={price} maxLength={8} pattern="[0-9]{1,5}([.,][0-9]{1,2})?" autoComplete="off" /></label>
+              </div>
+            );
+          })}
+        </div>
+      </fieldset>
+      {state?.error && <p className="msg err" role="alert">{state.error === "genericError" ? t("common.genericError") : t(`onb.${state.error}`)}</p>}
+      {state?.ok && <p className="msg" role="status">{t("offers.saved")}</p>}
+      {canEdit && <div><Submit>{submitLabel}</Submit></div>}
+    </form>
+  );
+}

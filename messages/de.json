@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "title": "Klubo, starte deine Abos"
+ },
+ "common": {
+  "back": "← Zurück",
+  "save": "Speichern",
+  "language": "Sprache",
+  "signOut": "Abmelden",
+  "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "perMonth": "/ Monat"
+ },
+ "hook": {
+  "kicker": "Für Medien, Apps, Sport, Boxen, Weiterbildung…",
+  "title": "Starte deine Abos in 10 Minuten.",
+  "lead": "Du richtest alles selbst ein: Zahlungsarten, Tarife, Abo-Seite. Gratis bis {free} Abonnenten, danach zahlst du nur pro aktivem Abonnent.",
+  "perk1": "Ohne Kreditkarte",
+  "perk2": "Ohne Bindung",
+  "perk3": "Daten in Europa gehostet",
+  "cta": "Mein Gratiskonto erstellen →",
+  "login": "Ich habe schon ein Konto"
+ },
+ "sim": {
+  "howMany": "Wie viele aktive Abonnenten?",
+  "free": "Gratis, solange du unter {free} Abonnenten bleibst",
+  "perSub": "also {amount} pro Abonnent",
+  "tierFree": "gratis",
+  "andUp": "{from} und mehr",
+  "note": "Preise pro aktivem Abonnent und Monat, degressiv und ohne Obergrenze."
+ },
+ "auth": {
+  "signupTitle": "Konto erstellen und los geht’s.",
+  "signupLead": "30 Sekunden. Dein Team kannst du später einladen.",
+  "loginTitle": "Willkommen zurück.",
+  "google": "Weiter mit Google",
+  "or": "oder mit deiner E-Mail",
+  "firstName": "Vorname",
+  "email": "Geschäftliche E-Mail",
+  "password": "Passwort (mindestens 12 Zeichen)",
+  "passwordLogin": "Passwort",
+  "terms": "Ich akzeptiere die Nutzungsbedingungen und den Auftragsverarbeitungsvertrag.",
+  "create": "Mein Konto erstellen →",
+  "login": "Anmelden →",
+  "magic": "Anmeldelink per E-Mail",
+  "toLogin": "Schon ein Konto? Anmelden",
+  "toSignup": "Neu hier? Konto erstellen",
+  "checkEmail": "Schau in dein Postfach: Wenn diese Adresse nutzbar ist, haben wir dir einen Link geschickt.",
+  "invalid": "E-Mail oder Passwort falsch.",
+  "fixFields": "Bitte prüfe die markierten Felder.",
+  "tooMany": "Zu viele Versuche. Warte eine Minute und versuche es erneut."
+ },
+ "onb": {
+  "step": "Schritt {n} von {total}",
+  "brandTitle": "Alles beginnt mit einem Namen.",
+  "brandName": "Name deiner Marke",
+  "kindLabel": "Deine Branche",
+  "kind": {
+   "media": "Medien",
+   "soft": "Software",
+   "sport": "Sport & Wellness",
+   "box": "Boxen & Produkte",
+   "learn": "Weiterbildung",
+   "asso": "Verein"
+  },
+  "next": "Nächster Schritt →",
+  "offersTitle": "Lege deine Tarife fest.",
+  "offersLead": "Gib deine eigenen Preise ein. Deaktiviere einen Tarif, wenn du ihn nicht brauchst.",
+  "priceInvalid": "Gib für jeden aktiven Tarif einen Preis zwischen 0 und 10.000 € ein.",
+  "needOne": "Behalte mindestens einen Tarif.",
+  "payTitle": "Wie bezahlen deine Abonnenten?",
+  "payLead": "Die Anbindung des Zahlungsanbieters (zuerst Stripe) kommt in der nächsten Version. Dein Dashboard kannst du schon erkunden.",
+  "toDashboard": "Zu meinem Dashboard →"
+ },
+ "offer": {
+  "month": "Monatlich",
+  "year": "Jährlich",
+  "trial": "Testphase",
+  "duo": "Duo-Option",
+  "price": "Preis (€)",
+  "active": "Aktiv"
+ },
+ "offerDesc": {
+  "month": "Ohne Bindung, monatlich verlängert.",
+  "year": "Einmalig für das Jahr bezahlt.",
+  "trial": "Erster Monat günstig, dann monatlich.",
+  "duo": "Eine Zusatzoption: Print, Lieferung, Termin…"
+ },
+ "nav": {
+  "dash": "Dashboard",
+  "subs": "Abonnenten",
+  "offers": "Angebote",
+  "account": "Mein Konto"
+ },
+ "dash": {
+  "hello": "Hallo {name}! Das ist {brand}.",
+  "active": "Aktive Abonnenten",
+  "revenue": "Umsatz diesen Monat",
+  "churn": "Kündigungen (30 Tage)",
+  "latest": "Neueste Abonnenten",
+  "seeAll": "Alle ansehen",
+  "empty": "Noch keine Abonnenten. Sie erscheinen hier, sobald deine Seite live ist.",
+  "plan": "Dein Klubo-Tarif",
+  "gauge": "{n} aktive Abonnenten von {free} gratis",
+  "left": "Noch {n} Abonnenten bis zur ersten Rechnung.",
+  "over": "Du hast die Gratisgrenze überschritten.",
+  "finish": "Einrichtung abschließen"
+ },
+ "subs": {
+  "search": "Abonnent suchen",
+  "none": "Kein Abonnent gefunden.",
+  "status": {
+   "active": "Aktiv",
+   "paused": "Pausiert",
+   "cancelled": "Gekündigt"
+  },
+  "all": "← Alle Abonnenten",
+  "since": "Abonnent seit {date}",
+  "plan": "Tarif",
+  "amount": "Betrag",
+  "pause": "Pausieren",
+  "reactivate": "Reaktivieren",
+  "cancel": "Kündigen",
+  "confirmCancel": "Kündigung bestätigen",
+  "payments": "Zahlungsverlauf",
+  "noPayments": "Noch keine Zahlungen.",
+  "notes": "Interne Notizen",
+  "notesHint": "Nur für dein Team sichtbar.",
+  "readonly": "Deine Rolle ist nur lesend."
+ },
+ "pay": {
+  "paid": "Bezahlt",
+  "failed": "Fehlgeschlagen",
+  "refunded": "Erstattet",
+  "pending": "Ausstehend"
+ },
+ "offers": {
+  "edit": "Meine Tarife bearbeiten",
+  "count": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
+  "saved": "Tarife gespeichert."
+ },
+ "acc": {
+  "lead": "Dein Bereich: dein Tarif, deine Rechnungen und dein Team.",
+  "sub": "Dein Klubo-Abo",
+  "freePlan": "Gratistarif",
+  "payg": "Nach Nutzung",
+  "activeMonth": "Aktive Abonnenten diesen Monat",
+  "nextInvoice": "Nächste Rechnung (Schätzung)",
+  "invoices": "Rechnungen",
+  "noInvoices": "Noch keine Rechnungen: du bist im Gratistarif.",
+  "team": "Nutzer",
+  "you": "(du)",
+  "invite": "Jemanden einladen",
+  "inviteBtn": "Einladen",
+  "inviteEmail": "E-Mail der einzuladenden Person",
+  "role": "Rolle",
+  "pending": "Einladung ausstehend",
+  "inviteLink": "Sende diesen Link an {email}. Er funktioniert einmal und läuft in 7 Tagen ab:",
+  "remove": "Entfernen",
+  "revoke": "Widerrufen",
+  "ownerOnly": "Nur Inhaber und Admins verwalten das Team. Nur der Inhaber verwaltet die Abrechnung."
+ },
+ "role": {
+  "owner": "Inhaber",
+  "admin": "Administrator",
+  "manager": "Abonnentenverwaltung",
+  "viewer": "Nur Lesen"
+ },
+ "join": {
+  "title": "Dem Team beitreten",
+  "lead": "Melde dich mit der eingeladenen Adresse an und bestätige.",
+  "accept": "Einladung annehmen →",
+  "invalid": "Diese Einladung ist ungültig, abgelaufen oder für eine andere Adresse bestimmt."
+ }
+}
