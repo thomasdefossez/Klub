@@ -256,6 +256,19 @@
    "forbidden": "Nur Inhaber und Admins können die Seite ändern.",
    "logoType": "Diese Datei ist kein PNG-, JPG- oder WebP-Bild.",
    "logoSize": "Das Logo ist zu groß (max. 500 KB)."
+  },
+  "ai": {
+   "title": "Beschreib deine Seite, wir gestalten sie ✨",
+   "hint": "Ton, Farben, Zielgruppe, Stimmung … Ein paar Worte reichen. Vor dem Speichern kannst du alles anpassen.",
+   "placeholder": "Z. B.: Ein unabhängiges Investigativmedium, seriös aber modern, Nachtblau mit einem Hauch Orange.",
+   "go": "Meine Seite gestalten →",
+   "done": "Sieh dir die Vorschau an, pass sie an und speichere.",
+   "err": {
+    "forbidden": "Nur Inhaber und Admins können die Seite ändern.",
+    "tooShort": "Erzähl uns etwas mehr über deine Marke.",
+    "tooMany": "Du hast in dieser Stunde viele Versuche gemacht. Versuch es etwas später.",
+    "unavailable": "Diese Funktion ist gerade nicht verfügbar."
+   }
   }
  }
 }

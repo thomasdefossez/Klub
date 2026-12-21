@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
 import { BrandStudio } from "@/components/BrandStudio";
+import { aiConfigured } from "@/lib/brand-ai";
 
 export default async function BrandPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -37,6 +38,7 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         logo={logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b.logo_path)}
         offers={list}
         canEdit={canEditOffers(role)}
+        aiReady={aiConfigured()}
       />
     </>
   );

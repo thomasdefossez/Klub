@@ -256,6 +256,19 @@
    "forbidden": "Solo el propietario y los admins pueden modificar la página.",
    "logoType": "Este archivo no es una imagen PNG, JPG o WebP.",
    "logoSize": "El logo pesa demasiado (máx. 500 KB)."
+  },
+  "ai": {
+   "title": "Describe tu página, la diseñamos ✨",
+   "hint": "Tono, colores, público, ambiente… Bastan unas palabras. Podrás ajustarlo todo antes de guardar.",
+   "placeholder": "Ej.: Un medio de investigación independiente, serio pero moderno, azul noche con un toque de naranja.",
+   "go": "Diseñar mi página →",
+   "done": "Mira la vista previa, ajusta si quieres y guarda.",
+   "err": {
+    "forbidden": "Solo el propietario y los admins pueden modificar la página.",
+    "tooShort": "Cuéntanos algo más sobre tu marca.",
+    "tooMany": "Has hecho muchos intentos esta hora. Vuelve a probar un poco más tarde.",
+    "unavailable": "Esta función no está disponible por ahora."
+   }
   }
  }
 }

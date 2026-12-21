@@ -12,6 +12,7 @@
     "messages": "python3 scripts/messages.py"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.3",

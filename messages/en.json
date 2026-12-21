@@ -256,6 +256,19 @@
    "forbidden": "Only the owner and admins can change the page.",
    "logoType": "This file isn’t a PNG, JPG or WebP image.",
    "logoSize": "The logo is too heavy (500 KB max)."
+  },
+  "ai": {
+   "title": "Describe your page, we’ll design it ✨",
+   "hint": "Tone, colours, audience, mood… A few words are enough. You can adjust everything before saving.",
+   "placeholder": "E.g. An independent investigative news site, serious but modern, dark blue and a touch of orange.",
+   "go": "Design my page →",
+   "done": "Look at the preview, adjust if you like, then save.",
+   "err": {
+    "forbidden": "Only the owner and admins can change the page.",
+    "tooShort": "Tell us a bit more about your brand.",
+    "tooMany": "You’ve made many attempts this hour. Try again a little later.",
+    "unavailable": "This feature isn’t available right now."
+   }
   }
  }
 }

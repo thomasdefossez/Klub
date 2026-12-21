@@ -256,6 +256,19 @@
    "forbidden": "Seuls le propriétaire et les admins peuvent modifier la page.",
    "logoType": "Ce fichier n’est pas une image PNG, JPG ou WebP.",
    "logoSize": "Le logo est trop lourd (500 Ko max)."
+  },
+  "ai": {
+   "title": "Décris ta page, on la dessine ✨",
+   "hint": "Ton, couleurs, public, ambiance… Quelques mots suffisent. Tu pourras tout ajuster avant d’enregistrer.",
+   "placeholder": "Ex. : Un média d’enquête indépendant, sérieux mais moderne, bleu nuit avec une touche d’orange.",
+   "go": "Dessiner ma page →",
+   "done": "Regarde l’aperçu, ajuste si tu veux, puis enregistre.",
+   "err": {
+    "forbidden": "Seuls le propriétaire et les admins peuvent modifier la page.",
+    "tooShort": "Dis-nous-en un peu plus sur ta marque.",
+    "tooMany": "Tu as fait beaucoup d’essais cette heure-ci. Réessaie un peu plus tard.",
+    "unavailable": "Cette fonction n’est pas disponible pour le moment."
+   }
   }
  }
 }

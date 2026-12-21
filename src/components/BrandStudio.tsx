@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { removeLogo, saveBrand, uploadLogo, type BrandState } from "@/lib/actions/brand";
+import { removeLogo, saveBrand, suggestFromPrompt, uploadLogo, type AiState, type BrandState } from "@/lib/actions/brand";
 import { CORNERS, FONTS, HEX, contrast, inkOn, type Brand } from "@/lib/brand";
 import { PubShell } from "@/components/PubShell";
 import { Submit } from "@/components/Submit";
@@ -25,13 +25,19 @@ function Feedback({ state }: { state: BrandState }) {
   return <p className="msg err" role="alert">{k === "genericError" ? t("common.genericError") : t(`brand.err.${k}`)}</p>;
 }
 
-export function BrandStudio({ initial, name, logo, offers, canEdit }: { initial: Brand; name: string; logo: string | null; offers: Offer[]; canEdit: boolean }) {
+export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: { initial: Brand; name: string; logo: string | null; offers: Offer[]; canEdit: boolean; aiReady: boolean }) {
   const t = useTranslations();
   const locale = useLocale();
   const [b, setB] = useState<Brand>(initial);
   const [state, action] = useActionState(saveBrand, undefined);
   const [lState, lAction] = useActionState(uploadLogo, undefined);
   const [rState, rAction] = useActionState(removeLogo, undefined);
+  // La suggestion remplit le formulaire et l'aperçu ; rien n'est enregistré tant que le client ne clique pas sur Enregistrer
+  const [ai, aiAction] = useActionState(async (prev: AiState, fd: FormData) => {
+    const r = await suggestFromPrompt(prev, fd);
+    if (r?.ok) setB((x) => ({ ...r.suggestion, logo_path: x.logo_path }));
+    return r;
+  }, undefined);
   const set = <K extends keyof Brand>(k: K, v: Brand[K]) => setB((x) => ({ ...x, [k]: v }));
   const lowContrast = HEX.test(b.primary_color) && HEX.test(b.bg_color) && contrast(b.primary_color, b.bg_color) < 1.6;
   const demo: Offer[] = offers.length ? offers : [{ kind: "month", price: "7,99 €" }, { kind: "year", price: "79 €" }];
@@ -39,6 +45,19 @@ export function BrandStudio({ initial, name, logo, offers, canEdit }: { initial:
   return (
     <div className="studio">
       <div className="stack">
+        {canEdit && aiReady && (
+          <form action={aiAction} className="box" style={{ background: "var(--cream)" }}>
+            <input type="hidden" name="locale" value={locale} />
+            <h2>{t("brand.ai.title")}</h2>
+            <label className="f">
+              <span className="s" style={{ fontWeight: 400 }}>{t("brand.ai.hint")}</span>
+              <textarea name="prompt" maxLength={600} required placeholder={t("brand.ai.placeholder")} />
+            </label>
+            <div><Submit>{t("brand.ai.go")}</Submit></div>
+            {ai?.ok && <p className="msg" role="status">{ai.why} {t("brand.ai.done")}</p>}
+            {ai && !ai.ok && <p className="msg err" role="alert">{ai.error === "genericError" ? t("common.genericError") : t(`brand.ai.err.${ai.error}`)}</p>}
+          </form>
+        )}
         <form action={lAction} className="box">
           <h2>{t("brand.logo")}</h2>
           <input type="hidden" name="locale" value={locale} />

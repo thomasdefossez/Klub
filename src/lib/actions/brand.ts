@@ -97,3 +97,43 @@ export async function removeLogo(_: BrandState, fd: FormData): Promise<BrandStat
   refresh(loc(fd), m.tenant.slug);
   return { ok: true };
 }
+
+// ——— Création par description (IA) ———
+export type AiState =
+  | { ok: true; suggestion: import("@/lib/brand").Brand; why: string; n: number }
+  | { ok?: false; error: "forbidden" | "tooShort" | "tooMany" | "unavailable" | "genericError" }
+  | undefined;
+const AI_PER_HOUR = 10;
+
+export async function suggestFromPrompt(_: AiState, fd: FormData): Promise<AiState> {
+  const m = await editor(fd);
+  if (!m) return { error: "forbidden" };
+  const { aiConfigured, suggestBrand } = await import("@/lib/brand-ai");
+  if (!aiConfigured()) return { error: "unavailable" };
+  const description = String(fd.get("prompt") ?? "").trim().slice(0, 600);
+  if (description.length < 8) return { error: "tooShort" };
+  const supabase = await createClient();
+  // Garde-fou coût : 10 générations par heure et par compte
+  const since = new Date(Date.now() - 3600_000).toISOString();
+  const { count } = await supabase.from("audit_log").select("id", { count: "exact", head: true }).eq("tenant_id", m.tenant.id).eq("action", "brand.ai").gte("at", since);
+  if ((count ?? 0) >= AI_PER_HOUR) return { error: "tooMany" };
+  await supabase.rpc("log_action", { tid: m.tenant.id, act: "brand.ai", tgt: `${description.length} chars` });
+  try {
+    const s = await suggestBrand({ description, brandName: m.tenant.name, kind: m.tenant.kind, locale: loc(fd) });
+    if (!s) return { error: "genericError" };
+    const parsed = brandStyleSchema.safeParse({
+      primary_color: s.primary_color.toUpperCase(),
+      accent_color: s.accent_color.toUpperCase(),
+      bg_color: s.bg_color.toUpperCase(),
+      font: s.font,
+      corners: s.corners,
+      headline: s.headline.slice(0, 80),
+      tagline: s.tagline.slice(0, 200),
+    });
+    if (!parsed.success) return { error: "genericError" };
+    return { ok: true, suggestion: { ...parsed.data, logo_path: null }, why: s.why.slice(0, 200), n: Date.now() };
+  } catch (e) {
+    console.error("brand ai failed", e instanceof Error ? e.name : "unknown");
+    return { error: "genericError" };
+  }
+}
