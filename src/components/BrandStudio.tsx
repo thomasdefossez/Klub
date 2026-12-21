@@ -45,15 +45,15 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
   return (
     <div className="studio">
       <div className="stack">
-        {canEdit && aiReady && (
+        {canEdit && (
           <form action={aiAction} className="box" style={{ background: "var(--cream)" }}>
             <input type="hidden" name="locale" value={locale} />
             <h2>{t("brand.ai.title")}</h2>
             <label className="f">
               <span className="s" style={{ fontWeight: 400 }}>{t("brand.ai.hint")}</span>
-              <textarea name="prompt" maxLength={600} required placeholder={t("brand.ai.placeholder")} />
+              <textarea name="prompt" maxLength={600} required disabled={!aiReady} placeholder={t("brand.ai.placeholder")} />
             </label>
-            <div><Submit>{t("brand.ai.go")}</Submit></div>
+            {aiReady ? <div><Submit>{t("brand.ai.go")}</Submit></div> : <p className="s">{t("brand.ai.err.unavailable")}</p>}
             {ai?.ok && <p className="msg" role="status">{ai.why} {t("brand.ai.done")}</p>}
             {ai && !ai.ok && <p className="msg err" role="alert">{ai.error === "genericError" ? t("common.genericError") : t(`brand.ai.err.${ai.error}`)}</p>}
           </form>
