@@ -43,7 +43,7 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         canEdit={canEditOffers(role)}
         aiReady={aiConfigured()}
       />
-      {brand && (
+      {(brand || domain) && (
         <DomainCard
         domain={domain as DomainRow}
         fallbackUrl={`${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`}
