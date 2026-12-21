@@ -144,4 +144,37 @@ do $$ begin
   assert (select count(*) from public.offers where stripe_price_id is not null) = 0, 'prix Stripe non modifiable';
   assert (select count(*) from public.webhook_events) = 0, 'webhook_events fermé';
 end $$;
+
+-- 11. Revue de sécurité : pas de TRUNCATE, pas d'expiration choisie, formule et paiement du même compte, e-mail confirmé
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+\set ON_ERROR_STOP off
+truncate public.subscribers;
+insert into public.invitations(tenant_id, email, role, token_hash, invited_by, expires_at)
+  values (:'ta', 'eve@a.fr', 'viewer', 'x', '00000000-0000-0000-0000-00000000000a', now() + interval '10 years');
+\set ON_ERROR_STOP on
+reset role;
+do $$ begin
+  assert (select count(*) from public.subscribers) = 2, 'TRUNCATE refusé';
+  assert (select count(*) from public.invitations where email='eve@a.fr') = 0, 'expiration non choisie par le membre';
+end $$;
+insert into public.offers(tenant_id, kind, price_cents) values (:'tb', 'month', 500);
+\set ON_ERROR_STOP off
+update public.subscribers set offer_id = (select id from public.offers where tenant_id = :'tb') where email = 'lea@x.fr';
+insert into public.payments(tenant_id, subscriber_id, amount_cents, status, provider, provider_ref)
+  select :'tb', id, 1, 'paid', 'stripe', 'in_cross' from public.subscribers where email = 'lea@x.fr';
+\set ON_ERROR_STOP on
+do $$ begin
+  assert (select offer_id from public.subscribers where email='lea@x.fr') is null, 'pas de formule d''un autre compte';
+  assert (select count(*) from public.payments where provider_ref='in_cross') = 0, 'pas de paiement croisé';
+end $$;
+insert into auth.users(id,email,email_confirmed_at) values ('00000000-0000-0000-0000-00000000000e','fred@a.fr', null);
+select encode(extensions.digest('tok456', 'sha256'), 'hex') as th2 \gset
+insert into public.invitations(tenant_id, email, role, token_hash, invited_by)
+  values (:'ta', 'fred@a.fr', 'viewer', :'th2', '00000000-0000-0000-0000-00000000000a');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e');
+\set ON_ERROR_STOP off
+select public.accept_invitation('tok456');
+\set ON_ERROR_STOP on
+reset role;
+do $$ begin assert (select count(*) from public.memberships where user_id='00000000-0000-0000-0000-00000000000e') = 0, 'e-mail non confirmé refusé'; end $$;
 select 'ALL RLS TESTS PASSED' as result;

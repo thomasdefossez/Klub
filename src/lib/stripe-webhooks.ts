@@ -41,7 +41,13 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     email = "deleted" in c && c.deleted ? null : (c as Stripe.Customer).email;
   }
   if (!email) return;
-  const offer = offerId ?? (sub.metadata?.klubo_offer_id || null);
+  // La métadonnée peut être modifiée par le client dans son tableau de bord Stripe : la formule doit appartenir à son compte.
+  const wanted = offerId ?? (sub.metadata?.klubo_offer_id || null);
+  let offer: string | null = null;
+  if (wanted && /^[0-9a-f-]{36}$/i.test(wanted)) {
+    const { data: o } = await db.from("offers").select("id").eq("id", wanted).eq("tenant_id", tenantId).maybeSingle();
+    offer = (o as { id: string } | null)?.id ?? null;
+  }
   // Un abonné existant (même email dans le même compte) est rattaché plutôt que dupliqué.
   await db.from("subscribers").upsert(
     {
