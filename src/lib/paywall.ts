@@ -119,9 +119,21 @@ export async function verifyCode(site: Site, email: string, code: unknown): Prom
     .maybeSingle();
   const row = data as { id: string; code_hash: string; attempts: number; used_at: string | null; expires_at: string } | null;
   if (!row || row.used_at || row.attempts >= MAX_ATTEMPTS || new Date(row.expires_at) < new Date()) return null;
+  // L'essai est compté AVANT la comparaison, de façon atomique (la ligne n'est prise que si le compteur n'a pas bougé) :
+  // des centaines de requêtes envoyées en même temps ne donnent toujours que 5 essais par code.
+  const { data: claimed } = await db
+    .from("reader_codes")
+    .update({ attempts: row.attempts + 1 } as never)
+    .eq("id", row.id)
+    .eq("attempts", row.attempts)
+    .is("used_at", null)
+    .select("id");
+  if (!claimed?.length) return null;
   const ok = timingSafeEqual(Buffer.from(row.code_hash), Buffer.from(sha256(`${site.tenantId}:${email}:${code}`)));
-  await db.from("reader_codes").update((ok ? { used_at: new Date().toISOString() } : { attempts: row.attempts + 1 }) as never).eq("id", row.id);
   if (!ok) return null;
+  // Usage unique, lui aussi atomique : un même code ne délivre qu'un seul jeton.
+  const { data: used } = await db.from("reader_codes").update({ used_at: new Date().toISOString() } as never).eq("id", row.id).is("used_at", null).select("id");
+  if (!used?.length) return null;
   const { data: sub } = await db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
   return sub ? signToken(site.tenantId, (sub as { id: string }).id) : null;
 }
