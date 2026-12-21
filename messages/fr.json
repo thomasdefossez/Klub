@@ -270,5 +270,39 @@
     "unavailable": "Cette fonction n’est pas disponible pour le moment."
    }
   }
+ },
+ "domain": {
+  "title": "L’adresse de ta page",
+  "current": "Tes abonnés trouvent ta page ici :",
+  "copy": "Copier",
+  "copied": "Copié ✓",
+  "intro": "Tu veux ta propre adresse, comme abonnement.tonsite.fr ? Indique-la ci-dessous : on te donne la ligne à ajouter chez ton hébergeur de domaine, puis on s’occupe du reste, cadenas HTTPS compris.",
+  "label": "Ton adresse",
+  "tipSub": "Astuce : prends une sous-adresse (abonnement.tonsite.fr) plutôt que tonsite.fr, pour ne pas toucher à ton site actuel.",
+  "connect": "Connecter cette adresse →",
+  "pending": "En attente du DNS",
+  "active": "En ligne",
+  "step1": "Connecte-toi chez la société où tu as acheté ton nom de domaine (OVH, Gandi, Ionos, GoDaddy, Cloudflare…) et ouvre la rubrique « Zone DNS ».",
+  "step2": "Ajoute cet enregistrement exactement comme indiqué :",
+  "step3": "Reviens ici et clique sur « Vérifier ». Ça peut prendre de quelques minutes à 24 heures.",
+  "step4": "C’est tout : le cadenas HTTPS s’active tout seul, rien d’autre à faire.",
+  "records": "Enregistrements DNS à ajouter",
+  "type": "Type",
+  "name": "Nom",
+  "value": "Valeur",
+  "cloudflare": "Sur Cloudflare, mets l’enregistrement en « DNS uniquement » (nuage gris).",
+  "check": "Vérifier",
+  "stillPending": "Vérifié. Si le statut est toujours « en attente », le changement n’est pas encore arrivé : réessaie un peu plus tard.",
+  "activeLead": "Ton adresse est en ligne, en HTTPS. Partage-la partout : newsletter, réseaux sociaux, ton site.",
+  "remove": "Retirer cette adresse",
+  "readonly": "Seuls le propriétaire et les admins peuvent changer l’adresse.",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent changer l’adresse.",
+   "invalid": "Ça ne ressemble pas à une adresse web. Exemple : abonnement.tonsite.fr",
+   "reserved": "Cette adresse ne peut pas être utilisée.",
+   "taken": "Cette adresse est déjà reliée à un autre compte.",
+   "one": "Tu as déjà une adresse. Retire-la d’abord pour en mettre une autre.",
+   "unavailable": "Les adresses personnalisées ne sont pas encore disponibles."
+  }
  }
 }

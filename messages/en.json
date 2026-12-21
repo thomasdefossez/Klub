@@ -270,5 +270,39 @@
     "unavailable": "This feature isn’t available right now."
    }
   }
+ },
+ "domain": {
+  "title": "Your page’s address",
+  "current": "Your subscribers will find your page here:",
+  "copy": "Copy",
+  "copied": "Copied ✓",
+  "intro": "Want your own address, like subscribe.yoursite.com? Enter it below: we’ll tell you the one line to add at your domain provider, then we handle the rest, including the HTTPS padlock.",
+  "label": "Your address",
+  "tipSub": "Tip: use a sub-address (subscribe.yoursite.com) rather than yoursite.com, so your current website isn’t affected.",
+  "connect": "Connect this address →",
+  "pending": "Waiting for DNS",
+  "active": "Live",
+  "step1": "Log in to the company where you bought your domain (OVH, Gandi, Ionos, GoDaddy, Cloudflare…) and open its “DNS zone” section.",
+  "step2": "Add this record exactly as shown:",
+  "step3": "Come back here and click “Check”. It can take from a few minutes up to 24 hours.",
+  "step4": "That’s it: the HTTPS padlock is switched on automatically, nothing else to do.",
+  "records": "DNS records to add",
+  "type": "Type",
+  "name": "Name",
+  "value": "Value",
+  "cloudflare": "On Cloudflare, set the record to “DNS only” (grey cloud).",
+  "check": "Check",
+  "stillPending": "Checked. If the status is still “waiting”, the change hasn’t reached us yet: try again in a little while.",
+  "activeLead": "Your address is live with HTTPS. Share it everywhere: newsletter, social media, your website.",
+  "remove": "Remove this address",
+  "readonly": "Only the owner and admins can change the address.",
+  "err": {
+   "forbidden": "Only the owner and admins can change the address.",
+   "invalid": "This doesn’t look like a web address. Example: subscribe.yoursite.com",
+   "reserved": "This address can’t be used.",
+   "taken": "This address is already connected to another account.",
+   "one": "You already have an address. Remove it first to use another one.",
+   "unavailable": "Custom addresses aren’t available yet."
+  }
  }
 }

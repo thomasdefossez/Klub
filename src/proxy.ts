@@ -33,6 +33,37 @@ function csp(nonce: string, supabaseUrl: string) {
   ].join("; ");
 }
 
+// Domaines clients (abonnement.lemedia.fr) : résolus via une fonction publique qui ne renvoie que l'identifiant de la page.
+// Petit cache mémoire pour ne pas interroger la base à chaque requête.
+const domainCache = new Map<string, { slug: string | null; at: number }>();
+async function slugForHost(host: string): Promise<string | null> {
+  const hit = domainCache.get(host);
+  if (hit && Date.now() - hit.at < 60_000) return hit.slug;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return null;
+  let slug: string | null = null;
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/domain_slug`, {
+      method: "POST",
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ h: host }),
+      cache: "no-store",
+    });
+    const v = res.ok ? await res.json() : null;
+    slug = typeof v === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v) ? v : null;
+  } catch {
+    slug = null;
+  }
+  domainCache.set(host, { slug, at: Date.now() });
+  return slug;
+}
+
+function isPlatformHost(host: string) {
+  const site = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).host : "";
+  return host === site || host.endsWith(".vercel.app") || host.startsWith("localhost") || host.startsWith("127.0.0.1");
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const first = pathname.split("/")[1];
@@ -44,6 +75,34 @@ export async function proxy(request: NextRequest) {
     url.pathname = "/auth/callback";
     url.search = new URLSearchParams({ code, next: `/${pickLocale(request)}/onboarding` }).toString();
     return NextResponse.redirect(url);
+  }
+
+  // Domaine d'un client : on sert uniquement sa page d'abonnement, à la racine.
+  const host = (request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
+  if (host && !isPlatformHost(host)) {
+    const slug = await slugForHost(host);
+    if (!slug) return new NextResponse("Not found", { status: 404 });
+    const parts = pathname.split("/").filter(Boolean);
+    const loc = isLocale(parts[0]) ? parts[0] : pickLocale(request);
+    const isRoot = parts.length === 0 || (parts.length === 1 && isLocale(parts[0]));
+    const isPage = parts.length === 3 && isLocale(parts[0]) && parts[1] === "s" && parts[2] === slug;
+    if (!isRoot && !isPage) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+    const policy = csp(nonce, process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+    const h = new Headers(request.headers);
+    h.set("x-nonce", nonce);
+    h.set("Content-Security-Policy", policy);
+    h.set("X-NEXT-INTL-LOCALE", loc);
+    const url = request.nextUrl.clone();
+    url.pathname = `/${loc}/s/${slug}`;
+    const res = NextResponse.rewrite(url, { request: { headers: h } });
+    res.headers.set("Content-Security-Policy", policy);
+    return res;
   }
 
   // API (webhooks signés, retours Stripe) : pas de langue, pas de CSP HTML, pas de session.

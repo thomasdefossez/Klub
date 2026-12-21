@@ -270,5 +270,39 @@
     "unavailable": "Diese Funktion ist gerade nicht verfügbar."
    }
   }
+ },
+ "domain": {
+  "title": "Die Adresse deiner Seite",
+  "current": "Hier finden deine Abonnenten deine Seite:",
+  "copy": "Kopieren",
+  "copied": "Kopiert ✓",
+  "intro": "Du willst eine eigene Adresse wie abo.deineseite.de? Gib sie unten ein: Wir sagen dir, welche Zeile du bei deinem Domain-Anbieter einträgst, den Rest inklusive HTTPS-Schloss übernehmen wir.",
+  "label": "Deine Adresse",
+  "tipSub": "Tipp: Nimm eine Unteradresse (abo.deineseite.de) statt deineseite.de, damit deine bestehende Website unberührt bleibt.",
+  "connect": "Diese Adresse verbinden →",
+  "pending": "Warte auf DNS",
+  "active": "Online",
+  "step1": "Melde dich bei dem Anbieter an, bei dem du deine Domain gekauft hast (IONOS, Strato, GoDaddy, Cloudflare …), und öffne den Bereich „DNS-Zone“.",
+  "step2": "Lege diesen Eintrag genau so an:",
+  "step3": "Komm hierher zurück und klicke auf „Prüfen“. Das kann ein paar Minuten bis 24 Stunden dauern.",
+  "step4": "Fertig: Das HTTPS-Schloss wird automatisch aktiviert, sonst ist nichts zu tun.",
+  "records": "Einzutragende DNS-Einträge",
+  "type": "Typ",
+  "name": "Name",
+  "value": "Wert",
+  "cloudflare": "Bei Cloudflare den Eintrag auf „Nur DNS“ stellen (graue Wolke).",
+  "check": "Prüfen",
+  "stillPending": "Geprüft. Steht dort noch „wartet“, ist die Änderung noch nicht angekommen: Versuch es gleich noch einmal.",
+  "activeLead": "Deine Adresse ist mit HTTPS online. Teile sie überall: Newsletter, Social Media, Website.",
+  "remove": "Diese Adresse entfernen",
+  "readonly": "Nur Inhaber und Admins können die Adresse ändern.",
+  "err": {
+   "forbidden": "Nur Inhaber und Admins können die Adresse ändern.",
+   "invalid": "Das sieht nicht nach einer Webadresse aus. Beispiel: abo.deineseite.de",
+   "reserved": "Diese Adresse kann nicht verwendet werden.",
+   "taken": "Diese Adresse ist bereits mit einem anderen Konto verbunden.",
+   "one": "Du hast schon eine Adresse. Entferne sie zuerst, um eine andere zu nutzen.",
+   "unavailable": "Eigene Adressen sind noch nicht verfügbar."
+  }
  }
 }

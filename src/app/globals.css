@@ -113,3 +113,8 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .preset{display:flex;width:44px;height:44px;border:var(--b);border-radius:50%;overflow:hidden;padding:0;background:none}
 .preset i{flex:1}
 .warn{font-size:13px;font-weight:700;color:var(--err)}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}.steps li{padding-left:4px}
+.dns{display:flex;flex-direction:column;gap:6px;margin:10px 0 6px;border:2px solid var(--ink);border-radius:16px;padding:10px;background:var(--bg)}
+.dns-h,.dns-r{display:grid;grid-template-columns:64px minmax(70px,1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.dns-h{font-size:12px;font-weight:700;color:var(--mute)}
+.dns code{font-size:13px;overflow-wrap:anywhere}

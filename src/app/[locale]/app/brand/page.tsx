@@ -7,6 +7,8 @@ import { env } from "@/lib/env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
 import { BrandStudio } from "@/components/BrandStudio";
 import { aiConfigured } from "@/lib/brand-ai";
+import { DomainCard, type DomainRow } from "@/components/DomainCard";
+import { domainsConfigured } from "@/lib/vercel-domains";
 
 export default async function BrandPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -14,9 +16,10 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const supabase = await createClient();
-  const [{ data: brand }, { data: offers }] = await Promise.all([
+  const [{ data: brand }, { data: offers }, { data: domain }] = await Promise.all([
     supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("offers").select("kind, price_cents").eq("tenant_id", tenant.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
+    supabase.from("custom_domains").select("hostname, verified, dns_ok, records, checked_at").eq("tenant_id", tenant.id).maybeSingle(),
   ]);
   const b = { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand;
   const fmt = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: "EUR" });
@@ -32,6 +35,12 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         </div>
         <a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a>
       </div>
+      <DomainCard
+        domain={domain as DomainRow}
+        fallbackUrl={`${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`}
+        canEdit={canEditOffers(role)}
+        available={domainsConfigured()}
+      />
       <BrandStudio
         initial={b}
         name={tenant.name}

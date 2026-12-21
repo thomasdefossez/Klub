@@ -270,5 +270,39 @@
     "unavailable": "Questa funzione non è disponibile al momento."
    }
   }
+ },
+ "domain": {
+  "title": "L’indirizzo della tua pagina",
+  "current": "I tuoi abbonati trovano la pagina qui:",
+  "copy": "Copia",
+  "copied": "Copiato ✓",
+  "intro": "Vuoi un indirizzo tuo, come abbonamento.tuosito.it? Inseriscilo qui sotto: ti diamo la riga da aggiungere presso il tuo provider di dominio, poi pensiamo al resto, lucchetto HTTPS incluso.",
+  "label": "Il tuo indirizzo",
+  "tipSub": "Consiglio: usa un sotto-indirizzo (abbonamento.tuosito.it) invece di tuosito.it, così il sito attuale non cambia.",
+  "connect": "Collega questo indirizzo →",
+  "pending": "In attesa del DNS",
+  "active": "Online",
+  "step1": "Accedi al servizio dove hai comprato il dominio (OVH, Aruba, Ionos, GoDaddy, Cloudflare…) e apri la sezione «Zona DNS».",
+  "step2": "Aggiungi questo record esattamente come indicato:",
+  "step3": "Torna qui e clicca su «Verifica». Può richiedere da pochi minuti a 24 ore.",
+  "step4": "Fatto: il lucchetto HTTPS si attiva da solo, nient’altro da fare.",
+  "records": "Record DNS da aggiungere",
+  "type": "Tipo",
+  "name": "Nome",
+  "value": "Valore",
+  "cloudflare": "Su Cloudflare, imposta il record su «Solo DNS» (nuvola grigia).",
+  "check": "Verifica",
+  "stillPending": "Verificato. Se lo stato è ancora «in attesa», la modifica non è ancora arrivata: riprova tra poco.",
+  "activeLead": "Il tuo indirizzo è online in HTTPS. Condividilo ovunque: newsletter, social, sito.",
+  "remove": "Rimuovi questo indirizzo",
+  "readonly": "Solo il proprietario e gli admin possono cambiare l’indirizzo.",
+  "err": {
+   "forbidden": "Solo il proprietario e gli admin possono cambiare l’indirizzo.",
+   "invalid": "Non sembra un indirizzo web. Esempio: abbonamento.tuosito.it",
+   "reserved": "Questo indirizzo non può essere usato.",
+   "taken": "Questo indirizzo è già collegato a un altro account.",
+   "one": "Hai già un indirizzo. Rimuovilo prima di usarne un altro.",
+   "unavailable": "Gli indirizzi personalizzati non sono ancora disponibili."
+  }
  }
 }

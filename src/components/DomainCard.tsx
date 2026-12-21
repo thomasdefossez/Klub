@@ -1,0 +1,110 @@
+"use client";
+import { useActionState, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { checkDomain, connectDomain, disconnectDomain, type DomainState } from "@/lib/actions/domain";
+import { Submit } from "@/components/Submit";
+
+type Rec = { type: string; name: string; value: string };
+export type DomainRow = { hostname: string; verified: boolean; dns_ok: boolean; records: Rec[]; checked_at: string | null } | null;
+
+function Copy({ text }: { text: string }) {
+  const t = useTranslations("domain");
+  const [done, setDone] = useState(false);
+  return (
+    <button type="button" className="ghost" style={{ height: 34, padding: "0 12px", fontSize: 13 }} onClick={() => navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); })}>
+      {done ? t("copied") : t("copy")}
+    </button>
+  );
+}
+
+function Err({ state }: { state: DomainState }) {
+  const t = useTranslations();
+  if (!state?.error) return null;
+  return <p className="msg err" role="alert">{state.error === "genericError" ? t("common.genericError") : t(`domain.err.${state.error}`)}</p>;
+}
+
+export function DomainCard({ domain, fallbackUrl, canEdit, available }: { domain: DomainRow; fallbackUrl: string; canEdit: boolean; available: boolean }) {
+  const t = useTranslations("domain");
+  const locale = useLocale();
+  const [cState, cAction] = useActionState(connectDomain, undefined);
+  const [vState, vAction] = useActionState(checkDomain, undefined);
+  const [dState, dAction] = useActionState(disconnectDomain, undefined);
+  const active = !!domain && domain.verified && domain.dns_ok;
+  const url = active ? `https://${domain!.hostname}` : fallbackUrl;
+
+  return (
+    <section className="box">
+      <div className="row between">
+        <h2>{t("title")}</h2>
+        {domain && <span className={`tag ${active ? "active" : "pending"}`}>{active ? t("active") : t("pending")}</span>}
+      </div>
+      <div className="stack" style={{ gap: 6 }}>
+        <span className="s">{t("current")}</span>
+        <div className="row" style={{ gap: 8 }}>
+          <a href={url} target="_blank" rel="noopener" style={{ fontWeight: 700, overflowWrap: "anywhere" }}>{url.replace(/^https?:\/\//, "")}</a>
+          <Copy text={url} />
+        </div>
+      </div>
+
+      {!domain && (
+        <>
+          <p className="s">{t("intro")}</p>
+          {canEdit && available ? (
+            <form action={cAction} className="stack" style={{ gap: 10 }}>
+              <input type="hidden" name="locale" value={locale} />
+              <label className="f">{t("label")}<input type="text" name="hostname" inputMode="url" autoComplete="off" spellCheck={false} maxLength={253} placeholder="abonnement.monsite.fr" required /></label>
+              <p className="s">{t("tipSub")}</p>
+              <div><Submit className="ghost">{t("connect")}</Submit></div>
+              <Err state={cState} />
+            </form>
+          ) : (
+            <p className="s">{canEdit ? t("err.unavailable") : t("readonly")}</p>
+          )}
+        </>
+      )}
+
+      {domain && !active && (
+        <div className="stack" style={{ gap: 12 }}>
+          <ol className="steps">
+            <li>{t("step1")}</li>
+            <li>
+              {t("step2")}
+              <div className="dns" role="table" aria-label={t("records")}>
+                <div className="dns-h" role="row"><span role="columnheader">{t("type")}</span><span role="columnheader">{t("name")}</span><span role="columnheader">{t("value")}</span><span /></div>
+                {domain.records.map((r) => (
+                  <div className="dns-r" role="row" key={r.type + r.name + r.value}>
+                    <span role="cell"><b>{r.type}</b></span>
+                    <span role="cell"><code>{r.name}</code></span>
+                    <span role="cell"><code>{r.value}</code></span>
+                    <span role="cell"><Copy text={r.value} /></span>
+                  </div>
+                ))}
+              </div>
+              <span className="s">{t("cloudflare")}</span>
+            </li>
+            <li>{t("step3")}</li>
+            <li>{t("step4")}</li>
+          </ol>
+          {canEdit && (
+            <form action={vAction}>
+              <input type="hidden" name="locale" value={locale} />
+              <Submit className="ghost">{t("check")}</Submit>
+              {vState?.ok && <p className="s" role="status">{t("stillPending")}</p>}
+              <Err state={vState} />
+            </form>
+          )}
+        </div>
+      )}
+
+      {domain && active && <p className="s">{t("activeLead")}</p>}
+
+      {domain && canEdit && (
+        <form action={dAction}>
+          <input type="hidden" name="locale" value={locale} />
+          <Submit className="ghost danger">{t("remove")}</Submit>
+          <Err state={dState} />
+        </form>
+      )}
+    </section>
+  );
+}
