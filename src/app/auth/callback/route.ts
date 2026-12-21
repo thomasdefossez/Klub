@@ -12,7 +12,14 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${base}${next}`);
+    if (!error) {
+      // Lien « mot de passe oublié » : on va toujours sur la page de nouveau mot de passe,
+      // même si Supabase a renvoyé le lien vers la racine sans `next`.
+      const { data } = await supabase.auth.getClaims();
+      const amr = (data?.claims?.amr ?? []) as Array<string | { method?: string }>;
+      const recovery = amr.some((a) => (typeof a === "string" ? a : a?.method) === "recovery");
+      return NextResponse.redirect(`${base}${recovery ? `${next.slice(0, 3)}/reset` : next}`);
+    }
   }
   // Lien expiré ou ouvert dans un autre navigateur
   if (next.slice(3).startsWith("/reset")) return NextResponse.redirect(`${base}${next.slice(0, 3)}/forgot?e=1`);
