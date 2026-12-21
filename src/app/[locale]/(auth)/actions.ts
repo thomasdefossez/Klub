@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { env } from "@/lib/env";
 import { isLocale, defaultLocale } from "@/i18n/routing";
+import { isRecentRecovery } from "@/lib/recovery";
 import { emailSchema, loginSchema, newPasswordSchema, signupSchema } from "@/lib/validation";
 
 export type AuthState = { ok?: boolean; error?: "fixFields" | "invalid" | "tooMany" | "genericError" | "mismatch" | "samePassword" | "weakPassword" | "expired"; fields?: string[] } | undefined;
@@ -69,7 +70,7 @@ export async function resetPassword(_: AuthState, fd: FormData): Promise<AuthSta
   }
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
-  if (!claims?.claims?.sub) return { error: "expired" };
+  if (!claims?.claims?.sub || !isRecentRecovery(claims.claims)) return { error: "expired" };
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) {
     if (error.status === 429) return mapError(429);
