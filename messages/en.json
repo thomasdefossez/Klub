@@ -331,6 +331,32 @@
    "unavailable": "Custom addresses aren’t available yet."
   }
  },
+ "mail": {
+  "footer": "You are receiving this email about your {brand} subscription.",
+  "welcome": {
+   "subject": "Welcome to {brand}!",
+   "title": "Thank you for subscribing",
+   "body": "Your {plan} subscription to {brand} is active.",
+   "login": "To read subscriber-only articles, log in on the website with this email address: {email}.",
+   "bodyNoPlan": "Your subscription to {brand} is active."
+  },
+  "plan": {
+   "month": "monthly",
+   "year": "yearly"
+  },
+  "failed": {
+   "subject": "Your {brand} payment didn’t go through",
+   "title": "There’s a problem with your payment",
+   "body": "We couldn’t collect {amount} for your {brand} subscription. To keep your access, please update your payment method.",
+   "cta": "Update my payment"
+  },
+  "ended": {
+   "subject": "Your {brand} subscription has ended",
+   "title": "Your subscription has ended",
+   "body": "Your subscription to {brand} has ended. You can subscribe again at any time, in just a few clicks.",
+   "cta": "Subscribe again"
+  }
+ },
  "pw": {
   "locked": "This article is for subscribers.",
   "headline": "Want to read on?",

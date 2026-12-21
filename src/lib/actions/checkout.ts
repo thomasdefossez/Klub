@@ -44,7 +44,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
         cancel_url: base,
         locale: locale,
         metadata: { klubo_offer_id: offer.id },
-        subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id } },
+        subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
       },
       { stripeAccount: account.account_id },
     );

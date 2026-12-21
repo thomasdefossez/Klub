@@ -331,6 +331,32 @@
    "unavailable": "Las direcciones personalizadas aún no están disponibles."
   }
  },
+ "mail": {
+  "footer": "Recibe este email en relación con su suscripción a {brand}.",
+  "welcome": {
+   "subject": "¡Bienvenido a {brand}!",
+   "title": "Gracias por su suscripción",
+   "body": "Su suscripción {plan} a {brand} está activa.",
+   "login": "Para leer los artículos para suscriptores, inicie sesión en el sitio con esta dirección de email: {email}.",
+   "bodyNoPlan": "Su suscripción a {brand} está activa."
+  },
+  "plan": {
+   "month": "mensual",
+   "year": "anual"
+  },
+  "failed": {
+   "subject": "Su pago a {brand} no se ha podido realizar",
+   "title": "Hay un problema con su pago",
+   "body": "No hemos podido cobrar {amount} por su suscripción a {brand}. Para mantener su acceso, actualice su método de pago.",
+   "cta": "Actualizar mi pago"
+  },
+  "ended": {
+   "subject": "Su suscripción a {brand} ha terminado",
+   "title": "Su suscripción ha terminado",
+   "body": "Su suscripción a {brand} ha finalizado. Puede volver a suscribirse en cualquier momento, en pocos clics.",
+   "cta": "Volver a suscribirme"
+  }
+ },
  "pw": {
   "locked": "Este artículo es solo para suscriptores.",
   "headline": "¿Quieres seguir leyendo?",

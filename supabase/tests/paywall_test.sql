@@ -73,3 +73,25 @@ do $$ begin
 end $$;
 reset role;
 select 'UI SYNC OK';
+
+-- E1. Historique des e-mails abonnés : lisible par les membres de la marque seulement, aucune écriture navigateur
+insert into public.subscriber_emails(tenant_id, kind, ref) values (:'ti', 'welcome', 'sub_test_1');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000b3');
+do $$ begin
+  assert (select count(*) from public.subscriber_emails) = 0, 'Jules ne voit pas les e-mails d''Ines';
+  begin
+    insert into public.subscriber_emails(tenant_id, kind, ref) values (current_setting('t.ti')::uuid, 'welcome', 'x');
+    raise exception 'insert autorisé';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000a3');
+do $$ begin assert (select count(*) from public.subscriber_emails) = 1, 'Ines voit son historique'; end $$;
+reset role;
+do $$ begin
+  begin
+    insert into public.subscriber_emails(tenant_id, kind, ref) values (current_setting('t.ti')::uuid, 'welcome', 'sub_test_1');
+    raise exception 'doublon accepté';
+  exception when unique_violation then null; end;
+end $$;
+select 'SUBSCRIBER EMAILS OK';

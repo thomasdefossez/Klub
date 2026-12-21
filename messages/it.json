@@ -331,6 +331,32 @@
    "unavailable": "Gli indirizzi personalizzati non sono ancora disponibili."
   }
  },
+ "mail": {
+  "footer": "Ricevi questa email in merito al tuo abbonamento a {brand}.",
+  "welcome": {
+   "subject": "Benvenuto in {brand}!",
+   "title": "Grazie per il tuo abbonamento",
+   "body": "Il tuo abbonamento {plan} a {brand} è attivo.",
+   "login": "Per leggere gli articoli riservati agli abbonati, accedi al sito con questo indirizzo email: {email}.",
+   "bodyNoPlan": "Il tuo abbonamento a {brand} è attivo."
+  },
+  "plan": {
+   "month": "mensile",
+   "year": "annuale"
+  },
+  "failed": {
+   "subject": "Il pagamento per {brand} non è andato a buon fine",
+   "title": "C’è un problema con il pagamento",
+   "body": "Non siamo riusciti ad addebitare {amount} per il tuo abbonamento a {brand}. Per mantenere l’accesso, aggiorna il metodo di pagamento.",
+   "cta": "Aggiorna il pagamento"
+  },
+  "ended": {
+   "subject": "Il tuo abbonamento a {brand} è terminato",
+   "title": "Il tuo abbonamento è terminato",
+   "body": "Il tuo abbonamento a {brand} è terminato. Puoi riabbonarti in qualsiasi momento, in pochi clic.",
+   "cta": "Riabbonati"
+  }
+ },
  "pw": {
   "locked": "Questo articolo è riservato agli abbonati.",
   "headline": "Vuoi leggere il resto?",

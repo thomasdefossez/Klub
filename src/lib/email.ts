@@ -35,3 +35,31 @@ export function codeEmailHtml(brand: string, intro: string, code: string, outro:
 <tr><td style="font-size:13px;color:#555;line-height:1.5">${esc(outro)}</td></tr>
 </table></td></tr></table></body></html>`;
 }
+
+// Gabarit commun des e-mails aux abonnés : nom ou logo de la marque, titre, paragraphes, bouton facultatif.
+export function brandEmailHtml(o: { brand: string; logo: string | null; color: string; title: string; paragraphs: string[]; cta?: { label: string; url: string }; footer: string }) {
+  const color = /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : "#111111";
+  const ink = (() => {
+    const n = parseInt(color.slice(1), 16);
+    const l = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return l > 160 ? "#111111" : "#FFFFFF";
+  })();
+  const head = o.logo
+    ? `<img src="${esc(o.logo)}" alt="${esc(o.brand)}" style="max-height:48px;max-width:200px">`
+    : `<span style="font-size:20px;font-weight:bold">${esc(o.brand)}</span>`;
+  const btn = o.cta && /^https:\/\//.test(o.cta.url)
+    ? `<tr><td style="padding:8px 0 22px"><a href="${esc(o.cta.url)}" style="display:inline-block;background:${color};color:${ink};text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:8px">${esc(o.cta.label)}</a></td></tr>`
+    : "";
+  return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Arial,sans-serif;color:#111">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-radius:12px;overflow:hidden">
+<tr><td style="height:6px;background:${color}"></td></tr>
+<tr><td style="padding:28px 28px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td style="padding-bottom:18px">${head}</td></tr>
+<tr><td style="font-size:22px;font-weight:bold;padding-bottom:12px">${esc(o.title)}</td></tr>
+${o.paragraphs.map((p) => `<tr><td style="font-size:15px;line-height:1.55;padding-bottom:14px">${esc(p)}</td></tr>`).join("")}
+${btn}
+</table></td></tr>
+<tr><td style="padding:16px 28px 24px;font-size:12px;color:#777;border-top:1px solid #eee">${esc(o.footer)}</td></tr>
+</table></td></tr></table></body></html>`;
+}

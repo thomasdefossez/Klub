@@ -331,6 +331,32 @@
    "unavailable": "Eigene Adressen sind noch nicht verfügbar."
   }
  },
+ "mail": {
+  "footer": "Sie erhalten diese E-Mail zu Ihrem Abonnement bei {brand}.",
+  "welcome": {
+   "subject": "Willkommen bei {brand}!",
+   "title": "Vielen Dank für Ihr Abonnement",
+   "body": "Ihr Abonnement ({plan}) bei {brand} ist aktiv.",
+   "login": "Um Artikel für Abonnenten zu lesen, melden Sie sich auf der Website mit dieser E-Mail-Adresse an: {email}.",
+   "bodyNoPlan": "Ihr Abonnement bei {brand} ist aktiv."
+  },
+  "plan": {
+   "month": "monatlich",
+   "year": "jährlich"
+  },
+  "failed": {
+   "subject": "Ihre Zahlung an {brand} ist fehlgeschlagen",
+   "title": "Es gibt ein Problem mit Ihrer Zahlung",
+   "body": "Wir konnten {amount} für Ihr Abonnement bei {brand} nicht einziehen. Bitte aktualisieren Sie Ihre Zahlungsmethode, um Ihren Zugang zu behalten.",
+   "cta": "Zahlung aktualisieren"
+  },
+  "ended": {
+   "subject": "Ihr Abonnement bei {brand} ist beendet",
+   "title": "Ihr Abonnement ist beendet",
+   "body": "Ihr Abonnement bei {brand} ist beendet. Sie können sich jederzeit mit wenigen Klicks wieder anmelden.",
+   "cta": "Wieder abonnieren"
+  }
+ },
  "pw": {
   "locked": "Dieser Artikel ist Abonnenten vorbehalten.",
   "headline": "Lust weiterzulesen?",

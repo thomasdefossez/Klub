@@ -331,6 +331,32 @@
    "unavailable": "Les adresses personnalisées ne sont pas encore disponibles."
   }
  },
+ "mail": {
+  "footer": "Vous recevez cet email au sujet de votre abonnement à {brand}.",
+  "welcome": {
+   "subject": "Bienvenue chez {brand} !",
+   "title": "Merci pour votre abonnement",
+   "body": "Votre abonnement {plan} à {brand} est actif.",
+   "login": "Pour lire les articles réservés aux abonnés, connectez-vous sur le site avec cette adresse email : {email}.",
+   "bodyNoPlan": "Votre abonnement à {brand} est actif."
+  },
+  "plan": {
+   "month": "mensuel",
+   "year": "annuel"
+  },
+  "failed": {
+   "subject": "Votre paiement pour {brand} n’est pas passé",
+   "title": "Un souci avec votre paiement",
+   "body": "Nous n’avons pas pu prélever {amount} pour votre abonnement à {brand}. Pour garder votre accès, mettez à jour votre moyen de paiement.",
+   "cta": "Mettre à jour mon paiement"
+  },
+  "ended": {
+   "subject": "Votre abonnement à {brand} est terminé",
+   "title": "Votre abonnement est terminé",
+   "body": "Votre abonnement à {brand} a pris fin. Vous pouvez vous réabonner à tout moment, en quelques clics.",
+   "cta": "Me réabonner"
+  }
+ },
  "pw": {
   "locked": "Cet article est réservé aux abonnés.",
   "headline": "Vous avez envie de lire la suite ?",

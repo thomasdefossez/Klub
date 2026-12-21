@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
+import { sendSubscriberEmail } from "@/lib/subscriber-emails";
 
 type Db = ReturnType<typeof adminClient>;
 type Status = "active" | "paused" | "cancelled";
@@ -21,7 +22,7 @@ async function tenantFor(db: Db, account: string | undefined) {
 
 const idOf = (x: string | { id: string } | null | undefined) => (typeof x === "string" ? x : x?.id ?? null);
 
-async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subscription, account: string, email?: string | null, offerId?: string | null) {
+async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subscription, account: string, email?: string | null, offerId?: string | null): Promise<string | null> {
   const item = sub.items.data[0];
   const periodEnd = item?.current_period_end ? new Date(item.current_period_end * 1000).toISOString() : null;
   const status = mapStatus(sub.status, !!sub.pause_collection);
@@ -34,13 +35,13 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
   const { data: existing } = await db.from("subscribers").select("id").eq("stripe_subscription_id", sub.id).maybeSingle();
   if (existing) {
     await db.from("subscribers").update(fields as never).eq("id", (existing as { id: string }).id);
-    return;
+    return (existing as { id: string }).id;
   }
   if (!email) {
     const c = await stripe().customers.retrieve(idOf(sub.customer)!, {}, { stripeAccount: account });
     email = "deleted" in c && c.deleted ? null : (c as Stripe.Customer).email;
   }
-  if (!email) return;
+  if (!email) return null;
   // La métadonnée peut être modifiée par le client dans son tableau de bord Stripe : la formule doit appartenir à son compte.
   const wanted = offerId ?? (sub.metadata?.klubo_offer_id || null);
   let offer: string | null = null;
@@ -49,7 +50,7 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     offer = (o as { id: string } | null)?.id ?? null;
   }
   // Un abonné existant (même email dans le même compte) est rattaché plutôt que dupliqué.
-  await db.from("subscribers").upsert(
+  const { data: row } = await db.from("subscribers").upsert(
     {
       tenant_id: tenantId,
       email: email.toLowerCase().slice(0, 120),
@@ -60,14 +61,15 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
       ...fields,
     } as never,
     { onConflict: "tenant_id,email" },
-  );
+  ).select("id").maybeSingle();
+  return (row as { id: string } | null)?.id ?? null;
 }
 
-async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, status: "paid" | "failed") {
+async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, status: "paid" | "failed"): Promise<string | null> {
   const subId = idOf(inv.parent?.subscription_details?.subscription);
-  if (!subId || !inv.id) return;
+  if (!subId || !inv.id) return null;
   const { data: s } = await db.from("subscribers").select("id").eq("tenant_id", tenantId).eq("stripe_subscription_id", subId).maybeSingle();
-  if (!s) return;
+  if (!s) return null;
   await db.from("payments").upsert(
     {
       tenant_id: tenantId,
@@ -81,6 +83,7 @@ async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, stat
     } as never,
     { onConflict: "provider,provider_ref" },
   );
+  return (s as { id: string }).id;
 }
 
 /** Traite un événement Stripe déjà vérifié, une seule fois (SEC-05 : idempotence par identifiant d'événement). */
@@ -104,27 +107,48 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
           const s = event.data.object;
           if (s.mode === "subscription" && s.subscription) {
             const sub = await stripe().subscriptions.retrieve(idOf(s.subscription)!, {}, { stripeAccount: account });
-            await upsertFromSubscription(db, tenantId, sub, account, s.customer_details?.email ?? s.customer_email, s.metadata?.klubo_offer_id);
+            const subscriberId = await upsertFromSubscription(db, tenantId, sub, account, s.customer_details?.email ?? s.customer_email, s.metadata?.klubo_offer_id);
+            if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "welcome", ref: sub.id, locale: sub.metadata?.klubo_locale ?? s.locale });
             outcome = "processed";
           }
           break;
         }
         case "customer.subscription.created":
         case "customer.subscription.updated":
-        case "customer.subscription.deleted":
         case "customer.subscription.paused":
         case "customer.subscription.resumed":
           await upsertFromSubscription(db, tenantId, event.data.object, account);
           outcome = "processed";
           break;
+        case "customer.subscription.deleted": {
+          const sub = event.data.object;
+          const subscriberId = await upsertFromSubscription(db, tenantId, sub, account);
+          if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "ended", ref: sub.id, locale: sub.metadata?.klubo_locale });
+          outcome = "processed";
+          break;
+        }
         case "invoice.paid":
           await recordInvoice(db, tenantId, event.data.object, "paid");
           outcome = "processed";
           break;
-        case "invoice.payment_failed":
-          await recordInvoice(db, tenantId, event.data.object, "failed");
+        case "invoice.payment_failed": {
+          const inv = event.data.object;
+          const subscriberId = await recordInvoice(db, tenantId, inv, "failed");
+          if (subscriberId && inv.id) {
+            await sendSubscriberEmail({
+              tenantId,
+              subscriberId,
+              kind: "payment_failed",
+              ref: inv.id,
+              locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
+              amountCents: inv.amount_due,
+              currency: inv.currency,
+              invoiceUrl: inv.hosted_invoice_url,
+            });
+          }
           outcome = "processed";
           break;
+        }
       }
     }
   }
