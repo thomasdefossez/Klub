@@ -273,6 +273,8 @@
  },
  "domain": {
   "title": "Die Adresse deiner Seite",
+  "customize": "Eigene Adresse nutzen",
+  "manage": "Verwalten",
   "current": "Hier finden deine Abonnenten deine Seite:",
   "copy": "Kopieren",
   "copied": "Kopiert ✓",

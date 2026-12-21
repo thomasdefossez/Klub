@@ -273,6 +273,8 @@
  },
  "domain": {
   "title": "L’indirizzo della tua pagina",
+  "customize": "Usa il mio indirizzo",
+  "manage": "Gestisci",
   "current": "I tuoi abbonati trovano la pagina qui:",
   "copy": "Copia",
   "copied": "Copiato ✓",

@@ -273,6 +273,8 @@
  },
  "domain": {
   "title": "L’adresse de ta page",
+  "customize": "Utiliser ma propre adresse",
+  "manage": "Gérer",
   "current": "Tes abonnés trouvent ta page ici :",
   "copy": "Copier",
   "copied": "Copié ✓",

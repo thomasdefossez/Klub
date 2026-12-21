@@ -220,6 +220,8 @@ R = [
 ["brand.ai.err.tooMany","You’ve made many attempts this hour. Try again a little later.","Tu as fait beaucoup d’essais cette heure-ci. Réessaie un peu plus tard.","Hai fatto molti tentativi in quest’ora. Riprova più tardi.","Has hecho muchos intentos esta hora. Vuelve a probar un poco más tarde.","Du hast in dieser Stunde viele Versuche gemacht. Versuch es etwas später."],
 ["brand.ai.err.unavailable","This feature isn’t available right now.","Cette fonction n’est pas disponible pour le moment.","Questa funzione non è disponibile al momento.","Esta función no está disponible por ahora.","Diese Funktion ist gerade nicht verfügbar."],
 ["domain.title","Your page’s address","L’adresse de ta page","L’indirizzo della tua pagina","La dirección de tu página","Die Adresse deiner Seite"],
+["domain.customize","Use my own address","Utiliser ma propre adresse","Usa il mio indirizzo","Usar mi propia dirección","Eigene Adresse nutzen"],
+["domain.manage","Manage","Gérer","Gestisci","Gestionar","Verwalten"],
 ["domain.current","Your subscribers will find your page here:","Tes abonnés trouvent ta page ici :","I tuoi abbonati trovano la pagina qui:","Tus suscriptores encuentran tu página aquí:","Hier finden deine Abonnenten deine Seite:"],
 ["domain.copy","Copy","Copier","Copia","Copiar","Kopieren"],
 ["domain.copied","Copied ✓","Copié ✓","Copiato ✓","Copiado ✓","Kopiert ✓"],

@@ -11,7 +11,7 @@ function Copy({ text }: { text: string }) {
   const t = useTranslations("domain");
   const [done, setDone] = useState(false);
   return (
-    <button type="button" className="ghost" style={{ height: 34, padding: "0 12px", fontSize: 13 }} onClick={() => navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); })}>
+    <button type="button" className="ghost" style={{ height: 34, padding: "0 12px", fontSize: 13 }} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); }); }}>
       {done ? t("copied") : t("copy")}
     </button>
   );
@@ -32,20 +32,21 @@ export function DomainCard({ domain, fallbackUrl, canEdit, available }: { domain
   const active = !!domain && domain.verified && domain.dns_ok;
   const url = active ? `https://${domain!.hostname}` : fallbackUrl;
 
+  // Compact : une ligne avec l'adresse ; le reste se déplie (ouvert d'office tant que le DNS est en attente)
   return (
-    <section className="box">
-      <div className="row between">
-        <h2>{t("title")}</h2>
-        {domain && <span className={`tag ${active ? "active" : "pending"}`}>{active ? t("active") : t("pending")}</span>}
-      </div>
-      <div className="stack" style={{ gap: 6 }}>
-        <span className="s">{t("current")}</span>
-        <div className="row" style={{ gap: 8 }}>
-          <a href={url} target="_blank" rel="noopener" style={{ fontWeight: 700, overflowWrap: "anywhere" }}>{url.replace(/^https?:\/\//, "")}</a>
+    <details className="box domain" open={!!domain && !active}>
+      <summary className="row between">
+        <span className="row" style={{ gap: 10 }}>
+          <b>{t("title")}</b>
+          <a href={url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} style={{ overflowWrap: "anywhere" }}>{url.replace(/^https?:\/\//, "")}</a>
+          {domain && <span className={`tag ${active ? "active" : "pending"}`}>{active ? t("active") : t("pending")}</span>}
+        </span>
+        <span className="row" style={{ gap: 8 }}>
           <Copy text={url} />
-        </div>
-      </div>
-
+          <span className="s domain-toggle">{domain ? t("manage") : t("customize")}</span>
+        </span>
+      </summary>
+      <div className="stack" style={{ gap: 12, marginTop: 12 }}>
       {!domain && (
         <>
           <p className="s">{t("intro")}</p>
@@ -105,6 +106,7 @@ export function DomainCard({ domain, fallbackUrl, canEdit, available }: { domain
           <Err state={dState} />
         </form>
       )}
-    </section>
+      </div>
+    </details>
   );
 }

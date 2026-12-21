@@ -35,12 +35,6 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         </div>
         <a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a>
       </div>
-      <DomainCard
-        domain={domain as DomainRow}
-        fallbackUrl={`${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`}
-        canEdit={canEditOffers(role)}
-        available={domainsConfigured()}
-      />
       <BrandStudio
         initial={b}
         name={tenant.name}
@@ -49,6 +43,14 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         canEdit={canEditOffers(role)}
         aiReady={aiConfigured()}
       />
+      {brand && (
+        <DomainCard
+        domain={domain as DomainRow}
+        fallbackUrl={`${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`}
+        canEdit={canEditOffers(role)}
+        available={domainsConfigured()}
+      />
+      )}
     </>
   );
 }

@@ -118,3 +118,7 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .dns-h,.dns-r{display:grid;grid-template-columns:64px minmax(70px,1fr) minmax(0,2fr) auto;gap:10px;align-items:center}
 .dns-h{font-size:12px;font-weight:700;color:var(--mute)}
 .dns code{font-size:13px;overflow-wrap:anywhere}
+.domain{padding:14px 20px}
+.domain summary{cursor:pointer;list-style:none}.domain summary::-webkit-details-marker{display:none}
+.domain-toggle{font-weight:700;text-decoration:underline}
+.domain[open] .domain-toggle{opacity:.6}
