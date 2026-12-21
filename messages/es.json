@@ -398,6 +398,13 @@
   "step3Lead": "Abre un artículo en una ventana privada: aparece el banner. Entra con el email de un suscriptor activo: aparece el artículo completo.",
   "whyServer": "¿Por qué en el servidor? Un texto solo oculto en el navegador lo puede leer cualquiera que sepa mirar. Aquí, el artículo completo solo sale de tu servidor para los suscriptores reales.",
   "emailMissing": "El inicio de sesión de suscriptores necesita el envío de emails, aún no activado. El banner ya funciona; el enlace «¿Ya eres suscriptor?» aparecerá en cuanto esté activo.",
+  "issue": {
+   "brevo_missing": "Falta BREVO_API_KEY en Vercel (Production), o el sitio no se ha vuelto a desplegar desde entonces.",
+   "brevo_smtp_key": "BREVO_API_KEY es una clave SMTP (xsmtpsib-…). Hace falta una clave API (xkeysib-…, Brevo › SMTP & API › Claves API).",
+   "brevo_format": "BREVO_API_KEY no parece una clave API de Brevo (debe empezar por xkeysib-).",
+   "from_missing": "Falta EMAIL_FROM en Vercel (Production).",
+   "from_format": "EMAIL_FROM no es una dirección de email válida."
+  },
   "readonly": "Solo el propietario y los admins pueden gestionar las claves.",
   "err": {
    "forbidden": "Solo el propietario y los admins pueden gestionar las claves."

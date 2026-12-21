@@ -2,8 +2,27 @@ import "server-only";
 
 // Emails transactionnels via Brevo (UE). BREVO_API_KEY (type Secret dans Vercel) + EMAIL_FROM (adresse validée dans Brevo).
 // Sans ces variables, emailConfigured() renvoie false et les fonctions qui en dépendent s'affichent comme indisponibles.
-export const emailConfigured = () =>
-  /^xkeysib-[A-Za-z0-9-]{20,}$/.test(process.env.BREVO_API_KEY ?? "") && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(process.env.EMAIL_FROM ?? "");
+// Diagnostic sans jamais exposer les valeurs : on ne renvoie que le nom du problème.
+export type EmailIssue = "brevo_missing" | "brevo_smtp_key" | "brevo_format" | "from_missing" | "from_format";
+const brevoKey = () => (process.env.BREVO_API_KEY ?? "").trim();
+// Accepte « adresse@domaine.fr » ou « Nom <adresse@domaine.fr> » ; on garde l'adresse seule.
+const fromAddress = () => {
+  const raw = (process.env.EMAIL_FROM ?? "").trim();
+  const m = raw.match(/<([^<>\s]+)>\s*$/);
+  return (m ? m[1] : raw).trim();
+};
+export function emailIssues(): EmailIssue[] {
+  const out: EmailIssue[] = [];
+  const k = brevoKey();
+  if (!k) out.push("brevo_missing");
+  else if (k.startsWith("xsmtpsib-")) out.push("brevo_smtp_key");
+  else if (!/^xkeysib-[A-Za-z0-9-]{20,}$/.test(k)) out.push("brevo_format");
+  const f = fromAddress();
+  if (!f) out.push("from_missing");
+  else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f)) out.push("from_format");
+  return out;
+}
+export const emailConfigured = () => emailIssues().length === 0;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -11,10 +30,10 @@ export async function sendEmail(opts: { to: string; fromName: string; subject: s
   if (!emailConfigured()) throw new Error("email not configured");
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
-    headers: { "api-key": process.env.BREVO_API_KEY!, "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "api-key": brevoKey(), "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       // Le nom affiché est celui de la marque (marque blanche) ; l'adresse technique reste celle validée chez Brevo.
-      sender: { name: opts.fromName.slice(0, 70), email: process.env.EMAIL_FROM },
+      sender: { name: opts.fromName.slice(0, 70), email: fromAddress() },
       to: [{ email: opts.to }],
       subject: opts.subject,
       textContent: opts.text,

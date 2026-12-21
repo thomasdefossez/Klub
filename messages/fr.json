@@ -397,7 +397,14 @@
   "step3Title": "3. Teste",
   "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’email d’un abonné actif : l’article complet s’affiche.",
   "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
-  "emailMissing": "La connexion des abonnés a besoin de l’envoi d’emails, pas encore activé. Le bandeau fonctionne déjà ; le lien « Déjà abonné ? » apparaîtra dès que ce sera fait.",
+  "emailMissing": "L’envoi d’emails n’est pas encore actif : la connexion des abonnés et les emails automatiques sont coupés. À corriger :",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY est absente dans Vercel (Production), ou le site n’a pas été redéployé depuis.",
+   "brevo_smtp_key": "BREVO_API_KEY est une clé SMTP (xsmtpsib-…). Il faut une clé API (xkeysib-…, Brevo › SMTP & API › Clés API).",
+   "brevo_format": "BREVO_API_KEY ne ressemble pas à une clé API Brevo (elle doit commencer par xkeysib-).",
+   "from_missing": "EMAIL_FROM est absente dans Vercel (Production).",
+   "from_format": "EMAIL_FROM n’est pas une adresse email valide."
+  },
   "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
   "err": {
    "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."

@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { newSiteKey } from "@/lib/paywall";
-import { emailConfigured } from "@/lib/email";
+import { emailIssues } from "@/lib/email";
 import { Copy } from "@/components/DomainCard";
 import { PaywallSecret } from "@/components/PaywallSecret";
 
@@ -38,6 +38,7 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const k = await keys(tenant.id);
+  const issues = emailIssues();
   const base = env().NEXT_PUBLIC_SITE_URL;
   const script = `<script src="${base}/paywall.js" data-site="${k.site_key}" data-lang="${locale}" defer></script>`;
   const markup = `<article data-klubo-locked>\n  …\n</article>`;
@@ -52,7 +53,14 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("paywall.title")}</h1>
         <p className="lead">{t("paywall.lead")}</p>
       </div>
-      {!emailConfigured() && <p className="note">{t("paywall.emailMissing")}</p>}
+      {issues.length > 0 && (
+        <div className="msg">
+          <p style={{ margin: 0 }}>{t("paywall.emailMissing")}</p>
+          <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontWeight: 400 }}>
+            {issues.map((i) => <li key={i}>{t(`paywall.issue.${i}`)}</li>)}
+          </ul>
+        </div>
+      )}
 
       <section className="box">
         <div className="stack" style={{ gap: 6 }}>

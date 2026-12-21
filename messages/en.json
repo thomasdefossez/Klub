@@ -397,7 +397,14 @@
   "step3Title": "3. Test it",
   "step3Lead": "Open an article in a private window: the banner shows. Log in with the email of an active subscriber: the whole article shows.",
   "whyServer": "Why on the server? Text that is only hidden in the browser can be read by anyone who knows where to look. Here, the full article only leaves your server for real subscribers.",
-  "emailMissing": "Subscriber login needs email sending, which isn’t switched on yet. The banner already works; the “Already a subscriber?” link will appear as soon as it’s on.",
+  "emailMissing": "Email sending isn’t active yet, so subscriber login and automatic emails are off. What to fix:",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
+   "brevo_smtp_key": "BREVO_API_KEY is an SMTP key (xsmtpsib-…). Use an API key instead (xkeysib-…, Brevo › SMTP & API › API keys).",
+   "brevo_format": "BREVO_API_KEY doesn’t look like a Brevo API key (it should start with xkeysib-).",
+   "from_missing": "EMAIL_FROM is missing in Vercel (Production).",
+   "from_format": "EMAIL_FROM isn’t a valid email address."
+  },
   "readonly": "Only the owner and admins can manage the keys.",
   "err": {
    "forbidden": "Only the owner and admins can manage the keys."

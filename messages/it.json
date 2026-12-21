@@ -398,6 +398,13 @@
   "step3Lead": "Apri un articolo in una finestra privata: compare il banner. Accedi con l’email di un abbonato attivo: compare l’articolo completo.",
   "whyServer": "Perché sul server? Un testo solo nascosto nel browser può essere letto da chiunque sappia dove guardare. Qui l’articolo completo lascia il tuo server solo per i veri abbonati.",
   "emailMissing": "L’accesso degli abbonati richiede l’invio di email, non ancora attivo. Il banner funziona già; il link «Già abbonato?» comparirà appena sarà attivo.",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY manca in Vercel (Production), oppure il sito non è stato ridistribuito da allora.",
+   "brevo_smtp_key": "BREVO_API_KEY è una chiave SMTP (xsmtpsib-…). Serve una chiave API (xkeysib-…, Brevo › SMTP & API › Chiavi API).",
+   "brevo_format": "BREVO_API_KEY non sembra una chiave API Brevo (deve iniziare con xkeysib-).",
+   "from_missing": "EMAIL_FROM manca in Vercel (Production).",
+   "from_format": "EMAIL_FROM non è un indirizzo email valido."
+  },
   "readonly": "Solo il proprietario e gli admin possono gestire le chiavi.",
   "err": {
    "forbidden": "Solo il proprietario e gli admin possono gestire le chiavi."

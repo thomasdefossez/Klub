@@ -398,6 +398,13 @@
   "step3Lead": "Öffne einen Artikel im privaten Fenster: Das Banner erscheint. Melde dich mit der E-Mail eines aktiven Abonnenten an: Der ganze Artikel erscheint.",
   "whyServer": "Warum auf dem Server? Ein nur im Browser versteckter Text ist für Neugierige lesbar. So verlässt der ganze Artikel deinen Server nur für echte Abonnenten.",
   "emailMissing": "Die Abonnenten-Anmeldung braucht den E-Mail-Versand, der noch nicht aktiv ist. Das Banner funktioniert schon; der Link „Schon Abonnent?“ erscheint, sobald er aktiv ist.",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY fehlt in Vercel (Production), oder die Seite wurde seitdem nicht neu bereitgestellt.",
+   "brevo_smtp_key": "BREVO_API_KEY ist ein SMTP-Schlüssel (xsmtpsib-…). Nötig ist ein API-Schlüssel (xkeysib-…, Brevo › SMTP & API › API-Schlüssel).",
+   "brevo_format": "BREVO_API_KEY sieht nicht wie ein Brevo-API-Schlüssel aus (er muss mit xkeysib- beginnen).",
+   "from_missing": "EMAIL_FROM fehlt in Vercel (Production).",
+   "from_format": "EMAIL_FROM ist keine gültige E-Mail-Adresse."
+  },
   "readonly": "Nur Inhaber und Admins können die Schlüssel verwalten.",
   "err": {
    "forbidden": "Nur Inhaber und Admins können die Schlüssel verwalten."
