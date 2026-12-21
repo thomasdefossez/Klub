@@ -105,7 +105,8 @@
   "subs": "Suscriptores",
   "offers": "Ofertas",
   "account": "Mi cuenta",
-  "brand": "Mi página"
+  "brand": "Mi página",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "¡Hola {name}! Aquí está {brand}.",
@@ -327,6 +328,50 @@
    "taken": "Esta dirección ya está vinculada a otra cuenta.",
    "one": "Ya tienes una dirección. Quítala primero para usar otra.",
    "unavailable": "Las direcciones personalizadas aún no están disponibles."
+  }
+ },
+ "pw": {
+  "title": "Este artículo es para suscriptores",
+  "lead": "Suscríbete a {brand} para leer el resto.",
+  "subscribe": "Suscribirme →",
+  "haveSub": "¿Ya eres suscriptor? Inicia sesión",
+  "email": "Tu email",
+  "sendCode": "Recibir mi código",
+  "codeSent": "Si {email} tiene una suscripción, te llega un código de 6 cifras. Vale 10 minutos.",
+  "code": "Código de 6 cifras",
+  "verify": "Entrar",
+  "otherEmail": "Usar otro email",
+  "badCode": "Este código no funciona. Revísalo o pide uno nuevo.",
+  "tooMany": "Demasiados intentos. Vuelve a intentarlo en una hora.",
+  "noAccess": "Has iniciado sesión, pero tu suscripción no está activa ahora mismo.",
+  "unavailable": "El inicio de sesión no está disponible ahora.",
+  "logout": "Cerrar sesión",
+  "mailSubject": "{code} es tu código de acceso a {brand}",
+  "mailIntro": "Aquí tienes tu código para entrar en {brand}:",
+  "mailOutro": "Vale 10 minutos. Si no lo has pedido, puedes ignorar este email."
+ },
+ "paywall": {
+  "title": "Reserva tus artículos a tus suscriptores.",
+  "lead": "Dos cosas para el desarrollador de tu web: un script para pegar en las páginas de artículos y una comprobación en tu servidor. Todo está listo para copiar abajo.",
+  "siteKey": "Clave pública (para el script)",
+  "secretKey": "Clave secreta (solo para tu servidor)",
+  "secretNone": "Aún no hay clave secreta.",
+  "secretHint": "Creada el {date}, termina en …{hint}",
+  "generate": "Generar la clave secreta",
+  "regenerate": "Sustituir la clave secreta",
+  "regenConfirm": "La clave actual dejará de funcionar enseguida: tu desarrollador tendrá que poner la nueva.",
+  "secretOnce": "Cópiala ahora y envíala a tu desarrollador de forma segura: por seguridad, no se volverá a mostrar.",
+  "step1Title": "1. Pega este script en tus páginas de artículos",
+  "step1Lead": "Colócalo justo antes de </body> y añade data-klubo-locked al elemento que contiene el artículo. El banner aparece al final, con los colores de tu página.",
+  "step2Title": "2. Comprueba el acceso en tu servidor",
+  "step2Lead": "Antes de enviar un artículo, tu servidor lee la cookie klubo_token y consulta a Klubo. Si access es false, solo envía el principio del artículo.",
+  "step3Title": "3. Prueba",
+  "step3Lead": "Abre un artículo en una ventana privada: aparece el banner. Entra con el email de un suscriptor activo: aparece el artículo completo.",
+  "whyServer": "¿Por qué en el servidor? Un texto solo oculto en el navegador lo puede leer cualquiera que sepa mirar. Aquí, el artículo completo solo sale de tu servidor para los suscriptores reales.",
+  "emailMissing": "El inicio de sesión de suscriptores necesita el envío de emails, aún no activado. El banner ya funciona; el enlace «¿Ya eres suscriptor?» aparecerá en cuanto esté activo.",
+  "readonly": "Solo el propietario y los admins pueden gestionar las claves.",
+  "err": {
+   "forbidden": "Solo el propietario y los admins pueden gestionar las claves."
   }
  }
 }

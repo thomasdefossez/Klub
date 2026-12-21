@@ -105,7 +105,8 @@
   "subs": "Subscribers",
   "offers": "Plans",
   "account": "My account",
-  "brand": "My page"
+  "brand": "My page",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -327,6 +328,50 @@
    "taken": "This address is already connected to another account.",
    "one": "You already have an address. Remove it first to use another one.",
    "unavailable": "Custom addresses aren’t available yet."
+  }
+ },
+ "pw": {
+  "title": "This article is for subscribers",
+  "lead": "Subscribe to {brand} to read the rest.",
+  "subscribe": "Subscribe →",
+  "haveSub": "Already a subscriber? Log in",
+  "email": "Your email",
+  "sendCode": "Get my code",
+  "codeSent": "If {email} has a subscription, a 6-digit code is on its way. It’s valid for 10 minutes.",
+  "code": "6-digit code",
+  "verify": "Log in",
+  "otherEmail": "Use another email",
+  "badCode": "This code doesn’t work. Check it, or ask for a new one.",
+  "tooMany": "Too many attempts. Try again in an hour.",
+  "noAccess": "You’re logged in, but your subscription isn’t active right now.",
+  "unavailable": "Login isn’t available right now.",
+  "logout": "Log out",
+  "mailSubject": "{code} is your {brand} login code",
+  "mailIntro": "Here is your code to log in to {brand}:",
+  "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email."
+ },
+ "paywall": {
+  "title": "Keep your articles for your subscribers.",
+  "lead": "Two things for your website developer: a script to paste on article pages, and a check on your server. Everything below is ready to copy.",
+  "siteKey": "Public key (for the script)",
+  "secretKey": "Secret key (for your server only)",
+  "secretNone": "No secret key yet.",
+  "secretHint": "Created on {date}, ends with …{hint}",
+  "generate": "Generate the secret key",
+  "regenerate": "Replace the secret key",
+  "regenConfirm": "The current key will stop working at once: your developer will have to put in the new one.",
+  "secretOnce": "Copy it now and send it to your developer securely: for safety, it will never be shown again.",
+  "step1Title": "1. Paste this script on your article pages",
+  "step1Lead": "Put it just before </body>, and add data-klubo-locked to the element that holds the article. The banner appears at the end of it, in your page’s colours.",
+  "step2Title": "2. Check access on your server",
+  "step2Lead": "Before sending an article, your server reads the klubo_token cookie and asks Klubo. If access is false, it only sends the beginning of the article.",
+  "step3Title": "3. Test it",
+  "step3Lead": "Open an article in a private window: the banner shows. Log in with the email of an active subscriber: the whole article shows.",
+  "whyServer": "Why on the server? Text that is only hidden in the browser can be read by anyone who knows where to look. Here, the full article only leaves your server for real subscribers.",
+  "emailMissing": "Subscriber login needs email sending, which isn’t switched on yet. The banner already works; the “Already a subscriber?” link will appear as soon as it’s on.",
+  "readonly": "Only the owner and admins can manage the keys.",
+  "err": {
+   "forbidden": "Only the owner and admins can manage the keys."
   }
  }
 }

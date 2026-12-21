@@ -7,7 +7,7 @@ import { Submit } from "@/components/Submit";
 type Rec = { type: string; name: string; value: string };
 export type DomainRow = { hostname: string; verified: boolean; dns_ok: boolean; records: Rec[]; checked_at: string | null } | null;
 
-function Copy({ text }: { text: string }) {
+export function Copy({ text }: { text: string }) {
   const t = useTranslations("domain");
   const [done, setDone] = useState(false);
   return (

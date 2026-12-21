@@ -1,0 +1,94 @@
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { isLocale, intlLocale } from "@/i18n/routing";
+import { canEditOffers, requireTenant } from "@/lib/dal";
+import { createClient } from "@/lib/supabase/server";
+import { adminClient } from "@/lib/supabase/admin";
+import { env } from "@/lib/env";
+import { newSiteKey } from "@/lib/paywall";
+import { emailConfigured } from "@/lib/email";
+import { Copy } from "@/components/DomainCard";
+import { PaywallSecret } from "@/components/PaywallSecret";
+
+type KeyRow = { site_key: string; secret_hint: string | null; secret_created_at: string | null };
+
+async function keys(tenantId: string): Promise<KeyRow> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("paywall_keys").select("site_key, secret_hint, secret_created_at").eq("tenant_id", tenantId).maybeSingle();
+  if (data) return data as KeyRow;
+  // Première visite : la clé publique est créée par le serveur (elle n'ouvre aucun droit à elle seule).
+  const row = { tenant_id: tenantId, site_key: newSiteKey() };
+  await adminClient().from("paywall_keys").upsert(row as never, { onConflict: "tenant_id", ignoreDuplicates: true });
+  const { data: again } = await supabase.from("paywall_keys").select("site_key, secret_hint, secret_created_at").eq("tenant_id", tenantId).maybeSingle();
+  return (again as KeyRow) ?? { site_key: row.site_key, secret_hint: null, secret_created_at: null };
+}
+
+function Snippet({ code }: { code: string }) {
+  return (
+    <div className="snippet">
+      <pre><code>{code}</code></pre>
+      <Copy text={code} />
+    </div>
+  );
+}
+
+export default async function PaywallPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { tenant, role } = await requireTenant(locale);
+  const t = await getTranslations({ locale });
+  const k = await keys(tenant.id);
+  const base = env().NEXT_PUBLIC_SITE_URL;
+  const script = `<script src="${base}/paywall.js" data-site="${k.site_key}" data-lang="${locale}" defer></script>`;
+  const markup = `<article data-klubo-locked>\n  …\n</article>`;
+  const curl = `curl ${base}/api/paywall/access \\\n  -H "Authorization: Bearer $KLUBO_SECRET_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"token":"<valeur du cookie klubo_token>"}'\n\n# → {"access":true,"status":"active","plan":"month","expires":"…"}\n# → {"access":false}`;
+  const php = `<?php\nfunction klubo_access(): bool {\n  $token = $_COOKIE['klubo_token'] ?? '';\n  if ($token === '') return false;\n  $ch = curl_init('${base}/api/paywall/access');\n  curl_setopt_array($ch, [\n    CURLOPT_POST => true,\n    CURLOPT_RETURNTRANSFER => true,\n    CURLOPT_TIMEOUT => 3,\n    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . getenv('KLUBO_SECRET_KEY'), 'Content-Type: application/json'],\n    CURLOPT_POSTFIELDS => json_encode(['token' => $token]),\n  ]);\n  $res = json_decode(curl_exec($ch) ?: '{}', true);\n  return !empty($res['access']);\n}\n// echo klubo_access() ? $article_complet : $chapeau;`;
+  const node = `async function kluboAccess(req) {\n  const token = req.cookies?.klubo_token;\n  if (!token) return false;\n  const r = await fetch("${base}/api/paywall/access", {\n    method: "POST",\n    headers: { Authorization: \`Bearer \${process.env.KLUBO_SECRET_KEY}\`, "Content-Type": "application/json" },\n    body: JSON.stringify({ token }),\n    signal: AbortSignal.timeout(3000),\n  });\n  return r.ok && (await r.json()).access === true;\n}`;
+  const date = k.secret_created_at ? new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long" }).format(new Date(k.secret_created_at)) : "";
+
+  return (
+    <>
+      <div className="stack" style={{ gap: 6 }}>
+        <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("paywall.title")}</h1>
+        <p className="lead">{t("paywall.lead")}</p>
+      </div>
+      {!emailConfigured() && <p className="note">{t("paywall.emailMissing")}</p>}
+
+      <section className="box">
+        <div className="stack" style={{ gap: 6 }}>
+          <strong>{t("paywall.siteKey")}</strong>
+          <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            <code className="key">{k.site_key}</code>
+            <Copy text={k.site_key} />
+          </div>
+        </div>
+        <div className="stack" style={{ gap: 6 }}>
+          <strong>{t("paywall.secretKey")}</strong>
+          <p className="hint">{k.secret_hint ? t("paywall.secretHint", { date, hint: k.secret_hint }) : t("paywall.secretNone")}</p>
+          <PaywallSecret hasSecret={!!k.secret_hint} canEdit={canEditOffers(role)} />
+        </div>
+      </section>
+
+      <section className="box">
+        <h2>{t("paywall.step1Title")}</h2>
+        <p>{t("paywall.step1Lead")}</p>
+        <Snippet code={script} />
+        <Snippet code={markup} />
+      </section>
+
+      <section className="box">
+        <h2>{t("paywall.step2Title")}</h2>
+        <p>{t("paywall.step2Lead")}</p>
+        <Snippet code={curl} />
+        <details><summary>PHP</summary><Snippet code={php} /></details>
+        <details><summary>Node.js</summary><Snippet code={node} /></details>
+        <p className="hint">{t("paywall.whyServer")}</p>
+      </section>
+
+      <section className="box">
+        <h2>{t("paywall.step3Title")}</h2>
+        <p>{t("paywall.step3Lead")}</p>
+      </section>
+    </>
+  );
+}

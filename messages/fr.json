@@ -105,7 +105,8 @@
   "subs": "Abonnés",
   "offers": "Offres",
   "account": "Mon compte",
-  "brand": "Ma page"
+  "brand": "Ma page",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -327,6 +328,50 @@
    "taken": "Cette adresse est déjà reliée à un autre compte.",
    "one": "Tu as déjà une adresse. Retire-la d’abord pour en mettre une autre.",
    "unavailable": "Les adresses personnalisées ne sont pas encore disponibles."
+  }
+ },
+ "pw": {
+  "title": "Cet article est réservé aux abonnés",
+  "lead": "Abonne-toi à {brand} pour lire la suite.",
+  "subscribe": "Je m’abonne →",
+  "haveSub": "Déjà abonné ? Se connecter",
+  "email": "Ton email",
+  "sendCode": "Recevoir mon code",
+  "codeSent": "Si {email} a un abonnement, un code à 6 chiffres arrive. Il est valable 10 minutes.",
+  "code": "Code à 6 chiffres",
+  "verify": "Me connecter",
+  "otherEmail": "Utiliser un autre email",
+  "badCode": "Ce code ne fonctionne pas. Vérifie-le ou demandes-en un nouveau.",
+  "tooMany": "Trop de tentatives. Réessaie dans une heure.",
+  "noAccess": "Tu es connecté, mais ton abonnement n’est pas actif en ce moment.",
+  "unavailable": "La connexion n’est pas disponible pour le moment.",
+  "logout": "Se déconnecter",
+  "mailSubject": "{code} est ton code de connexion {brand}",
+  "mailIntro": "Voici ton code pour te connecter à {brand} :",
+  "mailOutro": "Il est valable 10 minutes. Si tu ne l’as pas demandé, tu peux ignorer cet email."
+ },
+ "paywall": {
+  "title": "Réserve tes articles à tes abonnés.",
+  "lead": "Deux choses pour le développeur de ton site : un script à coller sur les pages d’articles, et une vérification sur ton serveur. Tout est prêt à copier ci-dessous.",
+  "siteKey": "Clé publique (pour le script)",
+  "secretKey": "Clé secrète (pour ton serveur uniquement)",
+  "secretNone": "Pas encore de clé secrète.",
+  "secretHint": "Créée le {date}, se termine par …{hint}",
+  "generate": "Générer la clé secrète",
+  "regenerate": "Remplacer la clé secrète",
+  "regenConfirm": "La clé actuelle cessera de fonctionner tout de suite : ton développeur devra mettre la nouvelle.",
+  "secretOnce": "Copie-la maintenant et transmets-la à ton développeur de façon sûre : par sécurité, elle ne sera plus jamais affichée.",
+  "step1Title": "1. Colle ce script sur tes pages d’articles",
+  "step1Lead": "Place-le juste avant </body>, et ajoute data-klubo-locked sur l’élément qui contient l’article. Le bandeau s’affiche à la fin de celui-ci, aux couleurs de ta page.",
+  "step2Title": "2. Vérifie l’accès sur ton serveur",
+  "step2Lead": "Avant d’envoyer un article, ton serveur lit le cookie klubo_token et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
+  "step3Title": "3. Teste",
+  "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’email d’un abonné actif : l’article complet s’affiche.",
+  "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
+  "emailMissing": "La connexion des abonnés a besoin de l’envoi d’emails, pas encore activé. Le bandeau fonctionne déjà ; le lien « Déjà abonné ? » apparaîtra dès que ce sera fait.",
+  "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
   }
  }
 }

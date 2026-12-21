@@ -124,3 +124,9 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .domain[open] .domain-toggle{opacity:.6}
 .trend{font-size:13px;font-weight:700;color:var(--mute)}.trend.up{color:#0B7A4B}.trend.down{color:var(--err)}
 .chart .pt:hover circle:nth-child(2){r:7}
+/* Paywall : clés et extraits de code à copier */
+.key{font:600 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--cream);border:var(--b);border-radius:12px;padding:6px 10px;word-break:break-all}
+.hint{margin:0;font-size:14px;color:var(--mute)}
+.snippet{position:relative}.snippet pre{margin:0;background:var(--ink);color:#F4F0FF;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.snippet>button{position:absolute;top:8px;right:8px;background:#fff}
+details>summary{cursor:pointer;font-weight:700}

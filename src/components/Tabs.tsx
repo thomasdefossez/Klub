@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-const TABS = [["dash", ""], ["subs", "/subscribers"], ["offers", "/offers"], ["brand", "/brand"], ["account", "/account"]] as const;
+const TABS = [["dash", ""], ["subs", "/subscribers"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"], ["account", "/account"]] as const;
 
 export function Tabs() {
   const t = useTranslations("nav");

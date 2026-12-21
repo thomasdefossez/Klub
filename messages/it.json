@@ -105,7 +105,8 @@
   "subs": "Abbonati",
   "offers": "Offerte",
   "account": "Il mio account",
-  "brand": "La mia pagina"
+  "brand": "La mia pagina",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -327,6 +328,50 @@
    "taken": "Questo indirizzo è già collegato a un altro account.",
    "one": "Hai già un indirizzo. Rimuovilo prima di usarne un altro.",
    "unavailable": "Gli indirizzi personalizzati non sono ancora disponibili."
+  }
+ },
+ "pw": {
+  "title": "Questo articolo è riservato agli abbonati",
+  "lead": "Abbonati a {brand} per leggere il resto.",
+  "subscribe": "Mi abbono →",
+  "haveSub": "Già abbonato? Accedi",
+  "email": "La tua email",
+  "sendCode": "Ricevi il codice",
+  "codeSent": "Se {email} ha un abbonamento, sta arrivando un codice di 6 cifre. Vale 10 minuti.",
+  "code": "Codice di 6 cifre",
+  "verify": "Accedi",
+  "otherEmail": "Usa un’altra email",
+  "badCode": "Questo codice non funziona. Controllalo o richiedine uno nuovo.",
+  "tooMany": "Troppi tentativi. Riprova tra un’ora.",
+  "noAccess": "Hai effettuato l’accesso, ma il tuo abbonamento non è attivo al momento.",
+  "unavailable": "L’accesso non è disponibile al momento.",
+  "logout": "Esci",
+  "mailSubject": "{code} è il tuo codice di accesso {brand}",
+  "mailIntro": "Ecco il tuo codice per accedere a {brand}:",
+  "mailOutro": "Vale 10 minuti. Se non l’hai richiesto, puoi ignorare questa email."
+ },
+ "paywall": {
+  "title": "Riserva i tuoi articoli agli abbonati.",
+  "lead": "Due cose per lo sviluppatore del sito: uno script da incollare nelle pagine degli articoli e un controllo sul tuo server. Tutto è pronto da copiare qui sotto.",
+  "siteKey": "Chiave pubblica (per lo script)",
+  "secretKey": "Chiave segreta (solo per il tuo server)",
+  "secretNone": "Ancora nessuna chiave segreta.",
+  "secretHint": "Creata il {date}, finisce con …{hint}",
+  "generate": "Genera la chiave segreta",
+  "regenerate": "Sostituisci la chiave segreta",
+  "regenConfirm": "La chiave attuale smetterà subito di funzionare: lo sviluppatore dovrà inserire quella nuova.",
+  "secretOnce": "Copiala ora e inviala allo sviluppatore in modo sicuro: per sicurezza non verrà più mostrata.",
+  "step1Title": "1. Incolla questo script nelle pagine degli articoli",
+  "step1Lead": "Mettilo subito prima di </body> e aggiungi data-klubo-locked all’elemento che contiene l’articolo. Il banner appare alla fine, con i colori della tua pagina.",
+  "step2Title": "2. Verifica l’accesso sul tuo server",
+  "step2Lead": "Prima di inviare un articolo, il tuo server legge il cookie klubo_token e interroga Klubo. Se access è false, invia solo l’inizio dell’articolo.",
+  "step3Title": "3. Prova",
+  "step3Lead": "Apri un articolo in una finestra privata: compare il banner. Accedi con l’email di un abbonato attivo: compare l’articolo completo.",
+  "whyServer": "Perché sul server? Un testo solo nascosto nel browser può essere letto da chiunque sappia dove guardare. Qui l’articolo completo lascia il tuo server solo per i veri abbonati.",
+  "emailMissing": "L’accesso degli abbonati richiede l’invio di email, non ancora attivo. Il banner funziona già; il link «Già abbonato?» comparirà appena sarà attivo.",
+  "readonly": "Solo il proprietario e gli admin possono gestire le chiavi.",
+  "err": {
+   "forbidden": "Solo il proprietario e gli admin possono gestire le chiavi."
   }
  }
 }
