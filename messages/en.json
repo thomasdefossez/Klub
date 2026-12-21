@@ -104,7 +104,8 @@
   "dash": "Dashboard",
   "subs": "Subscribers",
   "offers": "Plans",
-  "account": "My account"
+  "account": "My account",
+  "brand": "My page"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -214,6 +215,47 @@
   "soon": "Subscriptions open very soon.",
   "unavailable": "This plan isn’t available right now.",
   "thanksTitle": "Welcome aboard!",
-  "thanksLead": "Your subscription is active. A receipt is on its way to your inbox."
+  "thanksLead": "Your subscription is active. A receipt is on its way to your inbox.",
+  "saveBadge": "Save {n}%"
+ },
+ "brand": {
+  "title": "Your subscription page, your colours.",
+  "lead": "Your subscribers only see your brand. Changes go live as soon as you save.",
+  "open": "See my page ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG or WebP, 500 KB max. A transparent PNG works best.",
+  "upload": "Upload the logo",
+  "removeLogo": "Remove the logo",
+  "colors": "Colours",
+  "presets": "Ready-made palettes",
+  "primary_color": "Main",
+  "accent_color": "Accent",
+  "bg_color": "Background",
+  "lowContrast": "Your main colour is very close to the background: buttons may be hard to see.",
+  "font": "Font",
+  "fonts": {
+   "modern": "Modern",
+   "editorial": "Editorial",
+   "classic": "Classic",
+   "pop": "Pop"
+  },
+  "corners": "Corners",
+  "cornerOpts": {
+   "round": "Round",
+   "soft": "Soft",
+   "square": "Square"
+  },
+  "texts": "Texts",
+  "headline": "Headline",
+  "tagline": "Short pitch",
+  "preview": "Live preview",
+  "saved": "Saved. Your page is up to date.",
+  "readonly": "Only the owner and admins can change the page.",
+  "err": {
+   "fixFields": "Please check the colours and texts.",
+   "forbidden": "Only the owner and admins can change the page.",
+   "logoType": "This file isn’t a PNG, JPG or WebP image.",
+   "logoSize": "The logo is too heavy (500 KB max)."
+  }
  }
 }

@@ -9,3 +9,4 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 sed '/^create role/d' "$DIR/supabase_shim.sql" | $PSQL -d $DB
 for f in "$DIR"/../migrations/*.sql; do $PSQL -d $DB -f "$f"; done
 $PSQL -d $DB -f "$DIR/rls_test.sql"
+$PSQL -d $DB -f "$DIR/brand_test.sql"

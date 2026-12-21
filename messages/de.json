@@ -104,7 +104,8 @@
   "dash": "Dashboard",
   "subs": "Abonnenten",
   "offers": "Angebote",
-  "account": "Mein Konto"
+  "account": "Mein Konto",
+  "brand": "Meine Seite"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
@@ -214,6 +215,47 @@
   "soon": "Abos sind bald verfügbar.",
   "unavailable": "Dieser Tarif ist gerade nicht verfügbar.",
   "thanksTitle": "Willkommen an Bord!",
-  "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach."
+  "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach.",
+  "saveBadge": "−{n} %"
+ },
+ "brand": {
+  "title": "Deine Abo-Seite in deinen Farben.",
+  "lead": "Deine Abonnenten sehen nur deine Marke. Änderungen sind sofort nach dem Speichern online.",
+  "open": "Meine Seite ansehen ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG oder WebP, max. 500 KB. Ein transparentes PNG wirkt am besten.",
+  "upload": "Logo hochladen",
+  "removeLogo": "Logo entfernen",
+  "colors": "Farben",
+  "presets": "Fertige Paletten",
+  "primary_color": "Hauptfarbe",
+  "accent_color": "Akzent",
+  "bg_color": "Hintergrund",
+  "lowContrast": "Deine Hauptfarbe ist dem Hintergrund sehr ähnlich: Buttons sind evtl. schlecht sichtbar.",
+  "font": "Schrift",
+  "fonts": {
+   "modern": "Modern",
+   "editorial": "Editorial",
+   "classic": "Klassisch",
+   "pop": "Pop"
+  },
+  "corners": "Ecken",
+  "cornerOpts": {
+   "round": "Rund",
+   "soft": "Weich",
+   "square": "Eckig"
+  },
+  "texts": "Texte",
+  "headline": "Überschrift",
+  "tagline": "Kurzer Pitch",
+  "preview": "Live-Vorschau",
+  "saved": "Gespeichert. Deine Seite ist aktuell.",
+  "readonly": "Nur Inhaber und Admins können die Seite ändern.",
+  "err": {
+   "fixFields": "Bitte prüfe Farben und Texte.",
+   "forbidden": "Nur Inhaber und Admins können die Seite ändern.",
+   "logoType": "Diese Datei ist kein PNG-, JPG- oder WebP-Bild.",
+   "logoSize": "Das Logo ist zu groß (max. 500 KB)."
+  }
  }
 }

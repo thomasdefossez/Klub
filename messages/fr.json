@@ -104,7 +104,8 @@
   "dash": "Tableau de bord",
   "subs": "Abonnés",
   "offers": "Offres",
-  "account": "Mon compte"
+  "account": "Mon compte",
+  "brand": "Ma page"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -214,6 +215,47 @@
   "soon": "Les abonnements ouvrent très bientôt.",
   "unavailable": "Cette formule n’est pas disponible pour le moment.",
   "thanksTitle": "Bienvenue à bord !",
-  "thanksLead": "Ton abonnement est actif. Un reçu arrive dans ta boîte mail."
+  "thanksLead": "Ton abonnement est actif. Un reçu arrive dans ta boîte mail.",
+  "saveBadge": "−{n} %"
+ },
+ "brand": {
+  "title": "Ta page d’abonnement, à tes couleurs.",
+  "lead": "Tes abonnés ne voient que ta marque. Les changements sont en ligne dès que tu enregistres.",
+  "open": "Voir ma page ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG ou WebP, 500 Ko max. Un PNG transparent rend le mieux.",
+  "upload": "Envoyer le logo",
+  "removeLogo": "Retirer le logo",
+  "colors": "Couleurs",
+  "presets": "Palettes prêtes à l’emploi",
+  "primary_color": "Principale",
+  "accent_color": "Accent",
+  "bg_color": "Fond",
+  "lowContrast": "Ta couleur principale est très proche du fond : les boutons risquent d’être peu visibles.",
+  "font": "Typographie",
+  "fonts": {
+   "modern": "Moderne",
+   "editorial": "Éditoriale",
+   "classic": "Classique",
+   "pop": "Pop"
+  },
+  "corners": "Angles",
+  "cornerOpts": {
+   "round": "Arrondis",
+   "soft": "Doux",
+   "square": "Droits"
+  },
+  "texts": "Textes",
+  "headline": "Titre",
+  "tagline": "Accroche",
+  "preview": "Aperçu en direct",
+  "saved": "Enregistré. Ta page est à jour.",
+  "readonly": "Seuls le propriétaire et les admins peuvent modifier la page.",
+  "err": {
+   "fixFields": "Vérifie les couleurs et les textes.",
+   "forbidden": "Seuls le propriétaire et les admins peuvent modifier la page.",
+   "logoType": "Ce fichier n’est pas une image PNG, JPG ou WebP.",
+   "logoSize": "Le logo est trop lourd (500 Ko max)."
+  }
  }
 }

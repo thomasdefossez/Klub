@@ -104,7 +104,8 @@
   "dash": "Dashboard",
   "subs": "Abbonati",
   "offers": "Offerte",
-  "account": "Il mio account"
+  "account": "Il mio account",
+  "brand": "La mia pagina"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -214,6 +215,47 @@
   "soon": "Gli abbonamenti aprono a breve.",
   "unavailable": "Questo piano non è disponibile al momento.",
   "thanksTitle": "Benvenuto a bordo!",
-  "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella."
+  "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella.",
+  "saveBadge": "−{n}%"
+ },
+ "brand": {
+  "title": "La tua pagina di abbonamento, con i tuoi colori.",
+  "lead": "I tuoi abbonati vedono solo il tuo marchio. Le modifiche sono online appena salvi.",
+  "open": "Vedi la mia pagina ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG o WebP, max 500 KB. Un PNG trasparente rende meglio.",
+  "upload": "Carica il logo",
+  "removeLogo": "Rimuovi il logo",
+  "colors": "Colori",
+  "presets": "Palette pronte",
+  "primary_color": "Principale",
+  "accent_color": "Accento",
+  "bg_color": "Sfondo",
+  "lowContrast": "Il colore principale è molto vicino allo sfondo: i pulsanti potrebbero vedersi poco.",
+  "font": "Carattere",
+  "fonts": {
+   "modern": "Moderno",
+   "editorial": "Editoriale",
+   "classic": "Classico",
+   "pop": "Pop"
+  },
+  "corners": "Angoli",
+  "cornerOpts": {
+   "round": "Arrotondati",
+   "soft": "Morbidi",
+   "square": "Squadrati"
+  },
+  "texts": "Testi",
+  "headline": "Titolo",
+  "tagline": "Frase di lancio",
+  "preview": "Anteprima dal vivo",
+  "saved": "Salvato. La tua pagina è aggiornata.",
+  "readonly": "Solo il proprietario e gli admin possono modificare la pagina.",
+  "err": {
+   "fixFields": "Controlla colori e testi.",
+   "forbidden": "Solo il proprietario e gli admin possono modificare la pagina.",
+   "logoType": "Questo file non è un’immagine PNG, JPG o WebP.",
+   "logoSize": "Il logo è troppo pesante (max 500 KB)."
+  }
  }
 }

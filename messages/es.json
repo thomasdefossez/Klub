@@ -104,7 +104,8 @@
   "dash": "Panel",
   "subs": "Suscriptores",
   "offers": "Ofertas",
-  "account": "Mi cuenta"
+  "account": "Mi cuenta",
+  "brand": "Mi página"
  },
  "dash": {
   "hello": "¡Hola {name}! Aquí está {brand}.",
@@ -214,6 +215,47 @@
   "soon": "Las suscripciones abren muy pronto.",
   "unavailable": "Este plan no está disponible ahora mismo.",
   "thanksTitle": "¡Bienvenido a bordo!",
-  "thanksLead": "Tu suscripción está activa. Un recibo llega a tu bandeja."
+  "thanksLead": "Tu suscripción está activa. Un recibo llega a tu bandeja.",
+  "saveBadge": "−{n} %"
+ },
+ "brand": {
+  "title": "Tu página de suscripción, con tus colores.",
+  "lead": "Tus suscriptores solo ven tu marca. Los cambios se publican en cuanto guardas.",
+  "open": "Ver mi página ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG o WebP, máx. 500 KB. Un PNG transparente queda mejor.",
+  "upload": "Subir el logo",
+  "removeLogo": "Quitar el logo",
+  "colors": "Colores",
+  "presets": "Paletas listas",
+  "primary_color": "Principal",
+  "accent_color": "Acento",
+  "bg_color": "Fondo",
+  "lowContrast": "Tu color principal se parece mucho al fondo: los botones pueden verse poco.",
+  "font": "Tipografía",
+  "fonts": {
+   "modern": "Moderna",
+   "editorial": "Editorial",
+   "classic": "Clásica",
+   "pop": "Pop"
+  },
+  "corners": "Esquinas",
+  "cornerOpts": {
+   "round": "Redondeadas",
+   "soft": "Suaves",
+   "square": "Rectas"
+  },
+  "texts": "Textos",
+  "headline": "Título",
+  "tagline": "Frase de presentación",
+  "preview": "Vista previa en directo",
+  "saved": "Guardado. Tu página está al día.",
+  "readonly": "Solo el propietario y los admins pueden modificar la página.",
+  "err": {
+   "fixFields": "Revisa los colores y los textos.",
+   "forbidden": "Solo el propietario y los admins pueden modificar la página.",
+   "logoType": "Este archivo no es una imagen PNG, JPG o WebP.",
+   "logoSize": "El logo pesa demasiado (máx. 500 KB)."
+  }
  }
 }
