@@ -1,0 +1,63 @@
+import "server-only";
+import { getTranslations } from "next-intl/server";
+import { adminClient } from "@/lib/supabase/admin";
+import { env } from "@/lib/env";
+import { BRAND_DEFAULT, HEX, inkOn, logoUrl, type Brand } from "@/lib/brand";
+import { emailConfigured } from "@/lib/email";
+import type { Locale } from "@/i18n/routing";
+import type { Site } from "@/lib/paywall";
+
+// Ce que le script du média a besoin de savoir : couleurs de « Ma page », lien d'abonnement et textes dans la langue du site.
+const RADIUS = { round: "999px", soft: "12px", square: "2px" } as const;
+const FONTS = { modern: "system-ui, sans-serif", editorial: "Georgia, serif", classic: "Georgia, 'Times New Roman', serif", pop: "system-ui, sans-serif" } as const;
+
+export async function subscribeUrl(site: Site, locale: Locale) {
+  const { data } = await adminClient().from("custom_domains").select("hostname, verified, dns_ok").eq("tenant_id", site.tenantId).maybeSingle();
+  const d = data as { hostname: string; verified: boolean; dns_ok: boolean } | null;
+  return d?.verified && d.dns_ok ? `https://${d.hostname}/${locale}` : `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${site.slug}`;
+}
+
+export async function paywallConfig(site: Site, locale: Locale) {
+  const { data } = await adminClient().from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, logo_path").eq("tenant_id", site.tenantId).maybeSingle();
+  const b = { ...BRAND_DEFAULT, ...((data as Partial<Brand> | null) ?? {}) } as Brand;
+  const safe = (v: string, d: string) => (HEX.test(v) ? v : d);
+  const primary = safe(b.primary_color, BRAND_DEFAULT.primary_color);
+  const bg = safe(b.bg_color, BRAND_DEFAULT.bg_color);
+  const accent = safe(b.accent_color, BRAND_DEFAULT.accent_color);
+  const t = await getTranslations({ locale, namespace: "pw" });
+  return {
+    name: site.name,
+    subscribeUrl: await subscribeUrl(site, locale),
+    login: emailConfigured(),
+    style: {
+      primary,
+      primaryInk: inkOn(primary),
+      accent,
+      accentInk: inkOn(accent),
+      bg,
+      text: inkOn(bg),
+      radius: RADIUS[b.corners] ?? RADIUS.round,
+      font: FONTS[b.font] ?? FONTS.modern,
+      logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b.logo_path),
+    },
+    t: {
+      locked: t("locked"),
+      headline: t("headline"),
+      sub: t("sub", { brand: site.name }),
+      subscribe: t("subscribe"),
+      haveSubQ: t("haveSubQ"),
+      login: t("login"),
+      email: t("email"),
+      sendCode: t("sendCode"),
+      codeSent: t.raw("codeSent") as string,
+      code: t("code"),
+      verify: t("verify"),
+      otherEmail: t("otherEmail"),
+      badCode: t("badCode"),
+      tooMany: t("tooMany"),
+      noAccess: t("noAccess"),
+      unavailable: t("unavailable"),
+      logout: t("logout"),
+    },
+  };
+}

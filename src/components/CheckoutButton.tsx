@@ -13,7 +13,7 @@ export function CheckoutButton({ slug, kind, label }: { slug: string; kind: "mon
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="kind" value={kind} />
-      <Submit>{label}</Submit>
+      <Submit className="pub-btn">{label}</Submit>
       {state?.error && <p className="msg err" role="alert">{t(state.error === "unavailable" ? "pub.unavailable" : "common.genericError")}</p>}
     </form>
   );

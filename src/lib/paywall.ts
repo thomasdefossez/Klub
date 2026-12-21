@@ -1,0 +1,138 @@
+import "server-only";
+import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
+import { adminClient } from "@/lib/supabase/admin";
+import { serverEnv } from "@/lib/server-env";
+
+// Paywall : clés du média, codes de connexion des abonnés et jetons de lecture.
+// Le vrai verrou est côté serveur du média : son CMS appelle /api/paywall/access avec sa clé secrète
+// et n'envoie l'article complet que si la réponse est { access: true }.
+
+export const SITE_KEY = /^pk_[a-z0-9]{24}$/;
+export const SECRET_KEY = /^sk_[a-z0-9]{40}$/;
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
+export const TOKEN_DAYS = 30;
+const CODE_MINUTES = 10;
+export const MAX_CODES_PER_HOUR = 5;
+const MAX_ATTEMPTS = 5;
+
+const alnum = (n: number) => {
+  const abc = "abcdefghijklmnopqrstuvwxyz0123456789";
+  return Array.from({ length: n }, () => abc[randomInt(abc.length)]).join("");
+};
+export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
+export const newSiteKey = () => `pk_${alnum(24)}`;
+export const newSecretKey = () => `sk_${alnum(40)}`;
+export const normEmail = (raw: unknown) => {
+  const e = String(raw ?? "").trim().toLowerCase();
+  return EMAIL.test(e) && e.length <= 120 ? e : null;
+};
+
+// Jeton de lecture signé (HMAC-SHA256) avec une clé dérivée de la clé serveur Supabase : pas de variable en plus.
+function tokenKey() {
+  return createHmac("sha256", serverEnv("SUPABASE_SECRET_KEY")).update("klubo-paywall-token-v1").digest();
+}
+const b64 = (b: Buffer | string) => Buffer.from(b).toString("base64url");
+type Claims = { t: string; s: string; x: number };
+
+export function signToken(tenantId: string, subscriberId: string) {
+  const body = b64(JSON.stringify({ t: tenantId, s: subscriberId, x: Math.floor(Date.now() / 1000) + TOKEN_DAYS * 86400 } satisfies Claims));
+  return `${body}.${b64(createHmac("sha256", tokenKey()).update(body).digest())}`;
+}
+
+export function readToken(token: unknown): Claims | null {
+  if (typeof token !== "string" || token.length > 400) return null;
+  const [body, sig] = token.split(".");
+  if (!body || !sig) return null;
+  const want = createHmac("sha256", tokenKey()).update(body).digest();
+  const got = Buffer.from(sig, "base64url");
+  if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
+  try {
+    const c = JSON.parse(Buffer.from(body, "base64url").toString()) as Claims;
+    return typeof c.t === "string" && typeof c.s === "string" && c.x > Date.now() / 1000 ? c : null;
+  } catch {
+    return null;
+  }
+}
+
+export type Site = { tenantId: string; name: string; slug: string };
+
+export async function siteByKey(key: unknown): Promise<Site | null> {
+  if (typeof key !== "string" || !SITE_KEY.test(key)) return null;
+  const { data } = await adminClient().from("paywall_keys").select("tenant_id, tenants(name, slug)").eq("site_key", key).maybeSingle();
+  const row = data as { tenant_id: string; tenants: { name: string; slug: string } | { name: string; slug: string }[] | null } | null;
+  if (!row?.tenants) return null;
+  const t = Array.isArray(row.tenants) ? row.tenants[0] : row.tenants;
+  return { tenantId: row.tenant_id, name: t.name, slug: t.slug };
+}
+
+export async function siteBySecret(header: string | null): Promise<string | null> {
+  const key = header?.replace(/^Bearer\s+/i, "").trim() ?? "";
+  if (!SECRET_KEY.test(key)) return null;
+  const { data } = await adminClient().from("paywall_keys").select("tenant_id").eq("secret_hash", sha256(key)).maybeSingle();
+  return (data as { tenant_id: string } | null)?.tenant_id ?? null;
+}
+
+// Droit d'accès relu en base à chaque appel : une résiliation coupe l'accès tout de suite, même avec un jeton valide.
+export async function accessFor(tenantId: string, token: unknown) {
+  const c = readToken(token);
+  if (!c || c.t !== tenantId) return { access: false as const, reason: "no_token" as const };
+  const { data } = await adminClient()
+    .from("subscribers")
+    .select("status, offers(kind)")
+    .eq("id", c.s)
+    .eq("tenant_id", tenantId)
+    .maybeSingle();
+  const row = data as { status: string; offers: { kind: string } | { kind: string }[] | null } | null;
+  if (!row) return { access: false as const, reason: "unknown" as const };
+  const offer = Array.isArray(row.offers) ? row.offers[0] : row.offers;
+  return { access: row.status === "active", status: row.status, plan: offer?.kind ?? null, expires: new Date(c.x * 1000).toISOString() };
+}
+
+// Envoi d'un code : toujours la même réponse, que l'email soit abonné ou non (on ne révèle pas qui est abonné).
+export async function createCode(site: Site, email: string): Promise<{ ok: true; code: string | null } | { ok: false; reason: "too_many" }> {
+  const db = adminClient();
+  const since = new Date(Date.now() - 3600_000).toISOString();
+  const { count } = await db.from("reader_codes").select("id", { count: "exact", head: true }).eq("tenant_id", site.tenantId).eq("email", email).gte("created_at", since);
+  if ((count ?? 0) >= MAX_CODES_PER_HOUR) return { ok: false, reason: "too_many" };
+  const { data: sub } = await db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
+  const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  await db.from("reader_codes").insert({
+    tenant_id: site.tenantId,
+    email,
+    // Pour un email inconnu, on enregistre quand même une ligne (limite de débit) avec un code impossible à deviner.
+    code_hash: sha256(`${site.tenantId}:${email}:${sub ? code : randomBytes(16).toString("hex")}`),
+    expires_at: new Date(Date.now() + CODE_MINUTES * 60_000).toISOString(),
+  } as never);
+  return { ok: true, code: sub ? code : null };
+}
+
+export async function verifyCode(site: Site, email: string, code: unknown): Promise<string | null> {
+  if (typeof code !== "string" || !/^\d{6}$/.test(code)) return null;
+  const db = adminClient();
+  const { data } = await db
+    .from("reader_codes")
+    .select("id, code_hash, attempts, used_at, expires_at")
+    .eq("tenant_id", site.tenantId)
+    .eq("email", email)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const row = data as { id: string; code_hash: string; attempts: number; used_at: string | null; expires_at: string } | null;
+  if (!row || row.used_at || row.attempts >= MAX_ATTEMPTS || new Date(row.expires_at) < new Date()) return null;
+  const ok = timingSafeEqual(Buffer.from(row.code_hash), Buffer.from(sha256(`${site.tenantId}:${email}:${code}`)));
+  await db.from("reader_codes").update((ok ? { used_at: new Date().toISOString() } : { attempts: row.attempts + 1 }) as never).eq("id", row.id);
+  if (!ok) return null;
+  const { data: sub } = await db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
+  return sub ? signToken(site.tenantId, (sub as { id: string }).id) : null;
+}
+
+// Appels depuis le site du média (autre domaine) : CORS ouvert, sans cookie. La clé publique n'ouvre aucun droit.
+export const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "86400",
+  "Cache-Control": "no-store",
+};
+export const json = (body: unknown, status = 200, headers: Record<string, string> = CORS) =>
+  Response.json(body, { status, headers });

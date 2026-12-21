@@ -104,13 +104,32 @@
   "dash": "Dashboard",
   "subs": "Subscribers",
   "offers": "Plans",
-  "account": "My account"
+  "account": "My account",
+  "brand": "My page",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
   "active": "Active subscribers",
   "revenue": "Revenue this month",
   "churn": "Cancellations (30 days)",
+  "k": {
+   "active": "Active subscribers",
+   "fresh": "New this month",
+   "churn": "Cancellations this month",
+   "revenue": "Revenue this month"
+  },
+  "vs": "{d} vs last month",
+  "same": "Same as last month",
+  "curve": "Active subscribers, last 6 months",
+  "todoTitle": "To do",
+  "todo": {
+   "stripe": "Connect Stripe to receive payments",
+   "failed": "{n, plural, one {# failed payment to follow up} other {# failed payments to follow up}}",
+   "page": "Design your subscription page",
+   "logo": "Add your logo to your page",
+   "none": "Nothing to do, all good ✓"
+  },
   "latest": "Latest subscribers",
   "seeAll": "See all",
   "empty": "No subscribers yet. They’ll show up here as soon as your page is live.",
@@ -122,6 +141,11 @@
  },
  "subs": {
   "search": "Search subscribers",
+  "total": "{n, plural, one {# subscriber} other {# subscribers}}",
+  "pager": "Pages",
+  "prev": "← Previous",
+  "next": "Next →",
+  "page": "{from}–{to} of {total}",
   "none": "No subscriber found.",
   "status": {
    "active": "Active",
@@ -214,6 +238,143 @@
   "soon": "Subscriptions open very soon.",
   "unavailable": "This plan isn’t available right now.",
   "thanksTitle": "Welcome aboard!",
-  "thanksLead": "Your subscription is active. A receipt is on its way to your inbox."
+  "thanksLead": "Your subscription is active. A receipt is on its way to your inbox.",
+  "saveBadge": "Save {n}%"
+ },
+ "brand": {
+  "title": "Your subscription page, your colours.",
+  "lead": "Your subscribers only see your brand. Changes go live as soon as you save.",
+  "open": "See my page ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG or WebP, 500 KB max. A transparent PNG works best.",
+  "upload": "Upload the logo",
+  "removeLogo": "Remove the logo",
+  "colors": "Colours",
+  "presets": "Ready-made palettes",
+  "primary_color": "Main",
+  "accent_color": "Accent",
+  "bg_color": "Background",
+  "lowContrast": "Your main colour is very close to the background: buttons may be hard to see.",
+  "font": "Font",
+  "fonts": {
+   "modern": "Modern",
+   "editorial": "Editorial",
+   "classic": "Classic",
+   "pop": "Pop"
+  },
+  "corners": "Corners",
+  "cornerOpts": {
+   "round": "Round",
+   "soft": "Soft",
+   "square": "Square"
+  },
+  "texts": "Texts",
+  "headline": "Headline",
+  "tagline": "Short pitch",
+  "preview": "Live preview",
+  "saved": "Saved. Your page is up to date.",
+  "readonly": "Only the owner and admins can change the page.",
+  "err": {
+   "fixFields": "Please check the colours and texts.",
+   "forbidden": "Only the owner and admins can change the page.",
+   "logoType": "This file isn’t a PNG, JPG or WebP image.",
+   "logoSize": "The logo is too heavy (500 KB max)."
+  },
+  "ai": {
+   "title": "Describe your page, we’ll design it ✨",
+   "hint": "Tone, colours, audience, mood… A few words are enough. You can adjust everything before saving.",
+   "placeholder": "E.g. An independent investigative news site, serious but modern, dark blue and a touch of orange.",
+   "go": "Design my page →",
+   "done": "Look at the preview, adjust if you like, then save.",
+   "err": {
+    "forbidden": "Only the owner and admins can change the page.",
+    "tooShort": "Tell us a bit more about your brand.",
+    "tooMany": "You’ve made many attempts this hour. Try again a little later.",
+    "unavailable": "This feature isn’t available right now."
+   }
+  }
+ },
+ "domain": {
+  "title": "Your page’s address",
+  "customize": "Use my own address",
+  "manage": "Manage",
+  "current": "Your subscribers will find your page here:",
+  "copy": "Copy",
+  "copied": "Copied ✓",
+  "intro": "Want your own address, like subscribe.yoursite.com? Enter it below: we’ll tell you the one line to add at your domain provider, then we handle the rest, including the HTTPS padlock.",
+  "label": "Your address",
+  "tipSub": "Tip: use a sub-address (subscribe.yoursite.com) rather than yoursite.com, so your current website isn’t affected.",
+  "connect": "Connect this address →",
+  "pending": "Waiting for DNS",
+  "active": "Live",
+  "step1": "Log in to the company where you bought your domain (OVH, Gandi, Ionos, GoDaddy, Cloudflare…) and open its “DNS zone” section.",
+  "step2": "Add this record exactly as shown:",
+  "step3": "Come back here and click “Check”. It can take from a few minutes up to 24 hours.",
+  "step4": "That’s it: the HTTPS padlock is switched on automatically, nothing else to do.",
+  "records": "DNS records to add",
+  "type": "Type",
+  "name": "Name",
+  "value": "Value",
+  "cloudflare": "On Cloudflare, set the record to “DNS only” (grey cloud).",
+  "check": "Check",
+  "stillPending": "Checked. If the status is still “waiting”, the change hasn’t reached us yet: try again in a little while.",
+  "activeLead": "Your address is live with HTTPS. Share it everywhere: newsletter, social media, your website.",
+  "remove": "Remove this address",
+  "removeConfirm": "Remove {host}? Your page will go back to its Klubo address.",
+  "readonly": "Only the owner and admins can change the address.",
+  "err": {
+   "forbidden": "Only the owner and admins can change the address.",
+   "invalid": "This doesn’t look like a web address. Example: subscribe.yoursite.com",
+   "reserved": "This address can’t be used.",
+   "taken": "This address is already connected to another account.",
+   "one": "You already have an address. Remove it first to use another one.",
+   "unavailable": "Custom addresses aren’t available yet."
+  }
+ },
+ "pw": {
+  "locked": "This article is for subscribers.",
+  "headline": "Want to read on?",
+  "sub": "Unlock all {brand} articles right away.",
+  "haveSubQ": "Already a subscriber?",
+  "login": "Log in",
+  "subscribe": "Subscribe",
+  "email": "Your email",
+  "sendCode": "Get my code",
+  "codeSent": "If {email} has a subscription, a 6-digit code is on its way. It’s valid for 10 minutes.",
+  "code": "6-digit code",
+  "verify": "Log in",
+  "otherEmail": "Use another email",
+  "badCode": "This code doesn’t work. Check it, or ask for a new one.",
+  "tooMany": "Too many attempts. Try again in an hour.",
+  "noAccess": "You’re logged in, but your subscription isn’t active right now.",
+  "unavailable": "Login isn’t available right now.",
+  "logout": "Log out",
+  "mailSubject": "{code} is your {brand} login code",
+  "mailIntro": "Here is your code to log in to {brand}:",
+  "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email."
+ },
+ "paywall": {
+  "title": "Keep your articles for your subscribers.",
+  "lead": "Two things for your website developer: a script to paste on article pages, and a check on your server. Everything below is ready to copy.",
+  "siteKey": "Public key (for the script)",
+  "secretKey": "Secret key (for your server only)",
+  "secretNone": "No secret key yet.",
+  "secretHint": "Created on {date}, ends with …{hint}",
+  "generate": "Generate the secret key",
+  "regenerate": "Replace the secret key",
+  "regenConfirm": "The current key will stop working at once: your developer will have to put in the new one.",
+  "secretOnce": "Copy it now and send it to your developer securely: for safety, it will never be shown again.",
+  "step1Title": "1. Paste this script on your article pages",
+  "step1Lead": "Put it just before </body>, and add data-klubo-locked to the element that holds the article. The script keeps the first 3 paragraphs (change it with data-klubo-keep), fades the text out and shows the block in your page’s colours.",
+  "step2Title": "2. Recommended: check access on your server",
+  "step2Lead": "Before sending an article, your server reads the klubo_token cookie and asks Klubo. If access is false, it only sends the beginning of the article.",
+  "step3Title": "3. Test it",
+  "step3Lead": "Open an article in a private window: the banner shows. Log in with the email of an active subscriber: the whole article shows.",
+  "whyServer": "Why on the server? Text that is only hidden in the browser can be read by anyone who knows where to look. Here, the full article only leaves your server for real subscribers.",
+  "emailMissing": "Subscriber login needs email sending, which isn’t switched on yet. The banner already works; the “Already a subscriber?” link will appear as soon as it’s on.",
+  "readonly": "Only the owner and admins can manage the keys.",
+  "err": {
+   "forbidden": "Only the owner and admins can manage the keys."
+  }
  }
 }

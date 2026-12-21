@@ -33,3 +33,16 @@ export const statusSchema = z.enum(["active", "paused", "cancelled"]);
 export function likeSafe(q: string) {
   return q.trim().slice(0, 60).replace(/[\\%_]/g, (c) => "\\" + c);
 }
+
+// Marque blanche : couleurs hex strictes (elles finissent dans du CSS), textes bornés
+const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
+const optText = (max: number) => z.string().trim().max(max).transform((v) => (v === "" ? null : v));
+export const brandStyleSchema = z.object({
+  primary_color: hex,
+  accent_color: hex,
+  bg_color: hex,
+  font: z.enum(["modern", "editorial", "classic", "pop"]),
+  corners: z.enum(["round", "soft", "square"]),
+  headline: optText(80),
+  tagline: optText(200),
+});

@@ -104,13 +104,32 @@
   "dash": "Panel",
   "subs": "Suscriptores",
   "offers": "Ofertas",
-  "account": "Mi cuenta"
+  "account": "Mi cuenta",
+  "brand": "Mi página",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "¡Hola {name}! Aquí está {brand}.",
   "active": "Suscriptores activos",
   "revenue": "Ingresos del mes",
   "churn": "Bajas (30 días)",
+  "k": {
+   "active": "Suscriptores activos",
+   "fresh": "Nuevos este mes",
+   "churn": "Bajas del mes",
+   "revenue": "Ingresos del mes"
+  },
+  "vs": "{d} vs el mes pasado",
+  "same": "Igual que el mes pasado",
+  "curve": "Suscriptores activos en 6 meses",
+  "todoTitle": "Por hacer",
+  "todo": {
+   "stripe": "Conecta Stripe para cobrar",
+   "failed": "{n, plural, one {# pago fallido que reclamar} other {# pagos fallidos que reclamar}}",
+   "page": "Personaliza tu página de suscripción",
+   "logo": "Añade tu logo a tu página",
+   "none": "Nada que hacer, todo en orden ✓"
+  },
   "latest": "Últimos suscriptores",
   "seeAll": "Ver todos",
   "empty": "Aún no hay suscriptores. Aparecerán aquí en cuanto tu página esté en línea.",
@@ -122,6 +141,11 @@
  },
  "subs": {
   "search": "Buscar un suscriptor",
+  "total": "{n, plural, one {# suscriptor} other {# suscriptores}}",
+  "pager": "Páginas",
+  "prev": "← Anteriores",
+  "next": "Siguientes →",
+  "page": "{from}–{to} de {total}",
   "none": "Ningún suscriptor encontrado.",
   "status": {
    "active": "Activo",
@@ -214,6 +238,143 @@
   "soon": "Las suscripciones abren muy pronto.",
   "unavailable": "Este plan no está disponible ahora mismo.",
   "thanksTitle": "¡Bienvenido a bordo!",
-  "thanksLead": "Tu suscripción está activa. Un recibo llega a tu bandeja."
+  "thanksLead": "Tu suscripción está activa. Un recibo llega a tu bandeja.",
+  "saveBadge": "−{n} %"
+ },
+ "brand": {
+  "title": "Tu página de suscripción, con tus colores.",
+  "lead": "Tus suscriptores solo ven tu marca. Los cambios se publican en cuanto guardas.",
+  "open": "Ver mi página ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG o WebP, máx. 500 KB. Un PNG transparente queda mejor.",
+  "upload": "Subir el logo",
+  "removeLogo": "Quitar el logo",
+  "colors": "Colores",
+  "presets": "Paletas listas",
+  "primary_color": "Principal",
+  "accent_color": "Acento",
+  "bg_color": "Fondo",
+  "lowContrast": "Tu color principal se parece mucho al fondo: los botones pueden verse poco.",
+  "font": "Tipografía",
+  "fonts": {
+   "modern": "Moderna",
+   "editorial": "Editorial",
+   "classic": "Clásica",
+   "pop": "Pop"
+  },
+  "corners": "Esquinas",
+  "cornerOpts": {
+   "round": "Redondeadas",
+   "soft": "Suaves",
+   "square": "Rectas"
+  },
+  "texts": "Textos",
+  "headline": "Título",
+  "tagline": "Frase de presentación",
+  "preview": "Vista previa en directo",
+  "saved": "Guardado. Tu página está al día.",
+  "readonly": "Solo el propietario y los admins pueden modificar la página.",
+  "err": {
+   "fixFields": "Revisa los colores y los textos.",
+   "forbidden": "Solo el propietario y los admins pueden modificar la página.",
+   "logoType": "Este archivo no es una imagen PNG, JPG o WebP.",
+   "logoSize": "El logo pesa demasiado (máx. 500 KB)."
+  },
+  "ai": {
+   "title": "Describe tu página, la diseñamos ✨",
+   "hint": "Tono, colores, público, ambiente… Bastan unas palabras. Podrás ajustarlo todo antes de guardar.",
+   "placeholder": "Ej.: Un medio de investigación independiente, serio pero moderno, azul noche con un toque de naranja.",
+   "go": "Diseñar mi página →",
+   "done": "Mira la vista previa, ajusta si quieres y guarda.",
+   "err": {
+    "forbidden": "Solo el propietario y los admins pueden modificar la página.",
+    "tooShort": "Cuéntanos algo más sobre tu marca.",
+    "tooMany": "Has hecho muchos intentos esta hora. Vuelve a probar un poco más tarde.",
+    "unavailable": "Esta función no está disponible por ahora."
+   }
+  }
+ },
+ "domain": {
+  "title": "La dirección de tu página",
+  "customize": "Usar mi propia dirección",
+  "manage": "Gestionar",
+  "current": "Tus suscriptores encuentran tu página aquí:",
+  "copy": "Copiar",
+  "copied": "Copiado ✓",
+  "intro": "¿Quieres tu propia dirección, como suscripcion.tusitio.es? Escríbela abajo: te damos la línea que añadir en tu proveedor de dominio y nos encargamos del resto, candado HTTPS incluido.",
+  "label": "Tu dirección",
+  "tipSub": "Consejo: usa una subdirección (suscripcion.tusitio.es) en lugar de tusitio.es, para no tocar tu web actual.",
+  "connect": "Conectar esta dirección →",
+  "pending": "Esperando el DNS",
+  "active": "En línea",
+  "step1": "Entra en la empresa donde compraste tu dominio (OVH, Ionos, GoDaddy, Cloudflare…) y abre la sección «Zona DNS».",
+  "step2": "Añade este registro exactamente como se indica:",
+  "step3": "Vuelve aquí y pulsa «Comprobar». Puede tardar de unos minutos a 24 horas.",
+  "step4": "Listo: el candado HTTPS se activa solo, nada más que hacer.",
+  "records": "Registros DNS que añadir",
+  "type": "Tipo",
+  "name": "Nombre",
+  "value": "Valor",
+  "cloudflare": "En Cloudflare, pon el registro en «Solo DNS» (nube gris).",
+  "check": "Comprobar",
+  "stillPending": "Comprobado. Si sigue «en espera», el cambio aún no ha llegado: vuelve a probar en un rato.",
+  "activeLead": "Tu dirección está en línea con HTTPS. Compártela en todas partes: newsletter, redes, tu web.",
+  "remove": "Quitar esta dirección",
+  "removeConfirm": "¿Quitar {host}? Tu página volverá a su dirección Klubo.",
+  "readonly": "Solo el propietario y los admins pueden cambiar la dirección.",
+  "err": {
+   "forbidden": "Solo el propietario y los admins pueden cambiar la dirección.",
+   "invalid": "No parece una dirección web. Ejemplo: suscripcion.tusitio.es",
+   "reserved": "Esta dirección no se puede usar.",
+   "taken": "Esta dirección ya está vinculada a otra cuenta.",
+   "one": "Ya tienes una dirección. Quítala primero para usar otra.",
+   "unavailable": "Las direcciones personalizadas aún no están disponibles."
+  }
+ },
+ "pw": {
+  "locked": "Este artículo es solo para suscriptores.",
+  "headline": "¿Quieres seguir leyendo?",
+  "sub": "Desbloquea ya todos los artículos de {brand}.",
+  "haveSubQ": "¿Ya eres suscriptor?",
+  "login": "Inicia sesión",
+  "subscribe": "Me suscribo",
+  "email": "Tu email",
+  "sendCode": "Recibir mi código",
+  "codeSent": "Si {email} tiene una suscripción, te llega un código de 6 cifras. Vale 10 minutos.",
+  "code": "Código de 6 cifras",
+  "verify": "Entrar",
+  "otherEmail": "Usar otro email",
+  "badCode": "Este código no funciona. Revísalo o pide uno nuevo.",
+  "tooMany": "Demasiados intentos. Vuelve a intentarlo en una hora.",
+  "noAccess": "Has iniciado sesión, pero tu suscripción no está activa ahora mismo.",
+  "unavailable": "El inicio de sesión no está disponible ahora.",
+  "logout": "Cerrar sesión",
+  "mailSubject": "{code} es tu código de acceso a {brand}",
+  "mailIntro": "Aquí tienes tu código para entrar en {brand}:",
+  "mailOutro": "Vale 10 minutos. Si no lo has pedido, puedes ignorar este email."
+ },
+ "paywall": {
+  "title": "Reserva tus artículos a tus suscriptores.",
+  "lead": "Dos cosas para el desarrollador de tu web: un script para pegar en las páginas de artículos y una comprobación en tu servidor. Todo está listo para copiar abajo.",
+  "siteKey": "Clave pública (para el script)",
+  "secretKey": "Clave secreta (solo para tu servidor)",
+  "secretNone": "Aún no hay clave secreta.",
+  "secretHint": "Creada el {date}, termina en …{hint}",
+  "generate": "Generar la clave secreta",
+  "regenerate": "Sustituir la clave secreta",
+  "regenConfirm": "La clave actual dejará de funcionar enseguida: tu desarrollador tendrá que poner la nueva.",
+  "secretOnce": "Cópiala ahora y envíala a tu desarrollador de forma segura: por seguridad, no se volverá a mostrar.",
+  "step1Title": "1. Pega este script en tus páginas de artículos",
+  "step1Lead": "Colócalo justo antes de </body> y añade data-klubo-locked al elemento que contiene el artículo. El script conserva los 3 primeros párrafos (modificable con data-klubo-keep), difumina el texto y muestra el bloque con los colores de tu página.",
+  "step2Title": "2. Recomendado: comprueba el acceso en tu servidor",
+  "step2Lead": "Antes de enviar un artículo, tu servidor lee la cookie klubo_token y consulta a Klubo. Si access es false, solo envía el principio del artículo.",
+  "step3Title": "3. Prueba",
+  "step3Lead": "Abre un artículo en una ventana privada: aparece el banner. Entra con el email de un suscriptor activo: aparece el artículo completo.",
+  "whyServer": "¿Por qué en el servidor? Un texto solo oculto en el navegador lo puede leer cualquiera que sepa mirar. Aquí, el artículo completo solo sale de tu servidor para los suscriptores reales.",
+  "emailMissing": "El inicio de sesión de suscriptores necesita el envío de emails, aún no activado. El banner ya funciona; el enlace «¿Ya eres suscriptor?» aparecerá en cuanto esté activo.",
+  "readonly": "Solo el propietario y los admins pueden gestionar las claves.",
+  "err": {
+   "forbidden": "Solo el propietario y los admins pueden gestionar las claves."
+  }
  }
 }

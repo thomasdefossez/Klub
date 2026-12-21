@@ -24,15 +24,18 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
     const { data: t } = await db.from("tenants").select("id, name, slug").eq("slug", parsed.data.slug).maybeSingle();
     const tenant = t as { id: string; name: string; slug: string } | null;
     if (!tenant) return { error: "unavailable" };
-    const [{ data: acc }, { data: off }] = await Promise.all([
+    const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
       db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
       db.from("offers").select("id, kind, price_cents, active, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),
+      db.from("custom_domains").select("hostname").eq("tenant_id", tenant.id).eq("verified", true).eq("dns_ok", true).maybeSingle(),
     ]);
     const account = acc as { account_id: string; charges_enabled: boolean } | null;
     const offer = off as { id: string; kind: SellableKind; price_cents: number; active: boolean; stripe_price_id: string | null; stripe_price_cents: number | null } | null;
     if (!account?.charges_enabled || !offer?.active || offer.price_cents <= 0) return { error: "unavailable" };
     const price = await ensurePrice(offer, account.account_id, tenant.name);
-    const base = `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`;
+    // Retour sur le domaine du client s'il est actif, sinon sur l'adresse Klubo
+    const host = (dom as { hostname: string } | null)?.hostname;
+    const base = host ? `https://${host}/${locale}` : `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`;
     const session = await stripe().checkout.sessions.create(
       {
         mode: "subscription",

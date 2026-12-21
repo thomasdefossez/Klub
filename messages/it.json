@@ -104,13 +104,32 @@
   "dash": "Dashboard",
   "subs": "Abbonati",
   "offers": "Offerte",
-  "account": "Il mio account"
+  "account": "Il mio account",
+  "brand": "La mia pagina",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
   "active": "Abbonati attivi",
   "revenue": "Ricavi del mese",
   "churn": "Disdette (30 giorni)",
+  "k": {
+   "active": "Abbonati attivi",
+   "fresh": "Nuovi questo mese",
+   "churn": "Disdette del mese",
+   "revenue": "Ricavi del mese"
+  },
+  "vs": "{d} rispetto al mese scorso",
+  "same": "Come il mese scorso",
+  "curve": "Abbonati attivi negli ultimi 6 mesi",
+  "todoTitle": "Da fare",
+  "todo": {
+   "stripe": "Collega Stripe per incassare",
+   "failed": "{n, plural, one {# pagamento fallito da sollecitare} other {# pagamenti falliti da sollecitare}}",
+   "page": "Personalizza la pagina di abbonamento",
+   "logo": "Aggiungi il logo alla pagina",
+   "none": "Niente da fare, tutto ok ✓"
+  },
   "latest": "Ultimi abbonati",
   "seeAll": "Vedi tutti",
   "empty": "Ancora nessun abbonato. Appariranno qui appena la tua pagina sarà online.",
@@ -122,6 +141,11 @@
  },
  "subs": {
   "search": "Cerca un abbonato",
+  "total": "{n, plural, one {# abbonato} other {# abbonati}}",
+  "pager": "Pagine",
+  "prev": "← Precedenti",
+  "next": "Successivi →",
+  "page": "{from}–{to} di {total}",
   "none": "Nessun abbonato trovato.",
   "status": {
    "active": "Attivo",
@@ -214,6 +238,143 @@
   "soon": "Gli abbonamenti aprono a breve.",
   "unavailable": "Questo piano non è disponibile al momento.",
   "thanksTitle": "Benvenuto a bordo!",
-  "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella."
+  "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella.",
+  "saveBadge": "−{n}%"
+ },
+ "brand": {
+  "title": "La tua pagina di abbonamento, con i tuoi colori.",
+  "lead": "I tuoi abbonati vedono solo il tuo marchio. Le modifiche sono online appena salvi.",
+  "open": "Vedi la mia pagina ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG o WebP, max 500 KB. Un PNG trasparente rende meglio.",
+  "upload": "Carica il logo",
+  "removeLogo": "Rimuovi il logo",
+  "colors": "Colori",
+  "presets": "Palette pronte",
+  "primary_color": "Principale",
+  "accent_color": "Accento",
+  "bg_color": "Sfondo",
+  "lowContrast": "Il colore principale è molto vicino allo sfondo: i pulsanti potrebbero vedersi poco.",
+  "font": "Carattere",
+  "fonts": {
+   "modern": "Moderno",
+   "editorial": "Editoriale",
+   "classic": "Classico",
+   "pop": "Pop"
+  },
+  "corners": "Angoli",
+  "cornerOpts": {
+   "round": "Arrotondati",
+   "soft": "Morbidi",
+   "square": "Squadrati"
+  },
+  "texts": "Testi",
+  "headline": "Titolo",
+  "tagline": "Frase di lancio",
+  "preview": "Anteprima dal vivo",
+  "saved": "Salvato. La tua pagina è aggiornata.",
+  "readonly": "Solo il proprietario e gli admin possono modificare la pagina.",
+  "err": {
+   "fixFields": "Controlla colori e testi.",
+   "forbidden": "Solo il proprietario e gli admin possono modificare la pagina.",
+   "logoType": "Questo file non è un’immagine PNG, JPG o WebP.",
+   "logoSize": "Il logo è troppo pesante (max 500 KB)."
+  },
+  "ai": {
+   "title": "Descrivi la tua pagina, la disegniamo noi ✨",
+   "hint": "Tono, colori, pubblico, atmosfera… Bastano poche parole. Potrai modificare tutto prima di salvare.",
+   "placeholder": "Es.: Un giornale d’inchiesta indipendente, serio ma moderno, blu notte con un tocco di arancione.",
+   "go": "Disegna la mia pagina →",
+   "done": "Guarda l’anteprima, modifica se vuoi, poi salva.",
+   "err": {
+    "forbidden": "Solo il proprietario e gli admin possono modificare la pagina.",
+    "tooShort": "Raccontaci qualcosa in più sul tuo marchio.",
+    "tooMany": "Hai fatto molti tentativi in quest’ora. Riprova più tardi.",
+    "unavailable": "Questa funzione non è disponibile al momento."
+   }
+  }
+ },
+ "domain": {
+  "title": "L’indirizzo della tua pagina",
+  "customize": "Usa il mio indirizzo",
+  "manage": "Gestisci",
+  "current": "I tuoi abbonati trovano la pagina qui:",
+  "copy": "Copia",
+  "copied": "Copiato ✓",
+  "intro": "Vuoi un indirizzo tuo, come abbonamento.tuosito.it? Inseriscilo qui sotto: ti diamo la riga da aggiungere presso il tuo provider di dominio, poi pensiamo al resto, lucchetto HTTPS incluso.",
+  "label": "Il tuo indirizzo",
+  "tipSub": "Consiglio: usa un sotto-indirizzo (abbonamento.tuosito.it) invece di tuosito.it, così il sito attuale non cambia.",
+  "connect": "Collega questo indirizzo →",
+  "pending": "In attesa del DNS",
+  "active": "Online",
+  "step1": "Accedi al servizio dove hai comprato il dominio (OVH, Aruba, Ionos, GoDaddy, Cloudflare…) e apri la sezione «Zona DNS».",
+  "step2": "Aggiungi questo record esattamente come indicato:",
+  "step3": "Torna qui e clicca su «Verifica». Può richiedere da pochi minuti a 24 ore.",
+  "step4": "Fatto: il lucchetto HTTPS si attiva da solo, nient’altro da fare.",
+  "records": "Record DNS da aggiungere",
+  "type": "Tipo",
+  "name": "Nome",
+  "value": "Valore",
+  "cloudflare": "Su Cloudflare, imposta il record su «Solo DNS» (nuvola grigia).",
+  "check": "Verifica",
+  "stillPending": "Verificato. Se lo stato è ancora «in attesa», la modifica non è ancora arrivata: riprova tra poco.",
+  "activeLead": "Il tuo indirizzo è online in HTTPS. Condividilo ovunque: newsletter, social, sito.",
+  "remove": "Rimuovi questo indirizzo",
+  "removeConfirm": "Rimuovere {host}? La tua pagina tornerà al suo indirizzo Klubo.",
+  "readonly": "Solo il proprietario e gli admin possono cambiare l’indirizzo.",
+  "err": {
+   "forbidden": "Solo il proprietario e gli admin possono cambiare l’indirizzo.",
+   "invalid": "Non sembra un indirizzo web. Esempio: abbonamento.tuosito.it",
+   "reserved": "Questo indirizzo non può essere usato.",
+   "taken": "Questo indirizzo è già collegato a un altro account.",
+   "one": "Hai già un indirizzo. Rimuovilo prima di usarne un altro.",
+   "unavailable": "Gli indirizzi personalizzati non sono ancora disponibili."
+  }
+ },
+ "pw": {
+  "locked": "Questo articolo è riservato agli abbonati.",
+  "headline": "Vuoi leggere il resto?",
+  "sub": "Sblocca subito tutti gli articoli di {brand}.",
+  "haveSubQ": "Già abbonato?",
+  "login": "Accedi",
+  "subscribe": "Mi abbono",
+  "email": "La tua email",
+  "sendCode": "Ricevi il codice",
+  "codeSent": "Se {email} ha un abbonamento, sta arrivando un codice di 6 cifre. Vale 10 minuti.",
+  "code": "Codice di 6 cifre",
+  "verify": "Accedi",
+  "otherEmail": "Usa un’altra email",
+  "badCode": "Questo codice non funziona. Controllalo o richiedine uno nuovo.",
+  "tooMany": "Troppi tentativi. Riprova tra un’ora.",
+  "noAccess": "Hai effettuato l’accesso, ma il tuo abbonamento non è attivo al momento.",
+  "unavailable": "L’accesso non è disponibile al momento.",
+  "logout": "Esci",
+  "mailSubject": "{code} è il tuo codice di accesso {brand}",
+  "mailIntro": "Ecco il tuo codice per accedere a {brand}:",
+  "mailOutro": "Vale 10 minuti. Se non l’hai richiesto, puoi ignorare questa email."
+ },
+ "paywall": {
+  "title": "Riserva i tuoi articoli agli abbonati.",
+  "lead": "Due cose per lo sviluppatore del sito: uno script da incollare nelle pagine degli articoli e un controllo sul tuo server. Tutto è pronto da copiare qui sotto.",
+  "siteKey": "Chiave pubblica (per lo script)",
+  "secretKey": "Chiave segreta (solo per il tuo server)",
+  "secretNone": "Ancora nessuna chiave segreta.",
+  "secretHint": "Creata il {date}, finisce con …{hint}",
+  "generate": "Genera la chiave segreta",
+  "regenerate": "Sostituisci la chiave segreta",
+  "regenConfirm": "La chiave attuale smetterà subito di funzionare: lo sviluppatore dovrà inserire quella nuova.",
+  "secretOnce": "Copiala ora e inviala allo sviluppatore in modo sicuro: per sicurezza non verrà più mostrata.",
+  "step1Title": "1. Incolla questo script nelle pagine degli articoli",
+  "step1Lead": "Mettilo subito prima di </body> e aggiungi data-klubo-locked all’elemento che contiene l’articolo. Lo script mantiene i primi 3 paragrafi (modificabile con data-klubo-keep), sfuma il testo e mostra il blocco con i colori della tua pagina.",
+  "step2Title": "2. Consigliato: verifica l’accesso sul tuo server",
+  "step2Lead": "Prima di inviare un articolo, il tuo server legge il cookie klubo_token e interroga Klubo. Se access è false, invia solo l’inizio dell’articolo.",
+  "step3Title": "3. Prova",
+  "step3Lead": "Apri un articolo in una finestra privata: compare il banner. Accedi con l’email di un abbonato attivo: compare l’articolo completo.",
+  "whyServer": "Perché sul server? Un testo solo nascosto nel browser può essere letto da chiunque sappia dove guardare. Qui l’articolo completo lascia il tuo server solo per i veri abbonati.",
+  "emailMissing": "L’accesso degli abbonati richiede l’invio di email, non ancora attivo. Il banner funziona già; il link «Già abbonato?» comparirà appena sarà attivo.",
+  "readonly": "Solo il proprietario e gli admin possono gestire le chiavi.",
+  "err": {
+   "forbidden": "Solo il proprietario e gli admin possono gestire le chiavi."
+  }
  }
 }

@@ -104,13 +104,32 @@
   "dash": "Dashboard",
   "subs": "Abonnenten",
   "offers": "Angebote",
-  "account": "Mein Konto"
+  "account": "Mein Konto",
+  "brand": "Meine Seite",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
   "active": "Aktive Abonnenten",
   "revenue": "Umsatz diesen Monat",
   "churn": "Kündigungen (30 Tage)",
+  "k": {
+   "active": "Aktive Abonnenten",
+   "fresh": "Neu diesen Monat",
+   "churn": "Kündigungen diesen Monat",
+   "revenue": "Umsatz diesen Monat"
+  },
+  "vs": "{d} ggü. Vormonat",
+  "same": "Wie im Vormonat",
+  "curve": "Aktive Abonnenten, letzte 6 Monate",
+  "todoTitle": "Zu erledigen",
+  "todo": {
+   "stripe": "Verbinde Stripe, um Zahlungen zu erhalten",
+   "failed": "{n, plural, one {# fehlgeschlagene Zahlung nachfassen} other {# fehlgeschlagene Zahlungen nachfassen}}",
+   "page": "Gestalte deine Abo-Seite",
+   "logo": "Füge dein Logo hinzu",
+   "none": "Nichts zu tun, alles läuft ✓"
+  },
   "latest": "Neueste Abonnenten",
   "seeAll": "Alle ansehen",
   "empty": "Noch keine Abonnenten. Sie erscheinen hier, sobald deine Seite live ist.",
@@ -122,6 +141,11 @@
  },
  "subs": {
   "search": "Abonnent suchen",
+  "total": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
+  "pager": "Seiten",
+  "prev": "← Zurück",
+  "next": "Weiter →",
+  "page": "{from}–{to} von {total}",
   "none": "Kein Abonnent gefunden.",
   "status": {
    "active": "Aktiv",
@@ -214,6 +238,143 @@
   "soon": "Abos sind bald verfügbar.",
   "unavailable": "Dieser Tarif ist gerade nicht verfügbar.",
   "thanksTitle": "Willkommen an Bord!",
-  "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach."
+  "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach.",
+  "saveBadge": "−{n} %"
+ },
+ "brand": {
+  "title": "Deine Abo-Seite in deinen Farben.",
+  "lead": "Deine Abonnenten sehen nur deine Marke. Änderungen sind sofort nach dem Speichern online.",
+  "open": "Meine Seite ansehen ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG oder WebP, max. 500 KB. Ein transparentes PNG wirkt am besten.",
+  "upload": "Logo hochladen",
+  "removeLogo": "Logo entfernen",
+  "colors": "Farben",
+  "presets": "Fertige Paletten",
+  "primary_color": "Hauptfarbe",
+  "accent_color": "Akzent",
+  "bg_color": "Hintergrund",
+  "lowContrast": "Deine Hauptfarbe ist dem Hintergrund sehr ähnlich: Buttons sind evtl. schlecht sichtbar.",
+  "font": "Schrift",
+  "fonts": {
+   "modern": "Modern",
+   "editorial": "Editorial",
+   "classic": "Klassisch",
+   "pop": "Pop"
+  },
+  "corners": "Ecken",
+  "cornerOpts": {
+   "round": "Rund",
+   "soft": "Weich",
+   "square": "Eckig"
+  },
+  "texts": "Texte",
+  "headline": "Überschrift",
+  "tagline": "Kurzer Pitch",
+  "preview": "Live-Vorschau",
+  "saved": "Gespeichert. Deine Seite ist aktuell.",
+  "readonly": "Nur Inhaber und Admins können die Seite ändern.",
+  "err": {
+   "fixFields": "Bitte prüfe Farben und Texte.",
+   "forbidden": "Nur Inhaber und Admins können die Seite ändern.",
+   "logoType": "Diese Datei ist kein PNG-, JPG- oder WebP-Bild.",
+   "logoSize": "Das Logo ist zu groß (max. 500 KB)."
+  },
+  "ai": {
+   "title": "Beschreib deine Seite, wir gestalten sie ✨",
+   "hint": "Ton, Farben, Zielgruppe, Stimmung … Ein paar Worte reichen. Vor dem Speichern kannst du alles anpassen.",
+   "placeholder": "Z. B.: Ein unabhängiges Investigativmedium, seriös aber modern, Nachtblau mit einem Hauch Orange.",
+   "go": "Meine Seite gestalten →",
+   "done": "Sieh dir die Vorschau an, pass sie an und speichere.",
+   "err": {
+    "forbidden": "Nur Inhaber und Admins können die Seite ändern.",
+    "tooShort": "Erzähl uns etwas mehr über deine Marke.",
+    "tooMany": "Du hast in dieser Stunde viele Versuche gemacht. Versuch es etwas später.",
+    "unavailable": "Diese Funktion ist gerade nicht verfügbar."
+   }
+  }
+ },
+ "domain": {
+  "title": "Die Adresse deiner Seite",
+  "customize": "Eigene Adresse nutzen",
+  "manage": "Verwalten",
+  "current": "Hier finden deine Abonnenten deine Seite:",
+  "copy": "Kopieren",
+  "copied": "Kopiert ✓",
+  "intro": "Du willst eine eigene Adresse wie abo.deineseite.de? Gib sie unten ein: Wir sagen dir, welche Zeile du bei deinem Domain-Anbieter einträgst, den Rest inklusive HTTPS-Schloss übernehmen wir.",
+  "label": "Deine Adresse",
+  "tipSub": "Tipp: Nimm eine Unteradresse (abo.deineseite.de) statt deineseite.de, damit deine bestehende Website unberührt bleibt.",
+  "connect": "Diese Adresse verbinden →",
+  "pending": "Warte auf DNS",
+  "active": "Online",
+  "step1": "Melde dich bei dem Anbieter an, bei dem du deine Domain gekauft hast (IONOS, Strato, GoDaddy, Cloudflare …), und öffne den Bereich „DNS-Zone“.",
+  "step2": "Lege diesen Eintrag genau so an:",
+  "step3": "Komm hierher zurück und klicke auf „Prüfen“. Das kann ein paar Minuten bis 24 Stunden dauern.",
+  "step4": "Fertig: Das HTTPS-Schloss wird automatisch aktiviert, sonst ist nichts zu tun.",
+  "records": "Einzutragende DNS-Einträge",
+  "type": "Typ",
+  "name": "Name",
+  "value": "Wert",
+  "cloudflare": "Bei Cloudflare den Eintrag auf „Nur DNS“ stellen (graue Wolke).",
+  "check": "Prüfen",
+  "stillPending": "Geprüft. Steht dort noch „wartet“, ist die Änderung noch nicht angekommen: Versuch es gleich noch einmal.",
+  "activeLead": "Deine Adresse ist mit HTTPS online. Teile sie überall: Newsletter, Social Media, Website.",
+  "remove": "Diese Adresse entfernen",
+  "removeConfirm": "{host} entfernen? Deine Seite bekommt wieder ihre Klubo-Adresse.",
+  "readonly": "Nur Inhaber und Admins können die Adresse ändern.",
+  "err": {
+   "forbidden": "Nur Inhaber und Admins können die Adresse ändern.",
+   "invalid": "Das sieht nicht nach einer Webadresse aus. Beispiel: abo.deineseite.de",
+   "reserved": "Diese Adresse kann nicht verwendet werden.",
+   "taken": "Diese Adresse ist bereits mit einem anderen Konto verbunden.",
+   "one": "Du hast schon eine Adresse. Entferne sie zuerst, um eine andere zu nutzen.",
+   "unavailable": "Eigene Adressen sind noch nicht verfügbar."
+  }
+ },
+ "pw": {
+  "locked": "Dieser Artikel ist Abonnenten vorbehalten.",
+  "headline": "Lust weiterzulesen?",
+  "sub": "Schalte sofort alle Artikel von {brand} frei.",
+  "haveSubQ": "Schon Abonnent?",
+  "login": "Anmelden",
+  "subscribe": "Abonnieren",
+  "email": "Deine E-Mail",
+  "sendCode": "Code erhalten",
+  "codeSent": "Wenn {email} ein Abo hat, ist ein 6-stelliger Code unterwegs. Er gilt 10 Minuten.",
+  "code": "6-stelliger Code",
+  "verify": "Anmelden",
+  "otherEmail": "Andere E-Mail verwenden",
+  "badCode": "Dieser Code funktioniert nicht. Prüfe ihn oder fordere einen neuen an.",
+  "tooMany": "Zu viele Versuche. Versuche es in einer Stunde erneut.",
+  "noAccess": "Du bist angemeldet, aber dein Abo ist gerade nicht aktiv.",
+  "unavailable": "Die Anmeldung ist gerade nicht verfügbar.",
+  "logout": "Abmelden",
+  "mailSubject": "{code} ist dein Anmeldecode für {brand}",
+  "mailIntro": "Hier ist dein Code für die Anmeldung bei {brand}:",
+  "mailOutro": "Er gilt 10 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail."
+ },
+ "paywall": {
+  "title": "Behalte deine Artikel deinen Abonnenten vor.",
+  "lead": "Zwei Dinge für deinen Website-Entwickler: ein Skript für die Artikelseiten und eine Prüfung auf deinem Server. Unten ist alles kopierfertig.",
+  "siteKey": "Öffentlicher Schlüssel (für das Skript)",
+  "secretKey": "Geheimer Schlüssel (nur für deinen Server)",
+  "secretNone": "Noch kein geheimer Schlüssel.",
+  "secretHint": "Erstellt am {date}, endet auf …{hint}",
+  "generate": "Geheimen Schlüssel erzeugen",
+  "regenerate": "Geheimen Schlüssel ersetzen",
+  "regenConfirm": "Der aktuelle Schlüssel funktioniert sofort nicht mehr: Dein Entwickler muss den neuen eintragen.",
+  "secretOnce": "Kopiere ihn jetzt und gib ihn sicher an deinen Entwickler weiter: Aus Sicherheitsgründen wird er nie wieder angezeigt.",
+  "step1Title": "1. Füge dieses Skript in deine Artikelseiten ein",
+  "step1Lead": "Setze es direkt vor </body> und ergänze data-klubo-locked am Element mit dem Artikel. Das Skript behält die ersten 3 Absätze (änderbar mit data-klubo-keep), blendet den Text aus und zeigt den Block in den Farben deiner Seite.",
+  "step2Title": "2. Empfohlen: Zugang auf deinem Server prüfen",
+  "step2Lead": "Bevor ein Artikel ausgeliefert wird, liest dein Server das Cookie klubo_token und fragt Klubo. Ist access false, sendet er nur den Anfang des Artikels.",
+  "step3Title": "3. Testen",
+  "step3Lead": "Öffne einen Artikel im privaten Fenster: Das Banner erscheint. Melde dich mit der E-Mail eines aktiven Abonnenten an: Der ganze Artikel erscheint.",
+  "whyServer": "Warum auf dem Server? Ein nur im Browser versteckter Text ist für Neugierige lesbar. So verlässt der ganze Artikel deinen Server nur für echte Abonnenten.",
+  "emailMissing": "Die Abonnenten-Anmeldung braucht den E-Mail-Versand, der noch nicht aktiv ist. Das Banner funktioniert schon; der Link „Schon Abonnent?“ erscheint, sobald er aktiv ist.",
+  "readonly": "Nur Inhaber und Admins können die Schlüssel verwalten.",
+  "err": {
+   "forbidden": "Nur Inhaber und Admins können die Schlüssel verwalten."
+  }
  }
 }

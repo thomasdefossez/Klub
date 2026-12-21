@@ -104,13 +104,32 @@
   "dash": "Tableau de bord",
   "subs": "Abonnés",
   "offers": "Offres",
-  "account": "Mon compte"
+  "account": "Mon compte",
+  "brand": "Ma page",
+  "paywall": "Paywall"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
   "active": "Abonnés actifs",
   "revenue": "Revenus du mois",
   "churn": "Résiliations (30 jours)",
+  "k": {
+   "active": "Abonnés actifs",
+   "fresh": "Nouveaux ce mois-ci",
+   "churn": "Résiliations du mois",
+   "revenue": "Revenu du mois"
+  },
+  "vs": "{d} vs le mois dernier",
+  "same": "Comme le mois dernier",
+  "curve": "Abonnés actifs sur 6 mois",
+  "todoTitle": "À faire",
+  "todo": {
+   "stripe": "Connecte Stripe pour encaisser",
+   "failed": "{n, plural, one {# paiement échoué à relancer} other {# paiements échoués à relancer}}",
+   "page": "Personnalise ta page d’abonnement",
+   "logo": "Ajoute ton logo sur ta page",
+   "none": "Rien à faire, tout roule ✓"
+  },
   "latest": "Derniers abonnés",
   "seeAll": "Tout voir",
   "empty": "Pas encore d’abonnés. Ils apparaîtront ici dès que ta page sera en ligne.",
@@ -122,6 +141,11 @@
  },
  "subs": {
   "search": "Rechercher un abonné",
+  "total": "{n, plural, one {# abonné} other {# abonnés}}",
+  "pager": "Pages",
+  "prev": "← Précédents",
+  "next": "Suivants →",
+  "page": "{from}–{to} sur {total}",
   "none": "Aucun abonné trouvé.",
   "status": {
    "active": "Actif",
@@ -214,6 +238,143 @@
   "soon": "Les abonnements ouvrent très bientôt.",
   "unavailable": "Cette formule n’est pas disponible pour le moment.",
   "thanksTitle": "Bienvenue à bord !",
-  "thanksLead": "Ton abonnement est actif. Un reçu arrive dans ta boîte mail."
+  "thanksLead": "Ton abonnement est actif. Un reçu arrive dans ta boîte mail.",
+  "saveBadge": "−{n} %"
+ },
+ "brand": {
+  "title": "Ta page d’abonnement, à tes couleurs.",
+  "lead": "Tes abonnés ne voient que ta marque. Les changements sont en ligne dès que tu enregistres.",
+  "open": "Voir ma page ↗",
+  "logo": "Logo",
+  "logoHint": "PNG, JPG ou WebP, 500 Ko max. Un PNG transparent rend le mieux.",
+  "upload": "Envoyer le logo",
+  "removeLogo": "Retirer le logo",
+  "colors": "Couleurs",
+  "presets": "Palettes prêtes à l’emploi",
+  "primary_color": "Principale",
+  "accent_color": "Accent",
+  "bg_color": "Fond",
+  "lowContrast": "Ta couleur principale est très proche du fond : les boutons risquent d’être peu visibles.",
+  "font": "Typographie",
+  "fonts": {
+   "modern": "Moderne",
+   "editorial": "Éditoriale",
+   "classic": "Classique",
+   "pop": "Pop"
+  },
+  "corners": "Angles",
+  "cornerOpts": {
+   "round": "Arrondis",
+   "soft": "Doux",
+   "square": "Droits"
+  },
+  "texts": "Textes",
+  "headline": "Titre",
+  "tagline": "Accroche",
+  "preview": "Aperçu en direct",
+  "saved": "Enregistré. Ta page est à jour.",
+  "readonly": "Seuls le propriétaire et les admins peuvent modifier la page.",
+  "err": {
+   "fixFields": "Vérifie les couleurs et les textes.",
+   "forbidden": "Seuls le propriétaire et les admins peuvent modifier la page.",
+   "logoType": "Ce fichier n’est pas une image PNG, JPG ou WebP.",
+   "logoSize": "Le logo est trop lourd (500 Ko max)."
+  },
+  "ai": {
+   "title": "Décris ta page, on la dessine ✨",
+   "hint": "Ton, couleurs, public, ambiance… Quelques mots suffisent. Tu pourras tout ajuster avant d’enregistrer.",
+   "placeholder": "Ex. : Un média d’enquête indépendant, sérieux mais moderne, bleu nuit avec une touche d’orange.",
+   "go": "Dessiner ma page →",
+   "done": "Regarde l’aperçu, ajuste si tu veux, puis enregistre.",
+   "err": {
+    "forbidden": "Seuls le propriétaire et les admins peuvent modifier la page.",
+    "tooShort": "Dis-nous-en un peu plus sur ta marque.",
+    "tooMany": "Tu as fait beaucoup d’essais cette heure-ci. Réessaie un peu plus tard.",
+    "unavailable": "Cette fonction n’est pas disponible pour le moment."
+   }
+  }
+ },
+ "domain": {
+  "title": "L’adresse de ta page",
+  "customize": "Utiliser ma propre adresse",
+  "manage": "Gérer",
+  "current": "Tes abonnés trouvent ta page ici :",
+  "copy": "Copier",
+  "copied": "Copié ✓",
+  "intro": "Tu veux ta propre adresse, comme abonnement.tonsite.fr ? Indique-la ci-dessous : on te donne la ligne à ajouter chez ton hébergeur de domaine, puis on s’occupe du reste, cadenas HTTPS compris.",
+  "label": "Ton adresse",
+  "tipSub": "Astuce : prends une sous-adresse (abonnement.tonsite.fr) plutôt que tonsite.fr, pour ne pas toucher à ton site actuel.",
+  "connect": "Connecter cette adresse →",
+  "pending": "En attente du DNS",
+  "active": "En ligne",
+  "step1": "Connecte-toi chez la société où tu as acheté ton nom de domaine (OVH, Gandi, Ionos, GoDaddy, Cloudflare…) et ouvre la rubrique « Zone DNS ».",
+  "step2": "Ajoute cet enregistrement exactement comme indiqué :",
+  "step3": "Reviens ici et clique sur « Vérifier ». Ça peut prendre de quelques minutes à 24 heures.",
+  "step4": "C’est tout : le cadenas HTTPS s’active tout seul, rien d’autre à faire.",
+  "records": "Enregistrements DNS à ajouter",
+  "type": "Type",
+  "name": "Nom",
+  "value": "Valeur",
+  "cloudflare": "Sur Cloudflare, mets l’enregistrement en « DNS uniquement » (nuage gris).",
+  "check": "Vérifier",
+  "stillPending": "Vérifié. Si le statut est toujours « en attente », le changement n’est pas encore arrivé : réessaie un peu plus tard.",
+  "activeLead": "Ton adresse est en ligne, en HTTPS. Partage-la partout : newsletter, réseaux sociaux, ton site.",
+  "remove": "Retirer cette adresse",
+  "removeConfirm": "Retirer {host} ? Ta page reprendra son adresse Klubo.",
+  "readonly": "Seuls le propriétaire et les admins peuvent changer l’adresse.",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent changer l’adresse.",
+   "invalid": "Ça ne ressemble pas à une adresse web. Exemple : abonnement.tonsite.fr",
+   "reserved": "Cette adresse ne peut pas être utilisée.",
+   "taken": "Cette adresse est déjà reliée à un autre compte.",
+   "one": "Tu as déjà une adresse. Retire-la d’abord pour en mettre une autre.",
+   "unavailable": "Les adresses personnalisées ne sont pas encore disponibles."
+  }
+ },
+ "pw": {
+  "locked": "Cet article est réservé aux abonnés.",
+  "headline": "Vous avez envie de lire la suite ?",
+  "sub": "Débloquez tous les articles de {brand} immédiatement.",
+  "haveSubQ": "Déjà abonné ?",
+  "login": "Connectez-vous",
+  "subscribe": "Je m’abonne",
+  "email": "Votre email",
+  "sendCode": "Recevoir mon code",
+  "codeSent": "Si {email} a un abonnement, un code à 6 chiffres vous a été envoyé. Il est valable 10 minutes.",
+  "code": "Code à 6 chiffres",
+  "verify": "Me connecter",
+  "otherEmail": "Utiliser un autre email",
+  "badCode": "Ce code ne fonctionne pas. Vérifiez-le ou demandez-en un nouveau.",
+  "tooMany": "Trop de tentatives. Réessayez dans une heure.",
+  "noAccess": "Vous êtes connecté, mais votre abonnement n’est pas actif en ce moment.",
+  "unavailable": "La connexion n’est pas disponible pour le moment.",
+  "logout": "Se déconnecter",
+  "mailSubject": "{code} est votre code de connexion {brand}",
+  "mailIntro": "Voici votre code pour vous connecter à {brand} :",
+  "mailOutro": "Il est valable 10 minutes. Si vous ne l’avez pas demandé, vous pouvez ignorer cet email."
+ },
+ "paywall": {
+  "title": "Réserve tes articles à tes abonnés.",
+  "lead": "Deux choses pour le développeur de ton site : un script à coller sur les pages d’articles, et une vérification sur ton serveur. Tout est prêt à copier ci-dessous.",
+  "siteKey": "Clé publique (pour le script)",
+  "secretKey": "Clé secrète (pour ton serveur uniquement)",
+  "secretNone": "Pas encore de clé secrète.",
+  "secretHint": "Créée le {date}, se termine par …{hint}",
+  "generate": "Générer la clé secrète",
+  "regenerate": "Remplacer la clé secrète",
+  "regenConfirm": "La clé actuelle cessera de fonctionner tout de suite : ton développeur devra mettre la nouvelle.",
+  "secretOnce": "Copie-la maintenant et transmets-la à ton développeur de façon sûre : par sécurité, elle ne sera plus jamais affichée.",
+  "step1Title": "1. Colle ce script sur tes pages d’articles",
+  "step1Lead": "Place-le juste avant </body>, et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les 3 premiers paragraphes (modifiable avec data-klubo-keep), estompe le texte et affiche le bloc aux couleurs de ta page.",
+  "step2Title": "2. Recommandé : vérifie l’accès sur ton serveur",
+  "step2Lead": "Avant d’envoyer un article, ton serveur lit le cookie klubo_token et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
+  "step3Title": "3. Teste",
+  "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’email d’un abonné actif : l’article complet s’affiche.",
+  "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
+  "emailMissing": "La connexion des abonnés a besoin de l’envoi d’emails, pas encore activé. Le bandeau fonctionne déjà ; le lien « Déjà abonné ? » apparaîtra dès que ce sera fait.",
+  "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
+  }
  }
 }
