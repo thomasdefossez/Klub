@@ -320,6 +320,7 @@
   "stillPending": "Geprüft. Steht dort noch „wartet“, ist die Änderung noch nicht angekommen: Versuch es gleich noch einmal.",
   "activeLead": "Deine Adresse ist mit HTTPS online. Teile sie überall: Newsletter, Social Media, Website.",
   "remove": "Diese Adresse entfernen",
+  "removeConfirm": "{host} entfernen? Deine Seite bekommt wieder ihre Klubo-Adresse.",
   "readonly": "Nur Inhaber und Admins können die Adresse ändern.",
   "err": {
    "forbidden": "Nur Inhaber und Admins können die Adresse ändern.",

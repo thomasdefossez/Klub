@@ -320,6 +320,7 @@
   "stillPending": "Checked. If the status is still “waiting”, the change hasn’t reached us yet: try again in a little while.",
   "activeLead": "Your address is live with HTTPS. Share it everywhere: newsletter, social media, your website.",
   "remove": "Remove this address",
+  "removeConfirm": "Remove {host}? Your page will go back to its Klubo address.",
   "readonly": "Only the owner and admins can change the address.",
   "err": {
    "forbidden": "Only the owner and admins can change the address.",

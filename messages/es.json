@@ -320,6 +320,7 @@
   "stillPending": "Comprobado. Si sigue «en espera», el cambio aún no ha llegado: vuelve a probar en un rato.",
   "activeLead": "Tu dirección está en línea con HTTPS. Compártela en todas partes: newsletter, redes, tu web.",
   "remove": "Quitar esta dirección",
+  "removeConfirm": "¿Quitar {host}? Tu página volverá a su dirección Klubo.",
   "readonly": "Solo el propietario y los admins pueden cambiar la dirección.",
   "err": {
    "forbidden": "Solo el propietario y los admins pueden cambiar la dirección.",

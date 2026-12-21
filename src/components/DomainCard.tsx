@@ -47,6 +47,21 @@ export function DomainCard({ domain, fallbackUrl, canEdit, available }: { domain
         </span>
       </summary>
       <div className="stack" style={{ gap: 12, marginTop: 12 }}>
+      {domain && (
+        <div className="row between" style={{ gap: 10, flexWrap: "wrap" }}>
+          <span className="row" style={{ gap: 8 }}>
+            <b style={{ overflowWrap: "anywhere" }}>{domain.hostname}</b>
+            <span className={`tag ${active ? "active" : "pending"}`}>{active ? t("active") : t("pending")}</span>
+          </span>
+          {canEdit && (
+            <form action={dAction} onSubmit={(e) => { if (!confirm(t("removeConfirm", { host: domain.hostname }))) e.preventDefault(); }}>
+              <input type="hidden" name="locale" value={locale} />
+              <Submit className="ghost danger">{t("remove")}</Submit>
+            </form>
+          )}
+        </div>
+      )}
+      <Err state={dState} />
       {!domain && (
         <>
           <p className="s">{t("intro")}</p>
@@ -99,13 +114,6 @@ export function DomainCard({ domain, fallbackUrl, canEdit, available }: { domain
 
       {domain && active && <p className="s">{t("activeLead")}</p>}
 
-      {domain && canEdit && (
-        <form action={dAction}>
-          <input type="hidden" name="locale" value={locale} />
-          <Submit className="ghost danger">{t("remove")}</Submit>
-          <Err state={dState} />
-        </form>
-      )}
       </div>
     </details>
   );

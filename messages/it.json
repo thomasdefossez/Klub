@@ -320,6 +320,7 @@
   "stillPending": "Verificato. Se lo stato è ancora «in attesa», la modifica non è ancora arrivata: riprova tra poco.",
   "activeLead": "Il tuo indirizzo è online in HTTPS. Condividilo ovunque: newsletter, social, sito.",
   "remove": "Rimuovi questo indirizzo",
+  "removeConfirm": "Rimuovere {host}? La tua pagina tornerà al suo indirizzo Klubo.",
   "readonly": "Solo il proprietario e gli admin possono cambiare l’indirizzo.",
   "err": {
    "forbidden": "Solo il proprietario e gli admin possono cambiare l’indirizzo.",
