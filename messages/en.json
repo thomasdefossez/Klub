@@ -112,6 +112,23 @@
   "active": "Active subscribers",
   "revenue": "Revenue this month",
   "churn": "Cancellations (30 days)",
+  "k": {
+   "active": "Active subscribers",
+   "fresh": "New this month",
+   "churn": "Cancellations this month",
+   "revenue": "Revenue this month"
+  },
+  "vs": "{d} vs last month",
+  "same": "Same as last month",
+  "curve": "Active subscribers, last 6 months",
+  "todoTitle": "To do",
+  "todo": {
+   "stripe": "Connect Stripe to receive payments",
+   "failed": "{n, plural, one {# failed payment to follow up} other {# failed payments to follow up}}",
+   "page": "Design your subscription page",
+   "logo": "Add your logo to your page",
+   "none": "Nothing to do, all good ✓"
+  },
   "latest": "Latest subscribers",
   "seeAll": "See all",
   "empty": "No subscribers yet. They’ll show up here as soon as your page is live.",
@@ -123,6 +140,11 @@
  },
  "subs": {
   "search": "Search subscribers",
+  "total": "{n, plural, one {# subscriber} other {# subscribers}}",
+  "pager": "Pages",
+  "prev": "← Previous",
+  "next": "Next →",
+  "page": "{from}–{to} of {total}",
   "none": "No subscriber found.",
   "status": {
    "active": "Active",

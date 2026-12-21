@@ -112,6 +112,23 @@
   "active": "Suscriptores activos",
   "revenue": "Ingresos del mes",
   "churn": "Bajas (30 días)",
+  "k": {
+   "active": "Suscriptores activos",
+   "fresh": "Nuevos este mes",
+   "churn": "Bajas del mes",
+   "revenue": "Ingresos del mes"
+  },
+  "vs": "{d} vs el mes pasado",
+  "same": "Igual que el mes pasado",
+  "curve": "Suscriptores activos en 6 meses",
+  "todoTitle": "Por hacer",
+  "todo": {
+   "stripe": "Conecta Stripe para cobrar",
+   "failed": "{n, plural, one {# pago fallido que reclamar} other {# pagos fallidos que reclamar}}",
+   "page": "Personaliza tu página de suscripción",
+   "logo": "Añade tu logo a tu página",
+   "none": "Nada que hacer, todo en orden ✓"
+  },
   "latest": "Últimos suscriptores",
   "seeAll": "Ver todos",
   "empty": "Aún no hay suscriptores. Aparecerán aquí en cuanto tu página esté en línea.",
@@ -123,6 +140,11 @@
  },
  "subs": {
   "search": "Buscar un suscriptor",
+  "total": "{n, plural, one {# suscriptor} other {# suscriptores}}",
+  "pager": "Páginas",
+  "prev": "← Anteriores",
+  "next": "Siguientes →",
+  "page": "{from}–{to} de {total}",
   "none": "Ningún suscriptor encontrado.",
   "status": {
    "active": "Activo",

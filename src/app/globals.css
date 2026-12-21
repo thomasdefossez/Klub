@@ -122,3 +122,5 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .domain summary{cursor:pointer;list-style:none}.domain summary::-webkit-details-marker{display:none}
 .domain-toggle{font-weight:700;text-decoration:underline}
 .domain[open] .domain-toggle{opacity:.6}
+.trend{font-size:13px;font-weight:700;color:var(--mute)}.trend.up{color:#0B7A4B}.trend.down{color:var(--err)}
+.chart .pt:hover circle:nth-child(2){r:7}

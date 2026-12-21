@@ -112,6 +112,23 @@
   "active": "Abbonati attivi",
   "revenue": "Ricavi del mese",
   "churn": "Disdette (30 giorni)",
+  "k": {
+   "active": "Abbonati attivi",
+   "fresh": "Nuovi questo mese",
+   "churn": "Disdette del mese",
+   "revenue": "Ricavi del mese"
+  },
+  "vs": "{d} rispetto al mese scorso",
+  "same": "Come il mese scorso",
+  "curve": "Abbonati attivi negli ultimi 6 mesi",
+  "todoTitle": "Da fare",
+  "todo": {
+   "stripe": "Collega Stripe per incassare",
+   "failed": "{n, plural, one {# pagamento fallito da sollecitare} other {# pagamenti falliti da sollecitare}}",
+   "page": "Personalizza la pagina di abbonamento",
+   "logo": "Aggiungi il logo alla pagina",
+   "none": "Niente da fare, tutto ok ✓"
+  },
   "latest": "Ultimi abbonati",
   "seeAll": "Vedi tutti",
   "empty": "Ancora nessun abbonato. Appariranno qui appena la tua pagina sarà online.",
@@ -123,6 +140,11 @@
  },
  "subs": {
   "search": "Cerca un abbonato",
+  "total": "{n, plural, one {# abbonato} other {# abbonati}}",
+  "pager": "Pagine",
+  "prev": "← Precedenti",
+  "next": "Successivi →",
+  "page": "{from}–{to} di {total}",
   "none": "Nessun abbonato trovato.",
   "status": {
    "active": "Attivo",

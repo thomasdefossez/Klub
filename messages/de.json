@@ -112,6 +112,23 @@
   "active": "Aktive Abonnenten",
   "revenue": "Umsatz diesen Monat",
   "churn": "Kündigungen (30 Tage)",
+  "k": {
+   "active": "Aktive Abonnenten",
+   "fresh": "Neu diesen Monat",
+   "churn": "Kündigungen diesen Monat",
+   "revenue": "Umsatz diesen Monat"
+  },
+  "vs": "{d} ggü. Vormonat",
+  "same": "Wie im Vormonat",
+  "curve": "Aktive Abonnenten, letzte 6 Monate",
+  "todoTitle": "Zu erledigen",
+  "todo": {
+   "stripe": "Verbinde Stripe, um Zahlungen zu erhalten",
+   "failed": "{n, plural, one {# fehlgeschlagene Zahlung nachfassen} other {# fehlgeschlagene Zahlungen nachfassen}}",
+   "page": "Gestalte deine Abo-Seite",
+   "logo": "Füge dein Logo hinzu",
+   "none": "Nichts zu tun, alles läuft ✓"
+  },
   "latest": "Neueste Abonnenten",
   "seeAll": "Alle ansehen",
   "empty": "Noch keine Abonnenten. Sie erscheinen hier, sobald deine Seite live ist.",
@@ -123,6 +140,11 @@
  },
  "subs": {
   "search": "Abonnent suchen",
+  "total": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
+  "pager": "Seiten",
+  "prev": "← Zurück",
+  "next": "Weiter →",
+  "page": "{from}–{to} von {total}",
   "none": "Kein Abonnent gefunden.",
   "status": {
    "active": "Aktiv",

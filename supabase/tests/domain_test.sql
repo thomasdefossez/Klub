@@ -51,3 +51,11 @@ do $$ begin
   exception when check_violation or unique_violation then null; end;
 end $$;
 select 'ALL DOMAIN TESTS PASSED';
+
+-- C1. cancelled_at posé et effacé automatiquement
+insert into public.subscribers(tenant_id, email) select id, 'zed@x.fr' from public.tenants where name='Gil News';
+update public.subscribers set status='cancelled' where email='zed@x.fr';
+do $$ begin assert (select cancelled_at is not null from public.subscribers where email='zed@x.fr'), 'cancelled_at posé'; end $$;
+update public.subscribers set status='active' where email='zed@x.fr';
+do $$ begin assert (select cancelled_at is null from public.subscribers where email='zed@x.fr'), 'cancelled_at effacé'; end $$;
+select 'CANCELLED_AT OK';

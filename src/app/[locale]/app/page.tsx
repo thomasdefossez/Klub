@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
 import { getUser, requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
-import { FREE_SUBSCRIBERS } from "@/lib/pricing";
 import { initials } from "@/lib/initials";
-import { periodBounds } from "@/lib/dates";
+import { bounds, curve, kpis, type PayRow, type SubRow } from "@/lib/dashboard";
+import { ActiveChart } from "@/components/ActiveChart";
 
+// Tableau de bord volontairement simple : 4 chiffres, 1 courbe, 3 alertes max, 5 derniers abonnés.
 export default async function Dashboard({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -16,48 +17,89 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { monthStart, d30 } = periodBounds();
-  const [active, cancelled, pays, latest] = await Promise.all([
-    supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "active"),
-    supabase.from("audit_log").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("action", "subscriber.cancelled").gte("at", d30),
-    supabase.from("payments").select("amount_cents").eq("tenant_id", tenant.id).eq("status", "paid").gte("paid_at", monthStart),
-    supabase.from("subscribers").select("id, email, first_name, last_name, status, created_at").eq("tenant_id", tenant.id).order("created_at", { ascending: false }).limit(5),
+  const { prevStart, now } = bounds();
+  const [subsQ, paysQ, failedQ, latestQ, brandQ, stripeQ] = await Promise.all([
+    supabase.from("subscribers").select("started_at, cancelled_at, status").eq("tenant_id", tenant.id).limit(50000),
+    supabase.from("payments").select("amount_cents, paid_at").eq("tenant_id", tenant.id).eq("status", "paid").gte("paid_at", prevStart.toISOString()),
+    supabase.from("payments").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "failed").gte("paid_at", new Date(now.getTime() - 30 * 864e5).toISOString()),
+    supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
+    supabase.from("brand_settings").select("logo_path").eq("tenant_id", tenant.id).maybeSingle(),
+    supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
   ]);
-  const n = active.count ?? 0;
-  const revenue = (pays.data ?? []).reduce((a, p) => a + p.amount_cents, 0) / 100;
+  const subs = (subsQ.data ?? []) as SubRow[];
+  const k = kpis(subs, (paysQ.data ?? []) as PayRow[], now);
+  const points = curve(subs, now);
   const first = (user?.user_metadata?.first_name as string | undefined) ?? "";
-  const used = Math.min(100, Math.round((n / FREE_SUBSCRIBERS) * 100));
+  const eur = (v: number) => f.number(v, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+  // « À faire » : 3 alertes maximum, par ordre d'importance
+  const todo: { text: string; href: string }[] = [];
+  if (!(stripeQ.data as { charges_enabled: boolean } | null)?.charges_enabled) todo.push({ text: t("dash.todo.stripe"), href: `/${locale}/onboarding` });
+  if ((failedQ.count ?? 0) > 0) todo.push({ text: t("dash.todo.failed", { n: failedQ.count ?? 0 }), href: `/${locale}/app/subscribers` });
+  if (!brandQ.data) todo.push({ text: t("dash.todo.page"), href: `/${locale}/app/brand` });
+  else if (!(brandQ.data as { logo_path: string | null }).logo_path) todo.push({ text: t("dash.todo.logo"), href: `/${locale}/app/brand` });
+
+  const tiles: { key: string; now: number; prev: number; fmt: (v: number) => string; upIsGood: boolean }[] = [
+    { key: "active", ...k.active, fmt: (v) => f.number(v), upIsGood: true },
+    { key: "fresh", ...k.fresh, fmt: (v) => f.number(v), upIsGood: true },
+    { key: "churn", ...k.churn, fmt: (v) => f.number(v), upIsGood: false },
+    { key: "revenue", ...k.revenue, fmt: eur, upIsGood: true },
+  ];
+
   return (
     <>
       <div className="row between">
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("dash.hello", { name: first, brand: tenant.name })}</h1>
         {tenant.onboarding_step < 3 && <Link className="ghost" href={`/${locale}/onboarding`}>{t("dash.finish")}</Link>}
       </div>
+
       <div className="kpis">
-        <div className="kpi"><span className="s">{t("dash.active")}</span><b>{f.number(n)}</b></div>
-        <div className="kpi"><span className="s">{t("dash.revenue")}</span><b>{f.number(revenue, { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}</b></div>
-        <div className="kpi y"><span className="s" style={{ color: "var(--ink)" }}>{t("dash.churn")}</span><b>{f.number(cancelled.count ?? 0)}</b></div>
+        {tiles.map((x) => {
+          const diff = x.now - x.prev;
+          const pct = x.prev > 0 ? Math.round((diff / x.prev) * 100) : null;
+          const good = diff === 0 ? null : (diff > 0) === x.upIsGood;
+          return (
+            <div className="kpi" key={x.key}>
+              <span className="s">{t(`dash.k.${x.key}`)}</span>
+              <b>{x.fmt(x.now)}</b>
+              <span className={`trend ${good === null ? "" : good ? "up" : "down"}`}>
+                <span aria-hidden="true">{diff > 0 ? "▲" : diff < 0 ? "▼" : "="}</span>{" "}
+                {diff === 0 ? t("dash.same") : t("dash.vs", { d: pct !== null ? `${diff > 0 ? "+" : ""}${pct} %` : `${diff > 0 ? "+" : ""}${x.fmt(diff)}` })}
+              </span>
+            </div>
+          );
+        })}
       </div>
+
+      <section className="box">
+        <h2>{t("dash.curve")}</h2>
+        <ActiveChart points={points} label={t("dash.curve")} monthFmt={(d) => f.dateTime(d, { month: "short" })} numFmt={(n) => f.number(n)} />
+      </section>
+
       <div className="duo">
         <section className="box">
-          <div className="row between"><h2>{t("dash.latest")}</h2><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("dash.seeAll")}</Link></div>
-          {latest.data?.length ? (
+          <h2>{t("dash.todoTitle")}</h2>
+          {todo.length ? (
             <div className="list">
-              {latest.data.map((s) => (
+              {todo.slice(0, 3).map((x) => (
+                <Link key={x.text} className="li" href={x.href}><span aria-hidden="true">👉</span><span style={{ flex: 1, fontWeight: 700 }}>{x.text}</span><span aria-hidden="true">→</span></Link>
+              ))}
+            </div>
+          ) : <p className="note">{t("dash.todo.none")}</p>}
+        </section>
+        <section className="box">
+          <div className="row between"><h2>{t("dash.latest")}</h2><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("dash.seeAll")}</Link></div>
+          {latestQ.data?.length ? (
+            <div className="list">
+              {latestQ.data.map((s) => (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
                   <span className="av">{initials([s.first_name, s.last_name].filter(Boolean).join(" ") || s.email)}</span>
-                  <span style={{ flex: 1 }}><b>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}</b><br /><span className="s">{f.dateTime(new Date(s.created_at), { dateStyle: "medium" })}</span></span>
+                  <span style={{ flex: 1 }}><b>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}</b><br /><span className="s">{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
                   <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
                 </Link>
               ))}
             </div>
           ) : <p className="note">{t("dash.empty")}</p>}
-        </section>
-        <section className="box">
-          <h2>{t("dash.plan")}</h2>
-          <span className="s">{t("dash.gauge", { n: f.number(n), free: f.number(FREE_SUBSCRIBERS) })}</span>
-          <div className="gauge"><i style={{ width: `${used}%` }} /></div>
-          <span className="note">{n <= FREE_SUBSCRIBERS ? t("dash.left", { n: f.number(FREE_SUBSCRIBERS - n) }) : t("dash.over")}</span>
         </section>
       </div>
     </>

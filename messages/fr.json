@@ -112,6 +112,23 @@
   "active": "Abonnés actifs",
   "revenue": "Revenus du mois",
   "churn": "Résiliations (30 jours)",
+  "k": {
+   "active": "Abonnés actifs",
+   "fresh": "Nouveaux ce mois-ci",
+   "churn": "Résiliations du mois",
+   "revenue": "Revenu du mois"
+  },
+  "vs": "{d} vs le mois dernier",
+  "same": "Comme le mois dernier",
+  "curve": "Abonnés actifs sur 6 mois",
+  "todoTitle": "À faire",
+  "todo": {
+   "stripe": "Connecte Stripe pour encaisser",
+   "failed": "{n, plural, one {# paiement échoué à relancer} other {# paiements échoués à relancer}}",
+   "page": "Personnalise ta page d’abonnement",
+   "logo": "Ajoute ton logo sur ta page",
+   "none": "Rien à faire, tout roule ✓"
+  },
   "latest": "Derniers abonnés",
   "seeAll": "Tout voir",
   "empty": "Pas encore d’abonnés. Ils apparaîtront ici dès que ta page sera en ligne.",
@@ -123,6 +140,11 @@
  },
  "subs": {
   "search": "Rechercher un abonné",
+  "total": "{n, plural, one {# abonné} other {# abonnés}}",
+  "pager": "Pages",
+  "prev": "← Précédents",
+  "next": "Suivants →",
+  "page": "{from}–{to} sur {total}",
   "none": "Aucun abonné trouvé.",
   "status": {
    "active": "Actif",
