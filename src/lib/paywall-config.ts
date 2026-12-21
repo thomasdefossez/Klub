@@ -23,6 +23,7 @@ export async function paywallConfig(site: Site, locale: Locale) {
   const safe = (v: string, d: string) => (HEX.test(v) ? v : d);
   const primary = safe(b.primary_color, BRAND_DEFAULT.primary_color);
   const bg = safe(b.bg_color, BRAND_DEFAULT.bg_color);
+  const accent = safe(b.accent_color, BRAND_DEFAULT.accent_color);
   const t = await getTranslations({ locale, namespace: "pw" });
   return {
     name: site.name,
@@ -31,7 +32,8 @@ export async function paywallConfig(site: Site, locale: Locale) {
     style: {
       primary,
       primaryInk: inkOn(primary),
-      accent: safe(b.accent_color, BRAND_DEFAULT.accent_color),
+      accent,
+      accentInk: inkOn(accent),
       bg,
       text: inkOn(bg),
       radius: RADIUS[b.corners] ?? RADIUS.round,
@@ -39,10 +41,12 @@ export async function paywallConfig(site: Site, locale: Locale) {
       logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b.logo_path),
     },
     t: {
-      title: t("title"),
-      lead: t("lead", { brand: site.name }),
+      locked: t("locked"),
+      headline: t("headline"),
+      sub: t("sub", { brand: site.name }),
       subscribe: t("subscribe"),
-      haveSub: t("haveSub"),
+      haveSubQ: t("haveSubQ"),
+      login: t("login"),
       email: t("email"),
       sendCode: t("sendCode"),
       codeSent: t.raw("codeSent") as string,

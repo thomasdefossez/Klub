@@ -56,3 +56,20 @@ do $$ begin
   exception when check_violation or foreign_key_violation then null; end;
 end $$;
 select 'ALL PAYWALL TESTS PASSED';
+
+-- U1. Synchro des libellés : nouveau texte appliqué si non retouché, retouche manuelle conservée
+insert into public.ui_messages(key, locale, value, source) values ('t.a','fr','ancien','ancien'), ('t.b','fr','retouché','ancien');
+select public.sync_ui_messages('[{"key":"t.a","locale":"fr","value":"nouveau"},{"key":"t.b","locale":"fr","value":"nouveau"},{"key":"t.c","locale":"fr","value":"neuf"}]');
+do $$ begin
+  assert (select value from public.ui_messages where key='t.a') = 'nouveau', 'texte non retouché mis à jour';
+  assert (select value from public.ui_messages where key='t.b') = 'retouché', 'retouche conservée';
+  assert (select source from public.ui_messages where key='t.b') = 'nouveau', 'source suivie';
+  assert (select value from public.ui_messages where key='t.c') = 'neuf', 'nouvelle clé ajoutée';
+end $$;
+set role anon;
+do $$ begin
+  begin perform public.sync_ui_messages('[]'); raise exception 'anon peut synchroniser';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+select 'UI SYNC OK';

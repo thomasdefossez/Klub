@@ -1,5 +1,5 @@
 // Après chaque build de production : ajoute dans la table ui_messages les libellés qui n'y sont pas encore.
-// Insertion seule (on ignore les doublons) : un libellé modifié dans Supabase n'est jamais écrasé.
+// Ajoute les nouvelles clés et met à jour les textes non retouchés ; un libellé modifié dans Supabase n'est jamais écrasé.
 // Ne fait jamais échouer le build : sans clé serveur, ou si la base ne répond pas, on garde les fichiers.
 import { readFileSync } from "node:fs";
 
@@ -25,20 +25,18 @@ async function main() {
       ([k, value]) => ({ key: k, locale, value }),
     ),
   );
+  let changed = 0;
   for (let i = 0; i < rows.length; i += 500) {
-    const res = await fetch(`${url}/rest/v1/ui_messages?on_conflict=key,locale`, {
+    const res = await fetch(`${url}/rest/v1/rpc/sync_ui_messages`, {
       method: "POST",
-      headers: {
-        apikey: key,
-        "Content-Type": "application/json",
-        Prefer: "resolution=ignore-duplicates,return=minimal",
-      },
-      body: JSON.stringify(rows.slice(i, i + 500)),
+      headers: { apikey: key, "Content-Type": "application/json" },
+      body: JSON.stringify({ rows: rows.slice(i, i + 500) }),
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+    changed += Number(await res.json()) || 0;
   }
-  console.log(`[ui_messages] ${rows.length} libellés vérifiés, les nouveaux ont été ajoutés`);
+  console.log(`[ui_messages] ${rows.length} libellés vérifiés, ${changed} ajoutés ou mis à jour`);
 }
 
 main().catch((e) => console.warn("[ui_messages] synchro impossible, les fichiers restent utilisés :", e.message));
