@@ -350,12 +350,41 @@
    "body": "We couldn’t collect {amount} for your {brand} subscription. To keep your access, please update your payment method.",
    "cta": "Update my payment"
   },
+  "reminder": {
+   "paid": "Already paid? You can ignore this email.",
+   "1": {
+    "subject": "Reminder: your {brand} payment is still pending",
+    "title": "Your payment is still pending",
+    "body": "We still haven’t been able to collect {amount} for your {brand} subscription. An expired card or a bank limit is often the cause. You can pay in a minute with the card of your choice."
+   },
+   "2": {
+    "subject": "Keep your access to {brand}",
+    "title": "Your access may be interrupted",
+    "body": "The payment of {amount} for your {brand} subscription is still missing. Pay now to keep your access without interruption."
+   },
+   "3": {
+    "subject": "Last reminder for your {brand} subscription",
+    "title": "This is our last reminder",
+    "body": "Without the payment of {amount}, your {brand} subscription may end in the next few days. If you’d like to stay with us, it only takes a minute."
+   }
+  },
   "ended": {
    "subject": "Your {brand} subscription has ended",
    "title": "Your subscription has ended",
    "body": "Your subscription to {brand} has ended. You can subscribe again at any time, in just a few clicks.",
    "cta": "Subscribe again"
   }
+ },
+ "rem": {
+  "title": "Payment reminders",
+  "on": "On",
+  "off": "Off",
+  "stats": "{n} in progress · {amount} recovered in 30 days",
+  "how": "When a card is declined, your subscriber gets an email right away, then a reminder after 3, 7 and 12 days. Everything stops as soon as they pay.",
+  "notReady": "Reminders aren’t being sent yet: email sending still has to be set up.",
+  "turnOff": "Turn reminders off",
+  "turnOn": "Turn reminders on",
+  "readonly": "Only the owner and admins can change this setting."
  },
  "pw": {
   "locked": "This article is for subscribers.",
