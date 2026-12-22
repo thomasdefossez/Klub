@@ -184,7 +184,7 @@
   "payg": "Pay as you go",
   "activeMonth": "Active subscribers this month",
   "nextInvoice": "Next invoice (estimate)",
-  "invoices": "My invoices",
+  "invoices": "Invoices",
   "noInvoices": "No invoices yet: you’re within the free plan.",
   "team": "Users",
   "you": "(you)",
@@ -196,56 +196,7 @@
   "inviteLink": "Send this link to {email}. It works once and expires in 7 days:",
   "remove": "Remove",
   "revoke": "Revoke",
-  "ownerOnly": "Only the owner and admins manage the team. Only the owner manages billing.",
-  "link": "Manage or cancel my subscription",
-  "title": "My subscription",
-  "loginLead": "Enter the email address you subscribed with. We’ll send you a code to change your card, find your invoices or cancel.",
-  "invalidEmail": "Check this email address.",
-  "loggedAs": "Logged in as {email}",
-  "subscription": "Subscription",
-  "email": "Email",
-  "state": {
-   "active": "Active. Next payment on {date}.",
-   "ending": "Cancelled. You keep your access until {date}, with no further payment.",
-   "ended": "Ended on {date}."
-  },
-  "stateNoDate": {
-   "active": "Active.",
-   "ending": "Cancelled, with no further payment.",
-   "ended": "Ended.",
-   "late": "Your last payment didn’t go through. Change your card to keep your access: we’ll retry the payment right away.",
-   "paused": "Paused."
-  },
-  "card": "{brand} card ending in {last4}, expires {exp}",
-  "cardUnknown": "Payment method managed by Stripe.",
-  "changeCard": "Change my card",
-  "cancel": "Cancel my subscription",
-  "cancelTitle": "Cancel your subscription",
-  "endDate": "End date",
-  "endNow": "Today",
-  "cancelKeep": "You keep your access until this date, and you won’t be charged for a new period.",
-  "cancelNow": "Your subscription stops right away.",
-  "cancelConfirm": "Confirm the cancellation",
-  "cancelBack": "Keep my subscription",
-  "resume": "Keep my subscription after all",
-  "paid": "Paid",
-  "due": "To pay",
-  "download": "Download",
-  "pay": "Pay",
-  "loadError": "Your subscription can’t be displayed right now. Please try again in a few minutes.",
-  "manual": {
-   "active": "Your subscription is active.",
-   "paused": "Your subscription is paused.",
-   "cancelled": "Your subscription has ended."
-  },
-  "manualHelp": "It isn’t paid online by card here. To change or cancel it, contact {brand}.",
-  "notice": {
-   "cardSaved": "Your new card is saved.",
-   "cancelled": "Your cancellation is recorded. A confirmation has been sent to you by email.",
-   "cancelledNoMail": "Your cancellation is recorded.",
-   "resumed": "Your subscription continues as before.",
-   "error": "That didn’t work. Please try again."
-  }
+  "ownerOnly": "Only the owner and admins manage the team. Only the owner manages billing."
  },
  "role": {
   "owner": "Owner",
@@ -469,5 +420,57 @@
   },
   "step4Title": "4. Add the “My subscription” link",
   "step4Lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own."
+ },
+ "reader": {
+  "link": "Manage or cancel my subscription",
+  "title": "My subscription",
+  "loginLead": "Enter the email address you subscribed with. We’ll send you a code to change your card, find your invoices or cancel.",
+  "invalidEmail": "Check this email address.",
+  "loggedAs": "Logged in as {email}",
+  "subscription": "Subscription",
+  "email": "Email",
+  "state": {
+   "active": "Active. Next payment on {date}.",
+   "ending": "Cancelled. You keep your access until {date}, with no further payment.",
+   "ended": "Ended on {date}."
+  },
+  "stateNoDate": {
+   "active": "Active.",
+   "ending": "Cancelled, with no further payment.",
+   "ended": "Ended.",
+   "late": "Your last payment didn’t go through. Change your card to keep your access: we’ll retry the payment right away.",
+   "paused": "Paused."
+  },
+  "card": "{brand} card ending in {last4}, expires {exp}",
+  "cardUnknown": "Payment method managed by Stripe.",
+  "changeCard": "Change my card",
+  "cancel": "Cancel my subscription",
+  "cancelTitle": "Cancel your subscription",
+  "endDate": "End date",
+  "endNow": "Today",
+  "cancelKeep": "You keep your access until this date, and you won’t be charged for a new period.",
+  "cancelNow": "Your subscription stops right away.",
+  "cancelConfirm": "Confirm the cancellation",
+  "cancelBack": "Keep my subscription",
+  "resume": "Keep my subscription after all",
+  "invoices": "My invoices",
+  "paid": "Paid",
+  "due": "To pay",
+  "download": "Download",
+  "pay": "Pay",
+  "loadError": "Your subscription can’t be displayed right now. Please try again in a few minutes.",
+  "manual": {
+   "active": "Your subscription is active.",
+   "paused": "Your subscription is paused.",
+   "cancelled": "Your subscription has ended."
+  },
+  "manualHelp": "It isn’t paid online by card here. To change or cancel it, contact {brand}.",
+  "notice": {
+   "cardSaved": "Your new card is saved.",
+   "cancelled": "Your cancellation is recorded. A confirmation has been sent to you by email.",
+   "cancelledNoMail": "Your cancellation is recorded.",
+   "resumed": "Your subscription continues as before.",
+   "error": "That didn’t work. Please try again."
+  }
  }
 }

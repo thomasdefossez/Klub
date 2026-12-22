@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { readerLogin, type LoginState } from "@/lib/actions/reader";
 import { Submit } from "@/components/Submit";
 
-const ERR = { invalidEmail: "acc.invalidEmail", tooMany: "pw.tooMany", unavailable: "pw.unavailable", badCode: "pw.badCode" } as const;
+const ERR = { invalidEmail: "reader.invalidEmail", tooMany: "pw.tooMany", unavailable: "pw.unavailable", badCode: "pw.badCode" } as const;
 
 export function ReaderLogin({ slug }: { slug: string }) {
   const t = useTranslations();

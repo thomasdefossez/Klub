@@ -184,7 +184,7 @@
   "payg": "A consumo",
   "activeMonth": "Abbonati attivi questo mese",
   "nextInvoice": "Prossima fattura (stima)",
-  "invoices": "Le mie fatture",
+  "invoices": "Fatture",
   "noInvoices": "Ancora nessuna fattura: sei nel piano gratuito.",
   "team": "Utenti",
   "you": "(tu)",
@@ -196,56 +196,7 @@
   "inviteLink": "Invia questo link a {email}. Funziona una sola volta e scade tra 7 giorni:",
   "remove": "Rimuovi",
   "revoke": "Revoca",
-  "ownerOnly": "Solo il proprietario e gli admin gestiscono il team. Solo il proprietario gestisce la fatturazione.",
-  "link": "Gestire o disdire il mio abbonamento",
-  "title": "Il mio abbonamento",
-  "loginLead": "Inserisci l’email del tuo abbonamento. Ti inviamo un codice per cambiare carta, ritrovare le fatture o disdire.",
-  "invalidEmail": "Controlla questo indirizzo email.",
-  "loggedAs": "Accesso effettuato con {email}",
-  "subscription": "Abbonamento",
-  "email": "Email",
-  "state": {
-   "active": "Attivo. Prossimo pagamento il {date}.",
-   "ending": "Disdetto. Mantieni l’accesso fino al {date}, senza altri pagamenti.",
-   "ended": "Terminato il {date}."
-  },
-  "stateNoDate": {
-   "active": "Attivo.",
-   "ending": "Disdetto, senza altri pagamenti.",
-   "ended": "Terminato.",
-   "late": "L’ultimo pagamento non è andato a buon fine. Cambia carta per mantenere l’accesso: riproveremo subito il pagamento.",
-   "paused": "In pausa."
-  },
-  "card": "Carta {brand} che termina con {last4}, scadenza {exp}",
-  "cardUnknown": "Metodo di pagamento gestito da Stripe.",
-  "changeCard": "Cambia carta",
-  "cancel": "Disdici il mio abbonamento",
-  "cancelTitle": "Disdici il tuo abbonamento",
-  "endDate": "Data di fine",
-  "endNow": "Oggi",
-  "cancelKeep": "Mantieni l’accesso fino a questa data e non ti verrà addebitato un nuovo periodo.",
-  "cancelNow": "Il tuo abbonamento termina subito.",
-  "cancelConfirm": "Conferma la disdetta",
-  "cancelBack": "Mantieni il mio abbonamento",
-  "resume": "Alla fine mantengo l’abbonamento",
-  "paid": "Pagata",
-  "due": "Da pagare",
-  "download": "Scarica",
-  "pay": "Paga",
-  "loadError": "Non è possibile mostrare il tuo abbonamento al momento. Riprova tra qualche minuto.",
-  "manual": {
-   "active": "Il tuo abbonamento è attivo.",
-   "paused": "Il tuo abbonamento è in pausa.",
-   "cancelled": "Il tuo abbonamento è terminato."
-  },
-  "manualHelp": "Non è pagato online con carta qui. Per modificarlo o disdirlo, contatta {brand}.",
-  "notice": {
-   "cardSaved": "La nuova carta è salvata.",
-   "cancelled": "La disdetta è registrata. Ti abbiamo inviato una conferma via email.",
-   "cancelledNoMail": "La disdetta è registrata.",
-   "resumed": "Il tuo abbonamento continua come prima.",
-   "error": "L’operazione non è riuscita. Riprova."
-  }
+  "ownerOnly": "Solo il proprietario e gli admin gestiscono il team. Solo il proprietario gestisce la fatturazione."
  },
  "role": {
   "owner": "Proprietario",
@@ -469,5 +420,57 @@
   },
   "step4Title": "4. Aggiungi il link «Il mio abbonamento»",
   "step4Lead": "Mettilo in fondo al tuo sito. I tuoi abbonati cambiano carta, ritrovano le fatture o disdicono da soli."
+ },
+ "reader": {
+  "link": "Gestire o disdire il mio abbonamento",
+  "title": "Il mio abbonamento",
+  "loginLead": "Inserisci l’email del tuo abbonamento. Ti inviamo un codice per cambiare carta, ritrovare le fatture o disdire.",
+  "invalidEmail": "Controlla questo indirizzo email.",
+  "loggedAs": "Accesso effettuato con {email}",
+  "subscription": "Abbonamento",
+  "email": "Email",
+  "state": {
+   "active": "Attivo. Prossimo pagamento il {date}.",
+   "ending": "Disdetto. Mantieni l’accesso fino al {date}, senza altri pagamenti.",
+   "ended": "Terminato il {date}."
+  },
+  "stateNoDate": {
+   "active": "Attivo.",
+   "ending": "Disdetto, senza altri pagamenti.",
+   "ended": "Terminato.",
+   "late": "L’ultimo pagamento non è andato a buon fine. Cambia carta per mantenere l’accesso: riproveremo subito il pagamento.",
+   "paused": "In pausa."
+  },
+  "card": "Carta {brand} che termina con {last4}, scadenza {exp}",
+  "cardUnknown": "Metodo di pagamento gestito da Stripe.",
+  "changeCard": "Cambia carta",
+  "cancel": "Disdici il mio abbonamento",
+  "cancelTitle": "Disdici il tuo abbonamento",
+  "endDate": "Data di fine",
+  "endNow": "Oggi",
+  "cancelKeep": "Mantieni l’accesso fino a questa data e non ti verrà addebitato un nuovo periodo.",
+  "cancelNow": "Il tuo abbonamento termina subito.",
+  "cancelConfirm": "Conferma la disdetta",
+  "cancelBack": "Mantieni il mio abbonamento",
+  "resume": "Alla fine mantengo l’abbonamento",
+  "invoices": "Le mie fatture",
+  "paid": "Pagata",
+  "due": "Da pagare",
+  "download": "Scarica",
+  "pay": "Paga",
+  "loadError": "Non è possibile mostrare il tuo abbonamento al momento. Riprova tra qualche minuto.",
+  "manual": {
+   "active": "Il tuo abbonamento è attivo.",
+   "paused": "Il tuo abbonamento è in pausa.",
+   "cancelled": "Il tuo abbonamento è terminato."
+  },
+  "manualHelp": "Non è pagato online con carta qui. Per modificarlo o disdirlo, contatta {brand}.",
+  "notice": {
+   "cardSaved": "La nuova carta è salvata.",
+   "cancelled": "La disdetta è registrata. Ti abbiamo inviato una conferma via email.",
+   "cancelledNoMail": "La disdetta è registrata.",
+   "resumed": "Il tuo abbonamento continua come prima.",
+   "error": "L’operazione non è riuscita. Riprova."
+  }
  }
 }

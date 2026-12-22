@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale });
-  return { title: t("acc.title"), robots: { index: false }, referrer: "no-referrer" };
+  return { title: t("reader.title"), robots: { index: false }, referrer: "no-referrer" };
 }
 
 // Espace abonné, aux couleurs du client : le lecteur se connecte par code email, change sa carte, retrouve ses factures, résilie.
@@ -44,8 +44,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   if (!reader) {
     return shell(
       <>
-        <h1>{t("acc.title")}</h1>
-        <p className="lead">{t("acc.loginLead")}</p>
+        <h1>{t("reader.title")}</h1>
+        <p className="lead">{t("reader.loginLead")}</p>
         {emailConfigured() ? <ReaderLogin slug={slug} /> : <p className="msg">{t("pw.unavailable")}</p>}
       </>,
     );
@@ -86,19 +86,19 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   if (leaving) {
     return shell(
       <>
-        <h1>{t("acc.cancelTitle")}</h1>
+        <h1>{t("reader.cancelTitle")}</h1>
         <div className="pub-card pub-narrow">
           <dl className="pub-dl">
-            <dt>{t("acc.subscription")}</dt><dd>{site.name}{plan(leaving) && ` · ${plan(leaving)}`}</dd>
-            <dt>{t("acc.email")}</dt><dd>{reader.email}</dd>
-            <dt>{t("acc.endDate")}</dt><dd>{leaving.until && !leaving.unpaid ? day(leaving.until) : t("acc.endNow")}</dd>
+            <dt>{t("reader.subscription")}</dt><dd>{site.name}{plan(leaving) && ` · ${plan(leaving)}`}</dd>
+            <dt>{t("reader.email")}</dt><dd>{reader.email}</dd>
+            <dt>{t("reader.endDate")}</dt><dd>{leaving.until && !leaving.unpaid ? day(leaving.until) : t("reader.endNow")}</dd>
           </dl>
-          <p>{t(leaving.unpaid ? "acc.cancelNow" : "acc.cancelKeep")}</p>
+          <p>{t(leaving.unpaid ? "reader.cancelNow" : "reader.cancelKeep")}</p>
           <form action={cancelSubscription}>
             {hidden(leaving.id)}
-            <Submit className="pub-btn">{t("acc.cancelConfirm")}</Submit>
+            <Submit className="pub-btn">{t("reader.cancelConfirm")}</Submit>
           </form>
-          <a className="pub-link" href={urls.account}>{t("acc.cancelBack")}</a>
+          <a className="pub-link" href={urls.account}>{t("reader.cancelBack")}</a>
         </div>
       </>,
     );
@@ -106,25 +106,25 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
 
   return shell(
     <>
-      <h1>{t("acc.title")}</h1>
+      <h1>{t("reader.title")}</h1>
       <div className="pub-bar">
-        <span className="s">{t("acc.loggedAs", { email: reader.email })}</span>
+        <span className="s">{t("reader.loggedAs", { email: reader.email })}</span>
         <form action={readerLogout}>{hidden()}<Submit className="pub-link">{t("pw.logout")}</Submit></form>
       </div>
-      {notice && <p className="msg" role={notice === "error" ? "alert" : "status"}>{t(`acc.notice.${notice}`)}</p>}
+      {notice && <p className="msg" role={notice === "error" ? "alert" : "status"}>{t(`reader.notice.${notice}`)}</p>}
       {!loaded ? (
-        <p className="msg" role="alert">{t("acc.loadError")}</p>
+        <p className="msg" role="alert">{t("reader.loadError")}</p>
       ) : loaded.subs.length === 0 ? (
         <div className="pub-card">
-          <strong>{t(`acc.manual.${reader.status}`)}</strong>
-          <p>{t("acc.manualHelp", { brand: site.name })}</p>
+          <strong>{t(`reader.manual.${reader.status}`)}</strong>
+          <p>{t("reader.manualHelp", { brand: site.name })}</p>
         </div>
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} />)
       )}
       {loaded && loaded.invoices.length > 0 && (
         <section className="pub-card">
-          <h2>{t("acc.invoices")}</h2>
+          <h2>{t("reader.invoices")}</h2>
           <ul className="pub-rows">
             {loaded.invoices.map((i) => {
               const url = i.paid ? i.pdf : i.payUrl;
@@ -132,10 +132,10 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
                 <li key={i.id}>
                   <span>{day(i.date)}</span>
                   <span>{money(i.amountCents, i.currency)}</span>
-                  <span className={i.paid ? "s" : "pub-badge"}>{t(i.paid ? "acc.paid" : "acc.due")}</span>
+                  <span className={i.paid ? "s" : "pub-badge"}>{t(i.paid ? "reader.paid" : "reader.due")}</span>
                   {url && (
-                    <a className="pub-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${t(i.paid ? "acc.download" : "acc.pay")}, ${day(i.date)}`}>
-                      {t(i.paid ? "acc.download" : "acc.pay")}
+                    <a className="pub-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${t(i.paid ? "reader.download" : "reader.pay")}, ${day(i.date)}`}>
+                      {t(i.paid ? "reader.download" : "reader.pay")}
                     </a>
                   )}
                 </li>
@@ -153,24 +153,24 @@ async function SubCard({ s, locale, home, plan, day, hidden }: { s: ReaderSub; l
   const date = s.until ? day(s.until) : "";
   return (
     <section className="pub-card">
-      <h2>{t("acc.subscription")}{plan && ` · ${plan}`}</h2>
-      <p>{s.state === "late" || s.state === "paused" || !date ? t(`acc.stateNoDate.${s.state}`) : t(`acc.state.${s.state}`, { date })}</p>
+      <h2>{t("reader.subscription")}{plan && ` · ${plan}`}</h2>
+      <p>{s.state === "late" || s.state === "paused" || !date ? t(`reader.stateNoDate.${s.state}`) : t(`reader.state.${s.state}`, { date })}</p>
       {s.state === "ended" ? (
         <a className="pub-btn pub-auto" href={home}>{t("mail.ended.cta")}</a>
       ) : (
         <>
           <p className="s">
             {s.card
-              ? t("acc.card", { brand: s.card.brand.charAt(0).toUpperCase() + s.card.brand.slice(1), last4: s.card.last4, exp: `${String(s.card.month).padStart(2, "0")}/${s.card.year}` })
-              : t("acc.cardUnknown")}
+              ? t("reader.card", { brand: s.card.brand.charAt(0).toUpperCase() + s.card.brand.slice(1), last4: s.card.last4, exp: `${String(s.card.month).padStart(2, "0")}/${s.card.year}` })
+              : t("reader.cardUnknown")}
           </p>
           <div className="pub-bar">
             {s.state === "ending" ? (
-              s.resumable && <form action={resumeSubscription}>{hidden}<Submit className="pub-btn pub-auto">{t("acc.resume")}</Submit></form>
+              s.resumable && <form action={resumeSubscription}>{hidden}<Submit className="pub-btn pub-auto">{t("reader.resume")}</Submit></form>
             ) : (
               <>
-                <form action={changeCard}>{hidden}<Submit className="pub-btn pub-auto">{t("acc.changeCard")}</Submit></form>
-                <a className="pub-link" href={`?cancel=${encodeURIComponent(s.id)}`}>{t("acc.cancel")}</a>
+                <form action={changeCard}>{hidden}<Submit className="pub-btn pub-auto">{t("reader.changeCard")}</Submit></form>
+                <a className="pub-link" href={`?cancel=${encodeURIComponent(s.id)}`}>{t("reader.cancel")}</a>
               </>
             )}
           </div>

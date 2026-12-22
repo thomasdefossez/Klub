@@ -89,7 +89,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
           <p className="note">{t("pub.secure")}</p>
         </>
       )}
-      <a className="pub-link" href={account}>{t("acc.link")}</a>
+      <a className="pub-link" href={account}>{t("reader.link")}</a>
     </PubShell>
   );
 }

@@ -14,7 +14,7 @@ export function CheckoutButton({ slug, kind, label }: { slug: string; kind: "mon
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="kind" value={kind} />
       <Submit className="pub-btn">{label}</Submit>
-      {state?.error && <p className="msg err" role="alert">{t(state.error === "unavailable" ? "pub.unavailable" : "acc.notice.error")}</p>}
+      {state?.error && <p className="msg err" role="alert">{t(state.error === "unavailable" ? "pub.unavailable" : "reader.notice.error")}</p>}
     </form>
   );
 }
