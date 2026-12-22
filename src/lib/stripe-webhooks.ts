@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
+import { applyNewCard } from "@/lib/reader-card";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
 
 type Db = ReturnType<typeof adminClient>;
@@ -37,11 +38,19 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     await db.from("subscribers").update(fields as never).eq("id", (existing as { id: string }).id);
     return (existing as { id: string }).id;
   }
+  const fromCheckout = !!email;
   if (!email) {
     const c = await stripe().customers.retrieve(idOf(sub.customer)!, {}, { stripeAccount: account });
     email = "deleted" in c && c.deleted ? null : (c as Stripe.Customer).email;
   }
   if (!email) return null;
+  // Deux abonnements avec le même email : un événement sur l'ancien, ou sur un essai non payé, ne doit pas remplacer
+  // celui qui est actif (sinon résilier le doublon couperait l'accès).
+  if (!fromCheckout) {
+    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
+    const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string } | null;
+    if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
+  }
   // La métadonnée peut être modifiée par le client dans son tableau de bord Stripe : la formule doit appartenir à son compte.
   const wanted = offerId ?? (sub.metadata?.klubo_offer_id || null);
   let offer: string | null = null;
@@ -110,6 +119,9 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
             const subscriberId = await upsertFromSubscription(db, tenantId, sub, account, s.customer_details?.email ?? s.customer_email, s.metadata?.klubo_offer_id);
             if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "welcome", ref: sub.id, locale: sub.metadata?.klubo_locale ?? s.locale });
             outcome = "processed";
+          } else if (s.mode === "setup") {
+            // Nouvelle carte saisie depuis l'espace abonné (même si le lecteur a fermé la page avant le retour)
+            if (await applyNewCard(account, tenantId, s)) outcome = "processed";
           }
           break;
         }

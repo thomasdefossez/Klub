@@ -42,6 +42,10 @@ SaaS d'abonnements clé en main : un client (média, salle de sport, association
 
 Voir le cahier des charges sécurité pour la liste complète des exigences.
 
+## Espace abonné
+
+`/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.

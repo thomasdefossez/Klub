@@ -184,7 +184,7 @@
   "payg": "À l’usage",
   "activeMonth": "Abonnés actifs ce mois",
   "nextInvoice": "Prochaine facture (estimation)",
-  "invoices": "Factures",
+  "invoices": "Mes factures",
   "noInvoices": "Pas encore de facture : tu es dans l’offre gratuite.",
   "team": "Utilisateurs",
   "you": "(toi)",
@@ -196,7 +196,56 @@
   "inviteLink": "Envoie ce lien à {email}. Il marche une seule fois et expire dans 7 jours :",
   "remove": "Retirer",
   "revoke": "Annuler",
-  "ownerOnly": "Seuls le propriétaire et les admins gèrent l’équipe. Seul le propriétaire gère la facturation."
+  "ownerOnly": "Seuls le propriétaire et les admins gèrent l’équipe. Seul le propriétaire gère la facturation.",
+  "link": "Gérer ou résilier mon abonnement",
+  "title": "Mon abonnement",
+  "loginLead": "Indiquez l’adresse email de votre abonnement. Nous vous envoyons un code pour changer votre carte, retrouver vos factures ou résilier.",
+  "invalidEmail": "Vérifiez cette adresse email.",
+  "loggedAs": "Connecté avec {email}",
+  "subscription": "Abonnement",
+  "email": "Email",
+  "state": {
+   "active": "Actif. Prochain paiement le {date}.",
+   "ending": "Résilié. Vous gardez votre accès jusqu’au {date}, sans nouveau paiement.",
+   "ended": "Terminé depuis le {date}."
+  },
+  "stateNoDate": {
+   "active": "Actif.",
+   "ending": "Résilié, sans nouveau paiement.",
+   "ended": "Terminé.",
+   "late": "Votre dernier paiement n’est pas passé. Changez votre carte pour garder votre accès : nous relancerons le paiement aussitôt.",
+   "paused": "En pause."
+  },
+  "card": "Carte {brand} se terminant par {last4}, expire en {exp}",
+  "cardUnknown": "Moyen de paiement géré par Stripe.",
+  "changeCard": "Changer ma carte",
+  "cancel": "Résilier mon abonnement",
+  "cancelTitle": "Résilier votre abonnement",
+  "endDate": "Date de fin",
+  "endNow": "Aujourd’hui",
+  "cancelKeep": "Vous gardez votre accès jusqu’à cette date, et aucune nouvelle période ne vous sera facturée.",
+  "cancelNow": "Votre abonnement s’arrête tout de suite.",
+  "cancelConfirm": "Confirmer la résiliation",
+  "cancelBack": "Garder mon abonnement",
+  "resume": "Finalement, garder mon abonnement",
+  "paid": "Payée",
+  "due": "À régler",
+  "download": "Télécharger",
+  "pay": "Régler",
+  "loadError": "Votre abonnement ne peut pas s’afficher pour le moment. Réessayez dans quelques minutes.",
+  "manual": {
+   "active": "Votre abonnement est actif.",
+   "paused": "Votre abonnement est en pause.",
+   "cancelled": "Votre abonnement est terminé."
+  },
+  "manualHelp": "Il n’est pas payé en ligne par carte ici. Pour le modifier ou le résilier, contactez {brand}.",
+  "notice": {
+   "cardSaved": "Votre nouvelle carte est enregistrée.",
+   "cancelled": "Votre résiliation est enregistrée. Une confirmation vous a été envoyée par email.",
+   "cancelledNoMail": "Votre résiliation est enregistrée.",
+   "resumed": "Votre abonnement continue comme avant.",
+   "error": "L’opération n’a pas abouti. Réessayez."
+  }
  },
  "role": {
   "owner": "Propriétaire",
@@ -338,7 +387,8 @@
    "title": "Merci pour votre abonnement",
    "body": "Votre abonnement {plan} à {brand} est actif.",
    "login": "Pour lire les articles réservés aux abonnés, connectez-vous sur le site avec cette adresse email : {email}.",
-   "bodyNoPlan": "Votre abonnement à {brand} est actif."
+   "bodyNoPlan": "Votre abonnement à {brand} est actif.",
+   "cta": "Gérer mon abonnement"
   },
   "plan": {
    "month": "mensuel",
@@ -355,6 +405,14 @@
    "title": "Votre abonnement est terminé",
    "body": "Votre abonnement à {brand} a pris fin. Vous pouvez vous réabonner à tout moment, en quelques clics.",
    "cta": "Me réabonner"
+  },
+  "cancelled": {
+   "subject": "Votre résiliation de {brand} est confirmée",
+   "title": "Votre résiliation est confirmée",
+   "body": "Nous avons bien reçu la résiliation de votre abonnement à {brand} le {date}.",
+   "until": "Elle prend effet le {date}. Vous gardez votre accès jusque-là, et votre abonnement ne sera pas renouvelé.",
+   "now": "Elle prend effet aujourd’hui.",
+   "cta": "Voir mon espace abonné"
   }
  },
  "pw": {
@@ -408,6 +466,8 @@
   "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
   "err": {
    "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
-  }
+  },
+  "step4Title": "4. Ajoute le lien « Mon abonnement »",
+  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls."
  }
 }
