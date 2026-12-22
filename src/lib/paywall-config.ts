@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, HEX, inkOn, logoUrl, type Brand } from "@/lib/brand";
-import { emailConfigured } from "@/lib/email";
+import { emailConfigured, emailIssues } from "@/lib/email";
 import type { Locale } from "@/i18n/routing";
 import type { Site } from "@/lib/paywall";
 
@@ -17,7 +17,17 @@ export async function subscribeUrl(site: Site, locale: Locale) {
   return d?.verified && d.dns_ok ? `https://${d.hostname}/${locale}` : `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${site.slug}`;
 }
 
+// Diagnostic dans les journaux Vercel : uniquement le nom du problème, jamais la valeur (une fois par instance).
+let issuesLogged = false;
+function logEmailIssues() {
+  if (issuesLogged) return;
+  issuesLogged = true;
+  const issues = emailIssues();
+  if (issues.length) console.warn(`[email] configuration incomplète : ${issues.join(", ")}`);
+}
+
 export async function paywallConfig(site: Site, locale: Locale) {
+  logEmailIssues();
   const { data } = await adminClient().from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, logo_path").eq("tenant_id", site.tenantId).maybeSingle();
   const b = { ...BRAND_DEFAULT, ...((data as Partial<Brand> | null) ?? {}) } as Brand;
   const safe = (v: string, d: string) => (HEX.test(v) ? v : d);
