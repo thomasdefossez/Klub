@@ -21,7 +21,7 @@ export function Simulator({ free, tiers }: { free: number; tiers: Array<{ upTo: 
     rows.push({ label: tier.upTo ? `${f.number(prev + 1)} – ${f.number(tier.upTo)}` : t("andUp", { from: f.number(prev + 1) }), rate: tier.rate, amount: q * tier.rate });
     prev = cap;
   }
-  const eur = (v: number, d = 0) => f.number(v, { style: "currency", currency: "EUR", maximumFractionDigits: d, minimumFractionDigits: d });
+  const eur = (v: number, d = 0, max = d) => f.number(v, { style: "currency", currency: "EUR", maximumFractionDigits: max, minimumFractionDigits: d });
   return (
     <div className="sim">
       <div className="row between">
@@ -36,7 +36,7 @@ export function Simulator({ free, tiers }: { free: number; tiers: Array<{ upTo: 
       <div>
         {rows.map((r) => (
           <div className="tier" key={r.label}>
-            <span>{r.label} · {r.rate ? eur(r.rate, 2) : t("tierFree")}</span>
+            <span>{r.label} · {r.rate ? eur(r.rate, 2, 3) : t("tierFree")}</span>
             <b>{r.amount ? eur(r.amount) : "·"}</b>
           </div>
         ))}

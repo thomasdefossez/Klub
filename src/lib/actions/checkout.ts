@@ -21,9 +21,9 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
   const db = adminClient();
   let url: string | null = null;
   try {
-    const { data: t } = await db.from("tenants").select("id, name, slug").eq("slug", parsed.data.slug).maybeSingle();
-    const tenant = t as { id: string; name: string; slug: string } | null;
-    if (!tenant) return { error: "unavailable" };
+    const { data: t } = await db.from("tenants").select("id, name, slug, suspended_at").eq("slug", parsed.data.slug).maybeSingle();
+    const tenant = t as { id: string; name: string; slug: string; suspended_at: string | null } | null;
+    if (!tenant || tenant.suspended_at) return { error: "unavailable" };
     const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
       db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
       db.from("offers").select("id, kind, price_cents, active, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),

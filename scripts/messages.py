@@ -8,6 +8,7 @@ R = [
 ["common.language","Language","Langue","Lingua","Idioma","Sprache"],
 ["common.signOut","Sign out","Se déconnecter","Esci","Cerrar sesión","Abmelden"],
 ["common.genericError","Something went wrong. Please try again.","Une erreur est survenue. Réessaie.","Si è verificato un errore. Riprova.","Algo ha fallado. Inténtalo de nuevo.","Etwas ist schiefgelaufen. Bitte versuche es erneut."],
+["common.suspended","Your account is suspended: your page no longer takes new subscribers. Your current readers keep their access.","Ton compte est suspendu : ta page ne prend plus de nouveaux abonnés. Tes lecteurs actuels gardent leur accès.","Il tuo account è sospeso: la tua pagina non accetta nuovi abbonati. I lettori attuali mantengono l’accesso.","Tu cuenta está suspendida: tu página ya no admite nuevos suscriptores. Tus lectores actuales conservan su acceso.","Dein Konto ist gesperrt: Deine Seite nimmt keine neuen Abonnenten mehr an. Deine aktuellen Leser behalten ihren Zugang."],
 ["common.perMonth","/ month","/ mois","/ mese","/ mes","/ Monat"],
 ["hook.kicker","For media, apps, sport, boxes, learning…","Pour les médias, les apps, le sport, les box, la formation…","Per media, app, sport, box, formazione…","Para medios, apps, deporte, cajas, formación…","Für Medien, Apps, Sport, Boxen, Weiterbildung…"],
 ["hook.title","Launch your subscriptions in 10 minutes.","Lance tes abonnements en 10 minutes.","Lancia i tuoi abbonamenti in 10 minuti.","Lanza tus suscripciones en 10 minutos.","Starte deine Abos in 10 Minuten."],

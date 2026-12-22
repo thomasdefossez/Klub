@@ -15,10 +15,10 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 async function load(slug: string) {
   const db = adminClient();
-  const { data: tenant, error } = await db.from("tenants").select("id, name").eq("slug", slug).maybeSingle();
+  const { data: tenant, error } = await db.from("tenants").select("id, name, suspended_at").eq("slug", slug).maybeSingle();
   if (error) console.error("public page: tenant lookup failed", error.code, error.message);
   if (!tenant) return null;
-  const t = tenant as { id: string; name: string };
+  const t = tenant as { id: string; name: string; suspended_at: string | null };
   const [{ data: acc }, { data: offers }, { data: brand }] = await Promise.all([
     db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).maybeSingle(),
     db.from("offers").select("kind, price_cents").eq("tenant_id", t.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
@@ -26,7 +26,7 @@ async function load(slug: string) {
   ]);
   return {
     name: t.name,
-    open: !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
+    open: !t.suspended_at && !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
     offers: ((offers ?? []) as { kind: "month" | "year"; price_cents: number }[]).sort((a) => (a.kind === "month" ? -1 : 1)),
     brand: { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand,
   };

@@ -8,6 +8,7 @@
   "language": "Language",
   "signOut": "Sign out",
   "genericError": "Something went wrong. Please try again.",
+  "suspended": "Your account is suspended: your page no longer takes new subscribers. Your current readers keep their access.",
   "perMonth": "/ month"
  },
  "hook": {

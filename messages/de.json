@@ -8,6 +8,7 @@
   "language": "Sprache",
   "signOut": "Abmelden",
   "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "suspended": "Dein Konto ist gesperrt: Deine Seite nimmt keine neuen Abonnenten mehr an. Deine aktuellen Leser behalten ihren Zugang.",
   "perMonth": "/ Monat"
  },
  "hook": {
