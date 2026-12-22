@@ -11,7 +11,9 @@ import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing
 // Inactifs tant que Brevo n'est pas configuré. Une clé unique (type + référence) empêche tout doublon.
 // Ne lève jamais d'erreur : un e-mail raté ne doit pas faire échouer le traitement du paiement.
 
-export type MailKind = "welcome" | "payment_failed" | "ended";
+export type MailKind = "welcome" | "payment_failed" | "payment_reminder" | "ended";
+// skipped : personne à qui écrire (ou e-mails non configurés) ; duplicate : déjà parti.
+export type MailOutcome = "sent" | "duplicate" | "skipped" | "failed";
 type Input = {
   tenantId: string;
   subscriberId: string;
@@ -21,24 +23,28 @@ type Input = {
   amountCents?: number;
   currency?: string;
   invoiceUrl?: string | null;
+  step?: number; // rappel de paiement : 1, 2 ou 3
 };
 
-export async function sendSubscriberEmail(i: Input) {
-  if (!emailConfigured()) return;
+export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
+  if (!emailConfigured()) return "skipped";
   const db = adminClient();
   try {
     const { data: sub } = await db.from("subscribers").select("email, offers(kind)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
     const s = sub as { email: string; offers: { kind: string } | { kind: string }[] | null } | null;
-    if (!s?.email || s.email.endsWith("@example.com")) return; // jamais vers les données de démonstration
+    if (!s?.email || s.email.endsWith("@example.com")) return "skipped"; // jamais vers les données de démonstration
     const { error: dup } = await db.from("subscriber_emails").insert({ tenant_id: i.tenantId, subscriber_id: i.subscriberId, kind: i.kind, ref: i.ref.slice(0, 120) } as never);
-    if (dup) return; // déjà envoyé (ou en cours)
+    if (dup) {
+      if (dup.code === "23505") return "duplicate"; // déjà envoyé (ou en cours)
+      throw new Error(dup.message);
+    }
 
     const [{ data: tenant }, { data: brand }] = await Promise.all([
       db.from("tenants").select("name, slug").eq("id", i.tenantId).maybeSingle(),
       db.from("brand_settings").select("primary_color, logo_path").eq("tenant_id", i.tenantId).maybeSingle(),
     ]);
     const tn = tenant as { name: string; slug: string } | null;
-    if (!tn) return;
+    if (!tn) return "skipped";
     const b = brand as { primary_color: string; logo_path: string | null } | null;
     const locale: Locale = isLocale(i.locale) ? i.locale : defaultLocale;
     const t = await getTranslations({ locale, namespace: "mail" });
@@ -51,11 +57,18 @@ export async function sendSubscriberEmail(i: Input) {
       title = t("welcome.title");
       const plan = offer?.kind === "month" || offer?.kind === "year" ? t(`plan.${offer.kind}`) : null;
       paragraphs = [plan ? t("welcome.body", { plan, brand: name }) : t("welcome.bodyNoPlan", { brand: name }), t("welcome.login", { email: s.email })];
-    } else if (i.kind === "payment_failed") {
+    } else if (i.kind === "payment_failed" || i.kind === "payment_reminder") {
       const amount = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: (i.currency || "EUR").toUpperCase() }).format((i.amountCents ?? 0) / 100);
-      subject = t("failed.subject", { brand: name });
-      title = t("failed.title");
-      paragraphs = [t("failed.body", { amount, brand: name })];
+      if (i.kind === "payment_failed") {
+        subject = t("failed.subject", { brand: name });
+        title = t("failed.title");
+        paragraphs = [t("failed.body", { amount, brand: name })];
+      } else {
+        const n = i.step === 1 || i.step === 2 ? i.step : 3;
+        subject = t(`reminder.${n}.subject`, { brand: name });
+        title = t(`reminder.${n}.title`);
+        paragraphs = [t(`reminder.${n}.body`, { amount, brand: name }), t("reminder.paid")];
+      }
       if (i.invoiceUrl) cta = { label: t("failed.cta"), url: i.invoiceUrl };
     } else {
       subject = t("ended.subject", { brand: name });
@@ -85,7 +98,9 @@ export async function sendSubscriberEmail(i: Input) {
       await db.from("subscriber_emails").delete().eq("kind", i.kind).eq("ref", i.ref.slice(0, 120));
       throw e;
     }
+    return "sent";
   } catch (e) {
     console.error(`subscriber email ${i.kind} failed`, e instanceof Error ? e.message : "unknown");
+    return "failed";
   }
 }

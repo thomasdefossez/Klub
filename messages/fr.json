@@ -350,12 +350,41 @@
    "body": "Nous n’avons pas pu prélever {amount} pour votre abonnement à {brand}. Pour garder votre accès, mettez à jour votre moyen de paiement.",
    "cta": "Mettre à jour mon paiement"
   },
+  "reminder": {
+   "paid": "Vous avez déjà réglé ? Ne tenez pas compte de cet email.",
+   "1": {
+    "subject": "Rappel : votre paiement pour {brand} est toujours en attente",
+    "title": "Votre paiement est toujours en attente",
+    "body": "Nous n’avons toujours pas pu prélever {amount} pour votre abonnement à {brand}. Il s’agit souvent d’une carte expirée ou d’un plafond atteint. Vous pouvez régler en une minute, avec la carte de votre choix."
+   },
+   "2": {
+    "subject": "Gardez votre accès à {brand}",
+    "title": "Votre accès risque d’être interrompu",
+    "body": "Le paiement de {amount} pour votre abonnement à {brand} manque toujours. Réglez-le dès maintenant pour garder votre accès sans interruption."
+   },
+   "3": {
+    "subject": "Dernier rappel pour votre abonnement à {brand}",
+    "title": "C’est notre dernier rappel",
+    "body": "Sans le règlement de {amount}, votre abonnement à {brand} pourrait prendre fin dans les prochains jours. Si vous souhaitez continuer, une minute suffit."
+   }
+  },
   "ended": {
    "subject": "Votre abonnement à {brand} est terminé",
    "title": "Votre abonnement est terminé",
    "body": "Votre abonnement à {brand} a pris fin. Vous pouvez vous réabonner à tout moment, en quelques clics.",
    "cta": "Me réabonner"
   }
+ },
+ "rem": {
+  "title": "Relances de paiement",
+  "on": "Activées",
+  "off": "Coupées",
+  "stats": "{n} en cours · {amount} récupérés en 30 jours",
+  "how": "Quand une carte est refusée, ton abonné reçoit un email tout de suite, puis un rappel après 3, 7 et 12 jours. Tout s’arrête dès qu’il a payé.",
+  "notReady": "Les relances ne partent pas encore : l’envoi d’emails reste à configurer.",
+  "turnOff": "Couper les relances",
+  "turnOn": "Activer les relances",
+  "readonly": "Seuls le propriétaire et les admins peuvent changer ce réglage."
  },
  "pw": {
   "locked": "Cet article est réservé aux abonnés.",

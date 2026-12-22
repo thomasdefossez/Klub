@@ -6,6 +6,7 @@ import { requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { likeSafe } from "@/lib/validation";
 import { initials } from "@/lib/initials";
+import { RemindersCard } from "@/components/RemindersCard";
 
 export default async function Subscribers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string; p?: string }> }) {
   const { locale } = await params;
@@ -13,7 +14,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const { q = "", p = "1" } = await searchParams;
   const PER = 25;
   const page = Math.max(1, Math.min(10000, parseInt(typeof p === "string" ? p : "1", 10) || 1));
-  const { tenant } = await requireTenant(locale);
+  const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
@@ -30,6 +31,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.subs")}</h1>
         <span className="s">{t("subs.total", { n: total })}</span>
       </div>
+      <RemindersCard tenantId={tenant.id} role={role} locale={locale} />
       <form role="search" style={{ maxWidth: 400 }}>
         <label className="sr" htmlFor="q">{t("subs.search")}</label>
         <input id="q" type="search" name="q" defaultValue={typeof q === "string" ? q.slice(0, 60) : ""} maxLength={60} placeholder={t("subs.search")} />

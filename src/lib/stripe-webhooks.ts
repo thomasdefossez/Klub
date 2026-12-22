@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
+import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
 
 type Db = ReturnType<typeof adminClient>;
@@ -123,18 +124,25 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
         case "customer.subscription.deleted": {
           const sub = event.data.object;
           const subscriberId = await upsertFromSubscription(db, tenantId, sub, account);
-          if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "ended", ref: sub.id, locale: sub.metadata?.klubo_locale });
+          if (subscriberId) {
+            await stopReminders(db, tenantId, subscriberId);
+            await sendSubscriberEmail({ tenantId, subscriberId, kind: "ended", ref: sub.id, locale: sub.metadata?.klubo_locale });
+          }
           outcome = "processed";
           break;
         }
-        case "invoice.paid":
-          await recordInvoice(db, tenantId, event.data.object, "paid");
+        case "invoice.paid": {
+          const inv = event.data.object;
+          await recordInvoice(db, tenantId, inv, "paid");
+          if (inv.id) await markRecovered(db, tenantId, inv.id);
           outcome = "processed";
           break;
+        }
         case "invoice.payment_failed": {
           const inv = event.data.object;
           const subscriberId = await recordInvoice(db, tenantId, inv, "failed");
           if (subscriberId && inv.id) {
+            await openReminders(db, { tenantId, subscriberId, invoiceId: inv.id, amountCents: inv.amount_due, failedAt: event.created * 1000 });
             await sendSubscriberEmail({
               tenantId,
               subscriberId,

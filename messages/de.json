@@ -350,12 +350,41 @@
    "body": "Wir konnten {amount} für Ihr Abonnement bei {brand} nicht einziehen. Bitte aktualisieren Sie Ihre Zahlungsmethode, um Ihren Zugang zu behalten.",
    "cta": "Zahlung aktualisieren"
   },
+  "reminder": {
+   "paid": "Schon bezahlt? Dann können Sie diese E-Mail ignorieren.",
+   "1": {
+    "subject": "Erinnerung: Ihre Zahlung an {brand} steht noch aus",
+    "title": "Ihre Zahlung steht noch aus",
+    "body": "Wir konnten {amount} für Ihr Abonnement bei {brand} noch immer nicht einziehen. Oft ist eine abgelaufene Karte oder ein erreichtes Limit der Grund. Sie können in einer Minute mit einer Karte Ihrer Wahl bezahlen."
+   },
+   "2": {
+    "subject": "Behalten Sie Ihren Zugang zu {brand}",
+    "title": "Ihr Zugang könnte unterbrochen werden",
+    "body": "Die Zahlung von {amount} für Ihr Abonnement bei {brand} fehlt noch immer. Bezahlen Sie jetzt, um Ihren Zugang ohne Unterbrechung zu behalten."
+   },
+   "3": {
+    "subject": "Letzte Erinnerung zu Ihrem Abonnement bei {brand}",
+    "title": "Das ist unsere letzte Erinnerung",
+    "body": "Ohne die Zahlung von {amount} könnte Ihr Abonnement bei {brand} in den nächsten Tagen enden. Wenn Sie weiterhin dabei sein möchten, genügt eine Minute."
+   }
+  },
   "ended": {
    "subject": "Ihr Abonnement bei {brand} ist beendet",
    "title": "Ihr Abonnement ist beendet",
    "body": "Ihr Abonnement bei {brand} ist beendet. Sie können sich jederzeit mit wenigen Klicks wieder anmelden.",
    "cta": "Wieder abonnieren"
   }
+ },
+ "rem": {
+  "title": "Zahlungserinnerungen",
+  "on": "An",
+  "off": "Aus",
+  "stats": "{n} laufend · {amount} in 30 Tagen zurückgeholt",
+  "how": "Wird eine Karte abgelehnt, bekommt dein Abonnent sofort eine E-Mail, dann nach 3, 7 und 12 Tagen eine Erinnerung. Sobald er zahlt, hört alles auf.",
+  "notReady": "Erinnerungen werden noch nicht verschickt: Der E-Mail-Versand muss noch eingerichtet werden.",
+  "turnOff": "Erinnerungen ausschalten",
+  "turnOn": "Erinnerungen einschalten",
+  "readonly": "Nur Inhaber und Admins können diese Einstellung ändern."
  },
  "pw": {
   "locked": "Dieser Artikel ist Abonnenten vorbehalten.",
