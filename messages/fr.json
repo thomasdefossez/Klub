@@ -278,8 +278,8 @@
   }
  },
  "pub": {
-  "title": "Abonne-toi à {brand}",
-  "lead": "Choisis ta formule. Tu peux résilier quand tu veux.",
+  "title": "Abonnez-vous à {brand}",
+  "lead": "Choisissez votre formule. Vous pouvez résilier quand vous voulez.",
   "subscribe": "S’abonner →",
   "perMonth": "/ mois",
   "perYear": "/ an",
@@ -287,7 +287,7 @@
   "soon": "Les abonnements ouvrent très bientôt.",
   "unavailable": "Cette formule n’est pas disponible pour le moment.",
   "thanksTitle": "Bienvenue à bord !",
-  "thanksLead": "Ton abonnement est actif. Un reçu arrive dans ta boîte mail.",
+  "thanksLead": "Votre abonnement est actif. Un reçu arrive dans votre boîte mail.",
   "saveBadge": "−{n} %"
  },
  "brand": {
