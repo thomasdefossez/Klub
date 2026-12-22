@@ -351,6 +351,24 @@
    "body": "No hemos podido cobrar {amount} por su suscripción a {brand}. Para mantener su acceso, actualice su método de pago.",
    "cta": "Actualizar mi pago"
   },
+  "reminder": {
+   "paid": "¿Ya ha pagado? Ignore este email.",
+   "1": {
+    "subject": "Recordatorio: su pago a {brand} sigue pendiente",
+    "title": "Su pago sigue pendiente",
+    "body": "Todavía no hemos podido cobrar {amount} por su suscripción a {brand}. A menudo se debe a una tarjeta caducada o a un límite alcanzado. Puede pagar en un minuto con la tarjeta que prefiera."
+   },
+   "2": {
+    "subject": "Conserve su acceso a {brand}",
+    "title": "Su acceso podría interrumpirse",
+    "body": "Sigue faltando el pago de {amount} por su suscripción a {brand}. Pague ahora para conservar su acceso sin interrupciones."
+   },
+   "3": {
+    "subject": "Último recordatorio de su suscripción a {brand}",
+    "title": "Este es nuestro último recordatorio",
+    "body": "Sin el pago de {amount}, su suscripción a {brand} podría finalizar en los próximos días. Si desea continuar, basta con un minuto."
+   }
+  },
   "ended": {
    "subject": "Su suscripción a {brand} ha terminado",
    "title": "Su suscripción ha terminado",
@@ -365,6 +383,17 @@
    "now": "Tiene efecto hoy mismo.",
    "cta": "Ver mi área de suscriptor"
   }
+ },
+ "rem": {
+  "title": "Recordatorios de pago",
+  "on": "Activados",
+  "off": "Desactivados",
+  "stats": "{n} en curso · {amount} recuperados en 30 días",
+  "how": "Cuando se rechaza una tarjeta, tu suscriptor recibe un email al momento y luego un recordatorio a los 3, 7 y 12 días. Todo se detiene en cuanto paga.",
+  "notReady": "Los recordatorios aún no se envían: falta configurar el envío de emails.",
+  "turnOff": "Desactivar los recordatorios",
+  "turnOn": "Activar los recordatorios",
+  "readonly": "Solo el propietario y los admins pueden cambiar este ajuste."
  },
  "pw": {
   "locked": "Este artículo es solo para suscriptores.",

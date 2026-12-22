@@ -351,6 +351,24 @@
    "body": "Non siamo riusciti ad addebitare {amount} per il tuo abbonamento a {brand}. Per mantenere l’accesso, aggiorna il metodo di pagamento.",
    "cta": "Aggiorna il pagamento"
   },
+  "reminder": {
+   "paid": "Hai già pagato? Ignora questa email.",
+   "1": {
+    "subject": "Promemoria: il pagamento per {brand} è ancora in sospeso",
+    "title": "Il pagamento è ancora in sospeso",
+    "body": "Non siamo ancora riusciti ad addebitare {amount} per il tuo abbonamento a {brand}. Spesso si tratta di una carta scaduta o di un limite raggiunto. Puoi pagare in un minuto con la carta che preferisci."
+   },
+   "2": {
+    "subject": "Mantieni il tuo accesso a {brand}",
+    "title": "Il tuo accesso potrebbe essere interrotto",
+    "body": "Il pagamento di {amount} per il tuo abbonamento a {brand} manca ancora. Paga ora per mantenere l’accesso senza interruzioni."
+   },
+   "3": {
+    "subject": "Ultimo promemoria per il tuo abbonamento a {brand}",
+    "title": "Questo è l’ultimo promemoria",
+    "body": "Senza il pagamento di {amount}, il tuo abbonamento a {brand} potrebbe terminare nei prossimi giorni. Se vuoi continuare, basta un minuto."
+   }
+  },
   "ended": {
    "subject": "Il tuo abbonamento a {brand} è terminato",
    "title": "Il tuo abbonamento è terminato",
@@ -365,6 +383,17 @@
    "now": "Ha effetto da oggi.",
    "cta": "Vai alla mia area abbonato"
   }
+ },
+ "rem": {
+  "title": "Solleciti di pagamento",
+  "on": "Attivi",
+  "off": "Disattivati",
+  "stats": "{n} in corso · {amount} recuperati in 30 giorni",
+  "how": "Quando una carta viene rifiutata, il tuo abbonato riceve subito un’email, poi un sollecito dopo 3, 7 e 12 giorni. Tutto si ferma appena paga.",
+  "notReady": "I solleciti non partono ancora: l’invio delle email è da configurare.",
+  "turnOff": "Disattiva i solleciti",
+  "turnOn": "Attiva i solleciti",
+  "readonly": "Solo il proprietario e gli admin possono modificare questa impostazione."
  },
  "pw": {
   "locked": "Questo articolo è riservato agli abbonati.",

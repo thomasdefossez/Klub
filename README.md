@@ -30,6 +30,10 @@ SaaS d'abonnements clé en main : un client (média, salle de sport, association
 - `npm run test:db` : tests d'isolation entre clients sur un Postgres local (voir `supabase/tests/`).
 - La CI GitHub lance tout cela, plus `npm audit` et gitleaks (secrets dans l'historique git).
 
+## Relances de paiement
+
+Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J+3, J+7 et J+12 tant que la facture Stripe reste ouverte. Le passage quotidien (`/api/cron/payment-reminders`, 8 h UTC, déclaré dans `vercel.json`) exige `CRON_SECRET`. Chaque client peut couper les relances dans l'onglet Abonnés.
+
 ## Sécurité (résumé)
 
 - Aucune clé secrète dans le code : seules l'URL et la clé publiable Supabase sont côté navigateur.
