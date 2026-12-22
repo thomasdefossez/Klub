@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
 import { requireUser } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
@@ -14,10 +14,21 @@ export const isEditor = cache(async () => {
   return data === true;
 });
 
-// Pour toute autre personne, l'espace n'existe pas (404).
-export async function requireEditor(locale: Locale) {
+// Double authentification passée dans cette session ? Sert à orienter ; c'est la base qui bloque réellement.
+export const hasSecondFactor = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  return data?.currentLevel === "aal2";
+});
+
+// Pour toute autre personne, l'espace n'existe pas (404). Pour l'éditeur, le code à usage unique est obligatoire.
+export async function requireEditorAccount(locale: Locale) {
   await requireUser(locale);
   if (!(await isEditor())) notFound();
+}
+export async function requireEditor(locale: Locale) {
+  await requireEditorAccount(locale);
+  if (!(await hasSecondFactor())) redirect(`/${locale}/admin-code`);
 }
 
 export type Client = {

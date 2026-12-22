@@ -7,6 +7,23 @@ insert into public.platform_admins(user_id) values ('00000000-0000-0000-0000-000
 create or replace function pg_temp.as_user(u text) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', u, false); execute 'set role authenticated'; end $$;
 
+-- E0. L'éditeur avec son seul mot de passe (aal1) est refusé partout ; le code à usage unique (aal2) ouvre l'accès
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000a5');
+select set_config('request.jwt.claims', '{"aal":"aal1"}', false);
+do $$ declare q text; begin
+  assert public.is_platform_admin(), 'compte éditeur reconnu';
+  foreach q in array array['select * from public.admin_clients()', 'select * from public.admin_invites()', 'select * from public.admin_next_pricing()',
+    'select public.admin_invite(''Abc'',''a@b.fr'')', 'select public.admin_remove_invite(gen_random_uuid())',
+    'select public.admin_set_suspended(gen_random_uuid(), true)', 'select public.admin_save_pricing(1,0,0,0)']
+  loop
+    begin execute q; raise exception 'autorisé sans double authentification : %', q;
+    exception when insufficient_privilege then null; end;
+  end loop;
+end $$;
+reset role;
+-- Toute la suite se fait en aal2 : la cliente reste refusée même avec une double authentification
+select set_config('request.jwt.claims', '{"aal":"aal2"}', false);
+
 -- L'éditeur invite Nina avant qu'elle ait un compte
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a5');
 select public.admin_invite('Nina Mag', 'Nina@N.fr');
@@ -29,7 +46,7 @@ do $$ declare q text; begin
     'select * from public.admin_clients()', 'select * from public.admin_invites()', 'select * from public.admin_next_pricing()',
     'select public.admin_invite(''Abc'',''a@b.fr'')', 'select public.admin_remove_invite(gen_random_uuid())',
     'select public.admin_set_suspended(''' || current_setting('t.tn') || ''', false)',
-    'select public.admin_save_pricing(1,0,0,0)', 'select public.assert_platform_admin()',
+    'select public.admin_save_pricing(1,0,0,0)', 'select public.assert_platform_admin()', 'select public.log_editor(null,''x'',''y'')',
     'select * from public.platform_admins', 'insert into public.platform_admins(user_id) values (auth.uid())',
     'select * from public.client_invites', 'select * from public.klubo_pricing', 'update public.klubo_pricing set rate_10k = 0',
     'update public.tenants set suspended_at = null']
@@ -74,5 +91,11 @@ end $$;
 reset role;
 do $$ begin
   assert (select count(*) from public.audit_log where action in ('tenant.suspend','tenant.resume') and tenant_id = current_setting('t.tn')::uuid) = 2, 'journal';
+  assert (select count(*) from public.audit_log where action in ('editor.invite','editor.pricing') and actor = '00000000-0000-0000-0000-0000000000a5') = 3, 'journal éditeur';
 end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000b5');
+do $$ begin
+  assert (select count(*) from public.audit_log where action like 'editor.%') = 0, 'journal éditeur invisible aux clients';
+end $$;
+reset role;
 \echo 'OK espace éditeur'

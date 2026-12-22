@@ -36,7 +36,7 @@ Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J
 
 ## Espace éditeur (`/fr/admin`)
 
-Réservé à l'éditeur de Klubo : clients, montants dus, suspension, invitations et grille tarifaire. Toute autre personne reçoit une page 404, et chaque fonction SQL `admin_*` revérifie le droit. L'espace ne montre que des chiffres, jamais les abonnés. Le droit se donne uniquement en SQL, à un compte existant :
+Réservé à l'éditeur de Klubo : clients, montants dus, suspension, invitations et grille tarifaire. Toute autre personne reçoit une page 404, et chaque fonction SQL `admin_*` revérifie le droit. La double authentification (application d'authentification) est obligatoire : l'activer dès l'attribution du droit. Téléphone perdu : supprimer le facteur dans Supabase, Authentication › Users. L'espace ne montre que des chiffres, jamais les abonnés. Le droit se donne uniquement en SQL, à un compte existant :
 
 ```sql
 insert into public.platform_admins(user_id) select id from auth.users where email = 'adresse@exemple.fr';

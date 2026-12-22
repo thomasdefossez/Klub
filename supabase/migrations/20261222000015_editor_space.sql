@@ -1,6 +1,6 @@
 -- Espace éditeur : l'éditeur de Klubo suit ses clients (les médias) et règle sa grille tarifaire.
 -- Règle : aucun accès direct aux tables. Tout passe par des fonctions qui vérifient d'abord que la personne est éditeur,
--- et qui ne renvoient que des chiffres : jamais le nom ni l'e-mail d'un abonné.
+-- avec une session en double authentification (aal2), et qui ne renvoient que des chiffres : jamais le nom ni l'e-mail d'un abonné.
 
 -- Qui est éditeur. S'ajoute uniquement en SQL (voir README) : aucune route de l'application n'écrit ici.
 create table public.platform_admins (
@@ -44,11 +44,20 @@ returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.platform_admins where user_id = (select auth.uid()));
 $$;
 
+-- Le mot de passe seul ne suffit pas : la session doit avoir passé le code à usage unique (aal2).
 create function public.assert_platform_admin()
 returns void language plpgsql stable security definer set search_path = '' as $$
 begin
-  if not public.is_platform_admin() then raise exception 'forbidden' using errcode = '42501'; end if;
+  if not public.is_platform_admin() or coalesce((select auth.jwt())->>'aal', '') <> 'aal2' then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
 end;
+$$;
+
+-- Journal des actions de l'éditeur. Sans compte client (tenant_id vide), la ligne n'est lisible par aucun client.
+create function public.log_editor(p_tenant uuid, p_action text, p_target text)
+returns void language sql security definer set search_path = '' as $$
+  insert into public.audit_log(tenant_id, actor, action, target) values (p_tenant, (select auth.uid()), p_action, left(p_target, 200));
 $$;
 
 create function public.admin_clients()
@@ -90,6 +99,7 @@ begin
   perform public.assert_platform_admin();
   insert into public.client_invites(name, email) values (trim(p_name), lower(trim(p_email)))
   on conflict (email) do update set name = excluded.name, created_at = now();
+  perform public.log_editor(null, 'editor.invite', lower(trim(p_email)));
 end;
 $$;
 
@@ -98,6 +108,7 @@ returns void language plpgsql security definer set search_path = '' as $$
 begin
   perform public.assert_platform_admin();
   delete from public.client_invites where id = p_id;
+  if found then perform public.log_editor(null, 'editor.invite_remove', p_id::text); end if;
 end;
 $$;
 
@@ -108,8 +119,7 @@ begin
   update public.tenants set suspended_at = case when p_suspended then now() end
     where id = p_tenant and (suspended_at is not null) <> p_suspended;
   if found then
-    insert into public.audit_log(tenant_id, actor, action)
-    values (p_tenant, (select auth.uid()), case when p_suspended then 'tenant.suspend' else 'tenant.resume' end);
+    perform public.log_editor(p_tenant, case when p_suspended then 'tenant.suspend' else 'tenant.resume' end, null);
   elsif not exists (select 1 from public.tenants where id = p_tenant) then
     raise exception 'unknown client' using errcode = 'P0002';
   end if;
@@ -147,11 +157,12 @@ begin
   on conflict (effective_from) do update set
     free_subscribers = excluded.free_subscribers, rate_10k = excluded.rate_10k, rate_50k = excluded.rate_50k,
     rate_above = excluded.rate_above, updated_by = excluded.updated_by, updated_at = now();
+  perform public.log_editor(null, 'editor.pricing', concat_ws(' / ', p_free, p_rate_10k, p_rate_50k, p_rate_above));
 end;
 $$;
 
 revoke all on function
-  public.is_platform_admin(), public.assert_platform_admin(), public.admin_clients(), public.admin_invites(),
+  public.is_platform_admin(), public.assert_platform_admin(), public.log_editor(uuid, text, text), public.admin_clients(), public.admin_invites(),
   public.admin_invite(text, text), public.admin_remove_invite(uuid), public.admin_set_suspended(uuid, boolean),
   public.current_pricing(), public.admin_next_pricing(), public.admin_save_pricing(integer, numeric, numeric, numeric)
   from public, anon, authenticated;
