@@ -162,3 +162,11 @@ h3{margin:0;font-size:16px;font-family:var(--fd)}
 .act-dot.article_view,.act-dot.login{background:var(--bg)}
 .act-dot.subscribed,.act-dot.reactivated,.act-dot.payment_paid{background:var(--mint)}
 .act-dot.cancelled,.act-dot.payment_failed{background:var(--pink)}
+/* Listes toutes prêtes de l'onglet Abonnés */
+.lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lists a{display:flex;flex-direction:column;gap:8px;border:var(--b);border-radius:24px;background:#fff;padding:18px;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none}
+.lists b{font-family:var(--fd);font-weight:900;font-size:34px;line-height:1}
+.lists a:hover{background:var(--cream)}
+.lists a[aria-current]{background:var(--yel);box-shadow:0 6px 0 var(--ink)}
+.tag.risk{background:var(--yel)}

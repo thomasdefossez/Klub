@@ -142,12 +142,42 @@
  },
  "subs": {
   "search": "Search subscribers",
-  "total": "{n, plural, one {# subscriber} other {# subscribers}}",
   "pager": "Pages",
   "prev": "← Previous",
   "next": "Next →",
   "page": "{from}–{to} of {total}",
   "none": "No subscriber found.",
+  "list": {
+   "nav": "Subscriber lists",
+   "name": {
+    "all": "All",
+    "risk": "At risk",
+    "failed": "Payment declined",
+    "new": "New"
+   },
+   "title": "All subscribers",
+   "hint": {
+    "all": "Most recent first.",
+    "risk": "Active subscribers who haven’t visited your site for more than 30 days.",
+    "failed": "Their card was declined. Klubo sends them automatic reminders.",
+    "failedOff": "Their card was declined. Automatic reminders are off.",
+    "new": "Subscribers who joined since {date}."
+   },
+   "empty": {
+    "risk": "Nobody at risk right now. This list fills up once visits have been recorded for 30 days.",
+    "failed": "No declined payments right now.",
+    "new": "No new subscribers yet this month."
+   },
+   "error": "The list is unavailable right now. Reload the page.",
+   "since": "Since {date}",
+   "lastVisit": "Last visit on {date}",
+   "noVisit": "No visit recorded",
+   "quiet": "{n, plural, one {# day} other {# days}} without a visit",
+   "refused": "Declined on {date}",
+   "nextReminder": "Next reminder on {date}",
+   "allSent": "All reminders sent",
+   "joined": "Joined on {date}"
+  },
   "status": {
    "active": "Active",
    "paused": "Paused",

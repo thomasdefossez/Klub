@@ -142,12 +142,42 @@
  },
  "subs": {
   "search": "Cerca un abbonato",
-  "total": "{n, plural, one {# abbonato} other {# abbonati}}",
   "pager": "Pagine",
   "prev": "← Precedenti",
   "next": "Successivi →",
   "page": "{from}–{to} di {total}",
   "none": "Nessun abbonato trovato.",
+  "list": {
+   "nav": "Liste di abbonati",
+   "name": {
+    "all": "Tutti",
+    "risk": "A rischio",
+    "failed": "Pagamento rifiutato",
+    "new": "Nuovi"
+   },
+   "title": "Tutti gli abbonati",
+   "hint": {
+    "all": "Dal più recente al meno recente.",
+    "risk": "Abbonati attivi che non visitano il tuo sito da più di 30 giorni.",
+    "failed": "La loro carta è stata rifiutata. Klubo invia loro promemoria automatici.",
+    "failedOff": "La loro carta è stata rifiutata. I promemoria automatici sono disattivati.",
+    "new": "Abbonati arrivati dal {date}."
+   },
+   "empty": {
+    "risk": "Nessuno a rischio per ora. Questa lista si riempie dopo 30 giorni di visite registrate.",
+    "failed": "Nessun pagamento rifiutato al momento.",
+    "new": "Ancora nessun nuovo abbonato questo mese."
+   },
+   "error": "La lista non è disponibile al momento. Ricarica la pagina.",
+   "since": "Dal {date}",
+   "lastVisit": "Ultima visita il {date}",
+   "noVisit": "Nessuna visita registrata",
+   "quiet": "{n, plural, one {# giorno} other {# giorni}} senza visite",
+   "refused": "Rifiutato il {date}",
+   "nextReminder": "Prossimo promemoria il {date}",
+   "allSent": "Tutti i promemoria inviati",
+   "joined": "Iscrizione il {date}"
+  },
   "status": {
    "active": "Attivo",
    "paused": "Sospeso",

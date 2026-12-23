@@ -142,12 +142,42 @@
  },
  "subs": {
   "search": "Abonnent suchen",
-  "total": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
   "pager": "Seiten",
   "prev": "← Zurück",
   "next": "Weiter →",
   "page": "{from}–{to} von {total}",
   "none": "Kein Abonnent gefunden.",
+  "list": {
+   "nav": "Abonnentenlisten",
+   "name": {
+    "all": "Alle",
+    "risk": "Gefährdet",
+    "failed": "Zahlung abgelehnt",
+    "new": "Neu"
+   },
+   "title": "Alle Abonnenten",
+   "hint": {
+    "all": "Neueste zuerst.",
+    "risk": "Aktive Abonnenten, die deine Website seit über 30 Tagen nicht besucht haben.",
+    "failed": "Ihre Karte wurde abgelehnt. Klubo schickt ihnen automatische Erinnerungen.",
+    "failedOff": "Ihre Karte wurde abgelehnt. Die automatischen Erinnerungen sind ausgeschaltet.",
+    "new": "Abonnenten, die seit dem {date} dazugekommen sind."
+   },
+   "empty": {
+    "risk": "Im Moment ist niemand gefährdet. Diese Liste füllt sich, sobald 30 Tage lang Besuche erfasst wurden.",
+    "failed": "Zurzeit keine abgelehnten Zahlungen.",
+    "new": "Diesen Monat noch keine neuen Abonnenten."
+   },
+   "error": "Die Liste ist gerade nicht verfügbar. Lade die Seite neu.",
+   "since": "Seit {date}",
+   "lastVisit": "Letzter Besuch am {date}",
+   "noVisit": "Kein Besuch erfasst",
+   "quiet": "{n, plural, one {# Tag} other {# Tage}} ohne Besuch",
+   "refused": "Abgelehnt am {date}",
+   "nextReminder": "Nächste Erinnerung am {date}",
+   "allSent": "Alle Erinnerungen verschickt",
+   "joined": "Dabei seit {date}"
+  },
   "status": {
    "active": "Aktiv",
    "paused": "Pausiert",

@@ -43,6 +43,10 @@ La fiche abonné enregistre une adresse, la compare à la Base Adresse Nationale
 
 La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.
 
+## Listes d'abonnés
+
+L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscriber_lists` : **à risque** (actif, aucune visite depuis plus de 30 jours, compté au plus tôt depuis la première visite enregistrée chez ce média), **paiement refusé** (relance ouverte) et **nouveaux** (arrivés depuis le 1er du mois, hors résiliés). La migration `20261223000021_subscriber_lists.sql` doit être appliquée **avant** de déployer le code.
+
 ## Espace éditeur (`/fr/admin`)
 
 Réservé à l'éditeur de Klubo : clients, montants dus, suspension, invitations et grille tarifaire. Toute autre personne reçoit une page 404, et chaque fonction SQL `admin_*` revérifie le droit. La double authentification (application d'authentification) est obligatoire : l'activer dès l'attribution du droit. Téléphone perdu : supprimer le facteur dans Supabase, Authentication › Users. L'espace montre les chiffres et l'équipe de chaque client, jamais ses abonnés. Le droit se donne uniquement en SQL, à un compte existant :

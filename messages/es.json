@@ -142,12 +142,42 @@
  },
  "subs": {
   "search": "Buscar un suscriptor",
-  "total": "{n, plural, one {# suscriptor} other {# suscriptores}}",
   "pager": "Páginas",
   "prev": "← Anteriores",
   "next": "Siguientes →",
   "page": "{from}–{to} de {total}",
   "none": "Ningún suscriptor encontrado.",
+  "list": {
+   "nav": "Listas de suscriptores",
+   "name": {
+    "all": "Todos",
+    "risk": "En riesgo",
+    "failed": "Pago rechazado",
+    "new": "Nuevos"
+   },
+   "title": "Todos los suscriptores",
+   "hint": {
+    "all": "Del más reciente al más antiguo.",
+    "risk": "Suscriptores activos que no visitan tu sitio desde hace más de 30 días.",
+    "failed": "Su tarjeta fue rechazada. Klubo les envía recordatorios automáticos.",
+    "failedOff": "Su tarjeta fue rechazada. Los recordatorios automáticos están desactivados.",
+    "new": "Suscriptores que llegaron desde el {date}."
+   },
+   "empty": {
+    "risk": "Nadie en riesgo por ahora. Esta lista se llena tras 30 días de visitas registradas.",
+    "failed": "Ningún pago rechazado en este momento.",
+    "new": "Aún no hay nuevos suscriptores este mes."
+   },
+   "error": "La lista no está disponible en este momento. Recarga la página.",
+   "since": "Desde el {date}",
+   "lastVisit": "Última visita el {date}",
+   "noVisit": "Ninguna visita registrada",
+   "quiet": "{n, plural, one {# día} other {# días}} sin visitas",
+   "refused": "Rechazado el {date}",
+   "nextReminder": "Próximo recordatorio el {date}",
+   "allSent": "Todos los recordatorios enviados",
+   "joined": "Alta el {date}"
+  },
   "status": {
    "active": "Activo",
    "paused": "Pausado",
