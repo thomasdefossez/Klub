@@ -115,6 +115,18 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .pub-rows li:first-child{border-top:0}
 .pub-rows .pub-badge{justify-self:start;align-self:center}
 @media(max-width:560px){.pub-rows li{grid-template-columns:1fr auto;padding:8px 0}.pub-rows li>:nth-child(even){justify-self:end}}
+/* Assistant de l'espace abonné */
+.pub-chat{display:flex;flex-direction:column;gap:10px}
+.pub-q,.pub-a{max-width:min(85%,600px);padding:10px 14px;border-radius:min(var(--r-card),16px);white-space:pre-line;overflow-wrap:anywhere}
+.pub-q{align-self:flex-end;background:var(--p);color:var(--p-ink)}
+.pub-a{align-self:flex-start;background:color-mix(in srgb,var(--bgc) 91%,var(--txt))}
+.pub-ask{display:flex;gap:10px;align-items:flex-end}.pub-ask label{flex:1;min-width:0}
+.pub-ask textarea{display:block}
+@media(max-width:560px){.pub-ask{flex-direction:column;align-items:stretch}.pub-ask .pub-auto{width:100%}}
+.pub-chip{min-height:44px;padding:0 16px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:var(--r-btn);background:transparent;color:var(--txt);font:600 14px var(--pf-b);cursor:pointer}
+.pub-chip:disabled{opacity:.5}
+.pub textarea{min-height:48px;padding:11px 14px;border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:min(var(--r-btn),14px);background:#fff;color:#111;font:500 16px/1.45 var(--pf-b);resize:vertical}
+.pub textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 /* Studio de marque (back-office) */
 .studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:1fr}}

@@ -492,6 +492,14 @@
    "title": "Su cambio de fórmula está confirmado",
    "year": "Su suscripción a {brand} pasó a la anual el {date}. Hoy ha pagado {amount}; después se renueva cada año por {price}.",
    "month": "Su suscripción a {brand} pasará a la mensual el {date}, a {price} al mes. Hasta entonces no cambia nada, y puede dar marcha atrás en su área de suscriptor."
+  },
+  "handover": {
+   "subject": "Solicitud de un suscriptor: {email}",
+   "title": "Un suscriptor espera tu respuesta",
+   "intro": "{email} ha pedido al asistente de IA que te envíe esta conversación. Responde a este email para escribirle directamente.",
+   "reader": "Suscriptor",
+   "assistant": "Asistente",
+   "footer": "Enviado desde el área de suscriptores de {brand}."
   }
  },
  "rem": {
@@ -630,6 +638,50 @@
    "planned": "Pasará a la mensual el {date}, a {price} al mes.",
    "awaiting": "Su paso a la anual está pendiente de pago: pague la factura de abajo para completarlo. Si no, se anula en 24 horas y su fórmula actual continúa.",
    "undo": "Seguir con la anual"
+  }
+ },
+ "assist": {
+  "title": "¿Una pregunta sobre su suscripción?",
+  "notice": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días.",
+  "you": "Usted:",
+  "name": "Asistente:",
+  "thinking": "El asistente está escribiendo…",
+  "label": "Su pregunta",
+  "placeholder": "Escriba su pregunta",
+  "send": "Enviar",
+  "s1": "¿Cuándo es mi próximo cobro?",
+  "s2": "¿Dónde está mi última factura?",
+  "s3": "¿Cómo cambio de fórmula?",
+  "invoice": "Abrir la factura del {date}",
+  "payInvoice": "Pagar la factura del {date}",
+  "contact": "Enviar mi solicitud al equipo",
+  "contactHelp": "Se enviarán esta conversación y su dirección de email, y recibirá una respuesta por email.",
+  "handed": "Su solicitud se ha enviado al equipo. Recibirá una respuesta por email.",
+  "tooMany": "Ha hecho muchas preguntas hoy. Vuelva mañana.",
+  "unavailable": "El asistente no puede responder ahora mismo. Vuelva a intentarlo en un momento.",
+  "notSent": "No se ha podido enviar su solicitud. Inténtelo de nuevo."
+ },
+ "assistSet": {
+  "title": "Asistente de IA",
+  "on": "Activado",
+  "off": "Desactivado",
+  "how": "Responde a tus suscriptores en su área: próximo pago, facturas, tarjeta, cambio de fórmula, cancelación. No cambia nada por sí mismo: muestra el botón adecuado y tu suscriptor confirma.",
+  "usage": "{used, number} de {quota, number} conversaciones este mes",
+  "full": "Se han agotado las conversaciones del mes: el asistente queda oculto hasta el mes que viene.",
+  "notReady": "El asistente aún no responde: falta un ajuste por parte de Klubo.",
+  "enable": "Mostrar el asistente a mis suscriptores",
+  "email": "Email de tu servicio de suscriptores",
+  "emailHelp": "Cuando el asistente no sabe responder, tu suscriptor puede enviarte aquí la conversación.",
+  "knowledge": "Lo que el asistente debe saber",
+  "knowledgeEx": "Ejemplo: la newsletter sale cada mañana a las 7. Los estudiantes tienen un 50 % de descuento si lo piden.",
+  "knowledgeHelp": "Tus suscriptores pueden ver esta información: no escribas nada confidencial.",
+  "save": "Guardar",
+  "saved": "Ajustes guardados.",
+  "readonly": "Solo el propietario y los admins pueden cambiar estos ajustes.",
+  "error": {
+   "forbidden": "Solo el propietario y los admins pueden cambiar estos ajustes.",
+   "email": "Indica una dirección de email válida para activar el asistente.",
+   "genericError": "No se han guardado los ajustes. Inténtalo de nuevo."
   }
  },
  "opt": {

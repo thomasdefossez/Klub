@@ -60,6 +60,14 @@ export async function getClientDetail(id: string): Promise<ClientDetail> {
   return data as ClientDetail;
 }
 
+export type ClientAssistant = { open: boolean; enabled: boolean; quota: number; used: number };
+export async function getClientAssistant(id: string): Promise<ClientAssistant> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_assistant", { p_tenant: id });
+  if (error) throw new Error(`admin_assistant: ${error.code}`);
+  return data as ClientAssistant;
+}
+
 export type EditorOption = CatalogOption & { sold: number; ending: number };
 export const getEditorOptions = cache(async (): Promise<EditorOption[]> => {
   const supabase = await createClient();

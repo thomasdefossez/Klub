@@ -75,6 +75,18 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 `/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
 
+## Assistant IA de l’espace abonné
+
+Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une question, l’IA (Claude) répond et propose au plus **un bouton**, qui mène aux actions existantes de la page. L’éditeur règle le nombre de conversations comprises par mois dans la fiche client (200 par défaut) ; le média l’allume dans Mon compte, avec l’adresse de son service abonnés et ce que l’assistant doit savoir.
+
+- L’IA n’a aucun outil et ne modifie rien. Le serveur calcule la liste des boutons permis (`src/lib/assistant-facts.ts`) ; tout autre choix est ignoré.
+- Envoyé à Anthropic : la question, l’état de l’abonnement, les montants, les dates, l’expiration de la carte et les notes du média. Jamais envoyés par Klubo : l’email, le nom, les chiffres de la carte. Le traitement n’est pas garanti dans l’UE, et Anthropic conserve les données 30 jours : à inscrire dans la liste des sous-traitants (RGPD).
+- Limites : 20 questions par lecteur en 24 h, 500 caractères par question, forfait mensuel. Une conversation est comptée à sa première réponse.
+- Échanges lisibles par le serveur seulement, effacés après 30 jours et à l’anonymisation.
+- Le lecteur peut envoyer la conversation au service abonnés du média (une fois par conversation).
+
+Nécessite `ANTHROPIC_API_KEY`, `BREVO_API_KEY` et `EMAIL_FROM`. La migration `20261223000023_assistant.sql` doit être appliquée après celle des options et **avant** de déployer le code.
+
 ## Options payantes
 
 Le propriétaire d'un média active ses options dans « Mon compte ». Le catalogue et les prix HT se règlent dans `/fr/admin/options` (comprise, payante ou cachée), et l'option d'un client précis dans sa fiche. Tout est caché au départ.

@@ -12,11 +12,15 @@ import { applyNewCard } from "@/lib/reader-card";
 import { currentReader, loadAccount, readerUrls, siteBySlug, stripeAccountOf, type ReaderSub } from "@/lib/reader-account";
 import { nextOffer, previewYearly, type NextOffer } from "@/lib/reader-plan";
 import { cancelSubscription, changeCard, keepPlan, readerLogout, resumeSubscription, switchPlan } from "@/lib/actions/reader";
+import { assistantConfig, currentConversation } from "@/lib/assistant";
 import type { Site } from "@/lib/paywall";
 import { LangSwitch } from "@/components/LangSwitch";
+import { ReaderAssistant } from "@/components/ReaderAssistant";
 import { PubShell } from "@/components/PubShell";
 import { ReaderLogin } from "@/components/ReaderLogin";
 import { Submit } from "@/components/Submit";
+
+export const maxDuration = 60; // réponse de l’assistant IA comprise
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "review", "error"] as const;
@@ -143,6 +147,9 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
     notice = "error";
   }
 
+  const assistant = await assistantConfig(site.tenantId);
+  const talk = assistant ? await currentConversation(site.tenantId, reader.id) : null;
+
   return shell(
     <>
       <h1>{t("reader.title")}</h1>
@@ -161,6 +168,7 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} planned={s.plannedCents === null ? null : money(s.plannedCents, s.currency)} />)
       )}
+      {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} home={urls.home} canContact={emailConfigured()} initial={talk} />}
       {loaded && loaded.invoices.length > 0 && (
         <section className="pub-card">
           <h2>{t("reader.invoices")}</h2>

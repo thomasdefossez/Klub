@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { purgeActivity } from "@/lib/activity";
+import { purgeAssistant } from "@/lib/assistant";
 import { isCronRequest, runReminders } from "@/lib/payment-reminders";
 
 export const maxDuration = 300;
@@ -8,6 +9,7 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   if (!isCronRequest(request.headers.get("authorization"))) return new NextResponse(null, { status: 401 });
   await purgeActivity().catch(() => console.error("activity purge", "unavailable"));
+  await purgeAssistant().catch(() => console.error("assistant purge", "unavailable"));
   try {
     const stats = await runReminders();
     console.info("payment reminders", stats);

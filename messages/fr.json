@@ -492,6 +492,14 @@
    "title": "Votre changement de formule est confirmé",
    "year": "Votre abonnement à {brand} est passé à l’annuel le {date}. Vous avez payé {amount} aujourd’hui ; il se renouvelle ensuite chaque année à {price}.",
    "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là rien ne change, et vous pouvez revenir sur ce choix dans votre espace abonné."
+  },
+  "handover": {
+   "subject": "Demande d’un abonné : {email}",
+   "title": "Un abonné attend ta réponse",
+   "intro": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds à cet email pour lui écrire directement.",
+   "reader": "Abonné",
+   "assistant": "Assistant",
+   "footer": "Envoyé depuis l’espace abonné de {brand}."
   }
  },
  "rem": {
@@ -630,6 +638,50 @@
    "planned": "Vous passerez au mensuel le {date}, à {price} par mois.",
    "awaiting": "Votre passage à l’annuel attend votre paiement : réglez la facture ci-dessous pour le terminer. Sinon, il est abandonné sous 24 heures et votre formule actuelle continue.",
    "undo": "Rester à l’annuel"
+  }
+ },
+ "assist": {
+  "title": "Une question sur votre abonnement ?",
+  "notice": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours.",
+  "you": "Vous :",
+  "name": "Assistant :",
+  "thinking": "L’assistant écrit…",
+  "label": "Votre question",
+  "placeholder": "Écrivez votre question",
+  "send": "Envoyer",
+  "s1": "Quand serai-je débité ?",
+  "s2": "Où est ma dernière facture ?",
+  "s3": "Comment changer de formule ?",
+  "invoice": "Ouvrir la facture du {date}",
+  "payInvoice": "Régler la facture du {date}",
+  "contact": "Envoyer ma demande à l’équipe",
+  "contactHelp": "Cette conversation et votre adresse email seront transmises, et vous recevrez une réponse par email.",
+  "handed": "Votre demande est transmise à l’équipe. Vous recevrez une réponse par email.",
+  "tooMany": "Vous avez posé beaucoup de questions aujourd’hui. Revenez demain.",
+  "unavailable": "L’assistant ne peut pas répondre pour le moment. Réessayez dans un instant.",
+  "notSent": "Votre demande n’a pas pu être envoyée. Réessayez."
+ },
+ "assistSet": {
+  "title": "Assistant IA",
+  "on": "Allumé",
+  "off": "Éteint",
+  "how": "Il répond à tes abonnés dans leur espace : prochain paiement, factures, carte, changement de formule, résiliation. Il ne modifie rien lui-même : il montre le bon bouton, et c’est ton abonné qui confirme.",
+  "usage": "{used, number} conversations sur {quota, number} ce mois-ci",
+  "full": "Les conversations du mois sont épuisées : l’assistant est masqué jusqu’au mois prochain.",
+  "notReady": "L’assistant ne répond pas encore : il reste un réglage à faire côté Klubo.",
+  "enable": "Montrer l’assistant à mes abonnés",
+  "email": "Email de ton service abonnés",
+  "emailHelp": "Quand l’assistant ne sait pas répondre, ton abonné peut t’envoyer la conversation ici.",
+  "knowledge": "Ce que l’assistant doit savoir",
+  "knowledgeEx": "Exemple : la newsletter part chaque matin à 7 h. Les étudiants ont 50 % de réduction sur demande.",
+  "knowledgeHelp": "Tes abonnés peuvent voir ces informations : n’écris rien de confidentiel.",
+  "save": "Enregistrer",
+  "saved": "Réglages enregistrés.",
+  "readonly": "Seuls le propriétaire et les admins peuvent changer ces réglages.",
+  "error": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent changer ces réglages.",
+   "email": "Indique une adresse email valide pour allumer l’assistant.",
+   "genericError": "Les réglages n’ont pas été enregistrés. Réessaie."
   }
  },
  "opt": {

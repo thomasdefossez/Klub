@@ -492,6 +492,14 @@
    "title": "Ihr Abo-Wechsel ist bestätigt",
    "year": "Ihr Abonnement bei {brand} wurde am {date} auf jährlich umgestellt. Sie haben heute {amount} bezahlt; danach verlängert es sich jedes Jahr für {price}.",
    "month": "Ihr Abonnement bei {brand} wechselt am {date} auf monatlich, für {price} pro Monat. Bis dahin ändert sich nichts, und Sie können diese Wahl in Ihrem Abo-Bereich rückgängig machen."
+  },
+  "handover": {
+   "subject": "Anfrage eines Abonnenten: {email}",
+   "title": "Ein Abonnent wartet auf deine Antwort",
+   "intro": "{email} hat den KI-Assistenten gebeten, dir dieses Gespräch weiterzuleiten. Antworte auf diese E-Mail, um direkt zu schreiben.",
+   "reader": "Abonnent",
+   "assistant": "Assistent",
+   "footer": "Gesendet aus dem Abo-Bereich von {brand}."
   }
  },
  "rem": {
@@ -630,6 +638,50 @@
    "planned": "Sie wechseln am {date} zum Monatsabo für {price} pro Monat.",
    "awaiting": "Ihr Wechsel zum Jahresabo wartet auf die Zahlung: Bezahlen Sie die Rechnung unten, um ihn abzuschließen. Andernfalls verfällt er innerhalb von 24 Stunden und Ihr aktuelles Abo läuft weiter.",
    "undo": "Beim Jahresabo bleiben"
+  }
+ },
+ "assist": {
+  "title": "Eine Frage zu Ihrem Abo?",
+  "notice": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht.",
+  "you": "Sie:",
+  "name": "Assistent:",
+  "thinking": "Der Assistent schreibt…",
+  "label": "Ihre Frage",
+  "placeholder": "Schreiben Sie Ihre Frage",
+  "send": "Senden",
+  "s1": "Wann wird das nächste Mal abgebucht?",
+  "s2": "Wo ist meine letzte Rechnung?",
+  "s3": "Wie wechsle ich mein Abo?",
+  "invoice": "Rechnung vom {date} öffnen",
+  "payInvoice": "Rechnung vom {date} bezahlen",
+  "contact": "Anfrage an das Team senden",
+  "contactHelp": "Dieses Gespräch und Ihre E-Mail-Adresse werden übermittelt, und Sie erhalten eine Antwort per E-Mail.",
+  "handed": "Ihre Anfrage wurde an das Team übermittelt. Sie erhalten eine Antwort per E-Mail.",
+  "tooMany": "Sie haben heute viele Fragen gestellt. Bitte kommen Sie morgen wieder.",
+  "unavailable": "Der Assistent kann gerade nicht antworten. Bitte versuchen Sie es gleich noch einmal.",
+  "notSent": "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+ },
+ "assistSet": {
+  "title": "KI-Assistent",
+  "on": "An",
+  "off": "Aus",
+  "how": "Er antwortet deinen Abonnenten in ihrem Bereich: nächste Zahlung, Rechnungen, Karte, Abo-Wechsel, Kündigung. Er ändert selbst nichts: Er zeigt den richtigen Button, und dein Abonnent bestätigt.",
+  "usage": "{used, number} von {quota, number} Gesprächen in diesem Monat",
+  "full": "Die Gespräche dieses Monats sind aufgebraucht: Der Assistent ist bis nächsten Monat ausgeblendet.",
+  "notReady": "Der Assistent antwortet noch nicht: Bei Klubo fehlt noch eine Einstellung.",
+  "enable": "Assistenten meinen Abonnenten zeigen",
+  "email": "E-Mail deines Abo-Service",
+  "emailHelp": "Wenn der Assistent nicht weiterweiß, kann dein Abonnent dir das Gespräch hierhin senden.",
+  "knowledge": "Was der Assistent wissen soll",
+  "knowledgeEx": "Beispiel: Der Newsletter kommt jeden Morgen um 7 Uhr. Studierende erhalten auf Anfrage 50 % Rabatt.",
+  "knowledgeHelp": "Deine Abonnenten können diese Informationen sehen: Schreib nichts Vertrauliches.",
+  "save": "Speichern",
+  "saved": "Einstellungen gespeichert.",
+  "readonly": "Nur Inhaber und Admins können diese Einstellungen ändern.",
+  "error": {
+   "forbidden": "Nur Inhaber und Admins können diese Einstellungen ändern.",
+   "email": "Gib eine gültige E-Mail-Adresse ein, um den Assistenten einzuschalten.",
+   "genericError": "Die Einstellungen wurden nicht gespeichert. Bitte versuche es erneut."
   }
  },
  "opt": {
