@@ -12,6 +12,9 @@ export const aiKey = () => (process.env.ANTHROPIC_API_KEY ?? "").trim();
 /** Ce qui ne va pas avec la clé, sans jamais montrer sa valeur */
 export const aiIssue = (): "missing" | "format" | null => (!aiKey() ? "missing" : /^sk-ant-\S+$/.test(aiKey()) ? null : "format");
 export const aiConfigured = () => aiIssue() === null;
+/** Cause d'un échec, pour les journaux : l'explication d'Anthropic sur la requête (crédit épuisé, accès au modèle…), jamais notre clé ni la question. */
+export const aiFailure = (e: unknown): string =>
+  e instanceof Anthropic.APIError ? [e.name, e.status, e.errorCode ?? e.type, e.apiMessage?.slice(0, 200), e.requestID].filter(Boolean).join(" | ") : e instanceof Error ? e.name : "unknown";
 
 const Suggestion = z.object({
   primary_color: z.string().describe("Main brand colour, #RRGGBB, used for buttons"),

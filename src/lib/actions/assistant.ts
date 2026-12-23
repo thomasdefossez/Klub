@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { askModel, assistantConfig, MAX_QUESTION, type Exchange } from "@/lib/assistant";
+import { aiFailure } from "@/lib/brand-ai";
 import { assistantFacts, pickAction, type AssistantAction } from "@/lib/assistant-facts";
 import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
 import { currentReader, loadAccount, readerUrls, siteBySlug } from "@/lib/reader-account";
@@ -59,7 +60,7 @@ export async function askAssistant(prev: AssistantState, fd: FormData): Promise<
     // Nouvelle conversation (plus de 30 minutes) : elle peut être transmise à son tour
     return { messages: saved as Exchange[], action: pickAction(actions, reply.button), handed: slot.messages.length ? prev.handed : false };
   } catch (e) {
-    console.error("assistant failed", e instanceof Error ? e.name : "unknown");
+    console.error("assistant failed", aiFailure(e));
     return failed("unavailable");
   }
 }
