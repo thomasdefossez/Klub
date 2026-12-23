@@ -24,7 +24,7 @@ export function OptionForm({ locale, id, name, desc, mode, price, once, info }: 
   );
 }
 
-const STATES = [["no", "Non activée"], ["on", "Activée, payante"], ["gift", "Offerte"], ["stop", "S'arrête en fin de mois"]] as const;
+const STATES = [["no", "Non activée"], ["on", "Activée, payante"], ["gift", "Offerte"], ["stop", "Arrêt en fin de mois"]] as const;
 
 /** L'option d'un client, réglée par l'éditeur. */
 export function ClientOptionForm({ locale, client, id, name, once, state: current, price }: { locale: string; client: string; id: OptionKey; name: string; once: boolean; state: string; price: string }) {

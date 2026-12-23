@@ -87,6 +87,15 @@ Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une qu
 
 Nécessite `ANTHROPIC_API_KEY`, `BREVO_API_KEY` et `EMAIL_FROM`. La migration `20261223000023_assistant.sql` doit être appliquée après celle des options et **avant** de déployer le code.
 
+## Options payantes
+
+Le propriétaire d'un média active ses options dans « Mon compte ». Le catalogue et les prix HT se règlent dans `/fr/admin/options` (comprise, payante ou cachée), et l'option d'un client précis dans sa fiche. Tout est caché au départ.
+
+- **Avant de déployer** : appliquer la migration `20261223000022_klubo_options`.
+- **Facturation** : le passage quotidien `/api/cron/klubo-billing` (6 h UTC, exige `CRON_SECRET`) prépare du 1er au 10 une seule facture par média et par mois, avec les abonnés actifs et les options, puis Stripe prélève. Le mois d'activation est compté au prorata et facturé le mois suivant. Sans moyen de paiement, la facture attend.
+- **Rien de réel par défaut** : avec une clé Stripe réelle, tout reste fermé tant que `KLUBO_BILLING_LIVE=1` n'est pas posé. La TVA est ajoutée si `KLUBO_TAX_RATE_ID` contient un taux Stripe.
+- **Développer une option** : vérifier le droit avec `hasOption(tenantId, key)` (`src/lib/options.ts`) côté serveur, ou `has_option` en base, puis passer `available` à vrai dans la migration de l'option. Avant cela, les médias voient « Bientôt » et ne peuvent pas payer.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.
