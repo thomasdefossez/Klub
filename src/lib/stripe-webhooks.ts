@@ -165,7 +165,6 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
               locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
               amountCents: inv.amount_due,
               currency: inv.currency,
-              invoiceUrl: inv.hosted_invoice_url,
             });
           }
           outcome = "processed";

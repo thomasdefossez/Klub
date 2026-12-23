@@ -22,7 +22,6 @@ type Input = {
   locale?: string | null;
   amountCents?: number;
   currency?: string;
-  invoiceUrl?: string | null;
   step?: number; // rappel de paiement : 1, 2 ou 3
 };
 
@@ -70,7 +69,8 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
         title = t(`reminder.${n}.title`);
         paragraphs = [t(`reminder.${n}.body`, { amount, brand: name }), t("reminder.paid")];
       }
-      if (i.invoiceUrl) cta = { label: t("failed.cta"), url: i.invoiceUrl };
+      // Espace abonné : la nouvelle carte sert aussi aux prochaines échéances et relance la facture impayée.
+      cta = { label: t("failed.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
     } else {
       subject = t("ended.subject", { brand: name });
       title = t("ended.title");
