@@ -77,7 +77,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Domaine d'un client : on sert uniquement sa page d'abonnement, à la racine.
+  // Domaine d'un client : on sert uniquement sa page d'abonnement, à la racine, et l'espace abonné.
   const host = (request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
   if (host && !isPlatformHost(host)) {
     const slug = await slugForHost(host);
@@ -86,7 +86,10 @@ export async function proxy(request: NextRequest) {
     const loc = isLocale(parts[0]) ? parts[0] : pickLocale(request);
     const isRoot = parts.length === 0 || (parts.length === 1 && isLocale(parts[0]));
     const isPage = parts.length === 3 && isLocale(parts[0]) && parts[1] === "s" && parts[2] === slug;
-    if (!isRoot && !isPage) {
+    // Espace abonné : /account, /fr/account (ou l'adresse interne complète)
+    const last = parts[parts.length - 1] === "account";
+    const isAccount = last && (parts.length === 1 || (parts.length === 2 && isLocale(parts[0])) || (parts.length === 4 && isLocale(parts[0]) && parts[1] === "s" && parts[2] === slug));
+    if (!isRoot && !isPage && !isAccount) {
       const url = request.nextUrl.clone();
       url.pathname = "/";
       url.search = "";
@@ -99,7 +102,7 @@ export async function proxy(request: NextRequest) {
     h.set("Content-Security-Policy", policy);
     h.set("X-NEXT-INTL-LOCALE", loc);
     const url = request.nextUrl.clone();
-    url.pathname = `/${loc}/s/${slug}`;
+    url.pathname = `/${loc}/s/${slug}${isAccount ? "/account" : ""}`;
     const res = NextResponse.rewrite(url, { request: { headers: h } });
     res.headers.set("Content-Security-Policy", policy);
     return res;

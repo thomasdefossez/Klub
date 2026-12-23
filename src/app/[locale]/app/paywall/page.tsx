@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { newSiteKey } from "@/lib/paywall";
+import { subscribeUrl } from "@/lib/paywall-config";
 import { emailIssues } from "@/lib/email";
 import { Copy } from "@/components/DomainCard";
 import { PaywallSecret } from "@/components/PaywallSecret";
@@ -41,6 +42,8 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   const issues = emailIssues();
   const base = env().NEXT_PUBLIC_SITE_URL;
   const script = `<script src="${base}/paywall.js" data-site="${k.site_key}" data-lang="${locale}" defer></script>`;
+  const accountUrl = `${await subscribeUrl({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale)}/account`;
+  const accountLink = `<a href="${accountUrl}">${t("reader.link")}</a>`;
   const markup = `<article data-klubo-locked>\n  …\n</article>`;
   const curl = `curl ${base}/api/paywall/access \\\n  -H "Authorization: Bearer $KLUBO_SECRET_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"token":"<valeur du cookie klubo_token>"}'\n\n# → {"access":true,"status":"active","plan":"month","expires":"…"}\n# → {"access":false}`;
   const php = `<?php\nfunction klubo_access(): bool {\n  $token = $_COOKIE['klubo_token'] ?? '';\n  if ($token === '') return false;\n  $ch = curl_init('${base}/api/paywall/access');\n  curl_setopt_array($ch, [\n    CURLOPT_POST => true,\n    CURLOPT_RETURNTRANSFER => true,\n    CURLOPT_TIMEOUT => 3,\n    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . getenv('KLUBO_SECRET_KEY'), 'Content-Type: application/json'],\n    CURLOPT_POSTFIELDS => json_encode(['token' => $token]),\n  ]);\n  $res = json_decode(curl_exec($ch) ?: '{}', true);\n  return !empty($res['access']);\n}\n// echo klubo_access() ? $article_complet : $chapeau;`;
@@ -96,6 +99,12 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
       <section className="box">
         <h2>{t("paywall.step3Title")}</h2>
         <p>{t("paywall.step3Lead")}</p>
+      </section>
+
+      <section className="box">
+        <h2>{t("paywall.step4Title")}</h2>
+        <p>{t("paywall.step4Lead")}</p>
+        <Snippet code={accountLink} />
       </section>
     </>
   );

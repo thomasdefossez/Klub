@@ -432,7 +432,8 @@
    "title": "Vielen Dank für Ihr Abonnement",
    "body": "Ihr Abonnement ({plan}) bei {brand} ist aktiv.",
    "login": "Um Artikel für Abonnenten zu lesen, melden Sie sich auf der Website mit dieser E-Mail-Adresse an: {email}.",
-   "bodyNoPlan": "Ihr Abonnement bei {brand} ist aktiv."
+   "bodyNoPlan": "Ihr Abonnement bei {brand} ist aktiv.",
+   "cta": "Mein Abo verwalten"
   },
   "plan": {
    "month": "monatlich",
@@ -467,6 +468,14 @@
    "title": "Ihr Abonnement ist beendet",
    "body": "Ihr Abonnement bei {brand} ist beendet. Sie können sich jederzeit mit wenigen Klicks wieder anmelden.",
    "cta": "Wieder abonnieren"
+  },
+  "cancelled": {
+   "subject": "Ihre Kündigung bei {brand} ist bestätigt",
+   "title": "Ihre Kündigung ist bestätigt",
+   "body": "Wir haben die Kündigung Ihres Abonnements bei {brand} am {date} erhalten.",
+   "until": "Sie wird am {date} wirksam. Bis dahin behalten Sie Ihren Zugang, und Ihr Abonnement verlängert sich nicht.",
+   "now": "Sie wird heute wirksam.",
+   "cta": "Zu meinem Abo-Bereich"
   }
  },
  "rem": {
@@ -531,6 +540,60 @@
   "readonly": "Nur Inhaber und Admins können die Schlüssel verwalten.",
   "err": {
    "forbidden": "Nur Inhaber und Admins können die Schlüssel verwalten."
+  },
+  "step4Title": "4. Füge den Link „Mein Abo“ hinzu",
+  "step4Lead": "Setze ihn in die Fußzeile deiner Website. Deine Abonnenten ändern ihre Karte, finden ihre Rechnungen oder kündigen selbst."
+ },
+ "reader": {
+  "link": "Mein Abo verwalten oder kündigen",
+  "title": "Mein Abo",
+  "loginLead": "Geben Sie die E-Mail-Adresse Ihres Abos ein. Wir senden Ihnen einen Code, um Ihre Karte zu ändern, Rechnungen abzurufen oder zu kündigen.",
+  "invalidEmail": "Bitte prüfen Sie diese E-Mail-Adresse.",
+  "loggedAs": "Angemeldet mit {email}",
+  "subscription": "Abonnement",
+  "email": "E-Mail",
+  "state": {
+   "active": "Aktiv. Nächste Zahlung am {date}.",
+   "ending": "Gekündigt. Sie behalten Ihren Zugang bis zum {date}, ohne weitere Zahlung.",
+   "ended": "Beendet am {date}."
+  },
+  "stateNoDate": {
+   "active": "Aktiv.",
+   "ending": "Gekündigt, ohne weitere Zahlung.",
+   "ended": "Beendet.",
+   "late": "Ihre letzte Zahlung ist fehlgeschlagen. Ändern Sie Ihre Karte, um Ihren Zugang zu behalten: Wir versuchen die Zahlung sofort erneut.",
+   "paused": "Pausiert."
+  },
+  "card": "{brand}-Karte mit Endziffern {last4}, gültig bis {exp}",
+  "cardUnknown": "Zahlungsmethode wird von Stripe verwaltet.",
+  "changeCard": "Karte ändern",
+  "cancel": "Abo kündigen",
+  "cancelTitle": "Ihr Abo kündigen",
+  "endDate": "Enddatum",
+  "endNow": "Heute",
+  "cancelKeep": "Sie behalten Ihren Zugang bis zu diesem Datum, und es wird kein neuer Zeitraum berechnet.",
+  "cancelNow": "Ihr Abo endet sofort.",
+  "cancelConfirm": "Jetzt kündigen",
+  "cancelBack": "Mein Abo behalten",
+  "resume": "Abo doch behalten",
+  "invoices": "Meine Rechnungen",
+  "paid": "Bezahlt",
+  "due": "Offen",
+  "download": "Herunterladen",
+  "pay": "Bezahlen",
+  "loadError": "Ihr Abo kann gerade nicht angezeigt werden. Bitte versuchen Sie es in einigen Minuten erneut.",
+  "manual": {
+   "active": "Ihr Abo ist aktiv.",
+   "paused": "Ihr Abo ist pausiert.",
+   "cancelled": "Ihr Abo ist beendet."
+  },
+  "manualHelp": "Es wird hier nicht online per Karte bezahlt. Um es zu ändern oder zu kündigen, kontaktieren Sie {brand}.",
+  "notice": {
+   "cardSaved": "Ihre neue Karte ist gespeichert.",
+   "cancelled": "Ihre Kündigung ist erfasst. Eine Bestätigung wurde Ihnen per E-Mail gesendet.",
+   "cancelledNoMail": "Ihre Kündigung ist erfasst.",
+   "resumed": "Ihr Abo läuft wie bisher weiter.",
+   "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
   }
  }
 }

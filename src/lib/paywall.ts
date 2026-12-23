@@ -28,22 +28,24 @@ export const normEmail = (raw: unknown) => {
 };
 
 // Jeton de lecture signé (HMAC-SHA256) avec une clé dérivée de la clé serveur Supabase : pas de variable en plus.
-function tokenKey() {
-  return createHmac("sha256", serverEnv("SUPABASE_SECRET_KEY")).update("klubo-paywall-token-v1").digest();
+// Une clé par usage : un jeton de lecture (lisible par le site du média) n'ouvre jamais l'espace abonné, et inversement.
+type Purpose = "klubo-paywall-token-v1" | "klubo-reader-account-v1";
+function tokenKey(purpose: Purpose) {
+  return createHmac("sha256", serverEnv("SUPABASE_SECRET_KEY")).update(purpose).digest();
 }
 const b64 = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 type Claims = { t: string; s: string; x: number };
 
-export function signToken(tenantId: string, subscriberId: string) {
-  const body = b64(JSON.stringify({ t: tenantId, s: subscriberId, x: Math.floor(Date.now() / 1000) + TOKEN_DAYS * 86400 } satisfies Claims));
-  return `${body}.${b64(createHmac("sha256", tokenKey()).update(body).digest())}`;
+export function seal(purpose: Purpose, tenantId: string, subscriberId: string, seconds: number) {
+  const body = b64(JSON.stringify({ t: tenantId, s: subscriberId, x: Math.floor(Date.now() / 1000) + seconds } satisfies Claims));
+  return `${body}.${b64(createHmac("sha256", tokenKey(purpose)).update(body).digest())}`;
 }
 
-export function readToken(token: unknown): Claims | null {
+export function unseal(purpose: Purpose, token: unknown): Claims | null {
   if (typeof token !== "string" || token.length > 400) return null;
   const [body, sig] = token.split(".");
   if (!body || !sig) return null;
-  const want = createHmac("sha256", tokenKey()).update(body).digest();
+  const want = createHmac("sha256", tokenKey(purpose)).update(body).digest();
   const got = Buffer.from(sig, "base64url");
   if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
   try {
@@ -53,6 +55,9 @@ export function readToken(token: unknown): Claims | null {
     return null;
   }
 }
+
+export const signToken = (tenantId: string, subscriberId: string) => seal("klubo-paywall-token-v1", tenantId, subscriberId, TOKEN_DAYS * 86400);
+export const readToken = (token: unknown) => unseal("klubo-paywall-token-v1", token);
 
 export type Site = { tenantId: string; name: string; slug: string };
 
@@ -106,7 +111,8 @@ export async function createCode(site: Site, email: string): Promise<{ ok: true;
   return { ok: true, code: sub ? code : null };
 }
 
-export async function verifyCode(site: Site, email: string, code: unknown): Promise<string | null> {
+// Vérifie un code et renvoie l'abonné concerné (paywall et espace abonné).
+export async function checkCode(site: Site, email: string, code: unknown): Promise<string | null> {
   if (typeof code !== "string" || !/^\d{6}$/.test(code)) return null;
   const db = adminClient();
   const { data } = await db
@@ -135,7 +141,12 @@ export async function verifyCode(site: Site, email: string, code: unknown): Prom
   const { data: used } = await db.from("reader_codes").update({ used_at: new Date().toISOString() } as never).eq("id", row.id).is("used_at", null).select("id");
   if (!used?.length) return null;
   const { data: sub } = await db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
-  return sub ? signToken(site.tenantId, (sub as { id: string }).id) : null;
+  return (sub as { id: string } | null)?.id ?? null;
+}
+
+export async function verifyCode(site: Site, email: string, code: unknown): Promise<string | null> {
+  const id = await checkCode(site, email, code);
+  return id ? signToken(site.tenantId, id) : null;
 }
 
 // Appels depuis le site du média (autre domaine) : CORS ouvert, sans cookie. La clé publique n'ouvre aucun droit.

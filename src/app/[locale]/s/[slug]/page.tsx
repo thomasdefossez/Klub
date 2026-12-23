@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 import { journeyFromQuery } from "@/lib/activity";
 import { missingServerVars, stripeConfigured } from "@/lib/server-env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
+import { readerUrls } from "@/lib/reader-account";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { LangSwitch } from "@/components/LangSwitch";
 import { PubShell } from "@/components/PubShell";
@@ -26,6 +27,7 @@ async function load(slug: string) {
     db.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", t.id).maybeSingle(),
   ]);
   return {
+    id: t.id,
     name: t.name,
     open: !t.suspended_at && !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
     offers: ((offers ?? []) as { kind: "month" | "year"; price_cents: number }[]).sort((a) => (a.kind === "month" ? -1 : 1)),
@@ -55,7 +57,8 @@ export default async function PublicPage({ params, searchParams }: Params & { se
   const t = await getTranslations({ locale });
   const data = await load(slug);
   if (!data) notFound();
-  const { name, open, offers, brand } = data;
+  const { id, name, open, offers, brand } = data;
+  const { account } = await readerUrls({ tenantId: id, name, slug }, locale);
   const fmt = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: "EUR" });
   const month = offers.find((o) => o.kind === "month")?.price_cents;
   const year = offers.find((o) => o.kind === "year")?.price_cents;
@@ -89,6 +92,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
           <p className="note">{t("pub.secure")}</p>
         </>
       )}
+      <a className="pub-link" href={account}>{t("reader.link")}</a>
     </PubShell>
   );
 }

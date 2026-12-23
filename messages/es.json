@@ -432,7 +432,8 @@
    "title": "Gracias por su suscripción",
    "body": "Su suscripción {plan} a {brand} está activa.",
    "login": "Para leer los artículos para suscriptores, inicie sesión en el sitio con esta dirección de email: {email}.",
-   "bodyNoPlan": "Su suscripción a {brand} está activa."
+   "bodyNoPlan": "Su suscripción a {brand} está activa.",
+   "cta": "Gestionar mi suscripción"
   },
   "plan": {
    "month": "mensual",
@@ -467,6 +468,14 @@
    "title": "Su suscripción ha terminado",
    "body": "Su suscripción a {brand} ha finalizado. Puede volver a suscribirse en cualquier momento, en pocos clics.",
    "cta": "Volver a suscribirme"
+  },
+  "cancelled": {
+   "subject": "Su cancelación de {brand} está confirmada",
+   "title": "Su cancelación está confirmada",
+   "body": "Hemos recibido la cancelación de su suscripción a {brand} el {date}.",
+   "until": "Tendrá efecto el {date}. Hasta entonces conserva su acceso y la suscripción no se renovará.",
+   "now": "Tiene efecto hoy mismo.",
+   "cta": "Ver mi área de suscriptor"
   }
  },
  "rem": {
@@ -531,6 +540,60 @@
   "readonly": "Solo el propietario y los admins pueden gestionar las claves.",
   "err": {
    "forbidden": "Solo el propietario y los admins pueden gestionar las claves."
+  },
+  "step4Title": "4. Añade el enlace «Mi suscripción»",
+  "step4Lead": "Ponlo al pie de tu web. Tus suscriptores cambian su tarjeta, encuentran sus facturas o cancelan por sí solos."
+ },
+ "reader": {
+  "link": "Gestionar o cancelar mi suscripción",
+  "title": "Mi suscripción",
+  "loginLead": "Indique el email de su suscripción. Le enviaremos un código para cambiar su tarjeta, encontrar sus facturas o cancelar.",
+  "invalidEmail": "Revise esta dirección de email.",
+  "loggedAs": "Sesión iniciada con {email}",
+  "subscription": "Suscripción",
+  "email": "Email",
+  "state": {
+   "active": "Activa. Próximo pago el {date}.",
+   "ending": "Cancelada. Conserva su acceso hasta el {date}, sin más pagos.",
+   "ended": "Finalizada el {date}."
+  },
+  "stateNoDate": {
+   "active": "Activa.",
+   "ending": "Cancelada, sin más pagos.",
+   "ended": "Finalizada.",
+   "late": "Su último pago no se ha realizado. Cambie su tarjeta para conservar su acceso: reintentaremos el pago enseguida.",
+   "paused": "En pausa."
+  },
+  "card": "Tarjeta {brand} terminada en {last4}, caduca en {exp}",
+  "cardUnknown": "Método de pago gestionado por Stripe.",
+  "changeCard": "Cambiar mi tarjeta",
+  "cancel": "Cancelar mi suscripción",
+  "cancelTitle": "Cancelar su suscripción",
+  "endDate": "Fecha de fin",
+  "endNow": "Hoy",
+  "cancelKeep": "Conserva su acceso hasta esa fecha y no se le cobrará un nuevo periodo.",
+  "cancelNow": "Su suscripción termina de inmediato.",
+  "cancelConfirm": "Confirmar la cancelación",
+  "cancelBack": "Conservar mi suscripción",
+  "resume": "Al final, conservar mi suscripción",
+  "invoices": "Mis facturas",
+  "paid": "Pagada",
+  "due": "Pendiente",
+  "download": "Descargar",
+  "pay": "Pagar",
+  "loadError": "Ahora mismo no se puede mostrar su suscripción. Vuelva a intentarlo en unos minutos.",
+  "manual": {
+   "active": "Su suscripción está activa.",
+   "paused": "Su suscripción está en pausa.",
+   "cancelled": "Su suscripción ha finalizado."
+  },
+  "manualHelp": "No se paga aquí en línea con tarjeta. Para modificarla o cancelarla, contacte con {brand}.",
+  "notice": {
+   "cardSaved": "Su nueva tarjeta está guardada.",
+   "cancelled": "Su cancelación está registrada. Le hemos enviado una confirmación por email.",
+   "cancelledNoMail": "Su cancelación está registrada.",
+   "resumed": "Su suscripción continúa como antes.",
+   "error": "La operación no ha funcionado. Inténtelo de nuevo."
   }
  }
 }

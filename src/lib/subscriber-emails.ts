@@ -57,6 +57,7 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
       title = t("welcome.title");
       const plan = offer?.kind === "month" || offer?.kind === "year" ? t(`plan.${offer.kind}`) : null;
       paragraphs = [plan ? t("welcome.body", { plan, brand: name }) : t("welcome.bodyNoPlan", { brand: name }), t("welcome.login", { email: s.email })];
+      cta = { label: t("welcome.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
     } else if (i.kind === "payment_failed" || i.kind === "payment_reminder") {
       const amount = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: (i.currency || "EUR").toUpperCase() }).format((i.amountCents ?? 0) / 100);
       if (i.kind === "payment_failed") {
