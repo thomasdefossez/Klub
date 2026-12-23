@@ -130,3 +130,9 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .snippet{position:relative}.snippet pre{margin:0;background:var(--ink);color:#F4F0FF;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .snippet>button{position:absolute;top:8px;right:8px;background:#fff}
 details>summary{cursor:pointer;font-weight:700}
+/* Espace éditeur */
+.clients{width:100%;min-width:680px;border-collapse:collapse}
+.clients th,.clients td{padding:12px 10px;text-align:left;border-top:2px dashed #CFC4F5}
+.clients thead th{border-top:0;font-size:14px;color:var(--mute)}
+.clients .n{text-align:right;font-variant-numeric:tabular-nums}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:center;font-weight:700}

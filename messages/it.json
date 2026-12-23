@@ -8,6 +8,7 @@
   "language": "Lingua",
   "signOut": "Esci",
   "genericError": "Si è verificato un errore. Riprova.",
+  "suspended": "Il tuo account è sospeso: la tua pagina non accetta nuovi abbonati. I lettori attuali mantengono l’accesso.",
   "perMonth": "/ mese"
  },
  "hook": {

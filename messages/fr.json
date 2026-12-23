@@ -8,6 +8,7 @@
   "language": "Langue",
   "signOut": "Se déconnecter",
   "genericError": "Une erreur est survenue. Réessaie.",
+  "suspended": "Ton compte est suspendu : ta page ne prend plus de nouveaux abonnés. Tes lecteurs actuels gardent leur accès.",
   "perMonth": "/ mois"
  },
  "hook": {

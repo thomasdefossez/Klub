@@ -1,19 +1,24 @@
-// Grille Klubo (stockée côté serveur, ACC-07). À déplacer en base quand l'admin Klubo existera.
-export const FREE_SUBSCRIBERS = 1000;
-export const TIERS: Array<{ upTo: number | null; rate: number }> = [
-  { upTo: 10000, rate: 0.1 },
-  { upTo: 50000, rate: 0.06 },
-  { upTo: null, rate: 0.03 },
+// Grille Klubo : ce qu'un client paie par abonné actif et par mois. Réglable dans l'espace éditeur (table klubo_pricing).
+export type Pricing = { free: number; r10k: number; r50k: number; above: number };
+export type Tier = { upTo: number | null; rate: number };
+
+export const tiers = (p: Pricing): Tier[] => [
+  { upTo: 10000, rate: p.r10k },
+  { upTo: 50000, rate: p.r50k },
+  { upTo: null, rate: p.above },
 ];
 
-export function monthlyCost(active: number): number {
-  let prev = FREE_SUBSCRIBERS;
-  let total = 0;
-  for (const t of TIERS) {
+export function costLines(active: number, p: Pricing): Array<{ quantity: number; rate: number; amount: number }> {
+  let prev = p.free;
+  const lines = [];
+  for (const t of tiers(p)) {
     const cap = t.upTo ?? Infinity;
-    const q = Math.max(0, Math.min(active, cap) - prev);
-    total += q * t.rate;
+    const quantity = Math.max(0, Math.min(active, cap) - prev);
+    if (quantity > 0) lines.push({ quantity, rate: t.rate, amount: quantity * t.rate });
     prev = cap;
   }
-  return Math.round(total * 100) / 100;
+  return lines;
 }
+
+export const monthlyCost = (active: number, p: Pricing) =>
+  Math.round(costLines(active, p).reduce((sum, l) => sum + l.amount, 0) * 100) / 100;

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
 import { canManageTeam, getUser, requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
-import { FREE_SUBSCRIBERS, monthlyCost } from "@/lib/pricing";
+import { monthlyCost } from "@/lib/pricing";
+import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
@@ -16,13 +17,15 @@ export default async function Account({ params }: { params: Promise<{ locale: st
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const [active, members, invites] = await Promise.all([
+  const [active, members, invites, pricing, tenantQ] = await Promise.all([
     supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "active"),
     supabase.from("memberships").select("user_id, role, profiles(email, first_name)").eq("tenant_id", tenant.id).order("created_at"),
     canManageTeam(role) ? supabase.from("invitations").select("id, email, role, expires_at").eq("tenant_id", tenant.id).is("accepted_at", null) : Promise.resolve({ data: [] as Array<{ id: string; email: string; role: string; expires_at: string }> }),
+    getPricing(),
+    supabase.from("tenants").select("suspended_at").eq("id", tenant.id).maybeSingle(),
   ]);
   const n = active.count ?? 0;
-  const next = monthlyCost(n);
+  const next = tenantQ.data?.suspended_at ? 0 : monthlyCost(n, pricing);
   const manage = canManageTeam(role);
   return (
     <>
@@ -30,7 +33,7 @@ export default async function Account({ params }: { params: Promise<{ locale: st
       <p className="lead">{t("acc.lead")}</p>
       <div className="duo">
         <section className="box">
-          <div className="row between"><h2>{t("acc.sub")}</h2><span className="tag active">{n <= FREE_SUBSCRIBERS ? t("acc.freePlan") : t("acc.payg")}</span></div>
+          <div className="row between"><h2>{t("acc.sub")}</h2><span className="tag active">{n <= pricing.free ? t("acc.freePlan") : t("acc.payg")}</span></div>
           <div className="facts">
             <div className="fact"><span className="s">{t("acc.activeMonth")}</span><b>{f.number(n)}</b></div>
             <div className="fact"><span className="s">{t("acc.nextInvoice")}</span><b>{f.number(next, { style: "currency", currency: "EUR" })}</b></div>
