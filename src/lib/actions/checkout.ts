@@ -5,6 +5,7 @@ import { isLocale, defaultLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
 import { env } from "@/lib/env";
+import { journeyMetadata } from "@/lib/activity";
 
 export type CheckoutState = { error?: "unavailable" | "genericError" } | undefined;
 const input = z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60), kind: z.enum(["month", "year"]) });
@@ -43,7 +44,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
         success_url: `${base}?ok=1`,
         cancel_url: base,
         locale: locale,
-        metadata: { klubo_offer_id: offer.id },
+        metadata: { klubo_offer_id: offer.id, ...journeyMetadata(fd) },
         subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
       },
       { stripeAccount: account.account_id },
