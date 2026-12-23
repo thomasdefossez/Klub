@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { useInView, useTween } from "@/lib/motion";
 
 const STEPS = [300, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000];
 
@@ -22,15 +23,20 @@ export function Simulator({ free, tiers }: { free: number; tiers: Array<{ upTo: 
     prev = cap;
   }
   const eur = (v: number, d = 0, max = d) => f.number(v, { style: "currency", currency: "EUR", maximumFractionDigits: max, minimumFractionDigits: d });
+  // Le prix monte depuis zéro quand le simulateur arrive à l'écran, puis glisse d'une valeur à l'autre.
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [seen, setSeen] = useState(false);
+  if (inView && !seen) setSeen(true);
+  const shown = useTween(seen ? total : 0, 700);
   return (
-    <div className="sim">
+    <div className="sim" ref={ref}>
       <div className="row between">
         <label htmlFor="subs" style={{ fontWeight: 700 }}>{t("howMany")}</label>
         <span className="u" style={{ fontSize: 22, fontWeight: 900 }}>{f.number(n)}</span>
       </div>
-      <input id="subs" type="range" min={0} max={STEPS.length - 1} value={i} onChange={(e) => setI(Number(e.target.value))} />
+      <input id="subs" type="range" min={0} max={STEPS.length - 1} value={i} aria-valuetext={f.number(n)} onChange={(e) => setI(Number(e.target.value))} />
       <div className="row between">
-        <span><span className="price">{eur(total)}</span> <span className="s">{tc("perMonth")}</span></span>
+        <span><span className="price">{eur(shown)}</span> <span className="s">{tc("perMonth")}</span></span>
         <span className="s">{total === 0 ? t("free", { free: f.number(free) }) : t("perSub", { amount: eur(total / n, 3) })}</span>
       </div>
       <div>

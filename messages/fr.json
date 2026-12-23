@@ -19,7 +19,22 @@
   "perk2": "Sans engagement",
   "perk3": "Données hébergées en Europe",
   "cta": "Créer mon compte gratuit →",
-  "login": "J’ai déjà un compte"
+  "login": "J’ai déjà un compte",
+  "priceTitle": "Gratuit au départ. Ensuite, le prix suit ta croissance.",
+  "priceLead": "Bouge le curseur pour voir ce que tu paierais chaque mois.",
+  "demo": {
+   "label": "Exemple : une page d’abonnement se met en place en quatre étapes, des moyens de paiement aux premiers abonnés.",
+   "example": "Exemple",
+   "s1": "Paiements",
+   "s2": "Formules",
+   "s3": "En ligne",
+   "s4": "Abonnés",
+   "card": "Carte",
+   "draft": "Brouillon",
+   "online": "En ligne",
+   "pause": "Mettre l’animation en pause",
+   "play": "Lancer l’animation"
+  }
  },
  "sim": {
   "howMany": "Combien d’abonnés actifs ?",

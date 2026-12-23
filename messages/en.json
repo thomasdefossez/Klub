@@ -19,7 +19,22 @@
   "perk2": "No commitment",
   "perk3": "Data hosted in Europe",
   "cta": "Create my free account →",
-  "login": "I already have an account"
+  "login": "I already have an account",
+  "priceTitle": "Free to start. Then the price follows your growth.",
+  "priceLead": "Move the slider to see what you would pay each month.",
+  "demo": {
+   "label": "Example: a subscription page is set up in four steps, from payment methods to the first subscribers.",
+   "example": "Example",
+   "s1": "Payments",
+   "s2": "Plans",
+   "s3": "Online",
+   "s4": "Subscribers",
+   "card": "Card",
+   "draft": "Draft",
+   "online": "Online",
+   "pause": "Pause the animation",
+   "play": "Play the animation"
+  }
  },
  "sim": {
   "howMany": "How many active subscribers?",

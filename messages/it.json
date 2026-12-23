@@ -19,7 +19,22 @@
   "perk2": "Senza vincoli",
   "perk3": "Dati ospitati in Europa",
   "cta": "Crea il mio account gratuito →",
-  "login": "Ho già un account"
+  "login": "Ho già un account",
+  "priceTitle": "Gratis all’inizio. Poi il prezzo segue la tua crescita.",
+  "priceLead": "Sposta il cursore per vedere quanto pagheresti ogni mese.",
+  "demo": {
+   "label": "Esempio: una pagina di abbonamento si crea in quattro passi, dai metodi di pagamento ai primi abbonati.",
+   "example": "Esempio",
+   "s1": "Pagamenti",
+   "s2": "Piani",
+   "s3": "Online",
+   "s4": "Abbonati",
+   "card": "Carta",
+   "draft": "Bozza",
+   "online": "Online",
+   "pause": "Metti in pausa l’animazione",
+   "play": "Avvia l’animazione"
+  }
  },
  "sim": {
   "howMany": "Quanti abbonati attivi?",
