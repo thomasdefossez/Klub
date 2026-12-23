@@ -641,7 +641,10 @@
   }
  },
  "assist": {
-  "title": "Una domanda sul tuo abbonamento?",
+  "open": "Una domanda?",
+  "close": "Chiudi la conversazione",
+  "role": "Assistente IA",
+  "hello": "Ciao! Posso aiutarti con il tuo abbonamento a {brand}: pagamenti, fatture, carta, formula o disdetta. Cosa vuoi sapere?",
   "notice": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni.",
   "you": "Tu:",
   "name": "Assistente:",
