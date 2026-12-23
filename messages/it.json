@@ -8,6 +8,7 @@
   "language": "Lingua",
   "signOut": "Esci",
   "genericError": "Si è verificato un errore. Riprova.",
+  "suspended": "Il tuo account è sospeso: la tua pagina non accetta nuovi abbonati. I lettori attuali mantengono l’accesso.",
   "perMonth": "/ mese"
  },
  "hook": {
@@ -165,6 +166,44 @@
   "notes": "Note interne",
   "notesHint": "Visibili solo al tuo team.",
   "readonly": "Il tuo ruolo è di sola lettura."
+ },
+ "activity": {
+  "title": "Attività",
+  "lastVisit": "Ultima visita: {date}",
+  "noVisit": "Nessuna visita registrata per ora",
+  "period": "Periodo",
+  "days": "{n, select, 365 {12 mesi} other {{n} giorni}}",
+  "card": {
+   "paywall_view": "Visualizzazioni del paywall",
+   "article_view": "Articoli letti",
+   "login": "Accessi",
+   "checkout_start": "Pagamenti iniziati"
+  },
+  "funnel": "Percorso di abbonamento",
+  "pages": "Pagine visitate",
+  "noPages": "Nessuna pagina in questo periodo.",
+  "feed": "Cronologia",
+  "count": "{n, plural, one {# evento} other {# eventi}}",
+  "from": "da {source}",
+  "clear": "Rimuovi il filtro",
+  "more": "Mostra altro",
+  "empty": "Niente in questo periodo.",
+  "unavailable": "L’attività non è disponibile al momento.",
+  "hint": "Clicca su un numero, una tappa o una pagina per filtrare la cronologia. La navigazione è registrata quando il lettore è connesso, poi cancellata dopo 12 mesi.",
+  "type": {
+   "paywall_view": "Paywall mostrato",
+   "article_view": "Articolo letto",
+   "offer_view": "Offerte viste",
+   "checkout_start": "Pagamento iniziato",
+   "login": "Accesso",
+   "subscribed": "Abbonamento creato",
+   "reactivated": "Abbonamento riattivato",
+   "paused": "Abbonamento sospeso",
+   "cancelled": "Abbonamento disdetto",
+   "payment_paid": "Pagamento ricevuto",
+   "payment_failed": "Pagamento rifiutato",
+   "payment_refunded": "Pagamento rimborsato"
+  }
  },
  "pay": {
   "paid": "Pagato",

@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
 import { applyNewCard } from "@/lib/reader-card";
+import { journeyEvents, recordEvents } from "@/lib/activity";
 import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
 
@@ -118,6 +119,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
           if (s.mode === "subscription" && s.subscription) {
             const sub = await stripe().subscriptions.retrieve(idOf(s.subscription)!, {}, { stripeAccount: account });
             const subscriberId = await upsertFromSubscription(db, tenantId, sub, account, s.customer_details?.email ?? s.customer_email, s.metadata?.klubo_offer_id);
+            if (subscriberId) await recordEvents(tenantId, subscriberId, journeyEvents(s.metadata));
             if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "welcome", ref: sub.id, locale: sub.metadata?.klubo_locale ?? s.locale });
             outcome = "processed";
           } else if (s.mode === "setup") {

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { isLocale, intlLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
+import { journeyFromQuery } from "@/lib/activity";
 import { missingServerVars, stripeConfigured } from "@/lib/server-env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
 import { readerUrls } from "@/lib/reader-account";
@@ -16,10 +17,10 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 async function load(slug: string) {
   const db = adminClient();
-  const { data: tenant, error } = await db.from("tenants").select("id, name").eq("slug", slug).maybeSingle();
+  const { data: tenant, error } = await db.from("tenants").select("id, name, suspended_at").eq("slug", slug).maybeSingle();
   if (error) console.error("public page: tenant lookup failed", error.code, error.message);
   if (!tenant) return null;
-  const t = tenant as { id: string; name: string };
+  const t = tenant as { id: string; name: string; suspended_at: string | null };
   const [{ data: acc }, { data: offers }, { data: brand }] = await Promise.all([
     db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).maybeSingle(),
     db.from("offers").select("kind, price_cents").eq("tenant_id", t.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
@@ -28,7 +29,7 @@ async function load(slug: string) {
   return {
     id: t.id,
     name: t.name,
-    open: !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
+    open: !t.suspended_at && !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
     offers: ((offers ?? []) as { kind: "month" | "year"; price_cents: number }[]).sort((a) => (a.kind === "month" ? -1 : 1)),
     brand: { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand,
   };
@@ -43,14 +44,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 // Page d'abonnement publique d'un client, à ses couleurs. Lecture serveur limitée au nom, aux formules actives et à l'apparence.
-export default async function PublicPage({ params, searchParams }: Params & { searchParams: Promise<{ ok?: string }> }) {
+export default async function PublicPage({ params, searchParams }: Params & { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale) || !SLUG.test(slug)) notFound();
   if (!stripeConfigured()) {
     console.error("public page: payments not configured, missing", missingServerVars().join(", "));
     notFound();
   }
-  const { ok } = await searchParams;
+  const query = await searchParams;
+  const { ok } = query;
+  const journey = journeyFromQuery(query);
   const t = await getTranslations({ locale });
   const data = await load(slug);
   if (!data) notFound();
@@ -81,7 +84,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
                   <b>{t(`offer.${o.kind}`)}</b>
                   <span><span className="pub-price">{fmt.format(o.price_cents / 100)}</span> <span className="s">{t(o.kind === "month" ? "pub.perMonth" : "pub.perYear")}</span></span>
                   <span className="s">{t(`offerDesc.${o.kind}`)}</span>
-                  <CheckoutButton slug={slug} kind={o.kind} label={t("pub.subscribe")} />
+                  <CheckoutButton slug={slug} kind={o.kind} label={t("pub.subscribe")} journey={journey} />
                 </div>
               ))}
             </div>

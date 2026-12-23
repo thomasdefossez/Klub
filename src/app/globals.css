@@ -148,3 +148,29 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .snippet{position:relative}.snippet pre{margin:0;background:var(--ink);color:#F4F0FF;border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .snippet>button{position:absolute;top:8px;right:8px;background:#fff}
 details>summary{cursor:pointer;font-weight:700}
+/* Espace éditeur */
+.clients{width:100%;min-width:680px;border-collapse:collapse}
+.clients th,.clients td{padding:12px 10px;text-align:left;border-top:2px dashed #CFC4F5}
+.clients thead th{border-top:0;font-size:14px;color:var(--mute)}
+.clients .n{text-align:right;font-variant-numeric:tabular-nums}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:center;font-weight:700}
+/* Activité d'un abonné */
+h3{margin:0;font-size:16px;font-family:var(--fd)}
+.act-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.act-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:var(--b);border-radius:20px;background:#fff;text-decoration:none;font-size:14px;font-weight:700}
+.act-card b{font-family:var(--fd);font-size:30px;line-height:1}
+.act-card:hover,.act-bar:hover{background:var(--cream)}
+.act-card[aria-current],.act-bar[aria-current]{background:var(--yel)}
+.act-col{gap:8px}
+.act-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px;border-radius:12px;text-decoration:none;font-size:14px}
+.act-bar .gauge{grid-column:1/-1;height:12px;border-width:2px}
+.act-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act-clear{text-decoration:none;background:var(--yel);max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.act-feed{list-style:none;margin:0;padding:0}
+.act-what{flex:1 1 200px;overflow-wrap:anywhere}
+.act-what:empty{display:none}.act-feed time{margin-left:auto}
+.act-dot{width:12px;height:12px;flex:none;border:2px solid var(--ink);border-radius:50%;background:#fff}
+.act-dot.paywall_view,.act-dot.offer_view,.act-dot.checkout_start{background:var(--yel)}
+.act-dot.article_view,.act-dot.login{background:var(--bg)}
+.act-dot.subscribed,.act-dot.reactivated,.act-dot.payment_paid{background:var(--mint)}
+.act-dot.cancelled,.act-dot.payment_failed{background:var(--pink)}

@@ -90,7 +90,7 @@ export async function accessFor(tenantId: string, token: unknown) {
   const row = data as { status: string; offers: { kind: string } | { kind: string }[] | null } | null;
   if (!row) return { access: false as const, reason: "unknown" as const };
   const offer = Array.isArray(row.offers) ? row.offers[0] : row.offers;
-  return { access: row.status === "active", status: row.status, plan: offer?.kind ?? null, expires: new Date(c.x * 1000).toISOString() };
+  return { subscriberId: c.s, access: row.status === "active", status: row.status, plan: offer?.kind ?? null, expires: new Date(c.x * 1000).toISOString() };
 }
 
 // Envoi d'un code : toujours la même réponse, que l'email soit abonné ou non (on ne révèle pas qui est abonné).

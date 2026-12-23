@@ -5,6 +5,7 @@ import { isLocale, defaultLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
 import { env } from "@/lib/env";
+import { journeyMetadata } from "@/lib/activity";
 
 export type CheckoutState = { error?: "unavailable" | "genericError" } | undefined;
 const input = z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60), kind: z.enum(["month", "year"]) });
@@ -21,9 +22,9 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
   const db = adminClient();
   let url: string | null = null;
   try {
-    const { data: t } = await db.from("tenants").select("id, name, slug").eq("slug", parsed.data.slug).maybeSingle();
-    const tenant = t as { id: string; name: string; slug: string } | null;
-    if (!tenant) return { error: "unavailable" };
+    const { data: t } = await db.from("tenants").select("id, name, slug, suspended_at").eq("slug", parsed.data.slug).maybeSingle();
+    const tenant = t as { id: string; name: string; slug: string; suspended_at: string | null } | null;
+    if (!tenant || tenant.suspended_at) return { error: "unavailable" };
     const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
       db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
       db.from("offers").select("id, kind, price_cents, active, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),
@@ -43,7 +44,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
         success_url: `${base}?ok=1`,
         cancel_url: base,
         locale: locale,
-        metadata: { klubo_offer_id: offer.id },
+        metadata: { klubo_offer_id: offer.id, ...journeyMetadata(fd) },
         subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
       },
       { stripeAccount: account.account_id },

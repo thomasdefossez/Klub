@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { countApiCall } from "@/lib/api-usage";
 import { accessFor, siteBySecret } from "@/lib/paywall";
 
 // API de droits, appelée par le SERVEUR du média (jamais depuis le navigateur) :
@@ -10,8 +11,10 @@ const H = { "Cache-Control": "no-store" };
 async function handle(req: NextRequest, token: unknown) {
   const tenantId = await siteBySecret(req.headers.get("authorization"));
   if (!tenantId) return Response.json({ error: "invalid_secret_key" }, { status: 401, headers: H });
+  countApiCall(tenantId, "access");
   const a = await accessFor(tenantId, token);
-  return Response.json("reason" in a ? { access: false } : a, { headers: H });
+  if ("reason" in a) return Response.json({ access: false }, { headers: H });
+  return Response.json({ access: a.access, status: a.status, plan: a.plan, expires: a.expires }, { headers: H });
 }
 
 export async function GET(req: NextRequest) {

@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
+import { recordLater } from "@/lib/activity";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
 import { checkCode, normEmail, type Site } from "@/lib/paywall";
@@ -35,6 +36,7 @@ export async function readerLogin(_: LoginState, fd: FormData): Promise<LoginSta
   const id = await checkCode(site, email, typeof code === "string" ? code.replace(/\s/g, "") : null);
   if (!id) return { step: "code", email, error: "badCode" };
   await openReaderSession(site.tenantId, id);
+  recordLater(site.tenantId, id, { type: "login" });
   redirect((await readerUrls(site, locale)).account);
 }
 

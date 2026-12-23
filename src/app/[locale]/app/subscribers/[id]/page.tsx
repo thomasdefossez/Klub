@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { uuidSchema } from "@/lib/validation";
 import { saveNote, setStatus } from "@/lib/actions/subscribers";
 import { initials } from "@/lib/initials";
+import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
 
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
   return (
@@ -14,10 +15,11 @@ function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; local
   );
 }
 
-export default async function Subscriber({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ confirm?: string }> }) {
+export default async function Subscriber({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<ActivityQuery> }) {
   const { locale, id } = await params;
   if (!isLocale(locale) || !uuidSchema.safeParse(id).success) notFound();
-  const { confirm } = await searchParams;
+  const query = await searchParams;
+  const { confirm } = query;
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
@@ -68,6 +70,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           </form>
         </section>
       </div>
+      <SubscriberActivity subscriberId={s.id} locale={locale} query={query} />
     </>
   );
 }
