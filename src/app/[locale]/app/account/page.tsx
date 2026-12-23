@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { monthlyCost } from "@/lib/pricing";
 import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
+import { AssistantCard } from "@/components/AssistantCard";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
 
@@ -44,6 +45,7 @@ export default async function Account({ params }: { params: Promise<{ locale: st
           <p className="note">{t("acc.noInvoices")}</p>
         </section>
       </div>
+      <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
       <section className="box">
         <h2>{t("acc.team")}</h2>
         <div className="list">

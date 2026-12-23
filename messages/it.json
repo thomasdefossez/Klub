@@ -497,6 +497,14 @@
    "title": "Il cambio di formula è confermato",
    "year": "Il tuo abbonamento a {brand} è passato all’annuale il {date}. Oggi hai pagato {amount}; poi si rinnova ogni anno a {price}.",
    "month": "Il tuo abbonamento a {brand} passerà al mensile il {date}, a {price} al mese. Fino ad allora non cambia nulla e puoi annullare questa scelta nella tua area abbonato."
+  },
+  "handover": {
+   "subject": "Richiesta di un abbonato: {email}",
+   "title": "Un abbonato aspetta la tua risposta",
+   "intro": "{email} ha chiesto all’assistente IA di inoltrarti questa conversazione. Rispondi a questa email per scrivergli direttamente.",
+   "reader": "Abbonato",
+   "assistant": "Assistente",
+   "footer": "Inviato dall’area abbonati di {brand}."
   }
  },
  "rem": {
@@ -635,6 +643,50 @@
    "planned": "Passerai al mensile il {date}, a {price} al mese.",
    "awaiting": "Il passaggio all’annuale è in attesa di pagamento: paga la fattura qui sotto per completarlo. Altrimenti viene annullato entro 24 ore e la formula attuale continua.",
    "undo": "Resta all’annuale"
+  }
+ },
+ "assist": {
+  "title": "Una domanda sul tuo abbonamento?",
+  "notice": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni.",
+  "you": "Tu:",
+  "name": "Assistente:",
+  "thinking": "L’assistente sta scrivendo…",
+  "label": "La tua domanda",
+  "placeholder": "Scrivi la tua domanda",
+  "send": "Invia",
+  "s1": "Quando sarà il prossimo addebito?",
+  "s2": "Dov’è la mia ultima fattura?",
+  "s3": "Come cambio formula?",
+  "invoice": "Apri la fattura del {date}",
+  "payInvoice": "Paga la fattura del {date}",
+  "contact": "Invia la mia richiesta al team",
+  "contactHelp": "Questa conversazione e il tuo indirizzo email verranno inviati e riceverai una risposta via email.",
+  "handed": "La tua richiesta è stata inviata al team. Riceverai una risposta via email.",
+  "tooMany": "Hai fatto molte domande oggi. Torna domani.",
+  "unavailable": "L’assistente non può rispondere al momento. Riprova tra poco.",
+  "notSent": "Non è stato possibile inviare la tua richiesta. Riprova."
+ },
+ "assistSet": {
+  "title": "Assistente IA",
+  "on": "Attivo",
+  "off": "Disattivato",
+  "how": "Risponde ai tuoi abbonati nella loro area: prossimo pagamento, fatture, carta, cambio di formula, disdetta. Non modifica nulla da solo: mostra il pulsante giusto e il tuo abbonato conferma.",
+  "usage": "{used, number} conversazioni su {quota, number} questo mese",
+  "full": "Le conversazioni del mese sono esaurite: l’assistente è nascosto fino al mese prossimo.",
+  "notReady": "L’assistente non risponde ancora: manca un’impostazione da parte di Klubo.",
+  "enable": "Mostra l’assistente ai miei abbonati",
+  "email": "Email del tuo servizio abbonati",
+  "emailHelp": "Quando l’assistente non sa rispondere, il tuo abbonato può inviarti qui la conversazione.",
+  "knowledge": "Cosa deve sapere l’assistente",
+  "knowledgeEx": "Esempio: la newsletter parte ogni mattina alle 7. Gli studenti hanno il 50% di sconto su richiesta.",
+  "knowledgeHelp": "I tuoi abbonati possono vedere queste informazioni: non scrivere nulla di riservato.",
+  "save": "Salva",
+  "saved": "Impostazioni salvate.",
+  "readonly": "Solo il proprietario e gli admin possono modificare queste impostazioni.",
+  "error": {
+   "forbidden": "Solo il proprietario e gli admin possono modificare queste impostazioni.",
+   "email": "Inserisci un indirizzo email valido per attivare l’assistente.",
+   "genericError": "Le impostazioni non sono state salvate. Riprova."
   }
  }
 }

@@ -5,6 +5,7 @@ import { clientDue, clientStatus, eur, getClientDetail, getClients, isOnline, nu
 import type { ApiEndpoint } from "@/lib/api-usage";
 import { costLines } from "@/lib/pricing";
 import { getPricing } from "@/lib/pricing-server";
+import { ClientAssistantCard } from "@/components/ClientAssistantCard";
 import { SuspendClient } from "@/components/SuspendClient";
 
 const API_LABELS: [ApiEndpoint, string][] = [
@@ -95,6 +96,7 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
           <span className="note">{d.api_last ? `Dernier appel le ${new Date(d.api_last).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })}.` : "Aucun appel compté pour l'instant."}</span>
         </section>
       </div>
+      <ClientAssistantCard id={c.id} locale={locale} />
       <section className="box">
         <h2>Son équipe</h2>
         {d.team.map((m) => (

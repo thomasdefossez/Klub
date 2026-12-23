@@ -497,6 +497,14 @@
    "title": "Your change of plan is confirmed",
    "year": "Your {brand} subscription switched to yearly on {date}. You paid {amount} today; it then renews every year at {price}.",
    "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then, and you can go back on this choice in your account."
+  },
+  "handover": {
+   "subject": "Subscriber request: {email}",
+   "title": "A subscriber is waiting for your reply",
+   "intro": "{email} asked the AI assistant to pass this conversation on to you. Reply to this email to write to them directly.",
+   "reader": "Subscriber",
+   "assistant": "Assistant",
+   "footer": "Sent from the subscriber area of {brand}."
   }
  },
  "rem": {
@@ -635,6 +643,50 @@
    "planned": "You will switch to monthly on {date}, at {price} per month.",
    "awaiting": "Your switch to yearly is waiting for payment: pay the invoice below to complete it. Otherwise it is dropped within 24 hours and your current plan continues.",
    "undo": "Stay on yearly"
+  }
+ },
+ "assist": {
+  "title": "A question about your subscription?",
+  "notice": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days.",
+  "you": "You:",
+  "name": "Assistant:",
+  "thinking": "The assistant is writing…",
+  "label": "Your question",
+  "placeholder": "Write your question",
+  "send": "Send",
+  "s1": "When is my next payment?",
+  "s2": "Where is my latest invoice?",
+  "s3": "How do I change plan?",
+  "invoice": "Open the invoice of {date}",
+  "payInvoice": "Pay the invoice of {date}",
+  "contact": "Send my request to the team",
+  "contactHelp": "This conversation and your email address will be sent, and you’ll get a reply by email.",
+  "handed": "Your request has been sent to the team. You’ll get a reply by email.",
+  "tooMany": "You’ve asked a lot of questions today. Please come back tomorrow.",
+  "unavailable": "The assistant can’t reply right now. Please try again in a moment.",
+  "notSent": "Your request couldn’t be sent. Please try again."
+ },
+ "assistSet": {
+  "title": "AI assistant",
+  "on": "On",
+  "off": "Off",
+  "how": "It answers your subscribers in their account: next payment, invoices, card, change of plan, cancellation. It changes nothing itself: it shows the right button, and your subscriber confirms.",
+  "usage": "{used, number} of {quota, number} conversations this month",
+  "full": "This month’s conversations are used up: the assistant is hidden until next month.",
+  "notReady": "The assistant isn’t answering yet: Klubo still has to finish the setup.",
+  "enable": "Show the assistant to my subscribers",
+  "email": "Email of your subscriber service",
+  "emailHelp": "When the assistant can’t help, your subscriber can send you the conversation here.",
+  "knowledge": "What the assistant should know",
+  "knowledgeEx": "Example: The newsletter goes out every morning at 7. Students get 50% off on request.",
+  "knowledgeHelp": "Your subscribers may see this information: don’t write anything confidential.",
+  "save": "Save",
+  "saved": "Settings saved.",
+  "readonly": "Only the owner and admins can change these settings.",
+  "error": {
+   "forbidden": "Only the owner and admins can change these settings.",
+   "email": "Enter a valid email address to turn the assistant on.",
+   "genericError": "That wasn’t saved. Please try again."
   }
  }
 }
