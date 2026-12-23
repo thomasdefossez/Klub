@@ -45,6 +45,7 @@ export async function currentReader(tenantId: string): Promise<Reader | null> {
     .select("id, email, status, stripe_customer_id, stripe_subscription_id, offers(kind)")
     .eq("id", c.s)
     .eq("tenant_id", tenantId)
+    .is("anonymized_at", null)
     .maybeSingle();
   const r = data as { id: string; email: string; status: Reader["status"]; stripe_customer_id: string | null; stripe_subscription_id: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
   if (!r) return null;
