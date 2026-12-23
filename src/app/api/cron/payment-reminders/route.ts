@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { purgeActivity } from "@/lib/activity";
 import { isCronRequest, runReminders } from "@/lib/payment-reminders";
 
 export const maxDuration = 300;
@@ -6,6 +7,7 @@ export const maxDuration = 300;
 // Appelé chaque matin par Vercel Cron (vercel.json), qui joint CRON_SECRET. Tout autre appel est refusé.
 export async function GET(request: Request) {
   if (!isCronRequest(request.headers.get("authorization"))) return new NextResponse(null, { status: 401 });
+  await purgeActivity().catch(() => console.error("activity purge", "unavailable"));
   try {
     const stats = await runReminders();
     console.info("payment reminders", stats);

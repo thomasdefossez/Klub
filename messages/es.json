@@ -185,6 +185,44 @@
    }
   }
  },
+ "activity": {
+  "title": "Actividad",
+  "lastVisit": "Última visita: {date}",
+  "noVisit": "Aún no hay visitas registradas",
+  "period": "Periodo",
+  "days": "{n, select, 365 {12 meses} other {{n} días}}",
+  "card": {
+   "paywall_view": "Vistas del paywall",
+   "article_view": "Artículos leídos",
+   "login": "Conexiones",
+   "checkout_start": "Pagos iniciados"
+  },
+  "funnel": "Recorrido de suscripción",
+  "pages": "Páginas visitadas",
+  "noPages": "Ninguna página en este periodo.",
+  "feed": "Cronología",
+  "count": "{n, plural, one {# evento} other {# eventos}}",
+  "from": "desde {source}",
+  "clear": "Quitar el filtro",
+  "more": "Ver más",
+  "empty": "Nada en este periodo.",
+  "unavailable": "La actividad no está disponible por ahora.",
+  "hint": "Haz clic en una cifra, un paso o una página para filtrar la cronología. La navegación se registra cuando el lector está conectado y se borra a los 12 meses.",
+  "type": {
+   "paywall_view": "Paywall mostrado",
+   "article_view": "Artículo leído",
+   "offer_view": "Ofertas vistas",
+   "checkout_start": "Pago iniciado",
+   "login": "Conexión",
+   "subscribed": "Suscripción creada",
+   "reactivated": "Suscripción reactivada",
+   "paused": "Suscripción pausada",
+   "cancelled": "Suscripción cancelada",
+   "payment_paid": "Pago recibido",
+   "payment_failed": "Pago rechazado",
+   "payment_refunded": "Pago reembolsado"
+  }
+ },
  "pay": {
   "paid": "Pagado",
   "failed": "Fallido",

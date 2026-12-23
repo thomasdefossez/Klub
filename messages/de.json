@@ -185,6 +185,44 @@
    }
   }
  },
+ "activity": {
+  "title": "Aktivität",
+  "lastVisit": "Letzter Besuch: {date}",
+  "noVisit": "Noch kein Besuch erfasst",
+  "period": "Zeitraum",
+  "days": "{n, select, 365 {12 Monate} other {{n} Tage}}",
+  "card": {
+   "paywall_view": "Paywall-Aufrufe",
+   "article_view": "Gelesene Artikel",
+   "login": "Anmeldungen",
+   "checkout_start": "Begonnene Zahlungen"
+  },
+  "funnel": "Weg zum Abo",
+  "pages": "Besuchte Seiten",
+  "noPages": "Keine Seite in diesem Zeitraum.",
+  "feed": "Verlauf",
+  "count": "{n, plural, one {# Ereignis} other {# Ereignisse}}",
+  "from": "von {source}",
+  "clear": "Filter entfernen",
+  "more": "Mehr anzeigen",
+  "empty": "Nichts in diesem Zeitraum.",
+  "unavailable": "Die Aktivität ist gerade nicht verfügbar.",
+  "hint": "Klicke auf eine Zahl, einen Schritt oder eine Seite, um den Verlauf zu filtern. Besuche werden erfasst, sobald der Leser angemeldet ist, und nach 12 Monaten gelöscht.",
+  "type": {
+   "paywall_view": "Paywall angezeigt",
+   "article_view": "Artikel gelesen",
+   "offer_view": "Angebote angesehen",
+   "checkout_start": "Zahlung begonnen",
+   "login": "Anmeldung",
+   "subscribed": "Abo abgeschlossen",
+   "reactivated": "Abo reaktiviert",
+   "paused": "Abo pausiert",
+   "cancelled": "Abo gekündigt",
+   "payment_paid": "Zahlung eingegangen",
+   "payment_failed": "Zahlung abgelehnt",
+   "payment_refunded": "Zahlung erstattet"
+  }
+ },
  "pay": {
   "paid": "Bezahlt",
   "failed": "Fehlgeschlagen",

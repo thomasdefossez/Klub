@@ -48,6 +48,7 @@ do $$ declare s public.subscribers; tz uuid := current_setting('t.tz')::uuid; id
   assert (select status = 'stopped' and next_on is null from public.payment_reminders where invoice_id = 'in_b7'), 'relance arrêtée';
   assert not exists (select 1 from public.reader_codes where tenant_id = tz), 'codes effacés';
   assert exists (select 1 from public.reader_codes where tenant_id = current_setting('t.ty')::uuid), 'codes de l''autre compte gardés';
+  assert not exists (select 1 from public.subscriber_events where subscriber_id = id1), 'activité effacée';
   assert not exists (select 1 from public.subscriber_addresses where subscriber_id = id1), 'adresse effacée';
   assert (select email from public.subscribers where id = '00000000-0000-0000-0000-00000000d702') = 'jean@lecteur.fr', 'autre compte intact';
   assert (select actor from public.audit_log where action = 'subscriber.anonymized' and target = id1::text) = '00000000-0000-0000-0000-0000000000a7', 'journal';
