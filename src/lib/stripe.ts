@@ -62,6 +62,22 @@ export async function syncAccount(account: Stripe.Account) {
   return tenantId ?? null;
 }
 
+/**
+ * Supprime la fiche client chez Stripe : son abonnement s'arrête tout de suite et sa carte est retirée.
+ * Rejouable sans risque. Refuse si cette personne a un autre abonnement en cours, que Klubo ne gère pas.
+ */
+export async function deleteCustomer(customer: string, subscription: string | null, accountId: string): Promise<"deleted" | "other_subscription"> {
+  const opts = { stripeAccount: accountId };
+  try {
+    const live = await stripe().subscriptions.list({ customer, limit: 100 }, opts); // sans les abonnements terminés
+    if (live.data.some((s) => s.id !== subscription)) return "other_subscription";
+    await stripe().customers.del(customer, {}, opts);
+  } catch (e) {
+    if (!(e instanceof Stripe.errors.StripeInvalidRequestError && e.code === "resource_missing")) throw e; // déjà supprimée
+  }
+  return "deleted";
+}
+
 const INTERVAL = { month: "month", year: "year" } as const;
 export type SellableKind = keyof typeof INTERVAL;
 

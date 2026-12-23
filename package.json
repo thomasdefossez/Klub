@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:db": "bash supabase/tests/run.sh",
     "messages": "python3 scripts/messages.py"
   },

@@ -5,6 +5,7 @@ import { isLocale } from "@/i18n/routing";
 import { getUser, requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { initials } from "@/lib/initials";
+import { subscriberName } from "@/lib/subscriber-name";
 import { bounds, curve, kpis, type PayRow, type SubRow } from "@/lib/dashboard";
 import { ActiveChart } from "@/components/ActiveChart";
 
@@ -22,7 +23,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
     supabase.from("subscribers").select("started_at, cancelled_at, status").eq("tenant_id", tenant.id).limit(50000),
     supabase.from("payments").select("amount_cents, paid_at").eq("tenant_id", tenant.id).eq("status", "paid").gte("paid_at", prevStart.toISOString()),
     supabase.from("payments").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "failed").gte("paid_at", new Date(now.getTime() - 30 * 864e5).toISOString()),
-    supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
+    supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, anonymized_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
     supabase.from("brand_settings").select("logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
   ]);
@@ -93,8 +94,8 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
             <div className="list">
               {latestQ.data.map((s) => (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
-                  <span className="av">{initials([s.first_name, s.last_name].filter(Boolean).join(" ") || s.email)}</span>
-                  <span style={{ flex: 1 }}><b>{[s.first_name, s.last_name].filter(Boolean).join(" ") || s.email}</b><br /><span className="s">{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
+                  <span className="av">{initials(subscriberName(s, t("subs.anon.name")))}</span>
+                  <span style={{ flex: 1 }}><b>{subscriberName(s, t("subs.anon.name"))}</b><br /><span className="s">{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
                   <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
                 </Link>
               ))}
