@@ -279,3 +279,14 @@ h3{margin:0;font-size:16px;font-family:var(--fd)}
 [aria-current] .demo-track i{transform:none;animation:fill 3.8s linear}
 .demo[data-live=false] .demo-track i{animation-play-state:paused}
 @media(max-width:560px){.demo-count{right:-8px}.demo-steps button{font-size:12px}.price-sec{margin-top:64px}}
+/* Mon compte : options, facture à venir ; catalogue de l'éditeur */
+.acct{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.acct>.box{flex:999 1 560px}
+.acct-side{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
+.acct-side .tier>:first-child{min-width:0}.acct-side .tier>:last-child{flex:none}
+.opt{display:flex;flex-direction:column;gap:14px;padding:18px;border:var(--b);border-radius:22px;background:#fff}
+.opt.on{background:#DDF9EC}.opt.ask{background:var(--cream)}
+.opt-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.opt-what{flex:1 1 280px}
+.opt-ask{display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--ink);padding-top:14px}
+.cat{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 0;border-top:2px dashed #CFC4F5}
+.cat-what{flex:1 1 300px}.cat select{width:230px}
+.cat-price{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}.cat-price input[type=text]{width:100px;text-align:right}

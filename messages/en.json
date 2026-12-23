@@ -288,13 +288,8 @@
  },
  "acc": {
   "lead": "Your space: your plan, your invoices and your team.",
-  "sub": "Your Klubo subscription",
-  "freePlan": "Free plan",
-  "payg": "Pay as you go",
-  "activeMonth": "Active subscribers this month",
-  "nextInvoice": "Next invoice (estimate)",
   "invoices": "Invoices",
-  "noInvoices": "No invoices yet: you’re within the free plan.",
+  "noInvoices": "No invoices yet.",
   "team": "Users",
   "you": "(you)",
   "invite": "Invite someone",
@@ -687,6 +682,82 @@
    "forbidden": "Only the owner and admins can change these settings.",
    "email": "Enter a valid email address to turn the assistant on.",
    "genericError": "That wasn’t saved. Please try again."
+  }
+ },
+ "opt": {
+  "title": "Your options",
+  "lead": "Add only what you need. You can stop whenever you want.",
+  "n": {
+   "institutions": "Access for institutions",
+   "segments": "Custom segments",
+   "assistant": "AI assistant",
+   "onboarding": "Hands-on setup"
+  },
+  "d": {
+   "institutions": "Sell one licence to a university, a library or a company.",
+   "segments": "Create your own subscriber lists.",
+   "assistant": "It answers your subscribers’ questions.",
+   "onboarding": "We bring in your subscribers and create your page with you."
+  },
+  "priceMonth": "{amount} excl. VAT / month",
+  "priceOnce": "{amount} excl. VAT, one time",
+  "soon": "Coming soon",
+  "on": "Active",
+  "done": "Ordered",
+  "gift": "Free for you",
+  "ends": "Stops on {date}",
+  "newPrice": "From {date}: {amount} excl. VAT / month",
+  "activate": "Activate",
+  "order": "Order",
+  "stop": "Stop",
+  "keep": "Keep",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "firstPart": "For the rest of {month} ({days, plural, one {# day} other {# days}})",
+  "thenMonthly": "Then each month, from {month}",
+  "once": "One-time service",
+  "debitMonth": "Everything is charged with your {month} invoice, to {method}. If you stop, the option stays open until the end of the month.",
+  "debitOnce": "Charged with your {month} invoice, to {method}. We then contact you to get started.",
+  "needMethod": "Add a card or a bank account first: nothing is charged today.",
+  "method": "Payment method",
+  "noMethod": "None yet. Klubo charges your options and active subscribers here each month.",
+  "addMethod": "Add a payment method",
+  "changeMethod": "Change",
+  "test": "Test mode: no real money is taken.",
+  "next": "Your {month} invoice",
+  "estimate": "Estimate excl. VAT, with today’s active subscribers.",
+  "lineSubs": "{n, plural, one {# active subscriber} other {# active subscribers}}",
+  "lineFree": "of which {n} free",
+  "lineProrata": "{name}, end of {month}",
+  "included": "Already included",
+  "inclTag": "Included",
+  "i": {
+   "paywall": "Paywall and subscriber area",
+   "reminders": "Payment reminders",
+   "brand": "Page in your colours, at your own address"
+  },
+  "ownerOnly": "Only the account owner can activate or stop an option.",
+  "notice": {
+   "method": "Payment method saved.",
+   "methodError": "The payment method was not saved. Please try again.",
+   "on": "It’s activated.",
+   "stop": "The option will stop at the end of the month.",
+   "keep": "The option continues."
+  },
+  "err": {
+   "ownerOnly": "Only the account owner can do this.",
+   "closed": "Payment is not open yet. Come back soon.",
+   "noMethod": "Add a payment method first.",
+   "changed": "The price has just changed. Check it, then confirm again.",
+   "generic": "That didn’t work. Please try again."
+  },
+  "inv": {
+   "paid": "Paid",
+   "open": "To be paid",
+   "draft": "Being prepared",
+   "no_method": "Payment method missing",
+   "void": "Cancelled",
+   "see": "View"
   }
  }
 }

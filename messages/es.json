@@ -288,13 +288,8 @@
  },
  "acc": {
   "lead": "Tu espacio: tu plan, tus facturas y tu equipo.",
-  "sub": "Tu suscripción Klubo",
-  "freePlan": "Plan gratuito",
-  "payg": "Según uso",
-  "activeMonth": "Suscriptores activos este mes",
-  "nextInvoice": "Próxima factura (estimación)",
   "invoices": "Facturas",
-  "noInvoices": "Aún no hay facturas: estás en el plan gratuito.",
+  "noInvoices": "Aún no hay facturas.",
   "team": "Usuarios",
   "you": "(tú)",
   "invite": "Invitar a alguien",
@@ -687,6 +682,82 @@
    "forbidden": "Solo el propietario y los admins pueden cambiar estos ajustes.",
    "email": "Indica una dirección de email válida para activar el asistente.",
    "genericError": "No se han guardado los ajustes. Inténtalo de nuevo."
+  }
+ },
+ "opt": {
+  "title": "Tus opciones",
+  "lead": "Añade solo lo que necesitas. Puedes parar cuando quieras.",
+  "n": {
+   "institutions": "Acceso para instituciones",
+   "segments": "Segmentos a medida",
+   "assistant": "Asistente de IA",
+   "onboarding": "Puesta en marcha asistida"
+  },
+  "d": {
+   "institutions": "Vende una licencia a una universidad, una biblioteca o una empresa.",
+   "segments": "Crea tus propias listas de suscriptores.",
+   "assistant": "Responde a las preguntas de tus suscriptores.",
+   "onboarding": "Importamos tus suscriptores y creamos tu página contigo."
+  },
+  "priceMonth": "{amount} + IVA / mes",
+  "priceOnce": "{amount} + IVA, una sola vez",
+  "soon": "Próximamente",
+  "on": "Activa",
+  "done": "Pedido",
+  "gift": "De regalo",
+  "ends": "Termina el {date}",
+  "newPrice": "Desde el {date}: {amount} + IVA / mes",
+  "activate": "Activar",
+  "order": "Pedir",
+  "stop": "Parar",
+  "keep": "Mantener",
+  "confirm": "Confirmar",
+  "cancel": "Cancelar",
+  "firstPart": "Para terminar {month} ({days, plural, one {# día} other {# días}})",
+  "thenMonthly": "Después cada mes, desde {month}",
+  "once": "Servicio, una sola vez",
+  "debitMonth": "Todo se cobra con tu factura de {month}, en {method}. Si paras, la opción sigue abierta hasta fin de mes.",
+  "debitOnce": "Se cobra con tu factura de {month}, en {method}. Después te contactamos para empezar.",
+  "needMethod": "Añade primero una tarjeta o un IBAN: hoy no se cobra nada.",
+  "method": "Método de pago",
+  "noMethod": "Ninguno por ahora. Klubo cobra aquí cada mes tus opciones y tus suscriptores activos.",
+  "addMethod": "Añadir un método de pago",
+  "changeMethod": "Cambiar",
+  "test": "Modo de prueba: ningún cobro real.",
+  "next": "Tu factura de {month}",
+  "estimate": "Estimación sin IVA, con tus suscriptores activos de hoy.",
+  "lineSubs": "{n, plural, one {# suscriptor activo} other {# suscriptores activos}}",
+  "lineFree": "de ellos {n} gratis",
+  "lineProrata": "{name}, final de {month}",
+  "included": "Ya incluido",
+  "inclTag": "Incluido",
+  "i": {
+   "paywall": "Paywall y área de suscriptor",
+   "reminders": "Recordatorios de pago",
+   "brand": "Página con tus colores, en tu dirección"
+  },
+  "ownerOnly": "Solo el propietario de la cuenta puede activar o parar una opción.",
+  "notice": {
+   "method": "Método de pago guardado.",
+   "methodError": "El método de pago no se ha guardado. Inténtalo de nuevo.",
+   "on": "Ya está activada.",
+   "stop": "La opción terminará a fin de mes.",
+   "keep": "La opción continúa."
+  },
+  "err": {
+   "ownerOnly": "Solo el propietario de la cuenta puede hacerlo.",
+   "closed": "El pago aún no está abierto. Vuelve pronto.",
+   "noMethod": "Añade primero un método de pago.",
+   "changed": "El precio acaba de cambiar. Compruébalo y confirma de nuevo.",
+   "generic": "No ha funcionado. Inténtalo de nuevo."
+  },
+  "inv": {
+   "paid": "Pagada",
+   "open": "Por pagar",
+   "draft": "En preparación",
+   "no_method": "Falta el método de pago",
+   "void": "Anulada",
+   "see": "Ver"
   }
  }
 }

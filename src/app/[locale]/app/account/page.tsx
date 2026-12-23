@@ -3,14 +3,16 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
 import { canManageTeam, getUser, requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
-import { monthlyCost } from "@/lib/pricing";
 import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
 import { AssistantCard } from "@/components/AssistantCard";
+import { AccountBilling } from "@/components/AccountBilling";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
 
-export default async function Account({ params }: { params: Promise<{ locale: string }> }) {
+const NOTICES = ["method", "methodError", "on", "stop", "keep"] as const;
+
+export default async function Account({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ n?: string | string[] }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { tenant, role } = await requireTenant(locale);
@@ -25,26 +27,15 @@ export default async function Account({ params }: { params: Promise<{ locale: st
     getPricing(),
     supabase.from("tenants").select("suspended_at").eq("id", tenant.id).maybeSingle(),
   ]);
-  const n = active.count ?? 0;
-  const next = tenantQ.data?.suspended_at ? 0 : monthlyCost(n, pricing);
+  const n = (await searchParams).n;
+  const notice = NOTICES.find((x) => x === n);
   const manage = canManageTeam(role);
   return (
     <>
       <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.account")}</h1>
       <p className="lead">{t("acc.lead")}</p>
-      <div className="duo">
-        <section className="box">
-          <div className="row between"><h2>{t("acc.sub")}</h2><span className="tag active">{n <= pricing.free ? t("acc.freePlan") : t("acc.payg")}</span></div>
-          <div className="facts">
-            <div className="fact"><span className="s">{t("acc.activeMonth")}</span><b>{f.number(n)}</b></div>
-            <div className="fact"><span className="s">{t("acc.nextInvoice")}</span><b>{f.number(next, { style: "currency", currency: "EUR" })}</b></div>
-          </div>
-        </section>
-        <section className="box">
-          <h2>{t("acc.invoices")}</h2>
-          <p className="note">{t("acc.noInvoices")}</p>
-        </section>
-      </div>
+      {notice && <p className={`msg ${notice === "methodError" ? "err" : ""}`} role="status">{t(`opt.notice.${notice}`)}</p>}
+      <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage} />
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
       <section className="box">
         <h2>{t("acc.team")}</h2>

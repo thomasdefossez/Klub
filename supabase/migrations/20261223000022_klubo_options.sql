@@ -307,6 +307,6 @@ grant execute on function
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
     execute 'grant all on public.klubo_options, public.tenant_options, public.klubo_billing, public.klubo_invoices, public.klubo_charges to service_role';
-    execute 'grant execute on function public.paris_today(), public.option_catalog(), public.has_option(uuid, text), public.billing_prepare(uuid, date, integer, jsonb, integer, uuid[], boolean) to service_role';
+    execute 'grant execute on function public.current_pricing(), public.paris_today(), public.option_catalog(), public.has_option(uuid, text), public.billing_prepare(uuid, date, integer, jsonb, integer, uuid[], boolean) to service_role';
   end if;
 end $$;
