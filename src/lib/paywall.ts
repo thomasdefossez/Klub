@@ -78,12 +78,12 @@ export async function accessFor(tenantId: string, token: unknown) {
   if (!c || c.t !== tenantId) return { access: false as const, reason: "no_token" as const };
   const { data } = await adminClient()
     .from("subscribers")
-    .select("status, offers(kind)")
+    .select("status, anonymized_at, offers(kind)")
     .eq("id", c.s)
     .eq("tenant_id", tenantId)
     .maybeSingle();
-  const row = data as { status: string; offers: { kind: string } | { kind: string }[] | null } | null;
-  if (!row) return { access: false as const, reason: "unknown" as const };
+  const row = data as { status: string; anonymized_at: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
+  if (!row || row.anonymized_at) return { access: false as const, reason: "unknown" as const };
   const offer = Array.isArray(row.offers) ? row.offers[0] : row.offers;
   return { access: row.status === "active", status: row.status, plan: offer?.kind ?? null, expires: new Date(c.x * 1000).toISOString() };
 }

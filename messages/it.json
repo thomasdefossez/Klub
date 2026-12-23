@@ -165,7 +165,25 @@
   "noPayments": "Nessun pagamento per ora.",
   "notes": "Note interne",
   "notesHint": "Visibili solo al tuo team.",
-  "readonly": "Il tuo ruolo è di sola lettura."
+  "readonly": "Il tuo ruolo è di sola lettura.",
+  "anon": {
+   "title": "Anonimizza questo abbonato",
+   "lead": "Per rispondere a una richiesta di cancellazione (GDPR). Il nome, l’email e le tue note vengono cancellati per sempre. I pagamenti restano, senza nome, così le tue cifre rimangono corrette.",
+   "open": "Anonimizza",
+   "ask": "Anonimizzare {name}?",
+   "stripe": "Se l’abbonamento è in corso, si interrompe subito, senza rimborso, e la scheda cliente viene eliminata dal tuo account Stripe. Le fatture già emesse restano in Stripe con il nome, per la tua contabilità.",
+   "access": "L’accesso si interrompe subito.",
+   "sure": "Capisco che è definitivo.",
+   "yes": "Sì, anonimizza",
+   "cancel": "Annulla",
+   "name": "Abbonato anonimizzato",
+   "done": "Dati personali cancellati il {date}.",
+   "err": {
+    "generic": "Nulla è stato cancellato in Klubo. Ricarica la pagina e riprova.",
+    "stripe": "Stripe non ha risposto come previsto, quindi nulla è stato cancellato in Klubo. Riprova tra qualche minuto.",
+    "other": "Questa persona ha un altro abbonamento in corso nel tuo account Stripe. Interrompilo prima in Stripe, poi riprova."
+   }
+  }
  },
  "pay": {
   "paid": "Pagato",

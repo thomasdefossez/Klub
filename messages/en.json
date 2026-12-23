@@ -165,7 +165,25 @@
   "noPayments": "No payments yet.",
   "notes": "Internal notes",
   "notesHint": "Visible to your team only.",
-  "readonly": "Your role is read-only."
+  "readonly": "Your role is read-only.",
+  "anon": {
+   "title": "Anonymise this subscriber",
+   "lead": "To answer a request to erase personal data (GDPR). Their name, email and your notes are erased for good. Their payments stay, without their name, so your figures remain correct.",
+   "open": "Anonymise",
+   "ask": "Anonymise {name}?",
+   "stripe": "Any running subscription stops right away, with no refund, and the customer is deleted from your Stripe account. Invoices already issued stay in Stripe with their name, for your accounting.",
+   "access": "Their access stops right away.",
+   "sure": "I understand this can’t be undone.",
+   "yes": "Yes, anonymise",
+   "cancel": "Cancel",
+   "name": "Anonymised subscriber",
+   "done": "Personal data erased on {date}.",
+   "err": {
+    "generic": "Nothing was erased in Klubo. Reload the page and try again.",
+    "stripe": "Stripe didn’t respond as expected, so nothing was erased in Klubo. Try again in a few minutes.",
+    "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again."
+   }
+  }
  },
  "pay": {
   "paid": "Paid",
