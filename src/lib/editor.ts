@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { requireUser } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { monthlyCost, type Pricing } from "@/lib/pricing";
+import type { ApiEndpoint } from "@/lib/api-usage";
 import { toPricing } from "@/lib/pricing-server";
 
 // Espace éditeur : lecture au nom de la personne connectée. La base revérifie le droit dans chaque fonction admin_*.
@@ -43,6 +44,19 @@ export async function getClients(): Promise<Client[]> {
   const { data, error } = await supabase.rpc("admin_clients");
   if (error) throw new Error(`admin_clients: ${error.code}`);
   return data as Client[];
+}
+
+export type ClientDetail = {
+  domain: "on" | "pending" | null; paywall: boolean; reminders: boolean; logo: boolean;
+  offers: string[];
+  team: { id: string; name: string | null; email: string; role: "owner" | "admin" | "manager" | "viewer" }[];
+  api: Partial<Record<ApiEndpoint, number>>; api_last: string | null;
+};
+export async function getClientDetail(id: string): Promise<ClientDetail> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_client_detail", { p_tenant: id });
+  if (error) throw new Error(`admin_client_detail: ${error.code}`);
+  return data as ClientDetail;
 }
 
 export async function getInvites(): Promise<Invite[]> {

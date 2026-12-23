@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { isLocale, defaultLocale } from "@/i18n/routing";
+import { countApiCall } from "@/lib/api-usage";
 import { CORS, createCode, json, normEmail, siteByKey } from "@/lib/paywall";
 import { codeEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
 import { adminClient } from "@/lib/supabase/admin";
@@ -11,6 +12,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { site?: unknown; email?: unknown; lang?: unknown } | null;
   const site = await siteByKey(body?.site);
   if (!site) return json({ error: "unknown_site" }, 404);
+  countApiCall(site.tenantId, "code");
   if (!emailConfigured()) return json({ error: "unavailable" }, 503);
   const email = normEmail(body?.email);
   if (!email) return json({ error: "invalid_email" }, 400);

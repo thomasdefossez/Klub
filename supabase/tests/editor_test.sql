@@ -14,7 +14,7 @@ do $$ declare q text; begin
   assert public.is_platform_admin(), 'compte éditeur reconnu';
   foreach q in array array['select * from public.admin_clients()', 'select * from public.admin_invites()', 'select * from public.admin_next_pricing()',
     'select public.admin_invite(''Abc'',''a@b.fr'')', 'select public.admin_remove_invite(gen_random_uuid())',
-    'select public.admin_set_suspended(gen_random_uuid(), true)', 'select public.admin_save_pricing(1,0,0,0)']
+    'select public.admin_client_detail(gen_random_uuid())', 'select public.admin_set_suspended(gen_random_uuid(), true)', 'select public.admin_save_pricing(1,0,0,0)']
   loop
     begin execute q; raise exception 'autorisé sans double authentification : %', q;
     exception when insufficient_privilege then null; end;
@@ -47,6 +47,8 @@ do $$ declare q text; begin
     'select public.admin_invite(''Abc'',''a@b.fr'')', 'select public.admin_remove_invite(gen_random_uuid())',
     'select public.admin_set_suspended(''' || current_setting('t.tn') || ''', false)',
     'select public.admin_save_pricing(1,0,0,0)', 'select public.assert_platform_admin()', 'select public.log_editor(null,''x'',''y'')',
+    'select public.admin_client_detail(''' || current_setting('t.tn') || ''')', 'select * from public.api_usage',
+    'select public.count_api_call(''' || current_setting('t.tn') || ''', ''me'')',
     'select * from public.platform_admins', 'insert into public.platform_admins(user_id) values (auth.uid())',
     'select * from public.client_invites', 'select * from public.klubo_pricing', 'update public.klubo_pricing set rate_10k = 0',
     'update public.tenants set suspended_at = null']
@@ -63,6 +65,8 @@ do $$ begin
   assert (select rate_10k from public.current_pricing()) = 0.10, 'grille publique lisible';
   begin perform public.is_platform_admin(); raise exception 'anon autorisé'; exception when insufficient_privilege then null; end;
   begin perform public.admin_clients(); raise exception 'anon autorisé'; exception when insufficient_privilege then null; end;
+  begin perform public.admin_client_detail(gen_random_uuid()); raise exception 'anon autorisé'; exception when insufficient_privilege then null; end;
+  begin perform public.count_api_call(gen_random_uuid(), 'me'); raise exception 'anon autorisé'; exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 
@@ -78,6 +82,23 @@ do $$ declare c record; begin
   perform public.admin_set_suspended(c.id, false);
   assert (select a.suspended_at from public.admin_clients() a where a.id = c.id) is null, 'réactivé';
   begin perform public.admin_set_suspended(gen_random_uuid(), true); raise exception 'client inconnu accepté'; exception when no_data_found then null; end;
+end $$;
+
+reset role;
+
+-- E3 bis. Fiche client : appels comptés, options et équipe, sans aucun abonné
+select public.count_api_call(:'tn', 'access'), public.count_api_call(:'tn', 'access'), public.count_api_call(:'tn', 'me');
+insert into public.api_usage(tenant_id, day, endpoint, calls) values (:'tn', current_date - 45, 'access', 100);
+do $$ begin
+  begin perform public.count_api_call(current_setting('t.tn')::uuid, 'autre'); raise exception 'type d''appel inconnu accepté'; exception when check_violation then null; end;
+end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000a5');
+do $$ declare d jsonb; begin
+  d := public.admin_client_detail(current_setting('t.tn')::uuid);
+  assert d->'api' = '{"access":2,"me":1}'::jsonb, 'appels des 30 derniers jours';
+  assert d->'team'->0->>'email' = 'nina@n.fr' and d->'team'->0->>'role' = 'owner' and jsonb_array_length(d->'team') = 1, 'équipe';
+  assert not (d->>'paywall')::boolean and (d->>'reminders')::boolean and d->>'domain' is null, 'options';
+  assert d::text not like '%x@n.fr%' and d::text not like '%y@n.fr%', 'aucun abonné dans la fiche';
 end $$;
 
 -- E4. Un nouveau tarif ne change pas le mois en cours, et peut être corrigé avant son entrée en vigueur
