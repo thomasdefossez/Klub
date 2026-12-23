@@ -79,6 +79,13 @@ export type ReaderSub = {
   currency: string;
   until: number | null;
   card: { brand: string; last4: string; month: number; year: number } | null;
+  itemId: string;
+  scheduleId: string | null;
+  /** Passage au mensuel déjà programmé, au prix indiqué */
+  plannedCents: number | null;
+  /** Passage à l'annuel en attente de paiement */
+  awaiting: boolean;
+  switchable: boolean;
 };
 export type ReaderInvoice = { id: string; date: number; amountCents: number; currency: string; paid: boolean; pdf: string | null; payUrl: string | null };
 
@@ -94,6 +101,10 @@ function toView(s: Stripe.Subscription): ReaderSub {
   const state: ReaderSub["state"] =
     s.status === "canceled" ? "ended" : ending ? "ending" : s.status === "past_due" || s.status === "unpaid" ? "late" : s.status === "paused" || s.pause_collection ? "paused" : "active";
   const interval = item?.price.recurring?.interval as string | undefined;
+  const schedule = s.schedule && typeof s.schedule === "object" && s.schedule.status === "active" ? s.schedule : null;
+  const ours = !!schedule?.metadata?.klubo_next; // les programmations faites par le client dans Stripe ne sont pas touchées
+  const planned = ours && interval === "year";
+  const simple = s.items.data.length === 1 && (item?.quantity ?? 1) === 1 && (item?.price.recurring?.interval_count ?? 1) === 1;
   return {
     id: s.id,
     customerId: idOf(s.customer)!,
@@ -105,6 +116,11 @@ function toView(s: Stripe.Subscription): ReaderSub {
     currency: item?.price.currency ?? "eur",
     until: s.status === "canceled" ? s.ended_at : (s.cancel_at ?? item?.current_period_end ?? null),
     card: card ? { brand: card.brand, last4: card.last4, month: card.exp_month, year: card.exp_year } : null,
+    itemId: item?.id ?? "",
+    scheduleId: schedule?.id ?? null,
+    plannedCents: planned ? Number(schedule?.metadata?.klubo_next_cents) || null : null,
+    awaiting: !!s.pending_update,
+    switchable: state === "active" && s.status === "active" && simple && !s.pending_update && !planned && (!schedule || ours),
   };
 }
 
@@ -125,7 +141,7 @@ export async function loadAccount(site: Site, reader: Reader): Promise<{ account
   await Promise.all(
     customers.map(async (customer) => {
       const [subs, inv] = await Promise.all([
-        stripe().subscriptions.list({ customer, status: "all", limit: 20, expand: ["data.default_payment_method", "data.customer.invoice_settings.default_payment_method"] }, opt),
+        stripe().subscriptions.list({ customer, status: "all", limit: 20, expand: ["data.schedule", "data.default_payment_method", "data.customer.invoice_settings.default_payment_method"] }, opt),
         stripe().invoices.list({ customer, limit: 36 }, opt),
       ]);
       const mine = subs.data.filter((s) => (s.metadata?.klubo_tenant_id === site.tenantId || s.id === reader.subscriptionId) && s.status !== "incomplete" && s.status !== "incomplete_expired");

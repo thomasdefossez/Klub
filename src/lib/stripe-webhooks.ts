@@ -25,6 +25,13 @@ async function tenantFor(db: Db, account: string | undefined) {
 
 const idOf = (x: string | { id: string } | null | undefined) => (typeof x === "string" ? x : x?.id ?? null);
 
+/** Formule Klubo d'un abonnement. La métadonnée est modifiable dans le tableau de bord Stripe : la formule doit appartenir au client. */
+async function offerOf(db: Db, tenantId: string, wanted: string | null | undefined): Promise<string | null> {
+  if (!wanted || !/^[0-9a-f-]{36}$/i.test(wanted)) return null;
+  const { data } = await db.from("offers").select("id").eq("id", wanted).eq("tenant_id", tenantId).maybeSingle();
+  return (data as { id: string } | null)?.id ?? null;
+}
+
 async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subscription, account: string, email?: string | null, offerId?: string | null): Promise<string | null> {
   const item = sub.items.data[0];
   const periodEnd = item?.current_period_end ? new Date(item.current_period_end * 1000).toISOString() : null;
@@ -36,8 +43,10 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     stripe_customer_id: idOf(sub.customer),
   };
   const { data: existing } = await db.from("subscribers").select("id").eq("stripe_subscription_id", sub.id).maybeSingle();
+  // Le prix en cours fait foi : il change avec la formule, la métadonnée de l'abonnement garde celle du départ.
+  const current = await offerOf(db, tenantId, item?.price?.metadata?.klubo_offer_id);
   if (existing) {
-    await db.from("subscribers").update(fields as never).eq("id", (existing as { id: string }).id);
+    await db.from("subscribers").update({ ...fields, ...(current && { offer_id: current }) } as never).eq("id", (existing as { id: string }).id);
     return (existing as { id: string }).id;
   }
   const fromCheckout = !!email;
@@ -53,13 +62,7 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string } | null;
     if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
   }
-  // La métadonnée peut être modifiée par le client dans son tableau de bord Stripe : la formule doit appartenir à son compte.
-  const wanted = offerId ?? (sub.metadata?.klubo_offer_id || null);
-  let offer: string | null = null;
-  if (wanted && /^[0-9a-f-]{36}$/i.test(wanted)) {
-    const { data: o } = await db.from("offers").select("id").eq("id", wanted).eq("tenant_id", tenantId).maybeSingle();
-    offer = (o as { id: string } | null)?.id ?? null;
-  }
+  const offer = current ?? (await offerOf(db, tenantId, offerId ?? sub.metadata?.klubo_offer_id));
   // Un abonné existant (même email dans le même compte) est rattaché plutôt que dupliqué.
   const { data: row } = await db.from("subscribers").upsert(
     {
@@ -95,6 +98,14 @@ async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, stat
     { onConflict: "provider,provider_ref" },
   );
   return (s as { id: string }).id;
+}
+
+/** Passage à l'annuel refusé par la banque : l'ancienne formule continue et reste payée, il n'y a rien à relancer. */
+async function unpaidPlanChange(inv: Stripe.Invoice, account: string): Promise<boolean> {
+  const subId = idOf(inv.parent?.subscription_details?.subscription);
+  if (inv.billing_reason !== "subscription_update" || !subId) return false;
+  const sub = await stripe().subscriptions.retrieve(subId, {}, { stripeAccount: account });
+  return sub.status === "active";
 }
 
 /** Traite un événement Stripe déjà vérifié, une seule fois (SEC-05 : idempotence par identifiant d'événement). */
@@ -154,6 +165,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
         }
         case "invoice.payment_failed": {
           const inv = event.data.object;
+          if (await unpaidPlanChange(inv, account)) break;
           const subscriberId = await recordInvoice(db, tenantId, inv, "failed");
           if (subscriberId && inv.id) {
             await openReminders(db, { tenantId, subscriberId, invoiceId: inv.id, amountCents: inv.amount_due, failedAt: event.created * 1000 });

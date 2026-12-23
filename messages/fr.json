@@ -476,6 +476,12 @@
    "until": "Elle prend effet le {date}. Vous gardez votre accès jusque-là, et votre abonnement ne sera pas renouvelé.",
    "now": "Elle prend effet aujourd’hui.",
    "cta": "Voir mon espace abonné"
+  },
+  "switched": {
+   "subject": "Votre formule {brand} change",
+   "title": "Votre changement de formule est confirmé",
+   "year": "Votre abonnement à {brand} est passé à l’annuel le {date}. Vous avez payé {amount} aujourd’hui ; il se renouvelle ensuite chaque année à {price}.",
+   "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là rien ne change, et vous pouvez revenir sur ce choix dans votre espace abonné."
   }
  },
  "rem": {
@@ -593,7 +599,27 @@
    "cancelled": "Votre résiliation est enregistrée. Une confirmation vous a été envoyée par email.",
    "cancelledNoMail": "Votre résiliation est enregistrée.",
    "resumed": "Votre abonnement continue comme avant.",
-   "error": "L’opération n’a pas abouti. Réessayez."
+   "error": "L’opération n’a pas abouti. Réessayez.",
+   "switchedYear": "Vous êtes maintenant à la formule annuelle.",
+   "switchedMonth": "Votre passage au mensuel est programmé.",
+   "review": "Le montant a été mis à jour. Vérifiez-le avant de confirmer."
+  },
+  "switch": {
+   "year": "Passer à l’annuel",
+   "month": "Passer au mensuel",
+   "from": "Formule actuelle",
+   "to": "Nouvelle formule",
+   "today": "À payer aujourd’hui",
+   "date": "Date du changement",
+   "next": "Prochain paiement",
+   "yearHelp": "Le temps restant de votre mois en cours est déduit. Votre formule change dès que le paiement est accepté.",
+   "monthHelp": "Rien à payer aujourd’hui. Vous gardez votre formule annuelle jusqu’à cette date ; l’année déjà payée n’est pas remboursée.",
+   "yearConfirm": "Payer {amount} et passer à l’annuel",
+   "monthConfirm": "Confirmer le passage au mensuel",
+   "back": "Garder ma formule actuelle",
+   "planned": "Vous passerez au mensuel le {date}, à {price} par mois.",
+   "awaiting": "Votre passage à l’annuel attend votre paiement : réglez la facture ci-dessous pour le terminer. Sinon, il est abandonné sous 24 heures et votre formule actuelle continue.",
+   "undo": "Rester à l’annuel"
   }
  }
 }
