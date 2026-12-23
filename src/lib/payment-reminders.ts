@@ -66,7 +66,7 @@ async function remind(db: Db, r: Row, account: string, now: number): Promise<"se
     throw e;
   }
   if (inv.status === "paid") return close("recovered");
-  if (inv.status !== "open" || !inv.hosted_invoice_url) return close("stopped");
+  if (inv.status !== "open") return close("stopped");
 
   const step = r.step + 1;
   const outcome = await sendSubscriberEmail({
@@ -78,7 +78,6 @@ async function remind(db: Db, r: Row, account: string, now: number): Promise<"se
     locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
     amountCents: inv.amount_remaining,
     currency: inv.currency,
-    invoiceUrl: inv.hosted_invoice_url,
   });
   if (outcome === "failed") return "retry"; // nouvel essai demain
   if (outcome === "skipped") return close("stopped"); // aucune adresse à qui écrire
