@@ -168,7 +168,7 @@
   "readonly": "Ton rôle est en lecture seule.",
   "anon": {
    "title": "Anonymiser cet abonné",
-   "lead": "Pour répondre à une demande d’effacement (RGPD). Son nom, son e-mail et tes notes sont effacés pour toujours. Ses paiements restent, sans son nom, pour que tes chiffres soient toujours justes.",
+   "lead": "Pour répondre à une demande d’effacement (RGPD). Son nom, son e-mail, son adresse, son activité et tes notes sont effacés pour toujours. Ses paiements restent, sans son nom, pour que tes chiffres soient toujours justes.",
    "open": "Anonymiser",
    "ask": "Anonymiser {name} ?",
    "stripe": "Si son abonnement est en cours, il s’arrête tout de suite, sans remboursement, et sa fiche client est supprimée de ton compte Stripe. Les factures déjà émises restent dans Stripe avec son nom, pour ta comptabilité.",
@@ -184,6 +184,43 @@
     "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie."
    }
   }
+ },
+ "addr": {
+  "title": "Adresse postale",
+  "empty": "Pas encore d’adresse. Ajoute-la si tu envoies du courrier à cet abonné.",
+  "status": {
+   "ok": "Distribuable",
+   "review": "À confirmer",
+   "not_found": "Introuvable",
+   "unchecked": "Non vérifiée"
+  },
+  "entered": "Adresse saisie",
+  "standard": "Adresse normalisée",
+  "proposal": "Adresse proposée",
+  "detail": "code INSEE {insee}",
+  "why": {
+   "ok": "Numéro, rue et ville trouvés dans la Base Adresse Nationale.",
+   "manual": "Confirmée par ton équipe.",
+   "number": "La rue ou le lieu-dit existe, mais pas avec ce numéro précis.",
+   "postcode": "Le code postal ne correspond pas à cette adresse.",
+   "city": "La ville ne correspond pas à cette adresse.",
+   "street": "Le nom de la rue est proche, mais pas identique.",
+   "not_found": "Aucune adresse proche dans la Base Adresse Nationale. Vérifie la saisie.",
+   "foreign": "Seules les adresses en France peuvent être vérifiées.",
+   "unavailable": "Le service d’adresses n’a pas répondu. L’adresse est gardée : enregistre-la à nouveau plus tard pour la vérifier."
+  },
+  "useProposal": "Utiliser l’adresse proposée",
+  "keepMine": "Confirmer l’adresse saisie",
+  "add": "Ajouter une adresse",
+  "edit": "Modifier l’adresse",
+  "line1": "Numéro et rue",
+  "line2": "Bâtiment, étage, chez… (facultatif)",
+  "postcode": "Code postal",
+  "city": "Ville",
+  "country": "Pays",
+  "save": "Vérifier et enregistrer",
+  "delete": "Supprimer l’adresse",
+  "errFields": "Vérifie l’adresse : il faut le numéro et la rue, un code postal à 5 chiffres pour la France, et la ville."
  },
  "activity": {
   "title": "Activité",

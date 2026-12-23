@@ -9,6 +9,7 @@ import { saveNote, setStatus } from "@/lib/actions/subscribers";
 import { initials } from "@/lib/initials";
 import { subscriberName } from "@/lib/subscriber-name";
 import { AnonymizeCard } from "@/components/AnonymizeCard";
+import { AddressCard } from "@/components/AddressCard";
 import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
 
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
@@ -54,6 +55,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           </div>
         ) : <p className="note">{t("subs.readonly")}</p>}
       </section>
+      {!s.anonymized_at && <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} />}
       <div className="duo">
         <section className="box">
           <h2>{t("subs.payments")}</h2>

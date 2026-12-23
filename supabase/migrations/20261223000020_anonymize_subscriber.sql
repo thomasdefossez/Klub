@@ -15,13 +15,29 @@ revoke all on function public.keep_anonymized() from public, anon, authenticated
 create trigger subscribers_zz_keep_anonymized before update on public.subscribers
   for each row when (old.anonymized_at is not null) execute function public.keep_anonymized();
 
+-- Même gel pour l'activité et l'adresse. Le verrou fait attendre la fin d'une anonymisation en cours avant de décider.
+create function public.refuse_anonymized() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  gone timestamptz;
+begin
+  select anonymized_at into gone from public.subscribers where id = new.subscriber_id for key share;
+  if gone is null then return new; end if;
+  if tg_table_name = 'subscriber_events' then return null; end if; -- visite ignorée, sans erreur
+  raise exception 'subscriber anonymized' using errcode = 'P0001';
+end $$;
+revoke all on function public.refuse_anonymized() from public, anon, authenticated;
+create trigger subscriber_events_refuse_anonymized before insert on public.subscriber_events
+  for each row execute function public.refuse_anonymized();
+create trigger subscriber_addresses_refuse_anonymized before insert or update on public.subscriber_addresses
+  for each row execute function public.refuse_anonymized();
+
 -- Appelée par le serveur de Klubo uniquement (clé de service), qui a vérifié le rôle et s'est occupé de Stripe avant.
 -- Renvoie false si l'abonné n'existe pas dans ce compte ou s'il est déjà anonymisé.
 create function public.anonymize_subscriber(p_tenant uuid, p_subscriber uuid, p_actor uuid)
 returns boolean language plpgsql security definer set search_path = '' as $$
 declare
   mail text;
-  tbl text;
   erased text;
 begin
   select email into mail from public.subscribers
@@ -38,13 +54,8 @@ begin
   delete from public.reader_codes where tenant_id = p_tenant and lower(email) = lower(mail);
   update public.payment_reminders set status = 'stopped', next_on = null, closed_at = now()
     where tenant_id = p_tenant and subscriber_id = p_subscriber and status = 'open';
-  -- Pages lues et adresse : tables livrées séparément, donc peut-être absentes.
-  -- À garder APRÈS le changement de statut, qui écrit une ligne d'activité.
-  foreach tbl in array array['public.subscriber_events', 'public.subscriber_addresses'] loop
-    if to_regclass(tbl) is not null then
-      execute 'delete from ' || tbl || ' where subscriber_id = $1' using p_subscriber;
-    end if;
-  end loop;
+  delete from public.subscriber_events where subscriber_id = p_subscriber;
+  delete from public.subscriber_addresses where subscriber_id = p_subscriber;
 
   insert into public.audit_log(tenant_id, actor, action, target) values (p_tenant, p_actor, 'subscriber.anonymized', p_subscriber::text);
   return true;
