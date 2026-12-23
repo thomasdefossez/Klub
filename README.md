@@ -55,6 +55,10 @@ Les migrations `20261222000015_editor_space.sql` et `20261223000016_client_sheet
 
 La fiche client affiche aussi ses options, son équipe et ses appels à `/api/paywall/*` (compteurs quotidiens dans `api_usage`, sans donnée personnelle).
 
+## Anonymiser un abonné
+
+Bouton en bas de la fiche abonné, réservé au propriétaire et aux admins. Définitif : la fiche client Stripe est supprimée (l'abonnement en cours s'arrête), puis `anonymize_subscriber` efface l'identité et fige la ligne. Les paiements restent, sans nom. Toute nouvelle colonne de `subscribers` est effacée d'office ; une nouvelle **table** contenant des données personnelles d'abonnés doit être ajoutée à cette fonction. Migration `20261223000020_anonymize_subscriber.sql` à appliquer **avant** de déployer le code.
+
 ## Sécurité (résumé)
 
 - Aucune clé secrète dans le code : seules l'URL et la clé publiable Supabase sont côté navigateur.

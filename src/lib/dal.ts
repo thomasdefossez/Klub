@@ -46,3 +46,5 @@ export async function requireTenant(locale: Locale) {
 export const canManageTeam = (r: Role) => r === "owner" || r === "admin";
 export const canEditOffers = (r: Role) => r === "owner" || r === "admin";
 export const canEditSubscribers = (r: Role) => r !== "viewer";
+// Effacement définitif : réservé au propriétaire et aux admins
+export const canAnonymize = (r: Role) => r === "owner" || r === "admin";

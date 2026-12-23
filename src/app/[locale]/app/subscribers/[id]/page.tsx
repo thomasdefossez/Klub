@@ -2,11 +2,13 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
-import { canEditSubscribers, requireTenant } from "@/lib/dal";
+import { canAnonymize, canEditSubscribers, requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { uuidSchema } from "@/lib/validation";
 import { saveNote, setStatus } from "@/lib/actions/subscribers";
 import { initials } from "@/lib/initials";
+import { subscriberName } from "@/lib/subscriber-name";
+import { AnonymizeCard } from "@/components/AnonymizeCard";
 import { AddressCard } from "@/components/AddressCard";
 import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
 
@@ -25,11 +27,11 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, note, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, note, anonymized_at, stripe_customer_id, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
-  const name = [s.first_name, s.last_name].filter(Boolean).join(" ") || s.email;
+  const name = subscriberName(s, t("subs.anon.name"));
   const eur = (c: number) => f.number(c / 100, { style: "currency", currency: "EUR" });
   const edit = canEditSubscribers(role);
   return (
@@ -38,14 +40,14 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
       <section className="box">
         <div className="row">
           <span className="av" style={{ width: 64, height: 64, fontSize: 22 }}>{initials(name)}</span>
-          <span style={{ flex: 1 }}><h1 style={{ fontSize: "clamp(24px,3vw,34px)" }}>{name}</h1><span className="s">{s.email} · {t("subs.since", { date: f.dateTime(new Date(s.started_at), { dateStyle: "long" }) })}</span></span>
+          <span style={{ flex: 1 }}><h1 style={{ fontSize: "clamp(24px,3vw,34px)" }}>{name}</h1><span className="s">{!s.anonymized_at && `${s.email} · `}{t("subs.since", { date: f.dateTime(new Date(s.started_at), { dateStyle: "long" }) })}</span></span>
           <span className={`tag ${s.status}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`subs.status.${s.status}`)}</span>
         </div>
         <div className="facts">
           <div className="fact"><span className="s">{t("subs.plan")}</span><b>{offer ? t(`offer.${offer.kind}`) : "·"}</b></div>
           <div className="fact"><span className="s">{t("subs.amount")}</span><b>{offer ? eur(offer.price_cents) : "·"}</b></div>
         </div>
-        {edit ? (
+        {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
           <div className="row">
             {s.status === "paused" && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
             {s.status === "active" && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
@@ -53,7 +55,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           </div>
         ) : <p className="note">{t("subs.readonly")}</p>}
       </section>
-      <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} />
+      {!s.anonymized_at && <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} />}
       <div className="duo">
         <section className="box">
           <h2>{t("subs.payments")}</h2>
@@ -61,7 +63,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
             <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}</span><span>{eur(p.amount_cents)}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
           )) : <p className="note">{t("subs.noPayments")}</p>}
         </section>
-        <section className="box">
+        {!s.anonymized_at && <section className="box">
           <h2>{t("subs.notes")}</h2>
           <form action={saveNote} className="stack">
             <input type="hidden" name="id" value={s.id} /><input type="hidden" name="locale" value={locale} />
@@ -70,9 +72,10 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
             <span className="note">{t("subs.notesHint")}</span>
             {edit && <div><button className="ghost" type="submit">{t("common.save")}</button></div>}
           </form>
-        </section>
+        </section>}
       </div>
-      <SubscriberActivity subscriberId={s.id} locale={locale} query={query} />
+      {!s.anonymized_at && <SubscriberActivity subscriberId={s.id} locale={locale} query={query} />}
+      {!s.anonymized_at && canAnonymize(role) && <AnonymizeCard id={s.id} name={name} locale={locale} stripe={!!s.stripe_customer_id} active={s.status === "active"} />}
     </>
   );
 }

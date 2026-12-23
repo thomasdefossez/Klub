@@ -165,7 +165,25 @@
   "noPayments": "Aucun paiement pour l’instant.",
   "notes": "Notes internes",
   "notesHint": "Visibles par ton équipe uniquement.",
-  "readonly": "Ton rôle est en lecture seule."
+  "readonly": "Ton rôle est en lecture seule.",
+  "anon": {
+   "title": "Anonymiser cet abonné",
+   "lead": "Pour répondre à une demande d’effacement (RGPD). Son nom, son e-mail, son adresse, son activité et tes notes sont effacés pour toujours. Ses paiements restent, sans son nom, pour que tes chiffres soient toujours justes.",
+   "open": "Anonymiser",
+   "ask": "Anonymiser {name} ?",
+   "stripe": "Si son abonnement est en cours, il s’arrête tout de suite, sans remboursement, et sa fiche client est supprimée de ton compte Stripe. Les factures déjà émises restent dans Stripe avec son nom, pour ta comptabilité.",
+   "access": "Son accès s’arrête tout de suite.",
+   "sure": "Je comprends que c’est définitif.",
+   "yes": "Oui, anonymiser",
+   "cancel": "Annuler",
+   "name": "Abonné anonymisé",
+   "done": "Données personnelles effacées le {date}.",
+   "err": {
+    "generic": "Rien n’a été effacé dans Klubo. Recharge la page et réessaie.",
+    "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Réessaie dans quelques minutes.",
+    "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie."
+   }
+  }
  },
  "addr": {
   "title": "Adresse postale",

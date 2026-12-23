@@ -165,7 +165,25 @@
   "noPayments": "Noch keine Zahlungen.",
   "notes": "Interne Notizen",
   "notesHint": "Nur für dein Team sichtbar.",
-  "readonly": "Deine Rolle ist nur lesend."
+  "readonly": "Deine Rolle ist nur lesend.",
+  "anon": {
+   "title": "Diesen Abonnenten anonymisieren",
+   "lead": "Um eine Löschanfrage (DSGVO) zu erfüllen. Name, E-Mail, Adresse, Aktivität und deine Notizen werden endgültig gelöscht. Die Zahlungen bleiben ohne Namen erhalten, damit deine Zahlen stimmen.",
+   "open": "Anonymisieren",
+   "ask": "{name} anonymisieren?",
+   "stripe": "Ein laufendes Abo endet sofort, ohne Erstattung, und der Kunde wird aus deinem Stripe-Konto gelöscht. Bereits ausgestellte Rechnungen bleiben für deine Buchhaltung mit Namen in Stripe.",
+   "access": "Der Zugang endet sofort.",
+   "sure": "Ich verstehe, dass das endgültig ist.",
+   "yes": "Ja, anonymisieren",
+   "cancel": "Abbrechen",
+   "name": "Anonymisierter Abonnent",
+   "done": "Personenbezogene Daten gelöscht am {date}.",
+   "err": {
+    "generic": "In Klubo wurde nichts gelöscht. Lade die Seite neu und versuche es erneut.",
+    "stripe": "Stripe hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Versuche es in ein paar Minuten erneut.",
+    "other": "Diese Person hat ein weiteres laufendes Abo in deinem Stripe-Konto. Beende es zuerst in Stripe und versuche es dann erneut."
+   }
+  }
  },
  "addr": {
   "title": "Postanschrift",

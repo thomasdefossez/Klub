@@ -165,7 +165,25 @@
   "noPayments": "Aún no hay pagos.",
   "notes": "Notas internas",
   "notesHint": "Visibles solo para tu equipo.",
-  "readonly": "Tu rol es de solo lectura."
+  "readonly": "Tu rol es de solo lectura.",
+  "anon": {
+   "title": "Anonimizar a este suscriptor",
+   "lead": "Para responder a una solicitud de supresión (RGPD). Su nombre, su email, su dirección, su actividad y tus notas se borran para siempre. Sus pagos se conservan, sin su nombre, para que tus cifras sigan siendo correctas.",
+   "open": "Anonimizar",
+   "ask": "¿Anonimizar a {name}?",
+   "stripe": "Si su suscripción está en curso, se detiene de inmediato, sin reembolso, y su ficha de cliente se elimina de tu cuenta de Stripe. Las facturas ya emitidas se conservan en Stripe con su nombre, para tu contabilidad.",
+   "access": "Su acceso se detiene de inmediato.",
+   "sure": "Entiendo que es definitivo.",
+   "yes": "Sí, anonimizar",
+   "cancel": "Volver",
+   "name": "Suscriptor anonimizado",
+   "done": "Datos personales borrados el {date}.",
+   "err": {
+    "generic": "No se ha borrado nada en Klubo. Recarga la página e inténtalo de nuevo.",
+    "stripe": "Stripe no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Inténtalo de nuevo en unos minutos.",
+    "other": "Esta persona tiene otra suscripción en curso en tu cuenta de Stripe. Detenla primero en Stripe y vuelve a intentarlo."
+   }
+  }
  },
  "addr": {
   "title": "Dirección postal",

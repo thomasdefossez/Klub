@@ -6,6 +6,7 @@ import { requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { likeSafe } from "@/lib/validation";
 import { initials } from "@/lib/initials";
+import { subscriberName } from "@/lib/subscriber-name";
 import { RemindersCard } from "@/components/RemindersCard";
 
 export default async function Subscribers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string; p?: string }> }) {
@@ -18,7 +19,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  let query = supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, offers(kind)", { count: "exact" }).eq("tenant_id", tenant.id).order("started_at", { ascending: false }).order("id").range((page - 1) * PER, page * PER - 1);
+  let query = supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, anonymized_at, offers(kind)", { count: "exact" }).eq("tenant_id", tenant.id).order("started_at", { ascending: false }).order("id").range((page - 1) * PER, page * PER - 1);
   const term = typeof q === "string" ? likeSafe(q) : "";
   if (term) query = query.or(`email.ilike.%${term.replace(/[,()]/g, "")}%,last_name.ilike.%${term.replace(/[,()]/g, "")}%,first_name.ilike.%${term.replace(/[,()]/g, "")}%`);
   const { data, count } = await query;
@@ -40,12 +41,12 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
         {data?.length ? (
           <div className="list">
             {data.map((s) => {
-              const name = [s.first_name, s.last_name].filter(Boolean).join(" ") || s.email;
+              const name = subscriberName(s, t("subs.anon.name"));
               const kind = (Array.isArray(s.offers) ? s.offers[0] : s.offers)?.kind as string | undefined;
               return (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
                   <span className="av">{initials(name)}</span>
-                  <span style={{ flex: 1 }}><b>{name}</b><br /><span className="s">{s.email} · {f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
+                  <span style={{ flex: 1 }}><b>{name}</b><br /><span className="s">{!s.anonymized_at && `${s.email} · `}{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
                   {kind && <span className="tag">{t(`offer.${kind}`)}</span>}
                   <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
                 </Link>
