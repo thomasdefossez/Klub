@@ -167,6 +167,43 @@
   "notesHint": "Visibili solo al tuo team.",
   "readonly": "Il tuo ruolo è di sola lettura."
  },
+ "addr": {
+  "title": "Indirizzo postale",
+  "empty": "Ancora nessun indirizzo. Aggiungilo se spedisci qualcosa a questo abbonato.",
+  "status": {
+   "ok": "Consegnabile",
+   "review": "Da confermare",
+   "not_found": "Non trovato",
+   "unchecked": "Non verificato"
+  },
+  "entered": "Indirizzo inserito",
+  "standard": "Indirizzo normalizzato",
+  "proposal": "Indirizzo proposto",
+  "detail": "codice INSEE {insee}",
+  "why": {
+   "ok": "Numero, via e città trovati nella base nazionale francese degli indirizzi.",
+   "manual": "Confermato dal tuo team.",
+   "number": "La via o la località esiste, ma non con questo numero preciso.",
+   "postcode": "Il codice postale non corrisponde a questo indirizzo.",
+   "city": "La città non corrisponde a questo indirizzo.",
+   "street": "Il nome della via è simile, ma non identico.",
+   "not_found": "Nessun indirizzo simile nella base nazionale francese. Controlla i dati inseriti.",
+   "foreign": "Si possono verificare solo gli indirizzi in Francia.",
+   "unavailable": "Il servizio indirizzi non ha risposto. L’indirizzo è salvato: salvalo di nuovo più tardi per verificarlo."
+  },
+  "useProposal": "Usa l’indirizzo proposto",
+  "keepMine": "Conferma l’indirizzo inserito",
+  "add": "Aggiungi un indirizzo",
+  "edit": "Modifica l’indirizzo",
+  "line1": "Numero e via",
+  "line2": "Edificio, piano, presso… (facoltativo)",
+  "postcode": "CAP",
+  "city": "Città",
+  "country": "Paese",
+  "save": "Verifica e salva",
+  "delete": "Elimina l’indirizzo",
+  "errFields": "Controlla l’indirizzo: servono numero e via, un CAP di 5 cifre per la Francia e la città."
+ },
  "pay": {
   "paid": "Pagato",
   "failed": "Fallito",

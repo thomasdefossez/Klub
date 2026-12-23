@@ -167,6 +167,43 @@
   "notesHint": "Visibles solo para tu equipo.",
   "readonly": "Tu rol es de solo lectura."
  },
+ "addr": {
+  "title": "Dirección postal",
+  "empty": "Aún no hay dirección. Añádela si envías algo por correo a este suscriptor.",
+  "status": {
+   "ok": "Entregable",
+   "review": "Por confirmar",
+   "not_found": "No encontrada",
+   "unchecked": "Sin verificar"
+  },
+  "entered": "Dirección introducida",
+  "standard": "Dirección normalizada",
+  "proposal": "Dirección propuesta",
+  "detail": "código INSEE {insee}",
+  "why": {
+   "ok": "Número, calle y ciudad encontrados en la base nacional francesa de direcciones.",
+   "manual": "Confirmada por tu equipo.",
+   "number": "La calle o el lugar existe, pero no con este número exacto.",
+   "postcode": "El código postal no corresponde a esta dirección.",
+   "city": "La ciudad no corresponde a esta dirección.",
+   "street": "El nombre de la calle es parecido, pero no idéntico.",
+   "not_found": "Ninguna dirección parecida en la base nacional francesa. Revisa lo introducido.",
+   "foreign": "Solo se pueden verificar direcciones en Francia.",
+   "unavailable": "El servicio de direcciones no respondió. La dirección está guardada: vuelve a guardarla más tarde para verificarla."
+  },
+  "useProposal": "Usar la dirección propuesta",
+  "keepMine": "Confirmar la dirección introducida",
+  "add": "Añadir una dirección",
+  "edit": "Modificar la dirección",
+  "line1": "Número y calle",
+  "line2": "Edificio, piso, a/a… (opcional)",
+  "postcode": "Código postal",
+  "city": "Ciudad",
+  "country": "País",
+  "save": "Verificar y guardar",
+  "delete": "Eliminar la dirección",
+  "errFields": "Revisa la dirección: hacen falta número y calle, un código postal de 5 cifras para Francia y la ciudad."
+ },
  "pay": {
   "paid": "Pagado",
   "failed": "Fallido",

@@ -1,0 +1,56 @@
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { AddressForm, ConfirmAddress } from "@/components/AddressForm";
+import { postalLine, type AddressReason, type AddressStatus } from "@/lib/address";
+import { createClient } from "@/lib/supabase/server";
+
+export type AddressRow = {
+  line1: string; line2: string | null; postcode: string; city: string; country: string;
+  status: AddressStatus; reason: AddressReason | null;
+  std_line1: string | null; std_postcode: string | null; std_city: string | null; insee: string | null;
+};
+
+const TAG: Record<AddressStatus, string> = { ok: "active", review: "pending", not_found: "failed", unchecked: "" };
+
+// Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non.
+export async function AddressCard({ subscriberId, tenantId, locale, edit }: { subscriberId: string; tenantId: string; locale: Locale; edit: boolean }) {
+  const t = await getTranslations({ locale, namespace: "addr" });
+  const supabase = await createClient();
+  const { data } = await supabase.from("subscriber_addresses")
+    .select("line1, line2, postcode, city, country, status, reason, std_line1, std_postcode, std_city, insee")
+    .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).maybeSingle();
+  const a = data as AddressRow | null;
+  const country = a && a.country !== "FR" ? new Intl.DisplayNames([locale], { type: "region" }).of(a.country) : null;
+  // Sans proposition de la base, une adresse confirmée à la main est présentée telle que saisie
+  const std = a?.std_line1 ? { l1: a.std_line1, l3: `${a.std_postcode} ${a.std_city}` }
+    : a?.status === "ok" ? { l1: postalLine(a.line1), l3: `${a.postcode} ${postalLine(a.city)}` } : null;
+  const why = a && (a.status === "not_found" ? t("why.not_found") : a.reason ? t(`why.${a.reason}`) : t("why.ok"));
+  return (
+    <section className="box" id="address">
+      <div className="row between">
+        <h2>{t("title")}</h2>
+        {a && <span className={`tag ${TAG[a.status]}`}>{t(`status.${a.status}`)}</span>}
+      </div>
+      {a ? (
+        <>
+          <div className="addr">
+            <div className="addr-in">
+              <span className="s">{t("entered")}</span>
+              <span>{a.line1}{a.line2 && <><br />{a.line2}</>}<br />{a.postcode} {a.city}{country && <><br />{country}</>}</span>
+            </div>
+            {std && (
+              <div className={`addr-std ${a.status}`}>
+                <span className="s">{a.status === "ok" ? t("standard") : t("proposal")}</span>
+                <b>{a.line2 && <>{postalLine(a.line2)}<br /></>}{std.l1}<br />{std.l3}{country && <><br />{postalLine(country)}</>}</b>
+              </div>
+            )}
+          </div>
+          <p className="note" style={{ margin: 0 }}>{why}{a.insee && a.reason !== "manual" && <> · {t("detail", { insee: a.insee })}</>}</p>
+          {edit && a.status !== "ok" && <ConfirmAddress id={subscriberId} proposal={!!a.std_line1} />}
+        </>
+      ) : <p className="note" style={{ margin: 0 }}>{t("empty")}</p>}
+      {/* La clé remet le formulaire à zéro après chaque enregistrement */}
+      {edit && <AddressForm key={a ? JSON.stringify(a) : "new"} id={subscriberId} address={a} />}
+    </section>
+  );
+}

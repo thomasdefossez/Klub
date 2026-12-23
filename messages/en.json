@@ -167,6 +167,43 @@
   "notesHint": "Visible to your team only.",
   "readonly": "Your role is read-only."
  },
+ "addr": {
+  "title": "Postal address",
+  "empty": "No address yet. Add one if you send this subscriber something by post.",
+  "status": {
+   "ok": "Deliverable",
+   "review": "To confirm",
+   "not_found": "Not found",
+   "unchecked": "Not checked"
+  },
+  "entered": "Address entered",
+  "standard": "Standardised address",
+  "proposal": "Did you mean",
+  "detail": "INSEE code {insee}",
+  "why": {
+   "ok": "Number, street and town found in the French national address database.",
+   "manual": "Confirmed by your team.",
+   "number": "The street or place exists, but not with this exact number.",
+   "postcode": "The postcode doesn’t match this address.",
+   "city": "The town doesn’t match this address.",
+   "street": "The street name is close, but not identical.",
+   "not_found": "No similar address in the French national address database. Check what was typed.",
+   "foreign": "Only addresses in France can be checked.",
+   "unavailable": "The address service didn’t answer. The address is saved: save it again later to check it."
+  },
+  "useProposal": "Use the proposed address",
+  "keepMine": "Confirm the address as entered",
+  "add": "Add an address",
+  "edit": "Edit the address",
+  "line1": "Number and street",
+  "line2": "Building, floor, c/o (optional)",
+  "postcode": "Postcode",
+  "city": "Town",
+  "country": "Country",
+  "save": "Check and save",
+  "delete": "Delete the address",
+  "errFields": "Check the address: number and street, 5-digit postcode for France, and town are required."
+ },
  "pay": {
   "paid": "Paid",
   "failed": "Failed",

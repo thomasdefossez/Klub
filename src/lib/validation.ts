@@ -46,3 +46,17 @@ export const brandStyleSchema = z.object({
   headline: optText(80),
   tagline: optText(200),
 });
+
+// Adresse postale : pays limité à ceux qu'on propose ; code postal à 5 chiffres pour la France
+export const addressCountries = ["FR", "BE", "CH", "LU", "MC", "DE", "ES", "IT", "GB"] as const;
+const oneLine = (max: number) => z.string().trim().max(max).transform((v) => v.replace(/\s+/g, " "));
+export const addressSchema = z
+  .object({
+    line1: oneLine(100).pipe(z.string().min(3)),
+    line2: oneLine(100).transform((v) => v || null),
+    postcode: oneLine(12).pipe(z.string().min(2)),
+    city: oneLine(60).pipe(z.string().min(1)),
+    country: z.enum(addressCountries),
+  })
+  .transform((v) => (v.country === "FR" ? { ...v, postcode: v.postcode.replace(/\s/g, "") } : v))
+  .refine((v) => v.country !== "FR" || /^\d{5}$/.test(v.postcode), { path: ["postcode"] });

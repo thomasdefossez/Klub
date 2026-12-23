@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { uuidSchema } from "@/lib/validation";
 import { saveNote, setStatus } from "@/lib/actions/subscribers";
 import { initials } from "@/lib/initials";
+import { AddressCard } from "@/components/AddressCard";
 
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
   return (
@@ -50,6 +51,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           </div>
         ) : <p className="note">{t("subs.readonly")}</p>}
       </section>
+      <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} />
       <div className="duo">
         <section className="box">
           <h2>{t("subs.payments")}</h2>
