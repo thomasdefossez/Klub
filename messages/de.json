@@ -641,7 +641,10 @@
   }
  },
  "assist": {
-  "title": "Eine Frage zu Ihrem Abo?",
+  "open": "Eine Frage?",
+  "close": "Unterhaltung schließen",
+  "role": "KI-Assistent",
+  "hello": "Hallo! Ich helfe Ihnen gern bei Ihrem Abo von {brand}: Zahlungen, Rechnungen, Karte, Abo-Modell oder Kündigung. Was möchten Sie wissen?",
   "notice": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht.",
   "you": "Sie:",
   "name": "Assistent:",

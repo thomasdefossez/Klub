@@ -641,7 +641,10 @@
   }
  },
  "assist": {
-  "title": "¿Una pregunta sobre su suscripción?",
+  "open": "¿Una pregunta?",
+  "close": "Cerrar la conversación",
+  "role": "Asistente de IA",
+  "hello": "¡Hola! Puedo ayudarle con su suscripción a {brand}: pagos, facturas, tarjeta, fórmula o cancelación. ¿Qué desea saber?",
   "notice": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días.",
   "you": "Usted:",
   "name": "Asistente:",

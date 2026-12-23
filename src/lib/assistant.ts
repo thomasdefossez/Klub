@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { adminClient } from "@/lib/supabase/admin";
-import { aiConfigured } from "@/lib/brand-ai";
+import { aiConfigured, aiKey } from "@/lib/brand-ai";
 import { cleanAnswer } from "@/lib/assistant-facts";
 import type { Locale } from "@/i18n/routing";
 
@@ -70,7 +70,7 @@ Rules:
 let client: Anthropic | undefined;
 
 export async function askModel(i: { brand: string; locale: Locale; knowledge: string | null; facts: string; history: Exchange[]; question: string }): Promise<{ answer: string; button: string } | null> {
-  client ??= new Anthropic({ timeout: 25_000, maxRetries: 1 });
+  client ??= new Anthropic({ apiKey: aiKey(), timeout: 25_000, maxRetries: 1 });
   const response = await client.beta.messages.parse({
     model: MODEL,
     max_tokens: 4000,

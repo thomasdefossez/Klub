@@ -641,7 +641,10 @@
   }
  },
  "assist": {
-  "title": "Une question sur votre abonnement ?",
+  "open": "Une question ?",
+  "close": "Fermer la discussion",
+  "role": "Assistant IA",
+  "hello": "Bonjour ! Je peux vous aider pour votre abonnement à {brand} : paiements, factures, carte, formule ou résiliation. Que voulez-vous savoir ?",
   "notice": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours.",
   "you": "Vous :",
   "name": "Assistant :",

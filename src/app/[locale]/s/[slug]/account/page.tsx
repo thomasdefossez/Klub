@@ -168,7 +168,7 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} planned={s.plannedCents === null ? null : money(s.plannedCents, s.currency)} />)
       )}
-      {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} home={urls.home} canContact={emailConfigured()} initial={talk} />}
+      {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} brand={site.name} home={urls.home} canContact={emailConfigured()} initial={talk} />}
       {loaded && loaded.invoices.length > 0 && (
         <section className="pub-card">
           <h2>{t("reader.invoices")}</h2>

@@ -641,7 +641,10 @@
   }
  },
  "assist": {
-  "title": "A question about your subscription?",
+  "open": "Any questions?",
+  "close": "Close the conversation",
+  "role": "AI assistant",
+  "hello": "Hello! I can help with your {brand} subscription: payments, invoices, card, plan or cancellation. What would you like to know?",
   "notice": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days.",
   "you": "You:",
   "name": "Assistant:",

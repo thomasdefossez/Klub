@@ -108,7 +108,7 @@ const AI_PER_HOUR = 10;
 export async function suggestFromPrompt(_: AiState, fd: FormData): Promise<AiState> {
   const m = await editor(fd);
   if (!m) return { error: "forbidden" };
-  const { aiConfigured, suggestBrand } = await import("@/lib/brand-ai");
+  const { aiConfigured, aiFailure, suggestBrand } = await import("@/lib/brand-ai");
   if (!aiConfigured()) return { error: "unavailable" };
   const description = String(fd.get("prompt") ?? "").trim().slice(0, 600);
   if (description.length < 8) return { error: "tooShort" };
@@ -133,7 +133,7 @@ export async function suggestFromPrompt(_: AiState, fd: FormData): Promise<AiSta
     if (!parsed.success) return { error: "genericError" };
     return { ok: true, suggestion: { ...parsed.data, logo_path: null }, why: s.why.slice(0, 200), n: Date.now() };
   } catch (e) {
-    console.error("brand ai failed", e instanceof Error ? e.name : "unknown");
+    console.error("brand ai failed", aiFailure(e));
     return { error: "genericError" };
   }
 }

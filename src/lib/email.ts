@@ -42,7 +42,11 @@ export async function sendEmail(opts: { to: string; replyTo?: string; fromName: 
     }),
     signal: AbortSignal.timeout(8000),
   });
-  if (!res.ok) throw new Error(`brevo ${res.status}`);
+  if (!res.ok) {
+    // Brevo répond 401 pour une clé refusée comme pour une adresse IP bloquée : on note seulement lequel des deux
+    const why = res.status === 401 ? (/\bip\b/i.test(await res.text().catch(() => "")) ? " ip_blocked" : " key_refused") : "";
+    throw new Error(`brevo ${res.status}${why}`);
+  }
 }
 
 export function codeEmailHtml(brand: string, intro: string, code: string, outro: string, color: string) {
