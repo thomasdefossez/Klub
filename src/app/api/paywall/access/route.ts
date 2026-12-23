@@ -13,7 +13,8 @@ async function handle(req: NextRequest, token: unknown) {
   if (!tenantId) return Response.json({ error: "invalid_secret_key" }, { status: 401, headers: H });
   countApiCall(tenantId, "access");
   const a = await accessFor(tenantId, token);
-  return Response.json("reason" in a ? { access: false } : a, { headers: H });
+  if ("reason" in a) return Response.json({ access: false }, { headers: H });
+  return Response.json({ access: a.access, status: a.status, plan: a.plan, expires: a.expires }, { headers: H });
 }
 
 export async function GET(req: NextRequest) {
