@@ -491,6 +491,12 @@
    "until": "Avrà effetto il {date}. Fino ad allora mantieni l’accesso e l’abbonamento non si rinnoverà.",
    "now": "Ha effetto da oggi.",
    "cta": "Vai alla mia area abbonato"
+  },
+  "switched": {
+   "subject": "La tua formula {brand} cambia",
+   "title": "Il cambio di formula è confermato",
+   "year": "Il tuo abbonamento a {brand} è passato all’annuale il {date}. Oggi hai pagato {amount}; poi si rinnova ogni anno a {price}.",
+   "month": "Il tuo abbonamento a {brand} passerà al mensile il {date}, a {price} al mese. Fino ad allora non cambia nulla e puoi annullare questa scelta nella tua area abbonato."
   }
  },
  "rem": {
@@ -608,7 +614,27 @@
    "cancelled": "La disdetta è registrata. Ti abbiamo inviato una conferma via email.",
    "cancelledNoMail": "La disdetta è registrata.",
    "resumed": "Il tuo abbonamento continua come prima.",
-   "error": "L’operazione non è riuscita. Riprova."
+   "error": "L’operazione non è riuscita. Riprova.",
+   "switchedYear": "Ora hai la formula annuale.",
+   "switchedMonth": "Il passaggio al mensile è programmato.",
+   "review": "L’importo è stato aggiornato. Controllalo prima di confermare."
+  },
+  "switch": {
+   "year": "Passa all’annuale",
+   "month": "Passa al mensile",
+   "from": "Formula attuale",
+   "to": "Nuova formula",
+   "today": "Da pagare oggi",
+   "date": "Data del cambio",
+   "next": "Prossimo pagamento",
+   "yearHelp": "La parte non utilizzata del mese in corso viene detratta. La formula cambia appena il pagamento è accettato.",
+   "monthHelp": "Niente da pagare oggi. Mantieni la formula annuale fino a questa data; l’anno già pagato non viene rimborsato.",
+   "yearConfirm": "Paga {amount} e passa all’annuale",
+   "monthConfirm": "Conferma il passaggio al mensile",
+   "back": "Mantieni la formula attuale",
+   "planned": "Passerai al mensile il {date}, a {price} al mese.",
+   "awaiting": "Il passaggio all’annuale è in attesa di pagamento: paga la fattura qui sotto per completarlo. Altrimenti viene annullato entro 24 ore e la formula attuale continua.",
+   "undo": "Resta all’annuale"
   }
  }
 }

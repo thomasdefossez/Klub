@@ -73,7 +73,7 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 ## Espace abonné
 
-`/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
+`/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
 
 ## Prochaines étapes
 

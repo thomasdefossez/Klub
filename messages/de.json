@@ -491,6 +491,12 @@
    "until": "Sie wird am {date} wirksam. Bis dahin behalten Sie Ihren Zugang, und Ihr Abonnement verlängert sich nicht.",
    "now": "Sie wird heute wirksam.",
    "cta": "Zu meinem Abo-Bereich"
+  },
+  "switched": {
+   "subject": "Ihr {brand}-Abo ändert sich",
+   "title": "Ihr Abo-Wechsel ist bestätigt",
+   "year": "Ihr Abonnement bei {brand} wurde am {date} auf jährlich umgestellt. Sie haben heute {amount} bezahlt; danach verlängert es sich jedes Jahr für {price}.",
+   "month": "Ihr Abonnement bei {brand} wechselt am {date} auf monatlich, für {price} pro Monat. Bis dahin ändert sich nichts, und Sie können diese Wahl in Ihrem Abo-Bereich rückgängig machen."
   }
  },
  "rem": {
@@ -608,7 +614,27 @@
    "cancelled": "Ihre Kündigung ist erfasst. Eine Bestätigung wurde Ihnen per E-Mail gesendet.",
    "cancelledNoMail": "Ihre Kündigung ist erfasst.",
    "resumed": "Ihr Abo läuft wie bisher weiter.",
-   "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+   "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+   "switchedYear": "Sie haben jetzt das Jahresabo.",
+   "switchedMonth": "Ihr Wechsel zum Monatsabo ist vorgemerkt.",
+   "review": "Der Betrag wurde aktualisiert. Bitte prüfen Sie ihn vor der Bestätigung."
+  },
+  "switch": {
+   "year": "Zum Jahresabo wechseln",
+   "month": "Zum Monatsabo wechseln",
+   "from": "Aktuelles Abo",
+   "to": "Neues Abo",
+   "today": "Heute zu zahlen",
+   "date": "Datum des Wechsels",
+   "next": "Nächste Zahlung",
+   "yearHelp": "Die Restzeit Ihres laufenden Monats wird abgezogen. Ihr Abo wechselt, sobald die Zahlung angenommen ist.",
+   "monthHelp": "Heute ist nichts zu zahlen. Sie behalten Ihr Jahresabo bis zu diesem Datum; das bereits bezahlte Jahr wird nicht erstattet.",
+   "yearConfirm": "{amount} zahlen und zum Jahresabo wechseln",
+   "monthConfirm": "Wechsel zum Monatsabo bestätigen",
+   "back": "Aktuelles Abo behalten",
+   "planned": "Sie wechseln am {date} zum Monatsabo für {price} pro Monat.",
+   "awaiting": "Ihr Wechsel zum Jahresabo wartet auf die Zahlung: Bezahlen Sie die Rechnung unten, um ihn abzuschließen. Andernfalls verfällt er innerhalb von 24 Stunden und Ihr aktuelles Abo läuft weiter.",
+   "undo": "Beim Jahresabo bleiben"
   }
  }
 }

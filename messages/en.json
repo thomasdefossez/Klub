@@ -491,6 +491,12 @@
    "until": "It takes effect on {date}. You keep your access until then, and your subscription will not renew.",
    "now": "It takes effect today.",
    "cta": "See my account"
+  },
+  "switched": {
+   "subject": "Your {brand} plan is changing",
+   "title": "Your change of plan is confirmed",
+   "year": "Your {brand} subscription switched to yearly on {date}. You paid {amount} today; it then renews every year at {price}.",
+   "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then, and you can go back on this choice in your account."
   }
  },
  "rem": {
@@ -608,7 +614,27 @@
    "cancelled": "Your cancellation is recorded. A confirmation has been sent to you by email.",
    "cancelledNoMail": "Your cancellation is recorded.",
    "resumed": "Your subscription continues as before.",
-   "error": "That didn’t work. Please try again."
+   "error": "That didn’t work. Please try again.",
+   "switchedYear": "You are now on the yearly plan.",
+   "switchedMonth": "Your switch to monthly is scheduled.",
+   "review": "The amount has been updated. Check it before confirming."
+  },
+  "switch": {
+   "year": "Switch to yearly",
+   "month": "Switch to monthly",
+   "from": "Current plan",
+   "to": "New plan",
+   "today": "To pay today",
+   "date": "Date of change",
+   "next": "Next payment",
+   "yearHelp": "The unused part of your current month is deducted. Your plan changes as soon as the payment is accepted.",
+   "monthHelp": "Nothing to pay today. You keep your yearly plan until this date; the year already paid is not refunded.",
+   "yearConfirm": "Pay {amount} and switch to yearly",
+   "monthConfirm": "Confirm the switch to monthly",
+   "back": "Keep my current plan",
+   "planned": "You will switch to monthly on {date}, at {price} per month.",
+   "awaiting": "Your switch to yearly is waiting for payment: pay the invoice below to complete it. Otherwise it is dropped within 24 hours and your current plan continues.",
+   "undo": "Stay on yearly"
   }
  }
 }

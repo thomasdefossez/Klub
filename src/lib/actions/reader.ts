@@ -8,6 +8,7 @@ import { stripe } from "@/lib/stripe";
 import { checkCode, normEmail, type Site } from "@/lib/paywall";
 import { sendReaderCode } from "@/lib/reader-code";
 import { closeReaderSession, currentReader, loadAccount, openReaderSession, readerUrls, siteBySlug, type Reader } from "@/lib/reader-account";
+import { nextOffer, planMonthly, previewYearly, releaseSchedule, switchToYearly } from "@/lib/reader-plan";
 import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
@@ -103,6 +104,7 @@ export async function cancelSubscription(fd: FormData) {
     // Période déjà payée : l'accès continue jusqu'à son terme. Accès déjà coupé pour impayé : arrêt immédiat.
     if (c.sub.unpaid) await stripe().subscriptions.cancel(c.sub.id, {}, opt);
     else {
+      await releaseSchedule(c.account, c.sub); // un changement de formule programmé est abandonné
       await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: true }, opt);
       until = c.sub.until;
     }
@@ -132,30 +134,106 @@ export async function resumeSubscription(fd: FormData) {
   redirect(`${c.urls.account}?n=resumed`);
 }
 
-/** Confirmation écrite de la résiliation, avec la date de fin. Un échec d'envoi n'annule pas la résiliation. */
-async function sendCancelEmail(c: { site: Site; reader: Reader; locale: Locale; urls: { absolute: string } }, until: number | null): Promise<boolean> {
+/** Change de formule. Le lecteur a vu un récapitulatif : si le montant n'est plus le même, on le lui remontre avant de débiter. */
+export async function switchPlan(fd: FormData) {
+  const c = await target(fd);
+  if (!c) return;
+  const recap = `${c.urls.account}?switch=${encodeURIComponent(c.sub.id)}&n=review`;
+  const shown = Number(fd.get("amount"));
+  const at = Number(fd.get("at"));
+  const now = Math.floor(Date.now() / 1000);
+  let to: string;
+  try {
+    const offer = await nextOffer(c.site, c.sub);
+    if (!offer || offer.kind !== fd.get("kind")) to = c.urls.account; // déjà changé, ou formule retirée
+    else if (offer.kind === "month") {
+      if (offer.price_cents !== shown) to = recap;
+      else {
+        await planMonthly(c.site, c.account, c.sub, offer);
+        await log(c, "subscriber.self_switch");
+        await sendSwitchEmail(c, offer.price_cents, null);
+        to = `${c.urls.account}?n=switchedMonth`;
+      }
+    } else if (!Number.isInteger(at) || at > now || at < now - 1800) to = recap;
+    else {
+      const { price, amountCents } = await previewYearly(c.site, c.account, c.sub, offer, at);
+      if (amountCents !== shown) to = recap;
+      else {
+        const { payUrl } = await switchToYearly(c.account, c.sub, price, at);
+        if (!payUrl) {
+          await log(c, "subscriber.self_switch");
+          await sendSwitchEmail(c, offer.price_cents, amountCents);
+        }
+        to = payUrl ?? `${c.urls.account}?n=switchedYear`;
+      }
+    }
+  } catch (e) {
+    console.error("reader switch failed", e instanceof Error ? e.name : "unknown");
+    to = `${c.urls.account}?n=error`;
+  }
+  redirect(to);
+}
+
+/** Annule un passage au mensuel programmé : la formule annuelle continue. */
+export async function keepPlan(fd: FormData) {
+  const c = await target(fd);
+  if (!c) return;
+  if (c.sub.plannedCents === null) redirect(c.urls.account);
+  try {
+    await releaseSchedule(c.account, c.sub);
+  } catch (e) {
+    console.error("reader keep plan failed", e instanceof Error ? e.name : "unknown");
+    redirect(`${c.urls.account}?n=error`);
+  }
+  await log(c, "subscriber.self_switch_undone");
+  redirect(`${c.urls.account}?n=resumed`);
+}
+
+type MailContext = { site: Site; reader: Reader; locale: Locale; urls: { absolute: string } };
+const dayIn = (l: Locale) => new Intl.DateTimeFormat(intlLocale[l], { dateStyle: "long", timeZone: "Europe/Paris" });
+
+/** Confirmation écrite de la résiliation, avec la date de fin. */
+async function sendCancelEmail(c: MailContext, until: number | null): Promise<boolean> {
+  const t = await getTranslations({ locale: c.locale, namespace: "mail" });
+  const fmt = dayIn(c.locale);
+  const brand = c.site.name;
+  return sendReaderEmail(c, t("cancelled.subject", { brand }), t("cancelled.title"), [
+    t("cancelled.body", { brand, date: fmt.format(new Date()) }),
+    until ? t("cancelled.until", { date: fmt.format(new Date(until * 1000)) }) : t("cancelled.now"),
+  ]);
+}
+
+/** Confirmation écrite du changement de formule. `paid` : montant débité pour l'annuel ; sinon passage au mensuel à venir. */
+async function sendSwitchEmail(c: MailContext & { sub: { until: number | null } }, priceCents: number, paid: number | null) {
+  const t = await getTranslations({ locale: c.locale, namespace: "mail" });
+  const brand = c.site.name;
+  const money = (cents: number) => new Intl.NumberFormat(intlLocale[c.locale], { style: "currency", currency: "EUR" }).format(cents / 100);
+  const date = dayIn(c.locale).format(paid === null && c.sub.until ? new Date(c.sub.until * 1000) : new Date());
+  await sendReaderEmail(c, t("switched.subject", { brand }), t("switched.title"), [
+    paid === null ? t("switched.month", { brand, date, price: money(priceCents) }) : t("switched.year", { brand, date, amount: money(paid), price: money(priceCents) }),
+  ]);
+}
+
+/** Email aux couleurs du client. Un échec d'envoi n'annule pas l'action du lecteur. */
+async function sendReaderEmail(c: MailContext, subject: string, title: string, paragraphs: string[]): Promise<boolean> {
   if (!emailConfigured() || c.reader.email.endsWith("@example.com")) return false;
   try {
     const { data } = await adminClient().from("brand_settings").select("primary_color, logo_path").eq("tenant_id", c.site.tenantId).maybeSingle();
     const b = data as { primary_color: string; logo_path: string | null } | null;
     const t = await getTranslations({ locale: c.locale, namespace: "mail" });
-    const fmt = new Intl.DateTimeFormat(intlLocale[c.locale], { dateStyle: "long", timeZone: "Europe/Paris" });
     const brand = c.site.name;
-    const title = t("cancelled.title");
-    const date = fmt.format(new Date());
-    const paragraphs = [t("cancelled.body", { brand, date }), until ? t("cancelled.until", { date: fmt.format(new Date(until * 1000)) }) : t("cancelled.now")];
     const cta = { label: t("cancelled.cta"), url: c.urls.absolute };
     const footer = t("footer", { brand });
     await sendEmail({
       to: c.reader.email,
       fromName: brand,
-      subject: t("cancelled.subject", { brand }),
+      subject,
       text: [title, "", ...paragraphs, "", `${cta.label} : ${cta.url}`, "", footer].join("\n"),
       html: brandEmailHtml({ brand, logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b?.logo_path ?? null), color: b?.primary_color && HEX.test(b.primary_color) ? b.primary_color : BRAND_DEFAULT.primary_color, title, paragraphs, cta, footer }),
     });
     return true;
   } catch (e) {
-    console.error("reader cancel email failed", e instanceof Error ? e.message : "unknown");
+    console.error("reader email failed", e instanceof Error ? e.message : "unknown");
     return false;
   }
 }

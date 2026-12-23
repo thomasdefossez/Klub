@@ -491,6 +491,12 @@
    "until": "Tendrá efecto el {date}. Hasta entonces conserva su acceso y la suscripción no se renovará.",
    "now": "Tiene efecto hoy mismo.",
    "cta": "Ver mi área de suscriptor"
+  },
+  "switched": {
+   "subject": "Su fórmula de {brand} cambia",
+   "title": "Su cambio de fórmula está confirmado",
+   "year": "Su suscripción a {brand} pasó a la anual el {date}. Hoy ha pagado {amount}; después se renueva cada año por {price}.",
+   "month": "Su suscripción a {brand} pasará a la mensual el {date}, a {price} al mes. Hasta entonces no cambia nada, y puede dar marcha atrás en su área de suscriptor."
   }
  },
  "rem": {
@@ -608,7 +614,27 @@
    "cancelled": "Su cancelación está registrada. Le hemos enviado una confirmación por email.",
    "cancelledNoMail": "Su cancelación está registrada.",
    "resumed": "Su suscripción continúa como antes.",
-   "error": "La operación no ha funcionado. Inténtelo de nuevo."
+   "error": "La operación no ha funcionado. Inténtelo de nuevo.",
+   "switchedYear": "Ahora tiene la fórmula anual.",
+   "switchedMonth": "Su paso a la mensual está programado.",
+   "review": "El importe se ha actualizado. Compruébelo antes de confirmar."
+  },
+  "switch": {
+   "year": "Pasar a la anual",
+   "month": "Pasar a la mensual",
+   "from": "Fórmula actual",
+   "to": "Nueva fórmula",
+   "today": "A pagar hoy",
+   "date": "Fecha del cambio",
+   "next": "Próximo pago",
+   "yearHelp": "Se descuenta el tiempo restante de su mes en curso. Su fórmula cambia en cuanto se acepte el pago.",
+   "monthHelp": "Nada que pagar hoy. Conserva su fórmula anual hasta esa fecha; el año ya pagado no se reembolsa.",
+   "yearConfirm": "Pagar {amount} y pasar a la anual",
+   "monthConfirm": "Confirmar el paso a la mensual",
+   "back": "Conservar mi fórmula actual",
+   "planned": "Pasará a la mensual el {date}, a {price} al mes.",
+   "awaiting": "Su paso a la anual está pendiente de pago: pague la factura de abajo para completarlo. Si no, se anula en 24 horas y su fórmula actual continúa.",
+   "undo": "Seguir con la anual"
   }
  }
 }
