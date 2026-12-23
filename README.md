@@ -27,12 +27,17 @@ SaaS d'abonnements clé en main : un client (média, salle de sport, association
 ## Vérifications
 
 - `npm run lint`, `npm run typecheck`, `npm run build`
+- `npm test` : règles de validation des adresses.
 - `npm run test:db` : tests d'isolation entre clients sur un Postgres local (voir `supabase/tests/`).
 - La CI GitHub lance tout cela, plus `npm audit` et gitleaks (secrets dans l'historique git).
 
 ## Relances de paiement
 
 Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J+3, J+7 et J+12 tant que la facture Stripe reste ouverte. Le passage quotidien (`/api/cron/payment-reminders`, 8 h UTC, déclaré dans `vercel.json`) exige `CRON_SECRET`. Chaque client peut couper les relances dans l'onglet Abonnés.
+
+## Adresses postales
+
+La fiche abonné enregistre une adresse, la compare à la Base Adresse Nationale (service de géocodage de l'IGN, `data.geopf.fr`, ouvert et sans clé) et la marque distribuable, à confirmer, introuvable ou non vérifiée (étranger, service indisponible). Seule l'adresse est envoyée, sans nom ni e-mail. « Distribuable » veut dire que le numéro existe dans la base, pas que l'abonné y habite. La migration `20261223000019_subscriber_addresses.sql` doit être appliquée **avant** de déployer le code.
 
 ## Activité d'un abonné
 

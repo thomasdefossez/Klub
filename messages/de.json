@@ -167,6 +167,43 @@
   "notesHint": "Nur für dein Team sichtbar.",
   "readonly": "Deine Rolle ist nur lesend."
  },
+ "addr": {
+  "title": "Postanschrift",
+  "empty": "Noch keine Adresse. Füge sie hinzu, wenn du diesem Abonnenten Post schickst.",
+  "status": {
+   "ok": "Zustellbar",
+   "review": "Zu bestätigen",
+   "not_found": "Nicht gefunden",
+   "unchecked": "Nicht geprüft"
+  },
+  "entered": "Eingegebene Adresse",
+  "standard": "Normierte Adresse",
+  "proposal": "Vorgeschlagene Adresse",
+  "detail": "INSEE-Code {insee}",
+  "why": {
+   "ok": "Hausnummer, Straße und Ort in der französischen Adressdatenbank gefunden.",
+   "manual": "Von deinem Team bestätigt.",
+   "number": "Die Straße oder den Ort gibt es, aber nicht mit genau dieser Hausnummer.",
+   "postcode": "Die Postleitzahl passt nicht zu dieser Adresse.",
+   "city": "Der Ort passt nicht zu dieser Adresse.",
+   "street": "Der Straßenname ist ähnlich, aber nicht gleich.",
+   "not_found": "Keine ähnliche Adresse in der französischen Adressdatenbank. Prüfe die Eingabe.",
+   "foreign": "Nur Adressen in Frankreich können geprüft werden.",
+   "unavailable": "Der Adressdienst hat nicht geantwortet. Die Adresse ist gespeichert: Speichere sie später erneut, um sie zu prüfen."
+  },
+  "useProposal": "Vorgeschlagene Adresse verwenden",
+  "keepMine": "Eingegebene Adresse bestätigen",
+  "add": "Adresse hinzufügen",
+  "edit": "Adresse ändern",
+  "line1": "Hausnummer und Straße",
+  "line2": "Gebäude, Etage, c/o (optional)",
+  "postcode": "Postleitzahl",
+  "city": "Ort",
+  "country": "Land",
+  "save": "Prüfen und speichern",
+  "delete": "Adresse löschen",
+  "errFields": "Prüfe die Adresse: Hausnummer und Straße, eine 5-stellige Postleitzahl für Frankreich und der Ort sind nötig."
+ },
  "activity": {
   "title": "Aktivität",
   "lastVisit": "Letzter Besuch: {date}",

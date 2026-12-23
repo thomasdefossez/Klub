@@ -136,6 +136,12 @@ details>summary{cursor:pointer;font-weight:700}
 .clients thead th{border-top:0;font-size:14px;color:var(--mute)}
 .clients .n{text-align:right;font-variant-numeric:tabular-nums}
 .rate{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:center;font-weight:700}
+/* Adresse postale d'un abonné : saisie puis version normalisée */
+.addr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.addr>div{display:flex;flex-direction:column;gap:6px;border-radius:18px;padding:14px;overflow-wrap:anywhere}
+.addr-in{border:2px dashed var(--mute)}
+.addr-std{border:2px solid var(--ink);background:var(--cream)}.addr-std.ok{background:#DDF9EC}
+.addr-city{display:grid;grid-template-columns:130px 1fr;gap:12px}
 /* Activité d'un abonné */
 h3{margin:0;font-size:16px;font-family:var(--fd)}
 .act-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
