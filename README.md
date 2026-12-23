@@ -39,6 +39,10 @@ Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J
 
 La fiche abonné enregistre une adresse, la compare à la Base Adresse Nationale (service de géocodage de l'IGN, `data.geopf.fr`, ouvert et sans clé) et la marque distribuable, à confirmer, introuvable ou non vérifiée (étranger, service indisponible). Seule l'adresse est envoyée, sans nom ni e-mail. « Distribuable » veut dire que le numéro existe dans la base, pas que l'abonné y habite. La migration `20261223000019_subscriber_addresses.sql` doit être appliquée **avant** de déployer le code.
 
+## Activité d'un abonné
+
+La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.
+
 ## Espace éditeur (`/fr/admin`)
 
 Réservé à l'éditeur de Klubo : clients, montants dus, suspension, invitations et grille tarifaire. Toute autre personne reçoit une page 404, et chaque fonction SQL `admin_*` revérifie le droit. La double authentification (application d'authentification) est obligatoire : l'activer dès l'attribution du droit. Téléphone perdu : supprimer le facteur dans Supabase, Authentication › Users. L'espace montre les chiffres et l'équipe de chaque client, jamais ses abonnés. Le droit se donne uniquement en SQL, à un compte existant :

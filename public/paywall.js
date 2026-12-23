@@ -12,6 +12,11 @@
   var LANG = (me.getAttribute("data-lang") || document.documentElement.lang || "en").slice(0, 2).toLowerCase();
   var COOKIE = "klubo_token";
 
+  // Page et site d'origine, sans paramètres : pour l'activité des abonnés connectés, et l'article qui a mené à l'abonnement.
+  var PAGE = location.pathname;
+  var REF = (document.referrer.match(/^https?:\/\/([^/:]+)/) || [])[1] || "";
+  if (REF === location.hostname) REF = "";
+
   function getToken() {
     var m = document.cookie.match(/(?:^|;\s*)klubo_token=([^;]+)/);
     return m ? decodeURIComponent(m[1]) : "";
@@ -42,12 +47,21 @@
 
   Promise.all([
     fetch(API + "config?site=" + encodeURIComponent(SITE) + "&lang=" + encodeURIComponent(LANG)).then(function (r) { return r.ok ? r.json() : null; }),
-    getToken() ? post("me", { site: SITE, token: getToken() }) : Promise.resolve({ access: false, loggedIn: false }),
+    getToken() ? post("me", { site: SITE, token: getToken(), page: PAGE, ref: REF }) : Promise.resolve({ access: false, loggedIn: false }),
   ]).then(function (res) {
     var cfg = res[0], state = res[1];
     if (!cfg || state.access) return;
     for (var i = 0; i < targets.length; i++) render(targets[i], cfg, state.loggedIn);
   }).catch(function () { /* hors ligne : le serveur a déjà limité le contenu */ });
+
+  // Aucun cookie : le parcours voyage dans le lien, et n'est enregistré que si la personne s'abonne.
+  function subscribeHref(url) {
+    var u = new URL(url);
+    u.searchParams.set("kp", PAGE);
+    if (REF) u.searchParams.set("kr", REF);
+    u.searchParams.set("kt", String(Date.now()));
+    return u.toString();
+  }
 
   function render(target, cfg, loggedIn) {
     var s = cfg.style, t = cfg.t;
@@ -89,7 +103,7 @@
     if (s.logo) box.appendChild(el("img", { class: "logo", src: s.logo, alt: cfg.name }));
     box.appendChild(el("h2", null, t.headline));
     box.appendChild(el("p", null, loggedIn ? t.noAccess : t.sub));
-    box.appendChild(el("a", { class: "btn", href: cfg.subscribeUrl, target: "_top" }, t.subscribe));
+    box.appendChild(el("a", { class: "btn", href: subscribeHref(cfg.subscribeUrl), target: "_top" }, t.subscribe));
     var zone = el("div", { class: "have" });
     box.appendChild(zone);
 
@@ -150,7 +164,7 @@
       f.onsubmit = function (e) {
         e.preventDefault();
         b.disabled = true;
-        post("verify", { site: SITE, email: email, code: inp.value.trim() }).then(function (r) {
+        post("verify", { site: SITE, email: email, code: inp.value.trim(), page: PAGE }).then(function (r) {
           if (r.token) { setToken(r.token, r.days || 30); location.reload(); return; }
           b.disabled = false;
           var old = zone.querySelectorAll(".err"); for (var i = 0; i < old.length; i++) old[i].remove();

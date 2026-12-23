@@ -204,6 +204,44 @@
   "delete": "Delete the address",
   "errFields": "Check the address: number and street, 5-digit postcode for France, and town are required."
  },
+ "activity": {
+  "title": "Activity",
+  "lastVisit": "Last visit: {date}",
+  "noVisit": "No visit recorded yet",
+  "period": "Period",
+  "days": "{n, select, 365 {12 months} other {{n} days}}",
+  "card": {
+   "paywall_view": "Paywall views",
+   "article_view": "Articles read",
+   "login": "Logins",
+   "checkout_start": "Checkouts started"
+  },
+  "funnel": "Path to subscription",
+  "pages": "Pages visited",
+  "noPages": "No page over this period.",
+  "feed": "Timeline",
+  "count": "{n, plural, one {# event} other {# events}}",
+  "from": "from {source}",
+  "clear": "Clear filter",
+  "more": "Show more",
+  "empty": "Nothing over this period.",
+  "unavailable": "Activity is unavailable right now.",
+  "hint": "Click a number, a step or a page to filter the timeline. Browsing is recorded once the reader is logged in, and deleted after 12 months.",
+  "type": {
+   "paywall_view": "Paywall shown",
+   "article_view": "Article read",
+   "offer_view": "Plans viewed",
+   "checkout_start": "Checkout started",
+   "login": "Login",
+   "subscribed": "Subscribed",
+   "reactivated": "Reactivated",
+   "paused": "Paused",
+   "cancelled": "Cancelled",
+   "payment_paid": "Payment received",
+   "payment_failed": "Payment failed",
+   "payment_refunded": "Payment refunded"
+  }
+ },
  "pay": {
   "paid": "Paid",
   "failed": "Failed",

@@ -204,6 +204,44 @@
   "delete": "Supprimer l’adresse",
   "errFields": "Vérifie l’adresse : il faut le numéro et la rue, un code postal à 5 chiffres pour la France, et la ville."
  },
+ "activity": {
+  "title": "Activité",
+  "lastVisit": "Dernière visite : {date}",
+  "noVisit": "Aucune visite enregistrée pour l’instant",
+  "period": "Période",
+  "days": "{n, select, 365 {12 mois} other {{n} jours}}",
+  "card": {
+   "paywall_view": "Vues du paywall",
+   "article_view": "Articles lus",
+   "login": "Connexions",
+   "checkout_start": "Paiements commencés"
+  },
+  "funnel": "Parcours d’abonnement",
+  "pages": "Pages visitées",
+  "noPages": "Aucune page sur cette période.",
+  "feed": "Fil des événements",
+  "count": "{n, plural, one {# événement} other {# événements}}",
+  "from": "depuis {source}",
+  "clear": "Effacer le filtre",
+  "more": "Voir plus",
+  "empty": "Rien sur cette période.",
+  "unavailable": "L’activité est indisponible pour le moment.",
+  "hint": "Clique sur un chiffre, une étape ou une page pour filtrer le fil. La navigation est enregistrée quand le lecteur est connecté, puis effacée après 12 mois.",
+  "type": {
+   "paywall_view": "Paywall affiché",
+   "article_view": "Article lu",
+   "offer_view": "Offres vues",
+   "checkout_start": "Paiement commencé",
+   "login": "Connexion",
+   "subscribed": "Abonnement créé",
+   "reactivated": "Abonnement réactivé",
+   "paused": "Abonnement suspendu",
+   "cancelled": "Abonnement résilié",
+   "payment_paid": "Paiement reçu",
+   "payment_failed": "Paiement refusé",
+   "payment_refunded": "Paiement remboursé"
+  }
+ },
  "pay": {
   "paid": "Payé",
   "failed": "Échoué",
