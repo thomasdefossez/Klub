@@ -19,7 +19,22 @@
   "perk2": "Ohne Bindung",
   "perk3": "Daten in Europa gehostet",
   "cta": "Mein Gratiskonto erstellen →",
-  "login": "Ich habe schon ein Konto"
+  "login": "Ich habe schon ein Konto",
+  "priceTitle": "Kostenlos starten. Danach wächst der Preis mit dir.",
+  "priceLead": "Bewege den Regler und sieh, was du pro Monat zahlen würdest.",
+  "demo": {
+   "label": "Beispiel: Eine Abo-Seite entsteht in vier Schritten, von den Zahlungsarten bis zu den ersten Abonnenten.",
+   "example": "Beispiel",
+   "s1": "Zahlung",
+   "s2": "Tarife",
+   "s3": "Online",
+   "s4": "Abonnenten",
+   "card": "Karte",
+   "draft": "Entwurf",
+   "online": "Online",
+   "pause": "Animation pausieren",
+   "play": "Animation abspielen"
+  }
  },
  "sim": {
   "howMany": "Wie viele aktive Abonnenten?",

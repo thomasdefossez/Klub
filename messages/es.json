@@ -19,7 +19,22 @@
   "perk2": "Sin compromiso",
   "perk3": "Datos alojados en Europa",
   "cta": "Crear mi cuenta gratuita →",
-  "login": "Ya tengo una cuenta"
+  "login": "Ya tengo una cuenta",
+  "priceTitle": "Gratis al empezar. Después, el precio sigue tu crecimiento.",
+  "priceLead": "Mueve el control para ver cuánto pagarías cada mes.",
+  "demo": {
+   "label": "Ejemplo: una página de suscripción se crea en cuatro pasos, de los métodos de pago a los primeros suscriptores.",
+   "example": "Ejemplo",
+   "s1": "Pagos",
+   "s2": "Planes",
+   "s3": "En línea",
+   "s4": "Suscriptores",
+   "card": "Tarjeta",
+   "draft": "Borrador",
+   "online": "En línea",
+   "pause": "Pausar la animación",
+   "play": "Reproducir la animación"
+  }
  },
  "sim": {
   "howMany": "¿Cuántos suscriptores activos?",
