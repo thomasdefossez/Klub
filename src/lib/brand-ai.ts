@@ -7,7 +7,11 @@ import { z } from "zod";
 // la réponse est revalidée par brandStyleSchema avant d'arriver dans le formulaire (rien n'est enregistré ici).
 const MODEL = "claude-opus-5-5";
 
-export const aiConfigured = () => /^sk-ant-/.test(process.env.ANTHROPIC_API_KEY ?? "");
+// Un espace ou un retour à la ligne collé avec la clé ne doit pas la rendre inutilisable
+export const aiKey = () => (process.env.ANTHROPIC_API_KEY ?? "").trim();
+/** Ce qui ne va pas avec la clé, sans jamais montrer sa valeur */
+export const aiIssue = (): "missing" | "format" | null => (!aiKey() ? "missing" : /^sk-ant-\S+$/.test(aiKey()) ? null : "format");
+export const aiConfigured = () => aiIssue() === null;
 
 const Suggestion = z.object({
   primary_color: z.string().describe("Main brand colour, #RRGGBB, used for buttons"),
@@ -34,7 +38,7 @@ Never mention the software that hosts the page or any payment provider. Write he
 let client: Anthropic | undefined;
 
 export async function suggestBrand(input: { description: string; brandName: string; kind: string; locale: string }): Promise<BrandSuggestion | null> {
-  client ??= new Anthropic({ timeout: 60_000, maxRetries: 1 });
+  client ??= new Anthropic({ apiKey: aiKey(), timeout: 60_000, maxRetries: 1 });
   const response = await client.beta.messages.parse({
     model: MODEL,
     max_tokens: 4000,
