@@ -142,12 +142,42 @@
  },
  "subs": {
   "search": "Rechercher un abonné",
-  "total": "{n, plural, one {# abonné} other {# abonnés}}",
   "pager": "Pages",
   "prev": "← Précédents",
   "next": "Suivants →",
   "page": "{from}–{to} sur {total}",
   "none": "Aucun abonné trouvé.",
+  "list": {
+   "nav": "Listes d’abonnés",
+   "name": {
+    "all": "Tous",
+    "risk": "À risque",
+    "failed": "Paiement refusé",
+    "new": "Nouveaux"
+   },
+   "title": "Tous les abonnés",
+   "hint": {
+    "all": "Du plus récent au plus ancien.",
+    "risk": "Abonnés actifs, pas venus sur ton site depuis plus de 30 jours.",
+    "failed": "Leur carte a été refusée. Klubo leur envoie des rappels automatiques.",
+    "failedOff": "Leur carte a été refusée. Les rappels automatiques sont coupés.",
+    "new": "Abonnés arrivés depuis le {date}."
+   },
+   "empty": {
+    "risk": "Personne à risque pour l’instant. Cette liste se remplit après 30 jours de visites enregistrées.",
+    "failed": "Aucun paiement refusé en ce moment.",
+    "new": "Pas encore de nouvel abonné ce mois-ci."
+   },
+   "error": "La liste est indisponible pour le moment. Recharge la page.",
+   "since": "Depuis le {date}",
+   "lastVisit": "Dernière visite le {date}",
+   "noVisit": "Aucune visite enregistrée",
+   "quiet": "{n, plural, one {# jour} other {# jours}} sans visite",
+   "refused": "Refusé le {date}",
+   "nextReminder": "Prochain rappel le {date}",
+   "allSent": "Tous les rappels sont partis",
+   "joined": "Inscription le {date}"
+  },
   "status": {
    "active": "Actif",
    "paused": "Suspendu",
