@@ -87,3 +87,34 @@ export async function savePricing(_: PricingState, fd: FormData): Promise<Pricin
   revalidatePath(`/${locale}/admin/pricing`);
   return { ok: true };
 }
+
+export type OptionFormState = { error?: string } | undefined;
+const optionKey = z.enum(["institutions", "segments", "assistant", "onboarding"]);
+const priceCents = z.string().trim().regex(/^\d{1,5}([.,]\d{1,2})?$/).transform((v) => Math.round(Number(v.replace(",", ".")) * 100)).pipe(z.number().min(100).max(1000000));
+
+export async function saveOption(_: OptionFormState, fd: FormData): Promise<OptionFormState> {
+  const locale = loc(fd);
+  await requireEditor(locale);
+  const key = optionKey.safeParse(fd.get("key"));
+  const mode = z.enum(["incl", "paid", "off"]).safeParse(fd.get("mode"));
+  if (!key.success || !mode.success) return { error: "L'option n'a pas été reconnue. Recharge la page." };
+  const price = mode.data === "paid" ? priceCents.safeParse(fd.get("price")) : null;
+  if (price && !price.success) return { error: "Le prix doit être compris entre 1 € et 10 000 €, avec 2 décimales au plus." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_save_option", { p_option: key.data, p_mode: mode.data, p_price: price?.data ?? null });
+  if (error) return { error: "L'option n'a pas été enregistrée. Réessaie." };
+  revalidatePath(`/${locale}/admin`, "layout");
+}
+
+export async function setClientOption(_: OptionFormState, fd: FormData): Promise<OptionFormState> {
+  const locale = loc(fd);
+  await requireEditor(locale);
+  const id = uuidSchema.safeParse(fd.get("client"));
+  const key = optionKey.safeParse(fd.get("key"));
+  const state = z.enum(["no", "on", "gift", "stop"]).safeParse(fd.get("state"));
+  if (!id.success || !key.success || !state.success) return { error: "La demande n'a pas été reconnue. Recharge la page." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_option", { p_tenant: id.data, p_option: key.data, p_state: state.data });
+  if (error) return { error: "Le changement n'a pas été enregistré. Recharge la page et réessaie." };
+  revalidatePath(`/${locale}/admin`, "layout");
+}

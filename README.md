@@ -75,6 +75,15 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 `/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
 
+## Options payantes
+
+Le propriétaire d'un média active ses options dans « Mon compte ». Le catalogue et les prix HT se règlent dans `/fr/admin/options` (comprise, payante ou cachée), et l'option d'un client précis dans sa fiche. Tout est caché au départ.
+
+- **Avant de déployer** : appliquer la migration `20261223000022_klubo_options`.
+- **Facturation** : le passage quotidien `/api/cron/klubo-billing` (6 h UTC, exige `CRON_SECRET`) prépare du 1er au 10 une seule facture par média et par mois, avec les abonnés actifs et les options, puis Stripe prélève. Le mois d'activation est compté au prorata et facturé le mois suivant. Sans moyen de paiement, la facture attend.
+- **Rien de réel par défaut** : avec une clé Stripe réelle, tout reste fermé tant que `KLUBO_BILLING_LIVE=1` n'est pas posé. La TVA est ajoutée si `KLUBO_TAX_RATE_ID` contient un taux Stripe.
+- **Développer une option** : vérifier le droit avec `hasOption(tenantId, key)` (`src/lib/options.ts`) côté serveur, ou `has_option` en base, puis passer `available` à vrai dans la migration de l'option. Avant cela, les médias voient « Bientôt » et ne peuvent pas payer.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.

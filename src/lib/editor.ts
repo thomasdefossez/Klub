@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { monthlyCost, type Pricing } from "@/lib/pricing";
 import type { ApiEndpoint } from "@/lib/api-usage";
+import type { CatalogOption, OptionKey } from "@/lib/options-rules";
 import { toPricing } from "@/lib/pricing-server";
 
 // Espace éditeur : lecture au nom de la personne connectée. La base revérifie le droit dans chaque fonction admin_*.
@@ -57,6 +58,27 @@ export async function getClientDetail(id: string): Promise<ClientDetail> {
   const { data, error } = await supabase.rpc("admin_client_detail", { p_tenant: id });
   if (error) throw new Error(`admin_client_detail: ${error.code}`);
   return data as ClientDetail;
+}
+
+export type EditorOption = CatalogOption & { sold: number; ending: number };
+export const getEditorOptions = cache(async (): Promise<EditorOption[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_options");
+  if (error) throw new Error(`admin_options: ${error.code}`);
+  return data as EditorOption[];
+});
+
+export type ClientOptionsData = {
+  method: string | null;
+  options: Partial<Record<OptionKey, "on" | "gift" | "stop">>;
+  charges: { key: OptionKey; kind: "prorata" | "once"; cents: number }[];
+  invoices: { id: string; month: string; cents: number; status: "draft" | "open" | "paid" | "no_method" | "void"; test: boolean }[];
+};
+export async function getClientOptions(id: string): Promise<ClientOptionsData> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_client_options", { p_tenant: id });
+  if (error) throw new Error(`admin_client_options: ${error.code}`);
+  return data as ClientOptionsData;
 }
 
 export async function getInvites(): Promise<Invite[]> {
