@@ -288,13 +288,8 @@
  },
  "acc": {
   "lead": "Dein Bereich: dein Tarif, deine Rechnungen und dein Team.",
-  "sub": "Dein Klubo-Abo",
-  "freePlan": "Gratistarif",
-  "payg": "Nach Nutzung",
-  "activeMonth": "Aktive Abonnenten diesen Monat",
-  "nextInvoice": "Nächste Rechnung (Schätzung)",
   "invoices": "Rechnungen",
-  "noInvoices": "Noch keine Rechnungen: du bist im Gratistarif.",
+  "noInvoices": "Noch keine Rechnungen.",
   "team": "Nutzer",
   "you": "(du)",
   "invite": "Jemanden einladen",
@@ -635,6 +630,82 @@
    "planned": "Sie wechseln am {date} zum Monatsabo für {price} pro Monat.",
    "awaiting": "Ihr Wechsel zum Jahresabo wartet auf die Zahlung: Bezahlen Sie die Rechnung unten, um ihn abzuschließen. Andernfalls verfällt er innerhalb von 24 Stunden und Ihr aktuelles Abo läuft weiter.",
    "undo": "Beim Jahresabo bleiben"
+  }
+ },
+ "opt": {
+  "title": "Deine Optionen",
+  "lead": "Füge nur hinzu, was du brauchst. Du kannst jederzeit aufhören.",
+  "n": {
+   "institutions": "Zugang für Institutionen",
+   "segments": "Eigene Segmente",
+   "assistant": "KI-Assistent",
+   "onboarding": "Begleiteter Start"
+  },
+  "d": {
+   "institutions": "Verkaufe eine Lizenz an eine Universität, eine Bibliothek oder ein Unternehmen.",
+   "segments": "Erstelle deine eigenen Abonnentenlisten.",
+   "assistant": "Er beantwortet die Fragen deiner Abonnenten.",
+   "onboarding": "Wir übernehmen deine Abonnenten und erstellen deine Seite mit dir."
+  },
+  "priceMonth": "{amount} zzgl. USt. / Monat",
+  "priceOnce": "{amount} zzgl. USt., einmalig",
+  "soon": "Demnächst",
+  "on": "Aktiv",
+  "done": "Bestellt",
+  "gift": "Geschenkt",
+  "ends": "Endet am {date}",
+  "newPrice": "Ab {date}: {amount} zzgl. USt. / Monat",
+  "activate": "Aktivieren",
+  "order": "Bestellen",
+  "stop": "Beenden",
+  "keep": "Behalten",
+  "confirm": "Bestätigen",
+  "cancel": "Abbrechen",
+  "firstPart": "Für den Rest von {month} ({days, plural, one {# Tag} other {# Tage}})",
+  "thenMonthly": "Danach jeden Monat, ab {month}",
+  "once": "Einmalige Leistung",
+  "debitMonth": "Alles wird mit deiner Rechnung im {month} über {method} abgebucht. Wenn du beendest, bleibt die Option bis Monatsende offen.",
+  "debitOnce": "Wird mit deiner Rechnung im {month} über {method} abgebucht. Danach melden wir uns, um zu starten.",
+  "needMethod": "Hinterlege zuerst eine Karte oder IBAN: Heute wird nichts abgebucht.",
+  "method": "Zahlungsmittel",
+  "noMethod": "Noch keins. Klubo bucht hier jeden Monat deine Optionen und aktiven Abonnenten ab.",
+  "addMethod": "Zahlungsmittel hinzufügen",
+  "changeMethod": "Ändern",
+  "test": "Testmodus: keine echte Abbuchung.",
+  "next": "Deine Rechnung im {month}",
+  "estimate": "Schätzung ohne USt., mit deinen heutigen aktiven Abonnenten.",
+  "lineSubs": "{n, plural, one {# aktiver Abonnent} other {# aktive Abonnenten}}",
+  "lineFree": "davon {n} gratis",
+  "lineProrata": "{name}, Ende {month}",
+  "included": "Schon enthalten",
+  "inclTag": "Enthalten",
+  "i": {
+   "paywall": "Paywall und Abo-Bereich",
+   "reminders": "Zahlungserinnerungen",
+   "brand": "Seite in deinen Farben, unter deiner Adresse"
+  },
+  "ownerOnly": "Nur der Kontoinhaber kann eine Option aktivieren oder beenden.",
+  "notice": {
+   "method": "Zahlungsmittel gespeichert.",
+   "methodError": "Das Zahlungsmittel wurde nicht gespeichert. Bitte versuche es erneut.",
+   "on": "Aktiviert.",
+   "stop": "Die Option endet zum Monatsende.",
+   "keep": "Die Option läuft weiter."
+  },
+  "err": {
+   "ownerOnly": "Das kann nur der Kontoinhaber.",
+   "closed": "Die Zahlung ist noch nicht freigeschaltet. Schau bald wieder vorbei.",
+   "noMethod": "Füge zuerst ein Zahlungsmittel hinzu.",
+   "changed": "Der Preis hat sich gerade geändert. Prüfe ihn und bestätige erneut.",
+   "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+  },
+  "inv": {
+   "paid": "Bezahlt",
+   "open": "Offen",
+   "draft": "In Vorbereitung",
+   "no_method": "Zahlungsmittel fehlt",
+   "void": "Storniert",
+   "see": "Ansehen"
   }
  }
 }

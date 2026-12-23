@@ -288,13 +288,8 @@
  },
  "acc": {
   "lead": "Ton espace : ton abonnement, tes factures et ton équipe.",
-  "sub": "Ton abonnement Klubo",
-  "freePlan": "Offre gratuite",
-  "payg": "À l’usage",
-  "activeMonth": "Abonnés actifs ce mois",
-  "nextInvoice": "Prochaine facture (estimation)",
   "invoices": "Factures",
-  "noInvoices": "Pas encore de facture : tu es dans l’offre gratuite.",
+  "noInvoices": "Pas encore de facture.",
   "team": "Utilisateurs",
   "you": "(toi)",
   "invite": "Inviter quelqu’un",
@@ -635,6 +630,82 @@
    "planned": "Vous passerez au mensuel le {date}, à {price} par mois.",
    "awaiting": "Votre passage à l’annuel attend votre paiement : réglez la facture ci-dessous pour le terminer. Sinon, il est abandonné sous 24 heures et votre formule actuelle continue.",
    "undo": "Rester à l’annuel"
+  }
+ },
+ "opt": {
+  "title": "Tes options",
+  "lead": "Ajoute seulement ce dont tu as besoin. Tu peux arrêter quand tu veux.",
+  "n": {
+   "institutions": "Accès institutions",
+   "segments": "Segments sur mesure",
+   "assistant": "Assistant IA",
+   "onboarding": "Accompagnement"
+  },
+  "d": {
+   "institutions": "Vends une licence à une université, une bibliothèque ou une entreprise.",
+   "segments": "Crée tes propres listes d’abonnés.",
+   "assistant": "Il répond aux questions de tes abonnés.",
+   "onboarding": "On reprend tes abonnés et on crée ta page avec toi."
+  },
+  "priceMonth": "{amount} HT / mois",
+  "priceOnce": "{amount} HT, une seule fois",
+  "soon": "Bientôt",
+  "on": "Active",
+  "done": "Commandé",
+  "gift": "Offerte",
+  "ends": "S’arrête le {date}",
+  "newPrice": "À partir du {date} : {amount} HT / mois",
+  "activate": "Activer",
+  "order": "Commander",
+  "stop": "Arrêter",
+  "keep": "Garder",
+  "confirm": "Confirmer",
+  "cancel": "Annuler",
+  "firstPart": "Pour finir {month} ({days, plural, one {# jour} other {# jours}})",
+  "thenMonthly": "Puis chaque mois, à partir de {month}",
+  "once": "Prestation, une seule fois",
+  "debitMonth": "Tout est prélevé avec ta facture de {month}, sur {method}. Si tu arrêtes, l’option reste ouverte jusqu’à la fin du mois.",
+  "debitOnce": "Prélevé avec ta facture de {month}, sur {method}. On te contacte ensuite pour démarrer.",
+  "needMethod": "Ajoute d’abord une carte ou un IBAN : rien n’est débité aujourd’hui.",
+  "method": "Moyen de paiement",
+  "noMethod": "Aucun pour l’instant. Klubo y prélève chaque mois tes options et tes abonnés actifs.",
+  "addMethod": "Ajouter un moyen de paiement",
+  "changeMethod": "Changer",
+  "test": "Mode test : aucun vrai prélèvement.",
+  "next": "Ta facture de {month}",
+  "estimate": "Estimation hors taxes, avec tes abonnés actifs d’aujourd’hui.",
+  "lineSubs": "{n, plural, one {# abonné actif} other {# abonnés actifs}}",
+  "lineFree": "dont {n} gratuits",
+  "lineProrata": "{name}, fin {month}",
+  "included": "Déjà compris",
+  "inclTag": "Compris",
+  "i": {
+   "paywall": "Paywall et espace abonné",
+   "reminders": "Relances de paiement",
+   "brand": "Page à tes couleurs, à ton adresse"
+  },
+  "ownerOnly": "Seul le propriétaire du compte peut activer ou arrêter une option.",
+  "notice": {
+   "method": "Moyen de paiement enregistré.",
+   "methodError": "Le moyen de paiement n’a pas été enregistré. Réessaie.",
+   "on": "C’est activé.",
+   "stop": "L’option s’arrêtera à la fin du mois.",
+   "keep": "L’option continue."
+  },
+  "err": {
+   "ownerOnly": "Seul le propriétaire du compte peut le faire.",
+   "closed": "Le paiement n’est pas encore ouvert. Reviens bientôt.",
+   "noMethod": "Ajoute d’abord un moyen de paiement.",
+   "changed": "Le prix vient de changer. Vérifie-le, puis confirme à nouveau.",
+   "generic": "Ça n’a pas marché. Réessaie."
+  },
+  "inv": {
+   "paid": "Payée",
+   "open": "À payer",
+   "draft": "En préparation",
+   "no_method": "Moyen de paiement manquant",
+   "void": "Annulée",
+   "see": "Voir"
   }
  }
 }
