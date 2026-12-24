@@ -3,16 +3,15 @@ import { startTransition, useActionState, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { savePaywallSettings } from "@/lib/actions/paywall";
-import { KEEP_MAX, LAYOUTS, type PaywallSettings } from "@/lib/paywall-settings";
+import { FREE_MAX, KEEP_MAX, LAYOUTS, MODES, type PaywallSettings } from "@/lib/paywall-settings";
 import { PaywallPreview } from "@/components/PaywallPreview";
 
-type Texts = { headline: string; message: string; button: string };
+type Texts = { headline: string; message: string; button: string; nl_headline: string };
 
-function Stepper({ name, label, value, min, max, onChange }: { name: string; label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
+function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   const t = useTranslations("paywall.set");
   return (
     <div className="stepper" role="group" aria-label={label}>
-      <input type="hidden" name={name} value={value} />
       <button type="button" aria-label={t("less")} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
       <output>{value}</output>
       <button type="button" aria-label={t("more")} disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>
@@ -33,8 +32,10 @@ export function PaywallStudio({ initial, defaults, canEdit }: { initial: Paywall
     if (r?.ok) setSaved(sent);
     return r;
   }, undefined);
+  const [after, setAfter] = useState(false);
   const set = (v: Partial<PaywallSettings>) => setS((x) => ({ ...x, ...v }));
   const dirty = (Object.keys(s) as (keyof PaywallSettings)[]).some((k) => (s[k] || "") !== (saved[k] || ""));
+  const nlSub = useTranslations("pw")("nlSub", { n: s.free_articles });
   const text = (k: keyof Texts) => s[k]?.trim() || defaults[k];
 
   return (
@@ -43,16 +44,46 @@ export function PaywallStudio({ initial, defaults, canEdit }: { initial: Paywall
         className="box"
         onSubmit={(e) => {
           e.preventDefault();
-          const fd = new FormData(e.currentTarget);
+          // Tous les réglages partent, même ceux que le mode choisi n'affiche pas.
+          const fd = new FormData();
+          fd.set("locale", locale);
+          for (const [k, v] of Object.entries(s)) fd.set(k, String(v ?? ""));
           startTransition(() => action(fd));
         }}
       >
-        <input type="hidden" name="locale" value={locale} />
         <fieldset disabled={!canEdit || pending} className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
-          <h2>{t("texts")}</h2>
-          <label className="f">{t("headline")}<input type="text" name="headline" maxLength={80} value={s.headline ?? ""} placeholder={defaults.headline} onChange={(e) => set({ headline: e.target.value })} /></label>
-          <label className="f">{t("message")}<textarea name="message" maxLength={200} value={s.message ?? ""} placeholder={defaults.message} onChange={(e) => set({ message: e.target.value })} /></label>
-          <label className="f">{t("button")}<input type="text" name="button" maxLength={30} value={s.button ?? ""} placeholder={defaults.button} onChange={(e) => set({ button: e.target.value })} /></label>
+          <h2>{t("mode")}</h2>
+          <div className="chips" role="radiogroup" aria-label={t("mode")}>
+            {MODES.map((m) => (
+              <label className="chip" key={m}>
+                <input type="radio" name="mode" value={m} checked={s.mode === m} onChange={() => set({ mode: m })} />
+                {t(`modes.${m}`)}
+              </label>
+            ))}
+          </div>
+          <p className="hint">{t(`modeHint.${s.mode}`)}</p>
+          {s.mode !== "strict" && (
+            <>
+              <strong>{t("free")}</strong>
+              <Stepper label={t("free")} value={s.free_articles} min={1} max={FREE_MAX} onChange={(n) => set({ free_articles: n })} />
+            </>
+          )}
+          <strong>{t("open")}</strong>
+          {(["open_social", "open_search"] as const).map((k) => (
+            <label className="chk" key={k}><input type="checkbox" checked={s[k]} onChange={(e) => set({ [k]: e.target.checked })} />{t(k)}</label>
+          ))}
+
+          {s.mode === "newsletter" && (
+            <>
+              <h2>{t("nlTexts")}</h2>
+              <label className="f">{t("headline")}<input type="text" name="nl_headline" maxLength={80} value={s.nl_headline ?? ""} placeholder={defaults.nl_headline} onFocus={() => setAfter(false)} onChange={(e) => set({ nl_headline: e.target.value })} /></label>
+              <label className="f">{t("message")}<textarea name="nl_message" maxLength={200} value={s.nl_message ?? ""} placeholder={nlSub} onFocus={() => setAfter(false)} onChange={(e) => set({ nl_message: e.target.value })} /></label>
+            </>
+          )}
+          <h2>{t(s.mode === "newsletter" ? "subTexts" : "texts")}</h2>
+          <label className="f">{t("headline")}<input type="text" name="headline" maxLength={80} value={s.headline ?? ""} placeholder={defaults.headline} onFocus={() => setAfter(true)} onChange={(e) => set({ headline: e.target.value })} /></label>
+          <label className="f">{t("message")}<textarea name="message" maxLength={200} value={s.message ?? ""} placeholder={defaults.message} onFocus={() => setAfter(true)} onChange={(e) => set({ message: e.target.value })} /></label>
+          <label className="f">{t("button")}<input type="text" name="button" maxLength={30} value={s.button ?? ""} placeholder={defaults.button} onFocus={() => setAfter(true)} onChange={(e) => set({ button: e.target.value })} /></label>
           <p className="hint">{t("textsHint")}</p>
 
           <h2>{t("layout")}</h2>
@@ -67,7 +98,7 @@ export function PaywallStudio({ initial, defaults, canEdit }: { initial: Paywall
           {s.layout === "modal" && <p className="hint">{t("modalHint")}</p>}
 
           <h2>{t("keep")}</h2>
-          <Stepper name="keep_paragraphs" label={t("keep")} value={s.keep_paragraphs} min={1} max={KEEP_MAX} onChange={(n) => set({ keep_paragraphs: n })} />
+          <Stepper label={t("keep")} value={s.keep_paragraphs} min={1} max={KEEP_MAX} onChange={(n) => set({ keep_paragraphs: n })} />
         </fieldset>
         <p className="hint">{t.rich("look", { a: (c) => <Link href={`/${locale}/app/brand`}>{c}</Link> })}</p>
         {canEdit ? <div><button className="btn" type="submit" disabled={!dirty || pending}>{tc("save")}</button></div> : <p className="s">{t("readonly")}</p>}
@@ -76,7 +107,23 @@ export function PaywallStudio({ initial, defaults, canEdit }: { initial: Paywall
           {state?.error && !pending && <p className="msg err" style={{ margin: 0 }}>{state.error === "forbidden" ? t("readonly") : tc("genericError")}</p>}
         </div>
       </form>
-      <PaywallPreview live={{ keep: s.keep_paragraphs, layout: s.layout, t: { headline: text("headline"), sub: text("message"), subscribe: text("button") } }} />
+      <PaywallPreview
+        live={{
+          keep: s.keep_paragraphs,
+          layout: s.layout,
+          ask: s.mode === "newsletter" && !after,
+          t: { headline: text("headline"), sub: text("message"), subscribe: text("button"), nlHeadline: text("nl_headline"), nlSub: s.nl_message?.trim() || nlSub },
+        }}
+      >
+        {s.mode === "metered" && <p className="hint">{t("meteredView", { n: s.free_articles })}</p>}
+        {s.mode === "newsletter" && (
+          <div className="chips" role="group" aria-label={t("view")}>
+            {[false, true].map((v) => (
+              <button key={String(v)} type="button" className="chip pv-device" aria-pressed={after === v} onClick={() => setAfter(v)}>{t(v ? "viewAfter" : "viewEmail")}</button>
+            ))}
+          </div>
+        )}
+      </PaywallPreview>
     </div>
   );
 }

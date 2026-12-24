@@ -116,7 +116,7 @@
     addEventListener("message", function (e) {
       if (e.source !== parent || !e.data || e.data.from !== "klubo-app") return;
       var d = e.data;
-      draw(Object.assign({}, opts.config, { keep: d.keep, layout: d.layout, t: Object.assign({}, opts.config.t, d.t) }));
+      draw(Object.assign({}, opts.config, { keep: d.keep, layout: d.layout, ask: d.ask, t: Object.assign({}, opts.config.t, d.t) }));
     });
     addEventListener("load", function () { settle(); clearOverlays(); show(); });
     addEventListener("resize", show); // passage ordinateur / téléphone

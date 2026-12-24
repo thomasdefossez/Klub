@@ -1,11 +1,11 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { adminClient } from "@/lib/supabase/admin";
-import { canEditOffers, getMembership, requireUser } from "@/lib/dal";
+import { canEditOffers, canEditSubscribers, getMembership, requireUser } from "@/lib/dal";
 import { defaultLocale, isLocale } from "@/i18n/routing";
 import { paywallSettingsSchema } from "@/lib/paywall-settings";
 import { createClient } from "@/lib/supabase/server";
-import { newSecretKey, sha256 } from "@/lib/paywall";
+import { newSecretKey, normEmail, sha256 } from "@/lib/paywall";
 
 export type SecretState = { secret?: string; error?: "forbidden" | "genericError" } | undefined;
 
@@ -47,4 +47,23 @@ export async function savePaywallSettings(_: SettingsState, fd: FormData): Promi
   await supabase.rpc("log_action", { tid: m.tenant.id, act: "paywall.settings", tgt: parsed.data.layout });
   revalidatePath(`/${locale}/app/paywall`);
   return { ok: true };
+}
+
+export type ForgetState = { done?: "yes" | "unknown"; error?: "forbidden" | "genericError" } | undefined;
+
+// Un lecteur demande à être effacé de l'infolettre : l'adresse et la preuve de son accord disparaissent.
+export async function forgetSignup(_: ForgetState, fd: FormData): Promise<ForgetState> {
+  const l = fd.get("locale");
+  const locale = isLocale(l) ? l : defaultLocale;
+  await requireUser(locale);
+  const m = await getMembership();
+  if (!m || !canEditSubscribers(m.role)) return { error: "forbidden" };
+  const email = normEmail(fd.get("email"));
+  if (!email) return { done: "unknown" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("newsletter_signups").delete().eq("tenant_id", m.tenant.id).eq("email", email).select("email");
+  if (error) return { error: "genericError" };
+  if (data.length) await supabase.rpc("log_action", { tid: m.tenant.id, act: "newsletter.forget", tgt: "1" });
+  revalidatePath(`/${locale}/app/paywall`);
+  return { done: data.length ? "yes" : "unknown" };
 }

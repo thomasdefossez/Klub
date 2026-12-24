@@ -40,4 +40,23 @@ do $$ begin
   begin perform 1 from public.paywall_settings; raise exception 'anon lit'; exception when insufficient_privilege then null; end;
 end $$;
 reset role;
+
+-- Infolettre : écrite par le serveur, lue et effacée par l'équipe du média (pas en lecture seule), effacée avec l'abonné
+insert into public.newsletter_signups(tenant_id, email, consent_text) values (:'tn', 'zoe@lecteur.fr', 'J''accepte'), (:'tn', 'max@lecteur.fr', 'J''accepte'), (:'tomar', 'zoe@lecteur.fr', 'J''accepte');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000c9');
+do $$ begin assert (select count(*) from public.newsletter_signups) = 0, 'lecture seule : pas d''adresses'; end $$;
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000a9');
+do $$ declare n int; begin
+  assert (select count(*) from public.newsletter_signups) = 2, 'Nora voit ses 2 adresses';
+  begin insert into public.newsletter_signups(tenant_id, email, consent_text) values (current_setting('t.tn')::uuid, 'a@b.fr', 'x'); raise exception 'écriture navigateur'; exception when insufficient_privilege then null; end;
+  delete from public.newsletter_signups where email = 'max@lecteur.fr'; get diagnostics n = row_count;
+  assert n = 1, 'effacement';
+end $$;
+reset role;
+insert into public.subscribers(id, tenant_id, email) values ('00000000-0000-0000-0000-00002000f901', :'tn', 'Zoe@lecteur.fr');
+select public.anonymize_subscriber(:'tn', '00000000-0000-0000-0000-00002000f901', '00000000-0000-0000-0000-0000000000a9');
+do $$ begin
+  assert (select array_agg(tenant_id) from public.newsletter_signups where email = 'zoe@lecteur.fr') <> array[current_setting('t.tn')::uuid], 'inscription effacée avec l''abonné, autre média intact';
+end $$;
 select 'PAYWALL SETTINGS OK';

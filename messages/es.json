@@ -545,7 +545,12 @@
   "mailSubject": "{code} es tu código de acceso a {brand}",
   "mailIntro": "Aquí tienes tu código para entrar en {brand}:",
   "mailOutro": "Vale 10 minutos. Si no lo has pedido, puedes ignorar este email.",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "nlHeadline": "Sigue leyendo gratis",
+  "nlSub": "{n, plural, one {Deja tu email: # artículo al mes es gratis.} other {Deja tu email: # artículos al mes son gratis.}}",
+  "nlButton": "Seguir leyendo",
+  "nlConsent": "Al continuar, aceptas recibir el boletín de {brand}. Puedes darte de baja en cualquier momento.",
+  "nlError": "No ha funcionado. Revisa tu email e inténtalo de nuevo."
  },
  "paywall": {
   "title": "Reserva tus artículos a tus suscriptores.",
@@ -561,7 +566,7 @@
   "step1Title": "1. Pega este script en tus páginas de artículos",
   "step1Lead": "Colócalo justo antes de '</body>' y añade data-klubo-locked al elemento que contiene el artículo. El script conserva los párrafos elegidos arriba (data-klubo-keep lo cambia para una página concreta), difumina el texto y muestra el bloque con los colores de tu página.",
   "step2Title": "2. Recomendado: comprueba el acceso en tu servidor",
-  "step2Lead": "Antes de enviar un artículo, tu servidor lee la cookie klubo_token y consulta a Klubo. Si access es false, solo envía el principio del artículo.",
+  "step2Lead": "Antes de enviar un artículo, tu servidor lee las cookies klubo_token y klubo_visitor y consulta a Klubo. Si access es false, solo envía el principio del artículo.",
   "step3Title": "3. Prueba",
   "step3Lead": "Abre un artículo en una ventana privada: aparece el banner. Entra con el email de un suscriptor activo: aparece el artículo completo.",
   "whyServer": "¿Por qué en el servidor? Un texto solo oculto en el navegador lo puede leer cualquiera que sepa mirar. Aquí, el artículo completo solo sale de tu servidor para los suscriptores reales.",
@@ -623,7 +628,39 @@
    "more": "Uno más",
    "look": "Colores, fuente y logo: <a>Mi página</a>.",
    "saved": "Guardado. Tu web se actualiza en un minuto.",
-   "readonly": "Solo el propietario y los admins pueden modificar el paywall."
+   "readonly": "Solo el propietario y los admins pueden modificar el paywall.",
+   "mode": "Quién queda bloqueado",
+   "modes": {
+    "strict": "Todos",
+    "metered": "Tras artículos gratis",
+    "newsletter": "Boletín"
+   },
+   "modeHint": {
+    "strict": "Solo tus suscriptores leen el artículo entero.",
+    "metered": "Cada visitante lee unos artículos al mes y luego tiene que suscribirse.",
+    "newsletter": "El visitante deja su email para leer unos artículos al mes y luego tiene que suscribirse. Tú recibes las direcciones para tu boletín."
+   },
+   "free": "Artículos gratis al mes",
+   "open": "Dejar leer siempre a los visitantes que llegan de:",
+   "open_social": "redes sociales",
+   "open_search": "un buscador",
+   "nlTexts": "Para pedir el email",
+   "subTexts": "Después, para suscribirse",
+   "view": "Lo que ve tu lector",
+   "viewEmail": "Al llegar",
+   "viewAfter": "Artículos gratis agotados",
+   "meteredView": "{n, plural, one {Lo que ve tu lector tras # artículo gratis.} other {Lo que ve tu lector tras # artículos gratis.}}"
+  },
+  "nl": {
+   "title": "Las direcciones de tu boletín",
+   "count": "{n, plural, =0 {Aún no hay direcciones.} one {# dirección recogida.} other {# direcciones recogidas.}}",
+   "export": "Descargar (CSV)",
+   "hint": "Importa el archivo en la herramienta que envía tu boletín: Klubo no lo envía. Las direcciones no están verificadas y se borran después de 3 años. Las bajas se gestionan en tu herramienta.",
+   "forget": "Un lector pide que se borren sus datos",
+   "forgetEmail": "Su email",
+   "forgetGo": "Borrar",
+   "forgotten": "Esta dirección se ha borrado. Quítala también de tu herramienta de boletines.",
+   "unknown": "Esta dirección no está en la lista."
   }
  },
  "reader": {

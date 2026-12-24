@@ -545,7 +545,12 @@
   "mailSubject": "{code} è il tuo codice di accesso {brand}",
   "mailIntro": "Ecco il tuo codice per accedere a {brand}:",
   "mailOutro": "Vale 10 minuti. Se non l’hai richiesto, puoi ignorare questa email.",
-  "close": "Chiudi"
+  "close": "Chiudi",
+  "nlHeadline": "Continua a leggere gratis",
+  "nlSub": "{n, plural, one {Lascia la tua email: # articolo al mese è in omaggio.} other {Lascia la tua email: # articoli al mese sono in omaggio.}}",
+  "nlButton": "Continua a leggere",
+  "nlConsent": "Continuando, accetti di ricevere la newsletter di {brand}. Puoi annullare l’iscrizione in qualsiasi momento.",
+  "nlError": "Non ha funzionato. Controlla l’email e riprova."
  },
  "paywall": {
   "title": "Riserva i tuoi articoli agli abbonati.",
@@ -561,7 +566,7 @@
   "step1Title": "1. Incolla questo script nelle pagine degli articoli",
   "step1Lead": "Mettilo subito prima di '</body>' e aggiungi data-klubo-locked all’elemento che contiene l’articolo. Lo script mantiene i paragrafi scelti sopra (data-klubo-keep lo cambia per una singola pagina), sfuma il testo e mostra il blocco con i colori della tua pagina.",
   "step2Title": "2. Consigliato: verifica l’accesso sul tuo server",
-  "step2Lead": "Prima di inviare un articolo, il tuo server legge il cookie klubo_token e interroga Klubo. Se access è false, invia solo l’inizio dell’articolo.",
+  "step2Lead": "Prima di inviare un articolo, il tuo server legge i cookie klubo_token e klubo_visitor e interroga Klubo. Se access è false, invia solo l’inizio dell’articolo.",
   "step3Title": "3. Prova",
   "step3Lead": "Apri un articolo in una finestra privata: compare il banner. Accedi con l’email di un abbonato attivo: compare l’articolo completo.",
   "whyServer": "Perché sul server? Un testo solo nascosto nel browser può essere letto da chiunque sappia dove guardare. Qui l’articolo completo lascia il tuo server solo per i veri abbonati.",
@@ -623,7 +628,39 @@
    "more": "Uno in più",
    "look": "Colori, carattere e logo: <a>La mia pagina</a>.",
    "saved": "Salvato. Il tuo sito si aggiorna entro un minuto.",
-   "readonly": "Solo il proprietario e gli admin possono modificare il paywall."
+   "readonly": "Solo il proprietario e gli admin possono modificare il paywall.",
+   "mode": "Chi viene bloccato",
+   "modes": {
+    "strict": "Tutti",
+    "metered": "Dopo articoli gratuiti",
+    "newsletter": "Newsletter"
+   },
+   "modeHint": {
+    "strict": "Solo i tuoi abbonati leggono l’articolo intero.",
+    "metered": "Ogni visitatore legge qualche articolo al mese, poi deve abbonarsi.",
+    "newsletter": "Il visitatore lascia la sua email per leggere qualche articolo al mese, poi deve abbonarsi. Tu ricevi gli indirizzi per la tua newsletter."
+   },
+   "free": "Articoli gratuiti al mese",
+   "open": "Lascia sempre leggere i visitatori che arrivano da:",
+   "open_social": "social network",
+   "open_search": "un motore di ricerca",
+   "nlTexts": "Per chiedere l’email",
+   "subTexts": "Poi, per abbonarsi",
+   "view": "Cosa vede il tuo lettore",
+   "viewEmail": "All’arrivo",
+   "viewAfter": "Articoli gratuiti finiti",
+   "meteredView": "{n, plural, one {Cosa vede il tuo lettore dopo # articolo gratuito.} other {Cosa vede il tuo lettore dopo # articoli gratuiti.}}"
+  },
+  "nl": {
+   "title": "Gli indirizzi della tua newsletter",
+   "count": "{n, plural, =0 {Ancora nessun indirizzo.} one {# indirizzo raccolto.} other {# indirizzi raccolti.}}",
+   "export": "Scarica (CSV)",
+   "hint": "Importa il file nello strumento che invia la tua newsletter: Klubo non la invia. Gli indirizzi non sono verificati e vengono eliminati dopo 3 anni. Le disiscrizioni si gestiscono nel tuo strumento.",
+   "forget": "Un lettore chiede di essere eliminato",
+   "forgetEmail": "La sua email",
+   "forgetGo": "Elimina",
+   "forgotten": "Questo indirizzo è stato eliminato. Rimuovilo anche dal tuo strumento di newsletter.",
+   "unknown": "Questo indirizzo non è nell’elenco."
   }
  },
  "reader": {

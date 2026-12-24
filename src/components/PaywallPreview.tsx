@@ -9,9 +9,9 @@ const WIDTH = { desktop: 1280, mobile: 390 } as const;
 const HEIGHT = { desktop: 820, mobile: 700 } as const;
 
 // Aperçu du paywall sur le site du média. Le cadre affiche /api/paywall/preview, qui répond par un message : la page montrée, ou le problème.
-export type LiveSettings = { keep: number; layout: string; t: Record<string, string> };
+export type LiveSettings = { keep: number; layout: string; ask: boolean; t: Record<string, string> };
 
-export function PaywallPreview({ live }: { live: LiveSettings }) {
+export function PaywallPreview({ live, children }: { live: LiveSettings; children?: React.ReactNode }) {
   const t = useTranslations("paywall.preview");
   const locale = useLocale();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -96,6 +96,7 @@ export function PaywallPreview({ live }: { live: LiveSettings }) {
         {issue && <p className="msg err" style={{ margin: 0 }}>{t(`issue.${issue}`)}</p>}
         {shown && <p className="hint pv-shown">{t("shown", { title: shown.title || shown.url })}</p>}
       </div>
+      {children}
       <div className="row between">
         <div className="chips" role="group" aria-label={t("device")}>
           {(["desktop", "mobile"] as const).map((d) => (

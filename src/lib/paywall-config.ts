@@ -4,7 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, HEX, inkOn, logoUrl, type Brand } from "@/lib/brand";
 import { emailConfigured, emailIssues } from "@/lib/email";
-import { PAYWALL_DEFAULT, SETTINGS_COLUMNS, type PaywallSettings } from "@/lib/paywall-settings";
+import { PAYWALL_DEFAULT, type PaywallSettings } from "@/lib/paywall-settings";
 import type { Locale } from "@/i18n/routing";
 import type { Site } from "@/lib/paywall";
 
@@ -29,7 +29,7 @@ function logEmailIssues() {
 
 /** Réglages du média, ou ceux d'origine (rien d'enregistré, ou lecture impossible : le paywall ne doit jamais disparaître). */
 export async function paywallSettings(tenantId: string): Promise<PaywallSettings> {
-  const { data, error } = await adminClient().from("paywall_settings").select(SETTINGS_COLUMNS).eq("tenant_id", tenantId).maybeSingle();
+  const { data, error } = await adminClient().from("paywall_settings").select("*").eq("tenant_id", tenantId).maybeSingle();
   if (error) console.error("paywall settings", error.code);
   return { ...PAYWALL_DEFAULT, ...((data as Partial<PaywallSettings> | null) ?? {}) };
 }
@@ -48,6 +48,8 @@ export async function paywallConfig(site: Site, locale: Locale) {
     name: site.name,
     subscribeUrl: await subscribeUrl(site, locale),
     login: emailConfigured(),
+    // Le script ne demande le droit de lire à Klubo que si le média laisse passer certains visiteurs.
+    gate: settings.mode !== "strict" || settings.open_social || settings.open_search,
     keep: settings.keep_paragraphs,
     layout: settings.layout,
     style: {
@@ -80,6 +82,11 @@ export async function paywallConfig(site: Site, locale: Locale) {
       unavailable: t("unavailable"),
       logout: t("logout"),
       close: t("close"),
+      nlHeadline: settings.nl_headline ?? t("nlHeadline"),
+      nlSub: settings.nl_message ?? t("nlSub", { n: settings.free_articles }),
+      nlButton: t("nlButton"),
+      nlConsent: t("nlConsent", { brand: site.name }),
+      nlError: t("nlError"),
     },
   };
 }

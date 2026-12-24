@@ -545,7 +545,12 @@
   "mailSubject": "{code} is your {brand} login code",
   "mailIntro": "Here is your code to log in to {brand}:",
   "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email.",
-  "close": "Close"
+  "close": "Close",
+  "nlHeadline": "Keep reading for free",
+  "nlSub": "{n, plural, one {Leave your email: # article a month is yours.} other {Leave your email: # articles a month are yours.}}",
+  "nlButton": "Keep reading",
+  "nlConsent": "By continuing, you agree to receive the newsletter from {brand}. You can unsubscribe at any time.",
+  "nlError": "That didn’t work. Check your email and try again."
  },
  "paywall": {
   "title": "Keep your articles for your subscribers.",
@@ -561,7 +566,7 @@
   "step1Title": "1. Paste this script on your article pages",
   "step1Lead": "Put it just before '</body>', and add data-klubo-locked to the element that holds the article. The script keeps the paragraphs you chose above (data-klubo-keep changes it for one page), fades the text out and shows the block in your page’s colours.",
   "step2Title": "2. Recommended: check access on your server",
-  "step2Lead": "Before sending an article, your server reads the klubo_token cookie and asks Klubo. If access is false, it only sends the beginning of the article.",
+  "step2Lead": "Before sending an article, your server reads the klubo_token and klubo_visitor cookies and asks Klubo. If access is false, it only sends the beginning of the article.",
   "step3Title": "3. Test it",
   "step3Lead": "Open an article in a private window: the banner shows. Log in with the email of an active subscriber: the whole article shows.",
   "whyServer": "Why on the server? Text that is only hidden in the browser can be read by anyone who knows where to look. Here, the full article only leaves your server for real subscribers.",
@@ -623,7 +628,39 @@
    "more": "One more",
    "look": "Colours, font and logo: <a>My page</a>.",
    "saved": "Saved. Your site follows within a minute.",
-   "readonly": "Only the owner and admins can change the paywall."
+   "readonly": "Only the owner and admins can change the paywall.",
+   "mode": "Who is blocked",
+   "modes": {
+    "strict": "Everyone",
+    "metered": "After free articles",
+    "newsletter": "Newsletter"
+   },
+   "modeHint": {
+    "strict": "Only your subscribers read the whole article.",
+    "metered": "Each visitor reads a few articles a month, then has to subscribe.",
+    "newsletter": "The visitor leaves their email to read a few articles a month, then has to subscribe. You get the addresses for your newsletter."
+   },
+   "free": "Free articles per month",
+   "open": "Always let in visitors from:",
+   "open_social": "social networks",
+   "open_search": "a search engine",
+   "nlTexts": "To ask for the email",
+   "subTexts": "Then, to subscribe",
+   "view": "What your reader sees",
+   "viewEmail": "On arrival",
+   "viewAfter": "Free articles used up",
+   "meteredView": "{n, plural, one {What your reader sees after # free article.} other {What your reader sees after # free articles.}}"
+  },
+  "nl": {
+   "title": "Your newsletter addresses",
+   "count": "{n, plural, =0 {No address yet.} one {# address collected.} other {# addresses collected.}}",
+   "export": "Download (CSV)",
+   "hint": "Import the file into the tool that sends your newsletter: Klubo doesn’t send it. The addresses aren’t verified, and are deleted after 3 years. Unsubscribes are handled in your tool.",
+   "forget": "A reader asks to be deleted",
+   "forgetEmail": "Their email",
+   "forgetGo": "Delete",
+   "forgotten": "This address has been deleted. Remove it from your newsletter tool too.",
+   "unknown": "This address isn’t in the list."
   }
  },
  "reader": {

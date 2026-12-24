@@ -545,7 +545,12 @@
   "mailSubject": "{code} ist dein Anmeldecode für {brand}",
   "mailIntro": "Hier ist dein Code für die Anmeldung bei {brand}:",
   "mailOutro": "Er gilt 10 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail.",
-  "close": "Schließen"
+  "close": "Schließen",
+  "nlHeadline": "Lies kostenlos weiter",
+  "nlSub": "{n, plural, one {Hinterlasse deine E-Mail: # Artikel pro Monat ist gratis.} other {Hinterlasse deine E-Mail: # Artikel pro Monat sind gratis.}}",
+  "nlButton": "Weiterlesen",
+  "nlConsent": "Mit dem Fortfahren stimmst du zu, den Newsletter von {brand} zu erhalten. Du kannst dich jederzeit abmelden.",
+  "nlError": "Das hat nicht geklappt. Prüfe deine E-Mail und versuche es erneut."
  },
  "paywall": {
   "title": "Behalte deine Artikel deinen Abonnenten vor.",
@@ -561,7 +566,7 @@
   "step1Title": "1. Füge dieses Skript in deine Artikelseiten ein",
   "step1Lead": "Setze es direkt vor '</body>' und ergänze data-klubo-locked am Element mit dem Artikel. Das Skript behält die oben gewählten Absätze (data-klubo-keep ändert das für eine einzelne Seite), blendet den Text aus und zeigt den Block in den Farben deiner Seite.",
   "step2Title": "2. Empfohlen: Zugang auf deinem Server prüfen",
-  "step2Lead": "Bevor ein Artikel ausgeliefert wird, liest dein Server das Cookie klubo_token und fragt Klubo. Ist access false, sendet er nur den Anfang des Artikels.",
+  "step2Lead": "Bevor ein Artikel ausgeliefert wird, liest dein Server die Cookies klubo_token und klubo_visitor und fragt Klubo. Ist access false, sendet er nur den Anfang des Artikels.",
   "step3Title": "3. Testen",
   "step3Lead": "Öffne einen Artikel im privaten Fenster: Das Banner erscheint. Melde dich mit der E-Mail eines aktiven Abonnenten an: Der ganze Artikel erscheint.",
   "whyServer": "Warum auf dem Server? Ein nur im Browser versteckter Text ist für Neugierige lesbar. So verlässt der ganze Artikel deinen Server nur für echte Abonnenten.",
@@ -623,7 +628,39 @@
    "more": "Einer mehr",
    "look": "Farben, Schrift und Logo: <a>Meine Seite</a>.",
    "saved": "Gespeichert. Deine Website zieht innerhalb einer Minute nach.",
-   "readonly": "Nur Inhaber und Admins können die Paywall ändern."
+   "readonly": "Nur Inhaber und Admins können die Paywall ändern.",
+   "mode": "Wer gesperrt wird",
+   "modes": {
+    "strict": "Alle",
+    "metered": "Nach Gratisartikeln",
+    "newsletter": "Newsletter"
+   },
+   "modeHint": {
+    "strict": "Nur deine Abonnenten lesen den ganzen Artikel.",
+    "metered": "Jeder Besucher liest ein paar Artikel im Monat und muss dann abonnieren.",
+    "newsletter": "Der Besucher hinterlässt seine E-Mail, um ein paar Artikel im Monat zu lesen, und muss dann abonnieren. Du erhältst die Adressen für deinen Newsletter."
+   },
+   "free": "Gratisartikel pro Monat",
+   "open": "Besucher immer lesen lassen, die kommen von:",
+   "open_social": "sozialen Netzwerken",
+   "open_search": "einer Suchmaschine",
+   "nlTexts": "Um nach der E-Mail zu fragen",
+   "subTexts": "Danach, zum Abonnieren",
+   "view": "Was dein Leser sieht",
+   "viewEmail": "Beim Ankommen",
+   "viewAfter": "Gratisartikel aufgebraucht",
+   "meteredView": "{n, plural, one {Was dein Leser nach # Gratisartikel sieht.} other {Was dein Leser nach # Gratisartikeln sieht.}}"
+  },
+  "nl": {
+   "title": "Deine Newsletter-Adressen",
+   "count": "{n, plural, =0 {Noch keine Adresse.} one {# Adresse gesammelt.} other {# Adressen gesammelt.}}",
+   "export": "Herunterladen (CSV)",
+   "hint": "Importiere die Datei in das Tool, das deinen Newsletter verschickt: Klubo verschickt ihn nicht. Die Adressen sind nicht überprüft und werden nach 3 Jahren gelöscht. Abmeldungen verwaltest du in deinem Tool.",
+   "forget": "Ein Leser möchte gelöscht werden",
+   "forgetEmail": "Seine E-Mail",
+   "forgetGo": "Löschen",
+   "forgotten": "Diese Adresse wurde gelöscht. Entferne sie auch aus deinem Newsletter-Tool.",
+   "unknown": "Diese Adresse steht nicht auf der Liste."
   }
  },
  "reader": {
