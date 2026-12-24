@@ -558,7 +558,7 @@
   "regenConfirm": "La clé actuelle cessera de fonctionner tout de suite : ton développeur devra mettre la nouvelle.",
   "secretOnce": "Copie-la maintenant et transmets-la à ton développeur de façon sûre : par sécurité, elle ne sera plus jamais affichée.",
   "step1Title": "1. Colle ce script sur tes pages d’articles",
-  "step1Lead": "Place-le juste avant </body>, et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les 3 premiers paragraphes (modifiable avec data-klubo-keep), estompe le texte et affiche le bloc aux couleurs de ta page.",
+  "step1Lead": "Place-le juste avant '</body>', et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les 3 premiers paragraphes (modifiable avec data-klubo-keep), estompe le texte et affiche le bloc aux couleurs de ta page.",
   "step2Title": "2. Recommandé : vérifie l’accès sur ton serveur",
   "step2Lead": "Avant d’envoyer un article, ton serveur lit le cookie klubo_token et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
   "step3Title": "3. Teste",
