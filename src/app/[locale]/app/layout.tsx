@@ -1,15 +1,15 @@
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
-import { requireTenant } from "@/lib/dal";
+import { getUser, requireTenant } from "@/lib/dal";
 import { openRequests } from "@/lib/requests";
 import { isEditor } from "@/lib/editor";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../(auth)/actions";
 import { Tabs } from "@/components/Tabs";
-import { LangSwitch } from "@/components/LangSwitch";
+import { AccountMenu } from "@/components/AccountMenu";
 import { Logo } from "@/components/Logo";
+import { initials } from "@/lib/initials";
 
 export default async function AppLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -17,17 +17,17 @@ export default async function AppLayout({ children, params }: { children: React.
   const { tenant } = await requireTenant(locale);
   const supabase = await createClient();
   const [editor, requests, { data: status }] = await Promise.all([isEditor(), openRequests(tenant.id), supabase.from("tenants").select("suspended_at").eq("id", tenant.id).maybeSingle()]);
+  const user = await getUser();
+  const name = (user?.user_metadata?.first_name as string | undefined)?.trim() ?? "";
   const t = await getTranslations({ locale, namespace: "common" });
   return (
     <div className="wrap">
       <header className="top">
         <Logo href={`/${locale}/app`} />
         <Tabs requests={requests} />
-        <div className="row">
-          {editor && <Link className="ghost" href={`/${locale}/admin`}>Éditeur</Link>}
-          <LangSwitch />
-          <form action={signOut}><input type="hidden" name="locale" value={locale} /><button className="ghost" type="submit">{t("signOut")}</button></form>
-        </div>
+        <AccountMenu name={name} initials={initials(name || user?.email || tenant.name)} editor={editor}>
+          <form action={signOut}><input type="hidden" name="locale" value={locale} /><button type="submit">{t("signOut")}</button></form>
+        </AccountMenu>
       </header>
       <main className="stack" style={{ marginTop: 28 }}>
         {status?.suspended_at && <p className="msg err" role="status">{t("suspended")}</p>}
