@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { NewMailing, ReportButtons } from "@/components/MailingForms";
 import { isLocale } from "@/i18n/routing";
 import { canEditSubscribers, requireTenant } from "@/lib/dal";
+import { canDeliver, getCarriers } from "@/lib/delivery";
 import { hasOption } from "@/lib/options";
 import { parisDay } from "@/lib/options-rules";
 import { createClient } from "@/lib/supabase/server";
@@ -27,6 +28,7 @@ export default async function Mailings({ params, searchParams }: { params: Promi
     supabase.from("mailing_lines").select("id, subscriber_id, recipient, line1, line2, postcode, city, country, mailings!inner(title)").eq("tenant_id", tenant.id).not("reported_at", "is", null).is("report_closed_at", null).order("reported_at").limit(PER),
     supabase.from("offers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("active", true).eq("print", true),
   ]);
+  const carriers = (await canDeliver(tenant.id, role)) ? (await getCarriers(tenant.id)).filter((c) => c.active) : null;
   const reports = (open ?? []) as unknown as Report[];
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER));
@@ -47,9 +49,17 @@ export default async function Mailings({ params, searchParams }: { params: Promi
           <NewMailing today={parisDay()} />
         </section>
       )}
+      {carriers && (
+        <section className="box">
+          <div className="row between">
+            <div style={{ flex: "1 1 260px" }}><h2>{t("delivery.title")}</h2><p className="hint">{carriers.length ? carriers.slice(0, 4).map((c) => c.name).join(", ") + (carriers.length > 4 ? "…" : "") : t("delivery.first")}</p></div>
+            <Link className="ghost" href={`/${locale}/app/mailings/carriers`}>{t(carriers.length ? "delivery.manage" : "delivery.new")}</Link>
+          </div>
+        </section>
+      )}
       {reports.length > 0 && (
         <section className="box">
-          <div><h2>{t("mailing.reports")}</h2><p className="hint">{t("mailing.reportsHelp")}</p></div>
+          <div><h2>{t("mailing.reports")}</h2><p className="hint">{t("mailing.reportsHelp")}{!!carriers?.length && ` ${t("delivery.reportNote")}`}</p></div>
           <div className="list">
             {reports.map((r) => (
               <div className="li" key={r.id}>

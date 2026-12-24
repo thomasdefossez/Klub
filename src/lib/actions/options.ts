@@ -7,8 +7,8 @@ import { getMembership, requireUser } from "@/lib/dal";
 import { billingLive, billingOpen, paymentMethodUrl } from "@/lib/klubo-billing";
 import { createClient } from "@/lib/supabase/server";
 
-export type OptionActionState = { error?: "ownerOnly" | "closed" | "noMethod" | "changed" | "generic" } | undefined;
-const keySchema = z.enum(["institutions", "segments", "assistant", "tickets", "print", "onboarding"]);
+export type OptionActionState = { error?: "ownerOnly" | "closed" | "noMethod" | "changed" | "needsPrint" | "generic" } | undefined;
+const keySchema = z.enum(["institutions", "segments", "assistant", "tickets", "print", "delivery", "onboarding"]);
 
 // La base revérifie tout : rôle de propriétaire, option en vente, prix affiché, moyen de paiement.
 async function owner(fd: FormData) {
@@ -46,7 +46,7 @@ export async function activateOption(_: OptionActionState, fd: FormData): Promis
   if (!b?.method_label || b.livemode !== billingLive()) return { error: "noMethod" };
   const { error } = await supabase.rpc("option_activate", { p_tenant: tenant.id, p_option: key.data, p_price: price.data });
   revalidatePath(`/${locale}/app`, "layout");
-  if (error) return { error: error.message === "no payment method" ? "noMethod" : /price changed|not for sale/.test(error.message) ? "changed" : "generic" };
+  if (error) return { error: error.message === "no payment method" ? "noMethod" : error.message === "needs print" ? "needsPrint" : /price changed|not for sale/.test(error.message) ? "changed" : "generic" };
   redirect(`/${locale}/app/account?n=on`);
 }
 
@@ -58,7 +58,7 @@ export async function setOptionEnding(_: OptionActionState, fd: FormData): Promi
   const ending = fd.get("ending") === "1";
   const supabase = await createClient();
   const { error } = await supabase.rpc("option_set_ending", { p_tenant: tenant.id, p_option: key.data, p_ending: ending });
-  if (error) return { error: "generic" };
+  if (error) return { error: error.message === "needs print" ? "needsPrint" : "generic" };
   revalidatePath(`/${locale}/app`, "layout");
   redirect(`/${locale}/app/account?n=${ending ? "stop" : "keep"}`);
 }

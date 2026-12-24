@@ -89,7 +89,7 @@ export async function savePricing(_: PricingState, fd: FormData): Promise<Pricin
 }
 
 export type OptionFormState = { error?: string } | undefined;
-const optionKey = z.enum(["institutions", "segments", "assistant", "tickets", "print", "onboarding"]);
+const optionKey = z.enum(["institutions", "segments", "assistant", "tickets", "print", "delivery", "onboarding"]);
 const priceCents = z.string().trim().regex(/^\d{1,5}([.,]\d{1,2})?$/).transform((v) => Math.round(Number(v.replace(",", ".")) * 100)).pipe(z.number().min(100).max(1000000));
 
 export async function saveOption(_: OptionFormState, fd: FormData): Promise<OptionFormState> {
@@ -115,6 +115,7 @@ export async function setClientOption(_: OptionFormState, fd: FormData): Promise
   if (!id.success || !key.success || !state.success) return { error: "La demande n'a pas été reconnue. Recharge la page." };
   const supabase = await createClient();
   const { error } = await supabase.rpc("admin_set_option", { p_tenant: id.data, p_option: key.data, p_state: state.data });
+  if (error?.message === "needs print") return { error: "Le portage s'ajoute aux envois papier : active d'abord « Envois papier » pour ce client." };
   if (error) return { error: "Le changement n'a pas été enregistré. Recharge la page et réessaie." };
   revalidatePath(`/${locale}/admin`, "layout");
 }

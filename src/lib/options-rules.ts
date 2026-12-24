@@ -1,5 +1,5 @@
 // Règles de calcul des options et de la facture mensuelle, sans base ni réseau (testées dans tests/options.test.mjs).
-export type OptionKey = "institutions" | "segments" | "assistant" | "tickets" | "print" | "onboarding";
+export type OptionKey = "institutions" | "segments" | "assistant" | "tickets" | "print" | "delivery" | "onboarding";
 export type OptionMode = "incl" | "paid" | "off";
 export type CatalogOption = { key: OptionKey; billing: "month" | "once"; mode: OptionMode; available: boolean; price_cents: number | null; next_price_cents: number | null };
 export type TenantOption = { option_key: OptionKey; state: "on" | "gift"; activated_on: string; ends_on: string | null };
