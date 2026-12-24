@@ -326,3 +326,24 @@ h3{margin:0;font-size:16px;font-family:var(--fd)}
 .talk p{margin:0;padding:10px 16px;border:2px solid var(--ink);border-radius:20px 20px 5px 20px;background:var(--bg);white-space:pre-line;overflow-wrap:anywhere}
 .talk .them p{border-radius:20px 20px 20px 5px;background:var(--cream)}
 .talk .team p{background:#DDF9EC}
+/* Barre du haut (espace média, espace éditeur) : une seule ligne, onglets légers, menu du compte à droite */
+header.top:has(nav.tabs){flex-wrap:nowrap;gap:20px}
+header.top .logo{flex:none}
+header.top nav.tabs{position:relative;flex:1;flex-wrap:nowrap;gap:2px}
+header.top .st{flex:none;padding:0 13px;border-color:transparent;font-size:15px;white-space:nowrap}
+header.top .st:not([aria-current=page]):hover{background:#fff}
+.me{position:relative;flex:none}
+.me summary{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 5px;border:var(--b);border-radius:99px;background:#fff;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.me summary::-webkit-details-marker{display:none}
+.me summary:hover,.me[open] summary,.me summary.on{background:var(--cream)}
+.me summary .av{width:34px;height:34px}
+.me summary svg{flex:none}.me[open] summary svg{transform:rotate(180deg)}
+.me-name{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-panel{position:absolute;z-index:30;top:calc(100% + 8px);right:0;display:flex;flex-direction:column;width:250px;padding:8px;border:var(--b);border-radius:22px;background:#fff;box-shadow:0 6px 0 var(--ink)}
+.me-panel a,.me-panel button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:14px;background:none;font-weight:700;font-size:15px;text-align:left;text-decoration:none}
+.me-panel a:hover,.me-panel button:hover{background:var(--bg)}
+.me-panel a[aria-current=page]{background:var(--cream)}
+.me-panel form{margin-top:8px;padding-top:8px;border-top:2px dashed #CFC4F5}
+a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);color:var(--yel)}
+#language{scroll-margin-top:16px}
+@media(max-width:1080px){header.top:has(nav.tabs){flex-wrap:wrap;gap:12px;justify-content:space-between}header.top nav.tabs{order:3;flex:0 0 calc(100% + 40px);margin:0 -20px;padding:4px 20px;overflow-x:auto;scrollbar-width:none}header.top nav.tabs::-webkit-scrollbar{display:none}}

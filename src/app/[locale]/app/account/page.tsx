@@ -7,6 +7,7 @@ import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
 import { AssistantCard } from "@/components/AssistantCard";
 import { AccountBilling } from "@/components/AccountBilling";
+import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
 
@@ -35,6 +36,7 @@ export default async function Account({ params, searchParams }: { params: Promis
       <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.account")}</h1>
       <p className="lead">{t("acc.lead")}</p>
       {notice && <p className={`msg ${notice === "methodError" ? "err" : ""}`} role="status">{t(`opt.notice.${notice}`)}</p>}
+      <LanguageCard locale={locale} />
       <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage} />
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
       <section className="box">
