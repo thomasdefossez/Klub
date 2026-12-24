@@ -577,7 +577,34 @@
    "forbidden": "Only the owner and admins can manage the keys."
   },
   "step4Title": "4. Add the “My subscription” link",
-  "step4Lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own."
+  "step4Lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own.",
+  "preview": {
+   "title": "See your paywall on your own site",
+   "lead": "Enter your site’s address: we take one of your articles and place your paywall on it. Nothing to install, and nothing changes on your site.",
+   "label": "Address of your site or of an article",
+   "placeholder": "www.mysite.com",
+   "go": "See the preview",
+   "loading": "Reading your site…",
+   "device": "Screen size",
+   "desktop": "Computer",
+   "mobile": "Phone",
+   "example": "Example page",
+   "frame": "Preview of your paywall",
+   "shown": "Article shown: {title}",
+   "note": "This is a still copy of your page: ads, videos and some fonts may be missing. The block’s colours and logo are set in My page.",
+   "demoTitle": "Your article’s title",
+   "issue": {
+    "badUrl": "This address can’t be read. Check it: it should look like www.mysite.com.",
+    "notFound": "No page at this address. Check the spelling.",
+    "refused": "This site doesn’t let us read its pages (protection against robots, or the page is private). Your paywall is shown on the example page.",
+    "timeout": "The site took too long to answer. Try again, or paste the address of an article.",
+    "notPage": "This address isn’t a web page. Paste the address of an article.",
+    "tooBig": "This page is too heavy for the preview. Try another article.",
+    "noArticle": "We found no article text on this page. Paste the address of an article.",
+    "tooMany": "That’s a lot of previews in an hour. Try again a little later.",
+    "generic": "The preview didn’t work. Please try again."
+   }
+  }
  },
  "reader": {
   "link": "Manage or cancel my subscription",

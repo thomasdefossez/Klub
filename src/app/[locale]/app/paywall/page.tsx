@@ -9,6 +9,7 @@ import { newSiteKey } from "@/lib/paywall";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { emailIssues } from "@/lib/email";
 import { Copy } from "@/components/DomainCard";
+import { PaywallPreview } from "@/components/PaywallPreview";
 import { PaywallSecret } from "@/components/PaywallSecret";
 
 type KeyRow = { site_key: string; secret_hint: string | null; secret_created_at: string | null };
@@ -64,6 +65,8 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
           </ul>
         </div>
       )}
+
+      <PaywallPreview />
 
       <section className="box">
         <div className="stack" style={{ gap: 6 }}>

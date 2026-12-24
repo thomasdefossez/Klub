@@ -8,7 +8,9 @@
   if (!me || window.__kluboPaywall) return;
   window.__kluboPaywall = true;
   var SITE = me.getAttribute("data-site") || "";
-  var API = new URL(me.src).origin + "/api/paywall/";
+  // Aperçu dans l'espace Klubo (page « Paywall ») : réglages déjà fournis, aucun appel et aucun cookie.
+  var PREVIEW = window.__kluboPreview;
+  var API = PREVIEW ? "" : new URL(me.src).origin + "/api/paywall/";
   var LANG = (me.getAttribute("data-lang") || document.documentElement.lang || "en").slice(0, 2).toLowerCase();
   var COOKIE = "klubo_token";
 
@@ -18,6 +20,7 @@
   if (REF === location.hostname) REF = "";
 
   function getToken() {
+    if (PREVIEW) return "";
     var m = document.cookie.match(/(?:^|;\s*)klubo_token=([^;]+)/);
     return m ? decodeURIComponent(m[1]) : "";
   }
@@ -26,6 +29,7 @@
     document.cookie = COOKIE + "=" + encodeURIComponent(v) + "; Path=/; Max-Age=" + (days ? days * 86400 : 0) + "; SameSite=Lax" + secure;
   }
   function post(path, body) {
+    if (PREVIEW) return Promise.resolve({ __status: 503 });
     return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
       return r.json().then(function (j) { j.__status = r.status; return j; }, function () { return { __status: r.status }; });
     });
@@ -46,7 +50,7 @@
   if (!SITE || !targets.length) return;
 
   Promise.all([
-    fetch(API + "config?site=" + encodeURIComponent(SITE) + "&lang=" + encodeURIComponent(LANG)).then(function (r) { return r.ok ? r.json() : null; }),
+    PREVIEW || fetch(API + "config?site=" + encodeURIComponent(SITE) + "&lang=" + encodeURIComponent(LANG)).then(function (r) { return r.ok ? r.json() : null; }),
     getToken() ? post("me", { site: SITE, token: getToken(), page: PAGE, ref: REF }) : Promise.resolve({ access: false, loggedIn: false }),
   ]).then(function (res) {
     var cfg = res[0], state = res[1];

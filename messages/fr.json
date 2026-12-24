@@ -577,7 +577,34 @@
    "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
   },
   "step4Title": "4. Ajoute le lien « Mon abonnement »",
-  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls."
+  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls.",
+  "preview": {
+   "title": "Vois ton paywall sur ton site",
+   "lead": "Mets l’adresse de ton site : on prend un de tes articles et on y pose ton paywall. Rien à installer, et rien ne change sur ton site.",
+   "label": "Adresse de ton site ou d’un article",
+   "placeholder": "www.monsite.fr",
+   "go": "Voir l’aperçu",
+   "loading": "Lecture de ton site…",
+   "device": "Taille d’écran",
+   "desktop": "Ordinateur",
+   "mobile": "Téléphone",
+   "example": "Page d’exemple",
+   "frame": "Aperçu de ton paywall",
+   "shown": "Article affiché : {title}",
+   "note": "C’est une copie figée de ta page : publicités, vidéos et certaines polices peuvent manquer. Les couleurs et le logo du bloc se règlent dans Ma page.",
+   "demoTitle": "Le titre de ton article",
+   "issue": {
+    "badUrl": "Cette adresse ne peut pas être lue. Vérifie-la : elle doit ressembler à www.monsite.fr.",
+    "notFound": "Aucune page à cette adresse. Vérifie l’orthographe.",
+    "refused": "Ce site ne nous laisse pas lire ses pages (protection contre les robots, ou page privée). Ton paywall s’affiche sur la page d’exemple.",
+    "timeout": "Le site a mis trop de temps à répondre. Réessaie, ou colle l’adresse d’un article.",
+    "notPage": "Cette adresse n’est pas une page web. Colle l’adresse d’un article.",
+    "tooBig": "Cette page est trop lourde pour l’aperçu. Essaie un autre article.",
+    "noArticle": "On n’a pas trouvé de texte d’article sur cette page. Colle l’adresse d’un article.",
+    "tooMany": "Ça fait beaucoup d’aperçus en une heure. Réessaie un peu plus tard.",
+    "generic": "L’aperçu n’a pas marché. Réessaie."
+   }
+  }
  },
  "reader": {
   "link": "Gérer ou résilier mon abonnement",

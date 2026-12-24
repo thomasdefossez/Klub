@@ -577,7 +577,34 @@
    "forbidden": "Solo il proprietario e gli admin possono gestire le chiavi."
   },
   "step4Title": "4. Aggiungi il link «Il mio abbonamento»",
-  "step4Lead": "Mettilo in fondo al tuo sito. I tuoi abbonati cambiano carta, ritrovano le fatture o disdicono da soli."
+  "step4Lead": "Mettilo in fondo al tuo sito. I tuoi abbonati cambiano carta, ritrovano le fatture o disdicono da soli.",
+  "preview": {
+   "title": "Guarda il tuo paywall sul tuo sito",
+   "lead": "Inserisci l’indirizzo del tuo sito: prendiamo un tuo articolo e ci mettiamo il tuo paywall. Niente da installare e nulla cambia sul tuo sito.",
+   "label": "Indirizzo del tuo sito o di un articolo",
+   "placeholder": "www.miosito.it",
+   "go": "Vedi l’anteprima",
+   "loading": "Lettura del sito…",
+   "device": "Dimensione dello schermo",
+   "desktop": "Computer",
+   "mobile": "Telefono",
+   "example": "Pagina di esempio",
+   "frame": "Anteprima del tuo paywall",
+   "shown": "Articolo mostrato: {title}",
+   "note": "È una copia statica della tua pagina: pubblicità, video e alcuni caratteri possono mancare. I colori e il logo del blocco si impostano in La mia pagina.",
+   "demoTitle": "Il titolo del tuo articolo",
+   "issue": {
+    "badUrl": "Questo indirizzo non può essere letto. Controllalo: deve essere simile a www.miosito.it.",
+    "notFound": "Nessuna pagina a questo indirizzo. Controlla l’ortografia.",
+    "refused": "Questo sito non ci lascia leggere le sue pagine (protezione contro i robot o pagina privata). Il tuo paywall è mostrato sulla pagina di esempio.",
+    "timeout": "Il sito ha impiegato troppo tempo a rispondere. Riprova o incolla l’indirizzo di un articolo.",
+    "notPage": "Questo indirizzo non è una pagina web. Incolla l’indirizzo di un articolo.",
+    "tooBig": "Questa pagina è troppo pesante per l’anteprima. Prova un altro articolo.",
+    "noArticle": "Non abbiamo trovato il testo di un articolo in questa pagina. Incolla l’indirizzo di un articolo.",
+    "tooMany": "Sono molte anteprime in un’ora. Riprova un po’ più tardi.",
+    "generic": "L’anteprima non ha funzionato. Riprova."
+   }
+  }
  },
  "reader": {
   "link": "Gestire o disdire il mio abbonamento",

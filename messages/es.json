@@ -577,7 +577,34 @@
    "forbidden": "Solo el propietario y los admins pueden gestionar las claves."
   },
   "step4Title": "4. Añade el enlace «Mi suscripción»",
-  "step4Lead": "Ponlo al pie de tu web. Tus suscriptores cambian su tarjeta, encuentran sus facturas o cancelan por sí solos."
+  "step4Lead": "Ponlo al pie de tu web. Tus suscriptores cambian su tarjeta, encuentran sus facturas o cancelan por sí solos.",
+  "preview": {
+   "title": "Mira tu paywall en tu web",
+   "lead": "Pon la dirección de tu web: tomamos uno de tus artículos y le ponemos tu paywall. Nada que instalar y nada cambia en tu web.",
+   "label": "Dirección de tu web o de un artículo",
+   "placeholder": "www.miweb.es",
+   "go": "Ver la vista previa",
+   "loading": "Leyendo tu web…",
+   "device": "Tamaño de pantalla",
+   "desktop": "Ordenador",
+   "mobile": "Teléfono",
+   "example": "Página de ejemplo",
+   "frame": "Vista previa de tu paywall",
+   "shown": "Artículo mostrado: {title}",
+   "note": "Es una copia fija de tu página: pueden faltar anuncios, vídeos y algunas fuentes. Los colores y el logo del bloque se ajustan en Mi página.",
+   "demoTitle": "El título de tu artículo",
+   "issue": {
+    "badUrl": "Esta dirección no se puede leer. Compruébala: debe parecerse a www.miweb.es.",
+    "notFound": "No hay ninguna página en esta dirección. Revisa la ortografía.",
+    "refused": "Esta web no nos deja leer sus páginas (protección contra robots o página privada). Tu paywall se muestra en la página de ejemplo.",
+    "timeout": "La web ha tardado demasiado en responder. Inténtalo de nuevo o pega la dirección de un artículo.",
+    "notPage": "Esta dirección no es una página web. Pega la dirección de un artículo.",
+    "tooBig": "Esta página pesa demasiado para la vista previa. Prueba con otro artículo.",
+    "noArticle": "No hemos encontrado el texto de un artículo en esta página. Pega la dirección de un artículo.",
+    "tooMany": "Son muchas vistas previas en una hora. Inténtalo un poco más tarde.",
+    "generic": "La vista previa no ha funcionado. Inténtalo de nuevo."
+   }
+  }
  },
  "reader": {
   "link": "Gestionar o cancelar mi suscripción",

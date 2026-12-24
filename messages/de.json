@@ -577,7 +577,34 @@
    "forbidden": "Nur Inhaber und Admins können die Schlüssel verwalten."
   },
   "step4Title": "4. Füge den Link „Mein Abo“ hinzu",
-  "step4Lead": "Setze ihn in die Fußzeile deiner Website. Deine Abonnenten ändern ihre Karte, finden ihre Rechnungen oder kündigen selbst."
+  "step4Lead": "Setze ihn in die Fußzeile deiner Website. Deine Abonnenten ändern ihre Karte, finden ihre Rechnungen oder kündigen selbst.",
+  "preview": {
+   "title": "Sieh dir deine Paywall auf deiner Website an",
+   "lead": "Gib die Adresse deiner Website ein: Wir nehmen einen deiner Artikel und setzen deine Paywall darauf. Nichts zu installieren, und auf deiner Website ändert sich nichts.",
+   "label": "Adresse deiner Website oder eines Artikels",
+   "placeholder": "www.meineseite.de",
+   "go": "Vorschau ansehen",
+   "loading": "Website wird gelesen…",
+   "device": "Bildschirmgröße",
+   "desktop": "Computer",
+   "mobile": "Handy",
+   "example": "Beispielseite",
+   "frame": "Vorschau deiner Paywall",
+   "shown": "Gezeigter Artikel: {title}",
+   "note": "Das ist eine starre Kopie deiner Seite: Werbung, Videos und manche Schriften können fehlen. Farben und Logo des Blocks stellst du in Meine Seite ein.",
+   "demoTitle": "Der Titel deines Artikels",
+   "issue": {
+    "badUrl": "Diese Adresse kann nicht gelesen werden. Prüfe sie: Sie sollte aussehen wie www.meineseite.de.",
+    "notFound": "Unter dieser Adresse gibt es keine Seite. Prüfe die Schreibweise.",
+    "refused": "Diese Website lässt uns ihre Seiten nicht lesen (Schutz vor Robotern oder private Seite). Deine Paywall wird auf der Beispielseite gezeigt.",
+    "timeout": "Die Website hat zu lange gebraucht. Versuche es erneut oder füge die Adresse eines Artikels ein.",
+    "notPage": "Diese Adresse ist keine Webseite. Füge die Adresse eines Artikels ein.",
+    "tooBig": "Diese Seite ist zu groß für die Vorschau. Versuche einen anderen Artikel.",
+    "noArticle": "Auf dieser Seite haben wir keinen Artikeltext gefunden. Füge die Adresse eines Artikels ein.",
+    "tooMany": "Das waren viele Vorschauen in einer Stunde. Versuche es etwas später erneut.",
+    "generic": "Die Vorschau hat nicht geklappt. Bitte versuche es erneut."
+   }
+  }
  },
  "reader": {
   "link": "Mein Abo verwalten oder kündigen",
