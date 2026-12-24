@@ -66,7 +66,7 @@ export async function askAssistant(prev: AssistantState, fd: FormData): Promise<
   }
 }
 
-/** Envoie la conversation à l'équipe du média, une fois, à la demande du lecteur : une demande dans Klubo, et un e-mail qui la signale. */
+/** Envoie la conversation à l'équipe du média, une fois, à la demande du lecteur : par e-mail, et dans « Demandes » si le média a l'option « tickets ». */
 export async function handOver(prev: AssistantState, fd: FormData): Promise<AssistantState> {
   const c = await context(fd);
   if (!c?.config || !emailConfigured()) return { ...prev, error: "notSent" };
@@ -77,28 +77,32 @@ export async function handOver(prev: AssistantState, fd: FormData): Promise<Assi
     return { ...prev, error: "notSent" };
   }
   const handed: AssistantState = { ...prev, action: null, handed: true, error: undefined };
-  const conv = data as { request_id: string; messages: Exchange[] } | null;
+  const conv = data as { id: string; request_id: string | null; messages: Exchange[] } | null;
   if (!conv) return handed; // déjà transmise
   try {
     const { data: tenant } = await db.from("tenants").select("locale").eq("id", c.site.tenantId).maybeSingle();
     const own = (tenant as { locale: string } | null)?.locale;
     const locale = isLocale(own) ? own : c.locale;
     const t = await getTranslations({ locale, namespace: "mail.handover" });
-    const paragraphs = [t("intro", { email: c.reader.email }), ...conv.messages.flatMap((m) => [`${t("reader")} : ${m.q}`, `${t("assistant")} : ${m.a}`])];
+    const paragraphs = [t(conv.request_id ? "intro" : "introMail", { email: c.reader.email }), ...conv.messages.flatMap((m) => [`${t("reader")} : ${m.q}`, `${t("assistant")} : ${m.a}`])];
     const title = t("title");
     const footer = t("footer", { brand: c.site.name });
-    const cta = { label: t("cta"), url: `${env().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/${locale}/app/requests/${conv.request_id}` };
+    const cta = conv.request_id ? { label: t("cta"), url: `${env().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/${locale}/app/requests/${conv.request_id}` } : undefined;
     await sendEmail({
       to: c.config.supportEmail,
       replyTo: c.reader.email,
       fromName: c.site.name,
       subject: t("subject", { email: c.reader.email }),
-      text: [title, "", ...paragraphs, "", `${cta.label} : ${cta.url}`, "", footer].join("\n"),
+      text: [title, "", ...paragraphs, ...(cta ? ["", `${cta.label} : ${cta.url}`] : []), "", footer].join("\n"),
       html: brandEmailHtml({ brand: c.site.name, logo: null, color: "#111111", title, paragraphs, cta, footer }),
     });
   } catch (e) {
-    // La demande est enregistrée et visible dans l'espace du média : seul l'e-mail d'alerte manque
     console.error("assistant hand over email", e instanceof Error ? e.message : "unknown");
+    // Avec l'option, la demande est enregistrée et visible : seul l'e-mail d'alerte manque. Sans elle, rien n'est arrivé.
+    if (!conv.request_id) {
+      await db.from("assistant_conversations").update({ handed_at: null } as never).eq("id", conv.id);
+      return { ...prev, error: "notSent" };
+    }
   }
   return handed;
 }

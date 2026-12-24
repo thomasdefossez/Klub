@@ -498,6 +498,7 @@
    "subject": "Demande d’un abonné : {email}",
    "title": "Un abonné attend ta réponse",
    "intro": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds depuis Klubo : ta réponse part par email et la demande est classée.",
+   "introMail": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds à cet email pour lui écrire directement.",
    "cta": "Ouvrir la demande",
    "reader": "Abonné",
    "assistant": "Assistant",
@@ -653,7 +654,8 @@
   "close": "Fermer la discussion",
   "role": "Assistant IA",
   "hello": "Bonjour ! Je peux vous aider pour votre abonnement à {brand} : paiements, factures, carte, formule ou résiliation. Que voulez-vous savoir ?",
-  "notice": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours, ou 12 mois si vous les envoyez à l’équipe.",
+  "notice": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours.",
+  "noticeTickets": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours, ou 12 mois si vous les envoyez à l’équipe.",
   "you": "Vous :",
   "name": "Assistant :",
   "thinking": "L’assistant écrit…",
@@ -702,12 +704,14 @@
    "institutions": "Accès institutions",
    "segments": "Segments sur mesure",
    "assistant": "Assistant IA",
+   "tickets": "Suivi des demandes",
    "onboarding": "Accompagnement"
   },
   "d": {
    "institutions": "Vends une licence à une université, une bibliothèque ou une entreprise.",
    "segments": "Crée tes propres listes d’abonnés.",
    "assistant": "Il répond aux questions de tes abonnés.",
+   "tickets": "Retrouve les demandes envoyées depuis l’assistant IA, réponds et suis ce qu’il reste à traiter.",
    "onboarding": "On reprend tes abonnés et on crée ta page avec toi."
   },
   "priceMonth": "{amount} HT / mois",

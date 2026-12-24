@@ -91,10 +91,10 @@ Nécessite `ANTHROPIC_API_KEY`, `BREVO_API_KEY` et `EMAIL_FROM`. La migration `2
 
 Ce que les lecteurs envoient depuis l’assistant arrive dans l’onglet **Demandes** du média (`/app/requests`) et déclenche un e-mail d’alerte. L’équipe lit la conversation, répond (e-mail aux couleurs du média, dans la langue du lecteur) et la demande passe à « Traitée ». Le rôle lecture seule consulte sans répondre.
 
-- L’onglet s’affiche si le média a l’option `assistant`, ou d’anciennes demandes.
+- Option payante `tickets`. Sans elle, rien ne s’affiche et rien n’est enregistré : la conversation part seulement par e-mail au service abonnés, qui répond depuis sa boîte. Elle n’a d’intérêt qu’avec l’option `assistant`.
 - Si le lecteur répond à l’e-mail, son message arrive au service abonnés du média, pas dans Klubo.
 - Conservation : 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l’anonymisation.
-- La migration `20261224000024_support_requests.sql` doit être appliquée **avant** de déployer le code. L’ancien code continue de marcher avec elle.
+- Les migrations `20261224000024_support_requests.sql` et `20261224000025_tickets_option.sql` doivent être appliquées **avant** de déployer le code. L’ancien code continue de marcher avec elles.
 
 ## Options payantes
 

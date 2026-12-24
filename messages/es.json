@@ -498,6 +498,7 @@
    "subject": "Solicitud de un suscriptor: {email}",
    "title": "Un suscriptor espera tu respuesta",
    "intro": "{email} ha pedido al asistente de IA que te envíe esta conversación. Responde desde Klubo: tu respuesta sale por email y la solicitud queda resuelta.",
+   "introMail": "{email} ha pedido al asistente de IA que te envíe esta conversación. Responde a este email para escribirle directamente.",
    "cta": "Abrir la solicitud",
    "reader": "Suscriptor",
    "assistant": "Asistente",
@@ -653,7 +654,8 @@
   "close": "Cerrar la conversación",
   "role": "Asistente de IA",
   "hello": "¡Hola! Puedo ayudarle con su suscripción a {brand}: pagos, facturas, tarjeta, fórmula o cancelación. ¿Qué desea saber?",
-  "notice": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días, o a los 12 meses si las envía al equipo.",
+  "notice": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días.",
+  "noticeTickets": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días, o a los 12 meses si las envía al equipo.",
   "you": "Usted:",
   "name": "Asistente:",
   "thinking": "El asistente está escribiendo…",
@@ -702,12 +704,14 @@
    "institutions": "Acceso para instituciones",
    "segments": "Segmentos a medida",
    "assistant": "Asistente de IA",
+   "tickets": "Seguimiento de solicitudes",
    "onboarding": "Puesta en marcha asistida"
   },
   "d": {
    "institutions": "Vende una licencia a una universidad, una biblioteca o una empresa.",
    "segments": "Crea tus propias listas de suscriptores.",
    "assistant": "Responde a las preguntas de tus suscriptores.",
+   "tickets": "Encuentra las solicitudes enviadas desde el asistente de IA, responde y sigue lo que queda pendiente.",
    "onboarding": "Importamos tus suscriptores y creamos tu página contigo."
   },
   "priceMonth": "{amount} + IVA / mes",

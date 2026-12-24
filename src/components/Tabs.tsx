@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 const TABS = [["dash", ""], ["subs", "/subscribers"], ["requests", "/requests"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"], ["account", "/account"]] as const;
 
-/** `requests` : demandes à traiter, ou null pour cacher l'onglet (média sans assistant ni demande) */
+/** `requests` : demandes à traiter, ou null pour cacher l'onglet (média sans l'option « tickets ») */
 export function Tabs({ requests }: { requests: number | null }) {
   const t = useTranslations();
   const locale = useLocale();

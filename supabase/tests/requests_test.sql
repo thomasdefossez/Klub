@@ -20,6 +20,16 @@ insert into public.assistant_conversations(id, tenant_id, subscriber_id, message
  ('00000000-0000-0000-0000-0000000242a2', :'ta', '00000000-0000-0000-0000-0000000241a2', '[{"q":"q2","a":"a2"}]');
 select set_config('t.ta', :'ta', false), set_config('t.tb', :'tb', false);
 
+select set_config('request.jwt.claim.sub', '', false); -- le serveur appelle sans utilisateur
+
+-- R0. Sans l'option : transmise par e-mail seulement, rien n'est enregistré
+do $$ declare ta uuid := current_setting('t.ta')::uuid; l1 uuid := '00000000-0000-0000-0000-0000000241a1'; h record; begin
+  select * into h from public.assistant_hand_over(ta, l1, 'it');
+  assert h.id is not null and h.request_id is null and not exists (select 1 from public.support_requests where tenant_id = ta), 'sans option';
+  update public.assistant_conversations set handed_at = null where id = h.id;
+end $$;
+insert into public.tenant_options(tenant_id, option_key, state) values (:'ta', 'tickets', 'gift'), (:'tb', 'tickets', 'gift');
+
 -- R1. Transmettre crée la demande, une seule fois ; une nouvelle tentative ne fait pas de doublon
 do $$ declare ta uuid := current_setting('t.ta')::uuid; l1 uuid := '00000000-0000-0000-0000-0000000241a1'; l2 uuid := '00000000-0000-0000-0000-0000000241a2'; h record; begin
   assert (select count(*) from public.assistant_hand_over(current_setting('t.tb')::uuid, l1, 'it')) = 0, 'autre marque';
@@ -68,6 +78,15 @@ set role anon;
 do $$ begin
   begin perform 1 from public.support_requests; raise exception 'anon lit'; exception when insufficient_privilege then null; end;
   begin perform 1 from public.support_replies; raise exception 'anon lit'; exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+
+-- Option arrêtée : même la propriétaire ne voit et ne change plus rien
+update public.tenant_options set ends_on = public.paris_today() where tenant_id = :'ta' and option_key = 'tickets';
+select pg_temp.as_user('00000000-0000-0000-0000-0000000024a1');
+do $$ begin
+  assert (select count(*) from public.support_requests) = 0 and (select count(*) from public.support_replies) = 0, 'option arrêtée : invisible';
+  update public.support_requests set status = 'open';
 end $$;
 reset role;
 

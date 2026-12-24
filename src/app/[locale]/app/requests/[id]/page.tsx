@@ -9,6 +9,7 @@ import { setRequestStatus } from "@/lib/actions/requests";
 import type { Exchange } from "@/lib/assistant";
 import { canEditSubscribers, requireTenant } from "@/lib/dal";
 import { initials } from "@/lib/initials";
+import { hasOption } from "@/lib/options";
 import type { RequestStatus } from "@/lib/requests";
 import { subscriberName } from "@/lib/subscriber-name";
 import { createClient } from "@/lib/supabase/server";
@@ -18,6 +19,7 @@ export default async function RequestPage({ params }: { params: Promise<{ locale
   const { locale, id } = await params;
   if (!isLocale(locale) || !uuidSchema.safeParse(id).success) notFound();
   const { tenant, role } = await requireTenant(locale);
+  if (!(await hasOption(tenant.id, "tickets"))) notFound();
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();

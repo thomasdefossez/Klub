@@ -498,6 +498,7 @@
    "subject": "Richiesta di un abbonato: {email}",
    "title": "Un abbonato aspetta la tua risposta",
    "intro": "{email} ha chiesto all’assistente IA di inoltrarti questa conversazione. Rispondi da Klubo: la risposta parte via email e la richiesta viene archiviata.",
+   "introMail": "{email} ha chiesto all’assistente IA di inoltrarti questa conversazione. Rispondi a questa email per scrivergli direttamente.",
    "cta": "Apri la richiesta",
    "reader": "Abbonato",
    "assistant": "Assistente",
@@ -653,7 +654,8 @@
   "close": "Chiudi la conversazione",
   "role": "Assistente IA",
   "hello": "Ciao! Posso aiutarti con il tuo abbonamento a {brand}: pagamenti, fatture, carta, formula o disdetta. Cosa vuoi sapere?",
-  "notice": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni, o dopo 12 mesi se le invii al team.",
+  "notice": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni.",
+  "noticeTickets": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni, o dopo 12 mesi se le invii al team.",
   "you": "Tu:",
   "name": "Assistente:",
   "thinking": "L’assistente sta scrivendo…",
@@ -702,12 +704,14 @@
    "institutions": "Accesso per istituzioni",
    "segments": "Segmenti su misura",
    "assistant": "Assistente IA",
+   "tickets": "Gestione delle richieste",
    "onboarding": "Avvio assistito"
   },
   "d": {
    "institutions": "Vendi una licenza a un’università, una biblioteca o un’azienda.",
    "segments": "Crea le tue liste di abbonati.",
    "assistant": "Risponde alle domande dei tuoi abbonati.",
+   "tickets": "Ritrova le richieste inviate dall’assistente IA, rispondi e segui quelle ancora da gestire.",
    "onboarding": "Importiamo i tuoi abbonati e creiamo la tua pagina con te."
   },
   "priceMonth": "{amount} + IVA / mese",

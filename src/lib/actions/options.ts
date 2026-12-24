@@ -8,7 +8,7 @@ import { billingLive, billingOpen, paymentMethodUrl } from "@/lib/klubo-billing"
 import { createClient } from "@/lib/supabase/server";
 
 export type OptionActionState = { error?: "ownerOnly" | "closed" | "noMethod" | "changed" | "generic" } | undefined;
-const keySchema = z.enum(["institutions", "segments", "assistant", "onboarding"]);
+const keySchema = z.enum(["institutions", "segments", "assistant", "tickets", "onboarding"]);
 
 // La base revérifie tout : rôle de propriétaire, option en vente, prix affiché, moyen de paiement.
 async function owner(fd: FormData) {
