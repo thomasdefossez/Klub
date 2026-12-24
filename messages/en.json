@@ -920,14 +920,10 @@
  },
  "legal": {
   "termsTitle": "Terms of use",
-  "termsSoon": "Our terms are being written. They will be published on this page.",
-  "privacyTitle": "Your data and the GDPR",
-  "privacySoon": "Our privacy policy is being written. It will be published on this page.",
-  "already": "What Klubo already does",
-  "fact1": "Klubo’s database is hosted in Paris.",
-  "fact2": "Each customer only has access to their own subscribers.",
-  "fact3": "A subscriber who asks to be forgotten can be anonymised from their profile.",
-  "fact4": "Subscribers’ browsing history is deleted after 12 months."
+  "privacyTitle": "Privacy and GDPR",
+  "updated": "Last updated: {date}",
+  "draft": "This is a draft, not yet reviewed by a lawyer. Highlighted passages are still to be completed.",
+  "frenchOnly": "It is only available in French for now."
  },
  "tools": {
   "title": "Know what your subscriptions really earn.",
