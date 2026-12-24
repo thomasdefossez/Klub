@@ -7,7 +7,7 @@ import { uuidSchema } from "@/lib/validation";
 
 type Row = { recipient: string; line1: string; line2: string | null; postcode: string; city: string; country: string };
 
-// GET /api/mailings/<id>/export : la liste figée d'un envoi, en CSV, pour l'imprimeur ou le routeur. Triée par pays puis code postal.
+// GET /api/mailings/<id>/export : la liste figée d'un envoi, en CSV, pour l'imprimeur ou le routeur. Sans les exemplaires des porteurs. Triée par pays puis code postal.
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const l = new URL(request.url).searchParams.get("l");
@@ -20,7 +20,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!mailing) return new Response("Not found", { status: 404 });
   const rows: Row[] = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await supabase.from("mailing_lines").select("recipient, line1, line2, postcode, city, country").eq("mailing_id", id).order("country").order("postcode").order("id").range(from, from + 999);
+    const { data, error } = await supabase.from("mailing_lines").select("recipient, line1, line2, postcode, city, country").eq("mailing_id", id).is("sector_id", null).order("country").order("postcode").order("id").range(from, from + 999);
     // Mieux vaut une erreur qu'un fichier incomplet qui a l'air complet.
     if (error) return new Response("Unavailable", { status: 503 });
     rows.push(...(data as Row[]));

@@ -136,7 +136,19 @@ Option payante `print`, pour les médias qui postent un magazine ou un journal. 
 - **Espace abonné** : adresse, suspension (six mois au plus, sans effet sur le prix), et « Je ne l'ai pas reçu » de 7 à 60 jours après l'envoi. L'équipe renvoie un exemplaire elle-même, puis le note.
 - Conservation : noms et adresses de chaque envoi 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l'anonymisation. Les compteurs restent.
 - La migration `20261224000029_mailings.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
-- Pas couvert : vente au numéro, invendus, portage à domicile.
+- Pas couvert : vente au numéro, invendus.
+
+## Portage
+
+Option payante `delivery`, pour les journaux livrés à domicile. Elle s'ajoute à `print` : la base refuse de l'activer seule et l'arrête avec elle (déclencheur `delivery_needs_print`). Tout se passe dans l'onglet Envois, et rien n'est visible pour le rôle lecture seule.
+
+- **Porteurs** (`/app/mailings/carriers`) : un nom, un secteur (des codes postaux, chacun chez un seul porteur) et un tarif par exemplaire livré. Un abonné se confie à un autre porteur, ou à la poste, depuis sa fiche.
+- **Ordre de passage** : par rue puis par numéro au départ, puis à la main. Un abonné qui déménage repasse au porteur de son code postal, en fin de tournée.
+- **À la validation d'un envoi** : chaque exemplaire part chez son porteur ou dans le fichier de l'imprimeur. Chaque tournée a sa feuille de route à imprimer ; l'équipe y note les exemplaires non livrés et les remplacements.
+- **Relevé** : (confiés − non livrés) × tarif du jour de l'envoi, arrondi au centime par tournée. Un mois terminé se valide : plus rien n'y bouge, sauf réouverture. Klubo ne fait ni la paie ni le paiement, et ne retient aucune pénalité.
+- **Non reçu** : signalé dès le jour même pour un exemplaire porté. « Exemplaire renvoyé » le compte comme non livré.
+- Conservation : adresses 12 mois comme les envois ; les tournées et relevés, sans donnée d'abonné, restent.
+- La migration `20261224000030_delivery.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
 
 ## Options payantes
 

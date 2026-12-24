@@ -409,3 +409,22 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 .pub-print{display:flex;flex-direction:column;gap:12px;border-top:1px solid color-mix(in srgb,var(--txt) 14%,transparent);padding-top:14px}
 .pub h3{font-family:var(--pf-d);color:var(--txt)}
 .pub-copies li{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}
+/* Portage */
+.cap::first-letter{text-transform:uppercase}
+.stop-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stop-form input[type=number]{width:84px;height:48px;border:var(--b);border-radius:14px;padding:0 10px;font:600 17px var(--fb);background:#fff}
+.stops{margin:0;padding:0;list-style:none}
+.stop-n{min-width:34px;font-size:20px;text-align:right}
+.legal-table tfoot :is(th,td){border-top:var(--b)}
+.only-print{display:none}
+/* Le montant doit rester visible sans faire défiler : sur téléphone, le tarif laisse sa place */
+.pay-table table{min-width:0}
+@media screen and (max-width:560px){.pay-table :is(th,td){padding:10px 8px;font-size:14px}.pay-table :is(th,td):nth-child(4){display:none}}
+@page{margin:15mm}
+/* Feuille de route et relevé : du noir sur blanc, sans les boutons */
+@media print{
+  body{background:#fff}.top,.foot,.noprint{display:none!important}.only-print{display:revert}
+  .wrap{max-width:none;padding:0}main.stack{margin-top:0!important}
+  .box{border:0;padding:0}.li{break-inside:avoid;flex-wrap:nowrap;border-radius:0;border-top:1px solid #999;padding:7px 0}
+  .li a,.legal-table a{color:inherit;text-decoration:none}.legal-table{border:1px solid #999;border-radius:0}.legal-table table{min-width:0}
+  .tick{display:block;flex:none;width:20px;height:20px;border:1.5px solid #000}
+}

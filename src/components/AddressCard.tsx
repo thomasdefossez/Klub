@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { AddressForm, ConfirmAddress } from "@/components/AddressForm";
 import { postalLine, type AddressReason, type AddressStatus } from "@/lib/address";
+import { ServedBy } from "@/components/DeliveryForms";
+import { canDeliver, getCarriers } from "@/lib/delivery";
 import { hasOption } from "@/lib/options";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,6 +14,20 @@ export type AddressRow = {
 };
 
 const TAG: Record<AddressStatus, string> = { ok: "active", review: "pending", not_found: "failed", unchecked: "" };
+
+/** Porteur ou poste, avec l'option Portage. Rien si l'abonné n'a pas le papier. */
+async function Delivery({ subscriberId, tenantId, locale }: { subscriberId: string; tenantId: string; locale: Locale }) {
+  if (!(await canDeliver(tenantId, "manager"))) return null;
+  const supabase = await createClient();
+  const [t, all, { data, error }] = await Promise.all([getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle()]);
+  if (error) throw new Error(`delivery of: ${error.code}`);
+  const d = data as { carrier_id: string | null; manual: boolean } | null;
+  const carriers = all.filter((c) => c.active);
+  if (!d || !carriers.length) return null;
+  const value = !d.manual ? "auto" : d.carrier_id ?? "post";
+  const now = d.carrier_id ? carriers.find((c) => c.id === d.carrier_id)?.name ?? "" : t("post");
+  return <ServedBy key={value} subscriber={subscriberId} value={value} auto={d.manual ? t("auto") : t("autoNow", { name: now })} carriers={carriers.map(({ id, name }) => ({ id, name }))} />;
+}
 
 // Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non.
 export async function AddressCard({ subscriberId, tenantId, locale, edit, name }: { subscriberId: string; tenantId: string; locale: Locale; edit: boolean; /** prénom et nom, utilisés sur l'enveloppe à défaut d'un autre destinataire */ name: string }) {
@@ -53,6 +69,7 @@ export async function AddressCard({ subscriberId, tenantId, locale, edit, name }
       ) : <p className="note" style={{ margin: 0 }}>{t("empty")}</p>}
       {/* La clé remet le formulaire à zéro après chaque enregistrement */}
       {edit && <AddressForm key={a ? JSON.stringify(a) : "new"} id={subscriberId} address={a} print={print} name={name} />}
+      {edit && a && print && <Delivery subscriberId={subscriberId} tenantId={tenantId} locale={locale} />}
     </section>
   );
 }

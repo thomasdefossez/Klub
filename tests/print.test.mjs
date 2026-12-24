@@ -14,13 +14,15 @@ test("vacances : dates acceptées", () => {
 });
 
 test("numéro : ce que voit l'abonné", () => {
-  const c = { id: "x", title: "N", ship_on: "2027-03-10", returned_at: null, reported_at: null, resent: null };
+  const c = { id: "x", title: "N", ship_on: "2027-03-10", returned_at: null, reported_at: null, resent: null, carried: false };
   const at = (today, more = {}) => copyState({ ...c, ...more }, today);
   assert.equal(at("2027-03-09"), "planned");
   assert.equal(at("2027-03-16"), "onway");
   assert.equal(at("2027-03-17"), "canReport");
   assert.equal(at("2027-05-09"), "canReport");
   assert.equal(at("2027-05-10"), "sent");
+  assert.equal(at("2027-03-10", { carried: true }), "canReport", "porté : dès le jour même");
+  assert.equal(at("2027-03-09", { carried: true }), "planned");
   assert.equal(at("2027-03-20", { reported_at: "x" }), "reported");
   assert.equal(at("2027-03-20", { reported_at: "x", resent: true }), "resent");
   assert.equal(at("2027-03-20", { reported_at: "x", resent: false }), "closed");
