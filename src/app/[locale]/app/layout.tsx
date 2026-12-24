@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
 import { requireTenant } from "@/lib/dal";
+import { openRequests } from "@/lib/requests";
 import { isEditor } from "@/lib/editor";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../(auth)/actions";
@@ -15,13 +16,13 @@ export default async function AppLayout({ children, params }: { children: React.
   if (!isLocale(locale)) notFound();
   const { tenant } = await requireTenant(locale);
   const supabase = await createClient();
-  const [editor, { data: status }] = await Promise.all([isEditor(), supabase.from("tenants").select("suspended_at").eq("id", tenant.id).maybeSingle()]);
+  const [editor, requests, { data: status }] = await Promise.all([isEditor(), openRequests(tenant.id), supabase.from("tenants").select("suspended_at").eq("id", tenant.id).maybeSingle()]);
   const t = await getTranslations({ locale, namespace: "common" });
   return (
     <div className="wrap">
       <header className="top">
         <Logo href={`/${locale}/app`} />
-        <Tabs />
+        <Tabs requests={requests} />
         <div className="row">
           {editor && <Link className="ghost" href={`/${locale}/admin`}>Éditeur</Link>}
           <LangSwitch />

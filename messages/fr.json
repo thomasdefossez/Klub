@@ -122,7 +122,8 @@
   "offers": "Offres",
   "account": "Mon compte",
   "brand": "Ma page",
-  "paywall": "Paywall"
+  "paywall": "Paywall",
+  "requests": "Demandes"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -496,10 +497,17 @@
   "handover": {
    "subject": "Demande d’un abonné : {email}",
    "title": "Un abonné attend ta réponse",
-   "intro": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds à cet email pour lui écrire directement.",
+   "intro": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds depuis Klubo : ta réponse part par email et la demande est classée.",
+   "cta": "Ouvrir la demande",
    "reader": "Abonné",
    "assistant": "Assistant",
    "footer": "Envoyé depuis l’espace abonné de {brand}."
+  },
+  "reply": {
+   "subject": "{brand} a répondu à votre demande",
+   "title": "Réponse à votre demande",
+   "recap": "Votre question : « {question} »",
+   "more": "Pour compléter, répondez simplement à cet email."
   }
  },
  "rem": {
@@ -645,7 +653,7 @@
   "close": "Fermer la discussion",
   "role": "Assistant IA",
   "hello": "Bonjour ! Je peux vous aider pour votre abonnement à {brand} : paiements, factures, carte, formule ou résiliation. Que voulez-vous savoir ?",
-  "notice": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours.",
+  "notice": "Vous échangez avec un assistant IA, qui peut se tromper. Il ne modifie rien sans vous. N’écrivez ici ni mot de passe ni numéro de carte. Les échanges sont effacés après 30 jours, ou 12 mois si vous les envoyez à l’équipe.",
   "you": "Vous :",
   "name": "Assistant :",
   "thinking": "L’assistant écrit…",
@@ -761,6 +769,41 @@
    "no_method": "Moyen de paiement manquant",
    "void": "Annulée",
    "see": "Voir"
+  }
+ },
+ "req": {
+  "count": "{n, plural, one {# demande à traiter} other {# demandes à traiter}}",
+  "lead": "Ce que tes abonnés t’envoient depuis l’assistant IA. Les demandes sont effacées après 12 mois.",
+  "filter": "Afficher",
+  "tab": {
+   "open": "À traiter",
+   "done": "Traitées"
+  },
+  "status": {
+   "open": "À traiter",
+   "done": "Traitée"
+  },
+  "none": {
+   "open": "Aucune demande à traiter.",
+   "done": "Aucune demande traitée pour l’instant."
+  },
+  "all": "← Toutes les demandes",
+  "received": "Reçue le {date}",
+  "profile": "Voir l’abonné",
+  "close": "Marquer comme traitée",
+  "reopen": "Remettre à traiter",
+  "talk": "Conversation",
+  "assistant": "Assistant IA",
+  "team": "Ton équipe, par email le {date}",
+  "reply": "Ta réponse",
+  "replyHelp": "{email} la reçoit par email, à tes couleurs. S’il y a une suite, son message arrive sur {support}, pas dans Klubo.",
+  "send": "Envoyer et classer",
+  "sent": "Ta réponse est partie.",
+  "readonly": "Ton rôle permet de lire les demandes, pas d’y répondre.",
+  "noAddress": "Indique l’email de ton service abonnés dans Mon compte pour répondre d’ici.",
+  "err": {
+   "empty": "Écris d’abord ta réponse (4 000 caractères au plus).",
+   "notSent": "Ta réponse n’est pas partie. Réessaie."
   }
  }
 }

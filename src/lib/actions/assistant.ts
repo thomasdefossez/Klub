@@ -7,6 +7,7 @@ import { askModel, assistantConfig, MAX_QUESTION, type Exchange } from "@/lib/as
 import { aiFailure } from "@/lib/brand-ai";
 import { assistantFacts, pickAction, type AssistantAction } from "@/lib/assistant-facts";
 import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
+import { env } from "@/lib/env";
 import { currentReader, loadAccount, readerUrls, siteBySlug } from "@/lib/reader-account";
 import { nextOffer } from "@/lib/reader-plan";
 
@@ -65,37 +66,39 @@ export async function askAssistant(prev: AssistantState, fd: FormData): Promise<
   }
 }
 
-/** Envoie la conversation à l'équipe du média, une fois, à la demande du lecteur. */
+/** Envoie la conversation à l'équipe du média, une fois, à la demande du lecteur : une demande dans Klubo, et un e-mail qui la signale. */
 export async function handOver(prev: AssistantState, fd: FormData): Promise<AssistantState> {
   const c = await context(fd);
   if (!c?.config || !emailConfigured()) return { ...prev, error: "notSent" };
   const db = adminClient();
-  const { data, error } = await db.rpc("assistant_hand_over", { p_tenant: c.site.tenantId, p_subscriber: c.reader.id } as never).maybeSingle();
+  const { data, error } = await db.rpc("assistant_hand_over", { p_tenant: c.site.tenantId, p_subscriber: c.reader.id, p_locale: c.locale } as never).maybeSingle();
   if (error) {
     console.error("assistant hand over", error.code);
     return { ...prev, error: "notSent" };
   }
-  const conv = data as { id: string; messages: Exchange[] } | null;
-  if (!conv) return { ...prev, action: null, handed: true, error: undefined }; // déjà transmise
+  const handed: AssistantState = { ...prev, action: null, handed: true, error: undefined };
+  const conv = data as { request_id: string; messages: Exchange[] } | null;
+  if (!conv) return handed; // déjà transmise
   try {
     const { data: tenant } = await db.from("tenants").select("locale").eq("id", c.site.tenantId).maybeSingle();
     const own = (tenant as { locale: string } | null)?.locale;
-    const t = await getTranslations({ locale: isLocale(own) ? own : c.locale, namespace: "mail.handover" });
+    const locale = isLocale(own) ? own : c.locale;
+    const t = await getTranslations({ locale, namespace: "mail.handover" });
     const paragraphs = [t("intro", { email: c.reader.email }), ...conv.messages.flatMap((m) => [`${t("reader")} : ${m.q}`, `${t("assistant")} : ${m.a}`])];
     const title = t("title");
     const footer = t("footer", { brand: c.site.name });
+    const cta = { label: t("cta"), url: `${env().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/${locale}/app/requests/${conv.request_id}` };
     await sendEmail({
       to: c.config.supportEmail,
       replyTo: c.reader.email,
       fromName: c.site.name,
       subject: t("subject", { email: c.reader.email }),
-      text: [title, "", ...paragraphs, "", footer].join("\n"),
-      html: brandEmailHtml({ brand: c.site.name, logo: null, color: "#111111", title, paragraphs, footer }),
+      text: [title, "", ...paragraphs, "", `${cta.label} : ${cta.url}`, "", footer].join("\n"),
+      html: brandEmailHtml({ brand: c.site.name, logo: null, color: "#111111", title, paragraphs, cta, footer }),
     });
-    return { ...prev, action: null, handed: true, error: undefined };
   } catch (e) {
-    console.error("assistant hand over", e instanceof Error ? e.message : "unknown");
-    await db.from("assistant_conversations").update({ handed_at: null } as never).eq("id", conv.id);
-    return { ...prev, error: "notSent" };
+    // La demande est enregistrée et visible dans l'espace du média : seul l'e-mail d'alerte manque
+    console.error("assistant hand over email", e instanceof Error ? e.message : "unknown");
   }
+  return handed;
 }

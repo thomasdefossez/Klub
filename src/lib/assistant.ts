@@ -98,7 +98,7 @@ export async function askModel(i: { brand: string; locale: Locale; knowledge: st
   return answer ? { answer, button: response.parsed_output.button } : null;
 }
 
-/** Passage quotidien : les échanges de plus de 30 jours sont effacés. */
+/** Passage quotidien : les échanges de plus de 30 jours et les demandes de plus de 12 mois sont effacés. */
 export async function purgeAssistant() {
   const { error } = await adminClient().rpc("purge_assistant" as never);
   if (error) console.error("assistant purge", error.code);
