@@ -29,6 +29,7 @@ export default async function Carriers({ params, searchParams }: { params: Promi
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("title")}</h1>
         <p className="hint">{t("lead")}</p>
       </div>
+      {carriers.some((c) => c.active) && <div><Link className="btn" href={`/${locale}/app/mailings/carriers/map`}>{t("seeMap")}</Link></div>}
       {carriers.length > 0 && (
         <section className="box">
           <div className="row between">

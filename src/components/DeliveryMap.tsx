@@ -1,0 +1,273 @@
+"use client";
+import { useActionState, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import Link from "next/link";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+import type { FeatureGroup, Map as LeafletMap } from "leaflet";
+import "leaflet/dist/leaflet.css";
+import type { Choice } from "@/components/DeliveryForms";
+import { Submit } from "@/components/Submit";
+import { placeStop } from "@/lib/actions/delivery";
+import { calculateTour, locateStops, restoreTour, saveDepot, type Calculated } from "@/lib/actions/delivery-map";
+import type { Depot, MapStop } from "@/lib/delivery";
+import type { Walk } from "@/lib/ign";
+import { lengthOf, outline, type Place } from "@/lib/tour";
+
+type Leaflet = typeof import("leaflet");
+const TILES = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
+const COLORS = ["#FFD23F", "#6EE7B7", "#FF9CCB", "#9CC9FF", "#FFB27A", "#C9B3FF", "#D5E86B", "#F2F2F2"];
+const at = (s: MapStop): Place => [s.lon!, s.lat!];
+const flip = (p: Place): [number, number] => [p[1], p[0]]; // Leaflet veut la latitude d'abord
+const straight = (places: Place[]): Walk => ({ metres: lengthOf(places), path: places, street: false });
+
+/** Les tournées sur le Plan IGN. first : le porteur affiché en arrivant, sinon tous les secteurs. */
+export function DeliveryMap({ carriers, stops, depot, first }: { carriers: Choice[]; stops: MapStop[]; depot: Depot | null; first: string | null }) {
+  const t = useTranslations("delivery");
+  const tc = useTranslations("common");
+  const f = useFormatter();
+  const locale = useLocale();
+  const [view, setView] = useState(first);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [walks, setWalks] = useState<Record<string, Walk>>({});
+  const [results, setResults] = useState<Record<string, Calculated>>({});
+  const [problem, setProblem] = useState<"failed" | "stuck" | null>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  const [busy, start] = useTransition();
+
+  const tours = useMemo(() => {
+    const all = new Map(carriers.map((c, i) => [c.id, { ...c, color: COLORS[i % COLORS.length], stops: [] as MapStop[] }]));
+    for (const s of stops) all.get(s.carrier_id)?.stops.push(s);
+    return all;
+  }, [carriers, stops]);
+  const tour = view ? tours.get(view) : undefined;
+  const seen = useMemo(() => tour?.stops.filter((s) => s.lon !== null) ?? [], [tour]);
+  const places = useMemo((): Place[] => [...(depot ? [[depot.lon, depot.lat] as Place] : []), ...seen.map(at)], [depot, seen]);
+  // Un trajet vaut pour ces places dans cet ordre : tout changement en redemande un
+  const key = places.map((p) => p.join()).join(";");
+  const walk = walks[key] ?? straight(places);
+  const missing = stops.filter((s) => s.geo === null).length;
+  const chosen = stops.find((s) => s.subscriber_id === picked);
+  const km = (m: number) => f.number(m / 1000, { style: "unit", unit: "kilometer", maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const result = view ? results[view] : undefined;
+  const isResult = !!result?.changed && result.order.join() === seen.map((s) => s.subscriber_id).join();
+
+  const known = !!walks[key];
+  useEffect(() => {
+    if (!view || known || !seen.length || busy) return;
+    const stop = new AbortController();
+    fetch(`/api/carriers/walk?c=${view}`, { signal: stop.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<Walk>) : Promise.reject(new Error())))
+      .then((w) => setWalks((all) => ({ ...all, [key]: w })), () => { if (!stop.signal.aborted) setWalks((all) => ({ ...all, [key]: straight(places) })); });
+    return () => stop.abort();
+  }, [view, key, known, seen.length, busy, places]);
+
+  const show = (id: string | null) => { setView(id); setPicked(null); setProblem(null); };
+  const locateAll = () => start(async () => {
+    setProblem(null);
+    for (let last = Infinity; ;) {
+      const r = await locateStops(locale).catch(() => null);
+      if (!r) { setProblem("failed"); break; }
+      if (r.stuck) { setProblem("stuck"); break; }
+      if (!r.left || r.left >= last) break;
+      last = r.left;
+      setLeft(r.left);
+    }
+    setLeft(null);
+  });
+  const calculate = (id: string) => start(async () => {
+    setProblem(null);
+    const r = await calculateTour(locale, id).catch(() => null);
+    if (!r) return setProblem("failed");
+    setResults((all) => ({ ...all, [id]: r }));
+  });
+  const back = (id: string, r: Calculated) => start(async () => {
+    setProblem(null);
+    if (!(await restoreTour(locale, id, r.previous).catch(() => false))) return setProblem("failed");
+    setResults((all) => { const rest = { ...all }; delete rest[id]; return rest; });
+  });
+
+  return (
+    <>
+      {missing > 0 && (
+        <section className="box" style={{ background: "var(--cream)" }}>
+          <div><b>{t("map.missing", { n: missing })}</b><p className="hint">{t("map.locateHelp")}</p></div>
+          <div><button type="button" className="btn" disabled={busy} onClick={locateAll}>{left ? t("map.locating", { n: left }) : t("map.locate")}</button></div>
+        </section>
+      )}
+      {problem && <p className="msg err" role="alert" style={{ margin: 0 }}>{problem === "stuck" ? t("map.stuck") : tc("genericError")}</p>}
+      <div className="row" role="group" aria-label={t("map.choose")}>
+        <button type="button" className="st" aria-pressed={!view} onClick={() => show(null)}>{t("map.every")}</button>
+        {[...tours.values()].map((c) => <button key={c.id} type="button" className="st" aria-pressed={view === c.id} onClick={() => show(c.id)}><i className="map-dot" style={{ "--c": c.color } as React.CSSProperties} />{c.name}</button>)}
+      </div>
+      <div className="map-cols">
+        <Plan tours={[...tours.values()].filter((c) => !view || c.id === view)} numbered={!!view} path={view ? walk.path : null} depot={depot} picked={picked} pick={setPicked} view={view} total={stops.filter((s) => s.lon !== null).length} />
+        <div className="stack">
+          {chosen && <Picked key={`${chosen.subscriber_id}-${chosen.carrier_id}-${chosen.stop}`} s={chosen} last={tours.get(chosen.carrier_id)?.stops.length ?? 1} carriers={carriers} others={chosen.lon === null ? 0 : stops.filter((s) => s.lon === chosen.lon && s.lat === chosen.lat).length - 1} close={() => setPicked(null)} moved={(to) => { if (view && tours.has(to)) setView(to); }} />}
+          {tour ? (
+            <>
+              <section className="box" aria-live="polite">
+                {seen.length > 0 && <div>
+                  <b className="price" style={{ fontSize: 34 }}>{km(walk.metres)}</b>
+                  <p className="s" style={{ margin: "4px 0 0" }}>{t(walk.street ? "map.walk" : "map.fly")}{isResult && result.before.street === walk.street && <>, {t("map.insteadOf", { before: km(result.before.metres) })}</>}</p>
+                </div>}
+                {known && !walk.street && <p className="hint">{t("map.noStreet")}</p>}
+                {seen.length > 1 && <div><button type="button" className="btn" disabled={busy} onClick={() => calculate(tour.id)}>{t(busy && left === null ? "map.calculating" : "map.calculate")}</button></div>}
+                {result && !result.changed && result.order.join() === seen.map((s) => s.subscriber_id).join() && <p className="hint" role="status">{t("map.already")}</p>}
+                {isResult && <div><button type="button" className="ghost" disabled={busy} onClick={() => back(tour.id, result)}>{t("map.back")}</button></div>}
+                {!tour.stops.length && <p className="hint">{t("map.nobody")}</p>}
+              </section>
+              {tour.stops.length > 0 && (
+                <section className="box">
+                  <h2>{t("stops")}</h2>
+                  <ol className="map-tour">
+                    {tour.stops.map((s) => (
+                      <li key={s.subscriber_id}><button type="button" aria-pressed={picked === s.subscriber_id} onClick={() => setPicked(picked === s.subscriber_id ? null : s.subscriber_id)}>
+                        <span className={`map-pin${s.geo === "exact" ? "" : " near"}`} style={{ "--c": s.lon === null ? "#fff" : tour.color } as React.CSSProperties}>{s.stop}</span>
+                        <span style={{ overflowWrap: "anywhere" }}><b>{s.recipient}</b><br /><span className="s">{s.line1}{s.geo === "none" && <> · {t("map.none")}</>}</span></span>
+                      </button></li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+            </>
+          ) : [...tours.values()].map((c) => {
+            const on = c.stops.filter((s) => s.lon !== null).map(at);
+            return (
+              <section className="box" key={c.id} style={{ gap: 4 }}>
+                <h2 style={{ overflowWrap: "anywhere" }}><i className="map-dot" style={{ "--c": c.color } as React.CSSProperties} />{c.name}</h2>
+                <p style={{ margin: 0 }}>{t("map.subscribers", { n: c.stops.length })}{on.length > 1 && <> · {km(lengthOf(depot ? [[depot.lon, depot.lat], ...on] : on))} {t("map.fly")}</>}</p>
+              </section>
+            );
+          })}
+          <DepotForm key={depot?.address ?? ""} depot={depot} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** L'abonné choisi : son rang, son porteur. */
+function Picked({ s, last, carriers, others, close, moved }: { s: MapStop; last: number; carriers: Choice[]; others: number; close: () => void; moved: (carrier: string) => void }) {
+  const t = useTranslations("delivery");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+  const [state, action] = useActionState(placeStop, undefined);
+  const hidden = <><input type="hidden" name="locale" value={locale} /><input type="hidden" name="subscriber" value={s.subscriber_id} /></>;
+  return (
+    <section className="box" style={{ background: "var(--cream)" }}>
+      <div style={{ overflowWrap: "anywhere" }}><h2>{s.recipient}</h2><p style={{ margin: 0 }}>{s.line1}, {s.postcode} {s.city}</p>
+        {s.geo === "near" && <p className="hint">{t("map.near")}</p>}{s.geo === "none" && <p className="hint">{t("map.none")}</p>}{others > 0 && <p className="hint">{t("map.together", { n: others })}</p>}</div>
+      <div className="row">
+        {([["earlier", s.stop - 1], ["later", s.stop + 1]] as const).map(([k, to]) => (
+          <form key={k} action={action}>{hidden}<input type="hidden" name="how" value="keep" /><input type="hidden" name="stop" value={to} />
+            {to < 1 || to > last ? <button type="button" className="ghost" disabled>{t(`map.${k}`)}</button> : <Submit className="ghost">{t(`map.${k}`)}</Submit>}</form>
+        ))}
+      </div>
+      <form action={(fd) => { moved(String(fd.get("how"))); action(fd); }} className="ship-form">{hidden}
+        <label className="f">{t("servedBy")}
+          <select name="how" defaultValue={s.manual ? s.carrier_id : "auto"}>
+            <option value="auto">{t("auto")}</option>
+            {carriers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            <option value="post">{t("post")}</option>
+          </select>
+        </label>
+        <Submit className="ghost">{t("save")}</Submit>
+      </form>
+      {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{tc("genericError")}</p>}
+      <div className="row between"><Link href={`/${locale}/app/subscribers/${s.subscriber_id}#address`}>{t("map.record")}</Link><button type="button" className="ghost" onClick={close}>{t("map.close")}</button></div>
+    </section>
+  );
+}
+
+function DepotForm({ depot }: { depot: Depot | null }) {
+  const t = useTranslations("delivery");
+  const tc = useTranslations("common");
+  const [state, action] = useActionState(saveDepot, undefined);
+  return (
+    <details className="box" open={!depot}>
+      <summary><b>{t("map.depotTitle")}</b>{depot && <span className="s"> · {depot.address}</span>}</summary>
+      <form action={action} className="stack">
+        <input type="hidden" name="locale" value={useLocale()} />
+        <p className="hint">{t("map.depotHelp")}</p>
+        <label className="f">{t("map.depotAddress")}<input type="text" name="address" maxLength={200} defaultValue={depot?.address} autoComplete="off" /></label>
+        <div><Submit className="ghost">{t("save")}</Submit></div>
+        {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{state.error === "unknown" ? t("map.err.unknown") : state.error === "unavailable" ? t("map.stuck") : tc("genericError")}</p>}
+      </form>
+    </details>
+  );
+}
+
+type PlanTour = { id: string; name: string; color: string; stops: MapStop[] };
+
+/** Le plan lui-même. Leaflet ne marche que dans le navigateur : chargé après l'affichage. */
+function Plan({ tours, numbered, path, depot, picked, pick, view, total }: { tours: PlanTour[]; numbered: boolean; path: Place[] | null; depot: Depot | null; picked: string | null; pick: (id: string) => void; view: string | null; total: number }) {
+  const t = useTranslations("delivery");
+  const box = useRef<HTMLDivElement>(null);
+  const framed = useRef<string | null>(null);
+  const [ready, setReady] = useState<{ L: Leaflet; map: LeafletMap; layer: FeatureGroup } | null>(null);
+  const text = useRef({ credit: t("map.credit"), zoomInTitle: t("map.zoomIn"), zoomOutTitle: t("map.zoomOut") });
+
+  useEffect(() => {
+    let map: LeafletMap | undefined;
+    let gone = false;
+    import("leaflet").then((m) => {
+      const L = (m.default ?? m) as Leaflet;
+      if (gone || !box.current) return;
+      const { credit, ...zoom } = text.current;
+      // Molette coupée : elle bloquerait le défilement de la page
+      map = L.map(box.current, { zoomControl: false, scrollWheelZoom: false, minZoom: 5, maxZoom: 19 }).setView([46.6, 2.4], 6);
+      map.attributionControl.setPrefix(false);
+      L.control.zoom(zoom).addTo(map);
+      L.tileLayer(TILES, { attribution: credit, minZoom: 5, maxZoom: 19, referrerPolicy: "no-referrer" }).addTo(map);
+      setReady({ L, map, layer: L.featureGroup().addTo(map) });
+    }).catch(() => undefined); // sans plan, les listes suffisent
+    return () => { gone = true; map?.remove(); };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const { L, map, layer } = ready;
+    layer.clearLayers();
+    const ink = "#1B1238";
+    if (path && path.length > 1) {
+      L.polyline(path.map(flip), { color: "#fff", weight: 9, interactive: false }).addTo(layer);
+      L.polyline(path.map(flip), { color: ink, weight: 4, interactive: false }).addTo(layer);
+    }
+    for (const c of tours) {
+      const seen = c.stops.filter((s) => s.lon !== null);
+      if (!numbered && seen.length > 2) L.polygon(outline(seen.map(at)).map(flip), { color: ink, weight: 2.5, dashArray: "7 6", fillColor: c.color, fillOpacity: 0.35, interactive: false }).addTo(layer);
+      // Un seul point par endroit ; un nouvel appui passe au voisin suivant
+      const spots = new Map<string, MapStop[]>();
+      for (const s of seen) { const k = at(s).join(); spots.set(k, [...(spots.get(k) ?? []), s]); }
+      for (const group of spots.values()) {
+        const i = group.findIndex((s) => s.subscriber_id === picked);
+        const next = () => pick(group[(i + 1) % group.length].subscriber_id);
+        const where = flip(at(group[0]));
+        if (!numbered) {
+          L.circleMarker(where, { radius: i < 0 ? 8 : 11, color: i < 0 ? ink : "#FF5CA8", weight: i < 0 ? 2.5 : 4, fillColor: c.color, fillOpacity: 1 }).on("click", next).addTo(layer);
+          continue;
+        }
+        const el = document.createElement("span");
+        el.className = `map-pin${group.every((s) => s.geo === "exact") ? "" : " near"}${i < 0 ? "" : " on"}`;
+        el.style.setProperty("--c", c.color);
+        el.textContent = `${group[Math.max(i, 0)].stop}${group.length > 1 ? "+" : ""}`;
+        const label = group.map((s) => `${s.stop}. ${s.recipient}`).join(", ");
+        const marker = L.marker(where, { icon: L.divIcon({ html: el, className: "", iconSize: [34, 34] }), zIndexOffset: i < 0 ? 0 : 1000 }).on("click", next).addTo(layer);
+        marker.getElement()?.setAttribute("aria-label", label);
+      }
+    }
+    if (depot) {
+      const el = document.createElement("span");
+      el.className = "map-depot";
+      el.textContent = t("map.depot");
+      L.marker([depot.lat, depot.lon], { icon: L.divIcon({ html: el, className: "", iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(layer);
+    }
+    // Recadrer en changeant de porteur ou quand de nouveaux points arrivent, pas à chaque réglage
+    const frame = `${view}:${total}:${depot?.address ?? ""}`;
+    if (framed.current !== frame && layer.getLayers().length) {
+      framed.current = frame;
+      map.fitBounds(layer.getBounds(), { padding: [36, 36], maxZoom: 17, animate: false });
+    }
+  }, [ready, tours, numbered, path, depot, picked, pick, view, total, t]);
+
+  return <div ref={box} className="map" role="region" aria-label={t("map.title")} />;
+}

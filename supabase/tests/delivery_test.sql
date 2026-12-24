@@ -89,6 +89,26 @@ do $$ declare k uuid := pg_temp.v('k'); l uuid := pg_temp.v('l'); begin
   begin perform public.delivery_place(pg_temp.sub(20), 'post'); raise exception 'abonné du voisin'; exception when insufficient_privilege then null; end;
 end $$;
 
+-- D2b. Carte : places gardées, adresse changée ignorée, ordre calculé, retour en arrière, dépôt
+do $$ declare k uuid := pg_temp.v('k'); l uuid := pg_temp.v('l'); da uuid := pg_temp.v('da'); pt jsonb; o text := pg_temp.tour(k); begin
+  assert (select count(*) from public.delivery_map(da)) = 6 and (select bool_and(geo is null) from public.delivery_map(da)), 'carte : ' || (select count(*) from public.delivery_map(da));
+  select jsonb_agg(jsonb_build_object('id', subscriber_id, 'line1', line1, 'postcode', postcode, 'city', city, 'lon', 2.3, 'lat', 49.9, 'geo', 'exact')) into pt from public.delivery_map(da);
+  assert public.delivery_locate(da, jsonb_build_array(pt->0 || '{"line1":"ailleurs"}', pt->0 || jsonb_build_object('id', pg_temp.sub(20)), pt->0 || jsonb_build_object('id', pg_temp.sub(6)))) = 0, 'ignorés';
+  assert public.delivery_locate(da, pt) = 6 and pg_temp.tour(k) = o and pg_temp.tour(l) = '5', 'places sans toucher à l''ordre';
+  begin perform public.delivery_locate(da, jsonb_build_array(pt->0 || '{"geo":"none"}')); raise exception 'introuvable avec une place'; exception when check_violation then null; end;
+  perform public.delivery_order(k, array[pg_temp.sub(4), pg_temp.sub(1), pg_temp.sub(4), pg_temp.sub(5), pg_temp.sub(20)]);
+  assert pg_temp.tour(k) = '41237' and pg_temp.tour(l) = '5' and (select count(*) from public.delivery_tour(k) where placed) = 2, 'ordre calculé : ' || pg_temp.tour(k);
+  perform public.delivery_order(k, '{}');
+  assert pg_temp.tour(k) = '24137' and not (select bool_or(placed) from public.delivery_tour(k)), 'par rue : ' || pg_temp.tour(k);
+  perform public.delivery_order(k, array[pg_temp.sub(3), pg_temp.sub(2), pg_temp.sub(7), pg_temp.sub(1)]);
+  assert pg_temp.tour(k) = o, 'comme avant : ' || pg_temp.tour(k) || ' ' || o;
+  update public.subscriber_addresses set status = 'review' where subscriber_id = pg_temp.sub(3);
+  update public.subscriber_addresses set status = 'ok' where subscriber_id = pg_temp.sub(3);
+  assert (select geo is null and placed from public.delivery_map(da) where subscriber_id = pg_temp.sub(3)), 'à rechercher, rang gardé';
+  insert into public.delivery_depots(tenant_id, address, lon, lat) values (da, 'Gare', 2.3, 49.9);
+  begin insert into public.delivery_depots(tenant_id, address, lon, lat) values (pg_temp.v('db'), 'Gare', 2.3, 49.9); raise exception 'dépôt du voisin'; exception when insufficient_privilege then null; end;
+end $$;
+
 -- D3. Répartition avant et après validation ; l'impayé n'a pas d'exemplaire et ne laisse pas de trou
 insert into public.mailings(tenant_id, title, ship_on) values (:'da', 'N1', (date_trunc('month', current_setting('t.d')::date) - interval '1 day')::date) returning id as m \gset
 select set_config('t.m', :'m', false), set_config('t.mo', date_trunc('month', date_trunc('month', current_setting('t.d')::date) - interval '1 day')::date::text, false);
@@ -133,10 +153,10 @@ reset role;
 do $$ declare u text; q text; begin
   foreach u in array array['b1', 'c1'] loop
     perform pg_temp.as_user(u);
-    assert (select count(*) from public.carriers) + (select count(*) from public.mailing_rounds) + (select count(*) from public.carrier_statements) + (select count(*) from public.delivery_stops)
+    assert (select count(*) from public.carriers) + (select count(*) from public.mailing_rounds) + (select count(*) from public.carrier_statements) + (select count(*) from public.delivery_stops) + (select count(*) from public.delivery_depots) + (select count(*) from public.delivery_map(pg_temp.v('da')))
       + (select count(*) from public.delivery_tour(pg_temp.v('l'))) + (select count(*) from public.delivery_of(pg_temp.sub(1))) + (select count(*) from public.mailing_split(pg_temp.v('m')))
       + (select count(*) from public.delivery_totals(pg_temp.v('da'), current_setting('t.mo')::date)) = 0, 'rien à voir : ' || u;
-    foreach q in array array['select public.delivery_place(pg_temp.sub(1), ''post'')', 'select public.carrier_remove(pg_temp.v(''k''))', 'select public.round_carrier(pg_temp.v(''m''), pg_temp.v(''k''), pg_temp.v(''k''))',
+    foreach q in array array['select public.delivery_place(pg_temp.sub(1), ''post'')', 'select public.carrier_remove(pg_temp.v(''k''))', 'select public.delivery_order(pg_temp.v(''k''), ''{}'')', 'select public.delivery_locate(pg_temp.v(''da''), ''[]'')', 'select public.round_carrier(pg_temp.v(''m''), pg_temp.v(''k''), pg_temp.v(''k''))',
       'select public.statement_close(pg_temp.v(''l''), current_setting(''t.mo'')::date, false)', 'insert into public.carriers(tenant_id, name) values (pg_temp.v(''da''), ''x'')'] loop
       begin execute q; raise exception 'autorisé à tort : % %', u, q; exception when insufficient_privilege then null; end;
     end loop;

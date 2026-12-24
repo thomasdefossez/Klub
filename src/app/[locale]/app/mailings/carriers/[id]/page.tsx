@@ -86,6 +86,7 @@ export default async function CarrierPage({ params, searchParams }: { params: Pr
         <>
           <section className="box noprint">
             <div><h2>{t("tour", { n: stops.length })}</h2><p className="hint">{t(stops.length ? "tourHelp" : "tourEmpty")}</p></div>
+            {stops.length > 0 && <div><Link className="btn" href={`/${locale}/app/mailings/carriers/map?c=${c.id}`}>{t("seeMap")}</Link></div>}
             {stops.length > 0 && (
               <div className="list">
                 {stops.map((s) => (

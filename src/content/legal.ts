@@ -244,7 +244,7 @@ export const PRIVACY: LegalDoc = {
             ["Brevo", "Envoi des e-mails", "[[à vérifier]]"],
             ["Anthropic", "Assistant et création de page par IA", "Traitement non garanti dans l’Union européenne"],
             ["Google", "Connexion avec un compte Google, si vous la choisissez", "[[à vérifier]]"],
-            ["IGN (Géoplateforme)", "Vérification d’une adresse postale, envoyée sans nom ni e-mail", "France"],
+            ["IGN (Géoplateforme)", "Vérification d’une adresse postale. Pour les tournées de portage : position des adresses, trajet et fond de carte. Tout est envoyé sans nom ni e-mail ; pour le fond de carte, l’IGN reçoit l’adresse IP du membre de l’équipe qui regarde la carte", "France"],
           ],
         },
         "Certains de ces prestataires peuvent traiter des données hors de l’Union européenne. Garantie applicable à chacun : [[clauses contractuelles types ou Data Privacy Framework, à vérifier dans chaque contrat]].",

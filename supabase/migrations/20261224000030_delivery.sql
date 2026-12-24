@@ -61,6 +61,11 @@ create table public.delivery_stops (
   by_post boolean not null default false,
   position integer,
   position_carrier uuid,
+  -- Place sur la carte, donnée par l'IGN. geo : exact (au numéro), near (à la rue), none (introuvable), vide (pas encore cherchée)
+  lon double precision check (lon between -180 and 180),
+  lat double precision check (lat between -90 and 90),
+  geo text check (geo in ('exact', 'near', 'none')),
+  check ((lon is null) = (lat is null) and (lon is null) = (coalesce(geo, 'none') = 'none')),
   check (not (by_post and carrier_id is not null)),
   foreign key (subscriber_id, tenant_id) references public.subscribers(id, tenant_id) on delete cascade,
   foreign key (carrier_id, tenant_id) references public.carriers(id, tenant_id) on delete cascade
@@ -80,6 +85,26 @@ $$;
 create trigger subscriber_addresses_moved after update on public.subscriber_addresses for each row
   when (old.line1 is distinct from new.line1 or old.postcode is distinct from new.postcode or old.city is distinct from new.city or old.country is distinct from new.country)
   execute function public.delivery_moved();
+
+-- Même adresse, mais une autre version retenue après confirmation : la place sur la carte est à rechercher, le reste est gardé
+create function public.delivery_unlocate()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  update public.delivery_stops set lon = null, lat = null, geo = null where subscriber_id = new.subscriber_id and geo is not null;
+  return null;
+end;
+$$;
+create trigger subscriber_addresses_unlocate after update on public.subscriber_addresses for each row
+  when (old.status is distinct from new.status or old.std_line1 is distinct from new.std_line1 or old.std_postcode is distinct from new.std_postcode or old.std_city is distinct from new.std_city)
+  execute function public.delivery_unlocate();
+
+-- Point de départ des tournées, facultatif
+create table public.delivery_depots (
+  tenant_id uuid primary key references public.tenants(id) on delete cascade,
+  address text not null check (char_length(address) between 1 and 200),
+  lon double precision not null check (lon between -180 and 180),
+  lat double precision not null check (lat between -90 and 90)
+);
 
 -- La tournée d'un secteur pour un envoi. carrier_id : qui l'a faite, donc qui est payé (un remplaçant, parfois).
 -- Sans donnée d'abonné : gardée après l'effacement des adresses, pour les relevés.
@@ -118,11 +143,13 @@ create index mailing_lines_round_idx on public.mailing_lines(mailing_id, sector_
 
 alter table public.carriers enable row level security;
 alter table public.delivery_stops enable row level security;
+alter table public.delivery_depots enable row level security;
 alter table public.mailing_rounds enable row level security;
 alter table public.carrier_statements enable row level security;
-revoke all on public.carriers, public.delivery_stops, public.mailing_rounds, public.carrier_statements from public, anon, authenticated;
+revoke all on public.carriers, public.delivery_stops, public.delivery_depots, public.mailing_rounds, public.carrier_statements from public, anon, authenticated;
 grant select, insert (tenant_id, name, postcodes, rate_mills), update (name, postcodes, rate_mills) on public.carriers to authenticated;
 grant select on public.delivery_stops, public.mailing_rounds, public.carrier_statements to authenticated;
+grant select, insert, update, delete on public.delivery_depots to authenticated;
 
 -- Tarifs et relevés : jamais pour un membre en lecture seule
 create function public.can_deliver(p_tenant uuid)
@@ -133,12 +160,14 @@ create policy carriers_read on public.carriers for select to authenticated using
 create policy carriers_insert on public.carriers for insert to authenticated with check (public.can_deliver(tenant_id));
 create policy carriers_update on public.carriers for update to authenticated using (active and public.can_deliver(tenant_id)) with check (public.can_deliver(tenant_id));
 create policy delivery_stops_read on public.delivery_stops for select to authenticated using (public.can_deliver(tenant_id));
+create policy delivery_depots_all on public.delivery_depots for all to authenticated using (public.can_deliver(tenant_id)) with check (public.can_deliver(tenant_id));
 create policy mailing_rounds_read on public.mailing_rounds for select to authenticated using (public.can_deliver(tenant_id));
 create policy carrier_statements_read on public.carrier_statements for select to authenticated using (public.can_deliver(tenant_id));
 
 -- Qui porte quoi, et dans quel ordre. Sans ordre choisi : par rue puis par numéro, en fin de tournée. Interne : ne vérifie pas les droits.
 create function public.delivery_plan(p_tenant uuid)
-returns table (subscriber_id uuid, carrier_id uuid, manual boolean, placed boolean, stop bigint, recipient text, line1 text, line2 text, postcode text, city text)
+returns table (subscriber_id uuid, carrier_id uuid, manual boolean, placed boolean, stop bigint, recipient text, line1 text, line2 text, postcode text, city text,
+  country text, lon double precision, lat double precision, geo text)
 language sql stable security definer set search_path = '' as $$
   with a as (
     select s.id, coalesce(a.recipient, nullif(btrim(concat_ws(' ', s.first_name, s.last_name)), ''), s.email) as recipient, a.line2, a.country,
@@ -151,14 +180,14 @@ language sql stable security definer set search_path = '' as $$
     where s.tenant_id = p_tenant and s.status = 'active' and s.anonymized_at is null),
   c as (
     select a.*, coalesce(st.by_post, false) or st.carrier_id is not null as manual,
-      case when st.by_post then null else coalesce(st.carrier_id, z.id) end as carrier_id, st.position, st.position_carrier
+      case when st.by_post then null else coalesce(st.carrier_id, z.id) end as carrier_id, st.position, st.position_carrier, st.lon, st.lat, st.geo
     from a left join public.delivery_stops st on st.subscriber_id = a.id
     left join lateral (select x.id from public.carriers x where x.tenant_id = p_tenant and x.active and a.country = 'FR' and a.postcode = any(x.postcodes) limit 1) z on true),
   p as (select c.*, case when c.position_carrier = c.carrier_id then c.position end as pos from c)
   select p.id, p.carrier_id, p.manual, p.pos is not null,
     row_number() over (partition by p.carrier_id order by p.pos nulls last, p.postcode, lower(regexp_replace(p.line1, '^\s*[0-9]+\s*((bis|ter|quater)\M)?[\s,]*', '', 'i')),
       substring(p.line1 from '^\s*([0-9]{1,8})')::integer nulls last, p.line1, p.id),
-    p.recipient, p.line1, p.line2, p.postcode, p.city
+    p.recipient, p.line1, p.line2, p.postcode, p.city, p.country, p.lon, p.lat, p.geo
   from p;
 $$;
 
@@ -205,6 +234,49 @@ begin
       select d.subscriber_id, true as other, row_number() over (order by d.stop) as n from public.delivery_plan(tid) d where d.carrier_id = target and d.subscriber_id <> p_subscriber
       union all select p_subscriber, false, greatest(p_stop, 1)) x
   on conflict (subscriber_id) do update set position = excluded.position, position_carrier = excluded.position_carrier;
+end;
+$$;
+
+-- Toutes les tournées, pour la carte. Les abonnés servis par la poste n'y sont pas.
+create function public.delivery_map(p_tenant uuid)
+returns table (subscriber_id uuid, carrier_id uuid, manual boolean, placed boolean, stop bigint, recipient text, line1 text, postcode text, city text, country text, lon double precision, lat double precision, geo text)
+language sql stable security definer set search_path = '' as $$
+  select d.subscriber_id, d.carrier_id, d.manual, d.placed, d.stop, d.recipient, d.line1, d.postcode, d.city, d.country, d.lon, d.lat, d.geo
+  from public.delivery_plan(p_tenant) d where d.carrier_id is not null and public.can_deliver(p_tenant) order by d.carrier_id, d.stop;
+$$;
+
+-- Enregistre les places trouvées par l'IGN. Une adresse changée entre-temps est ignorée : elle sera cherchée au prochain passage.
+create function public.delivery_locate(p_tenant uuid, p_points jsonb)
+returns integer language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  if not public.can_deliver(p_tenant) then raise exception 'forbidden' using errcode = '42501'; end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('delivery'), pg_catalog.hashtext(p_tenant::text));
+  insert into public.delivery_stops as st (subscriber_id, tenant_id, lon, lat, geo)
+    select d.subscriber_id, p_tenant, x.lon, x.lat, x.geo
+    from jsonb_to_recordset(p_points) x(id uuid, line1 text, postcode text, city text, lon double precision, lat double precision, geo text)
+    join public.delivery_plan(p_tenant) d on d.subscriber_id = x.id and d.line1 = x.line1 and d.postcode = x.postcode and d.city = x.city
+    where d.carrier_id is not null
+  on conflict (subscriber_id) do update set lon = excluded.lon, lat = excluded.lat, geo = excluded.geo;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+
+-- Range toute une tournée d'un coup. Les abonnés absents de la liste passent à la fin, à placer.
+create function public.delivery_order(p_carrier uuid, p_ids uuid[])
+returns void language plpgsql security definer set search_path = '' as $$
+declare tid uuid;
+begin
+  select c.tenant_id into tid from public.carriers c where c.id = p_carrier and c.active;
+  if tid is null or not public.can_deliver(tid) then raise exception 'forbidden' using errcode = '42501'; end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('delivery'), pg_catalog.hashtext(tid::text));
+  update public.delivery_stops set position = null, position_carrier = null where tenant_id = tid and position_carrier = p_carrier;
+  insert into public.delivery_stops as st (subscriber_id, tenant_id, position, position_carrier)
+    select d.subscriber_id, tid, min(x.n), p_carrier from unnest(p_ids) with ordinality x(id, n)
+    join public.delivery_plan(tid) d on d.subscriber_id = x.id and d.carrier_id = p_carrier group by d.subscriber_id
+  on conflict (subscriber_id) do update set position = excluded.position, position_carrier = excluded.position_carrier;
+  perform public.log_action(tid, 'delivery.order', p_carrier::text);
 end;
 $$;
 
@@ -422,10 +494,10 @@ begin
 end;
 $$;
 
-revoke all on function public.delivery_needs_print(), public.carriers_one_per_postcode(), public.delivery_moved(), public.can_deliver(uuid), public.delivery_plan(uuid),
+revoke all on function public.delivery_needs_print(), public.carriers_one_per_postcode(), public.delivery_moved(), public.delivery_unlocate(), public.delivery_map(uuid), public.delivery_locate(uuid, jsonb), public.delivery_order(uuid, uuid[]), public.can_deliver(uuid), public.delivery_plan(uuid),
   public.delivery_tour(uuid), public.delivery_of(uuid), public.delivery_place(uuid, text, uuid, integer), public.carrier_remove(uuid), public.mailing_split(uuid),
   public.statement_closed(uuid, date), public.round_open(uuid, uuid), public.delivery_missed(uuid, boolean), public.round_carrier(uuid, uuid, uuid),
   public.statement_close(uuid, date, boolean), public.delivery_totals(uuid, date) from public, anon, authenticated;
-grant execute on function public.can_deliver(uuid), public.delivery_tour(uuid), public.delivery_of(uuid), public.delivery_place(uuid, text, uuid, integer),
+grant execute on function public.delivery_map(uuid), public.delivery_locate(uuid, jsonb), public.delivery_order(uuid, uuid[]), public.can_deliver(uuid), public.delivery_tour(uuid), public.delivery_of(uuid), public.delivery_place(uuid, text, uuid, integer),
   public.carrier_remove(uuid), public.mailing_split(uuid), public.delivery_missed(uuid, boolean), public.round_carrier(uuid, uuid, uuid),
   public.statement_close(uuid, date, boolean), public.delivery_totals(uuid, date) to authenticated;

@@ -28,3 +28,29 @@ export async function getTotals(tenantId: string, month: string): Promise<Map<st
   if (error) throw new Error(`delivery totals: ${error.code}`);
   return new Map((data as Totals[]).map((t) => [t.carrier_id, t]));
 }
+
+export type MapStop = {
+  subscriber_id: string; carrier_id: string; manual: boolean; placed: boolean; stop: number; recipient: string; line1: string; postcode: string; city: string; country: string;
+  lon: number | null; lat: number | null; geo: "exact" | "near" | "none" | null;
+};
+export type Depot = { address: string; lon: number; lat: number };
+
+/** Toutes les tournées, dans l'ordre de passage. La base rend 1 000 lignes au plus à la fois. */
+export async function getMapStops(tenantId: string): Promise<MapStop[]> {
+  const supabase = await createClient();
+  const all: MapStop[] = [];
+  for (let from = 0; from < 20_000; from += 1000) {
+    const { data, error } = await supabase.rpc("delivery_map", { p_tenant: tenantId }).range(from, from + 999);
+    if (error) throw new Error(`delivery map: ${error.code}`);
+    all.push(...(data as MapStop[]));
+    if (data.length < 1000) break;
+  }
+  return all;
+}
+
+export async function getDepot(tenantId: string): Promise<Depot | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("delivery_depots").select("address, lon, lat").eq("tenant_id", tenantId).maybeSingle();
+  if (error) throw new Error(`depot: ${error.code}`);
+  return data as Depot | null;
+}

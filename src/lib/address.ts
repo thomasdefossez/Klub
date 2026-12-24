@@ -15,7 +15,7 @@ export type AddressCheck = {
   score: number | null;
 };
 
-type Feature = {
+export type Feature = {
   type?: string;
   score?: number;
   housenumber?: string;
@@ -23,6 +23,7 @@ type Feature = {
   postcode?: string;
   citycode?: string;
   city?: string;
+  at?: [number, number];
 };
 
 const NOTHING = { std_line1: null, std_postcode: null, std_city: null, insee: null, score: null };
@@ -104,19 +105,25 @@ export function judge(input: AddressInput, features: Feature[]): AddressCheck {
 
 export async function checkAddress(input: AddressInput): Promise<AddressCheck> {
   if (input.country !== "FR") return { ...NOTHING, status: "unchecked", reason: "foreign" };
-  const q = `${input.line1} ${input.postcode} ${input.city}`.replace(/\s+/g, " ").trim().slice(0, 200);
+  const found = await searchAddress(`${input.line1} ${input.postcode} ${input.city}`);
+  return found ? judge(input, found) : { ...NOTHING, status: "unchecked", reason: "unavailable" };
+}
+
+/** La meilleure réponse de l'IGN, avec sa place [longitude, latitude]. null : service indisponible. */
+export async function searchAddress(text: string): Promise<Feature[] | null> {
+  const q = text.replace(/\s+/g, " ").trim().slice(0, 200);
   try {
     const res = await fetch(`${SEARCH_URL}?${new URLSearchParams({ q, limit: "1", index: "address", autocomplete: "0" })}`, {
       signal: AbortSignal.timeout(5000),
       cache: "no-store",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = (await res.json()) as { features?: { properties?: Feature }[] };
+    const body = (await res.json()) as { features?: { properties?: Feature; geometry?: { coordinates?: [number, number] } }[] };
     if (!Array.isArray(body.features)) throw new Error("réponse inattendue");
-    return judge(input, body.features.map((x) => x.properties ?? {}));
+    return body.features.map((x) => ({ ...x.properties, at: x.geometry?.coordinates }));
   } catch (e) {
     // Jamais l'adresse dans les journaux
     console.error("[adresse] vérification impossible :", e instanceof Error ? e.message : "erreur");
-    return { ...NOTHING, status: "unchecked", reason: "unavailable" };
+    return null;
   }
 }
