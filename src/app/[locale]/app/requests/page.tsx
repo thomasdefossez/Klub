@@ -5,6 +5,7 @@ import { isLocale } from "@/i18n/routing";
 import type { Exchange } from "@/lib/assistant";
 import { requireTenant } from "@/lib/dal";
 import { initials } from "@/lib/initials";
+import { hasOption } from "@/lib/options";
 import type { RequestStatus } from "@/lib/requests";
 import { subscriberName } from "@/lib/subscriber-name";
 import { createClient } from "@/lib/supabase/server";
@@ -18,6 +19,7 @@ export default async function Requests({ params, searchParams }: { params: Promi
   const status: RequestStatus = s === "done" ? "done" : "open";
   const page = Math.max(1, Math.min(10000, parseInt(typeof p === "string" ? p : "1", 10) || 1));
   const { tenant } = await requireTenant(locale);
+  if (!(await hasOption(tenant.id, "tickets"))) notFound();
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();

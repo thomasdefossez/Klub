@@ -498,6 +498,7 @@
    "subject": "Anfrage eines Abonnenten: {email}",
    "title": "Ein Abonnent wartet auf deine Antwort",
    "intro": "{email} hat den KI-Assistenten gebeten, dir dieses Gespräch weiterzuleiten. Antworte in Klubo: Deine Antwort geht per E-Mail raus und die Anfrage gilt als erledigt.",
+   "introMail": "{email} hat den KI-Assistenten gebeten, dir dieses Gespräch weiterzuleiten. Antworte auf diese E-Mail, um direkt zu schreiben.",
    "cta": "Anfrage öffnen",
    "reader": "Abonnent",
    "assistant": "Assistent",
@@ -653,7 +654,8 @@
   "close": "Unterhaltung schließen",
   "role": "KI-Assistent",
   "hello": "Hallo! Ich helfe Ihnen gern bei Ihrem Abo von {brand}: Zahlungen, Rechnungen, Karte, Abo-Modell oder Kündigung. Was möchten Sie wissen?",
-  "notice": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht, oder nach 12 Monaten, wenn Sie sie an das Team senden.",
+  "notice": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht.",
+  "noticeTickets": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht, oder nach 12 Monaten, wenn Sie sie an das Team senden.",
   "you": "Sie:",
   "name": "Assistent:",
   "thinking": "Der Assistent schreibt…",
@@ -702,12 +704,14 @@
    "institutions": "Zugang für Institutionen",
    "segments": "Eigene Segmente",
    "assistant": "KI-Assistent",
+   "tickets": "Anfragen-Verwaltung",
    "onboarding": "Begleiteter Start"
   },
   "d": {
    "institutions": "Verkaufe eine Lizenz an eine Universität, eine Bibliothek oder ein Unternehmen.",
    "segments": "Erstelle deine eigenen Abonnentenlisten.",
    "assistant": "Er beantwortet die Fragen deiner Abonnenten.",
+   "tickets": "Finde die Anfragen aus dem KI-Assistenten, antworte und behalte offene im Blick.",
    "onboarding": "Wir übernehmen deine Abonnenten und erstellen deine Seite mit dir."
   },
   "priceMonth": "{amount} zzgl. USt. / Monat",

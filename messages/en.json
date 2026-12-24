@@ -498,6 +498,7 @@
    "subject": "Subscriber request: {email}",
    "title": "A subscriber is waiting for your reply",
    "intro": "{email} asked the AI assistant to pass this conversation on to you. Reply from Klubo: your reply goes out by email and the request is marked as handled.",
+   "introMail": "{email} asked the AI assistant to pass this conversation on to you. Reply to this email to write to them directly.",
    "cta": "Open the request",
    "reader": "Subscriber",
    "assistant": "Assistant",
@@ -653,7 +654,8 @@
   "close": "Close the conversation",
   "role": "AI assistant",
   "hello": "Hello! I can help with your {brand} subscription: payments, invoices, card, plan or cancellation. What would you like to know?",
-  "notice": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days, or 12 months if you send them to the team.",
+  "notice": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days.",
+  "noticeTickets": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days, or 12 months if you send them to the team.",
   "you": "You:",
   "name": "Assistant:",
   "thinking": "The assistant is writing…",
@@ -702,12 +704,14 @@
    "institutions": "Access for institutions",
    "segments": "Custom segments",
    "assistant": "AI assistant",
+   "tickets": "Request tracking",
    "onboarding": "Hands-on setup"
   },
   "d": {
    "institutions": "Sell one licence to a university, a library or a company.",
    "segments": "Create your own subscriber lists.",
    "assistant": "It answers your subscribers’ questions.",
+   "tickets": "Find the requests sent from the AI assistant, reply and track what’s left to handle.",
    "onboarding": "We bring in your subscribers and create your page with you."
   },
   "priceMonth": "{amount} excl. VAT / month",

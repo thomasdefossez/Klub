@@ -11,7 +11,7 @@ const ERR = { tooMany: "assist.tooMany", unavailable: "assist.unavailable", notS
 
 // Assistant IA, en bulle de messagerie : il répond et propose au plus un bouton, qui mène aux actions habituelles de la page.
 // <details> et non un état seul : la bulle s'ouvre aussi avant le chargement du JavaScript. Son <summary> ouvre et ferme.
-export function ReaderAssistant({ slug, brand, home, canContact, initial }: { slug: string; brand: string; home: string; canContact: boolean; initial: AssistantState }) {
+export function ReaderAssistant({ slug, brand, home, canContact, tickets, initial }: { slug: string; brand: string; home: string; canContact: boolean; tickets: boolean; initial: AssistantState }) {
   const t = useTranslations();
   const locale = useLocale();
   // Une seule file d'état pour les questions et la transmission : le champ « intent » choisit l'action
@@ -64,7 +64,7 @@ export function ReaderAssistant({ slug, brand, home, canContact, initial }: { sl
           </div>
         </header>
         <div className="chat-log" ref={log} role="log" aria-live="polite" aria-busy={pending} tabIndex={0} aria-label={t("assist.role")}>
-          <p className="chat-note">{t("assist.notice")}</p>
+          <p className="chat-note">{t(tickets ? "assist.noticeTickets" : "assist.notice")}</p>
           <p className="chat-a">{t("assist.hello", { brand })}</p>
           {state.messages.map((m, i) => (
             <div className="chat-turn" key={i}>

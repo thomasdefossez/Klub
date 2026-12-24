@@ -89,7 +89,7 @@ export async function savePricing(_: PricingState, fd: FormData): Promise<Pricin
 }
 
 export type OptionFormState = { error?: string } | undefined;
-const optionKey = z.enum(["institutions", "segments", "assistant", "onboarding"]);
+const optionKey = z.enum(["institutions", "segments", "assistant", "tickets", "onboarding"]);
 const priceCents = z.string().trim().regex(/^\d{1,5}([.,]\d{1,2})?$/).transform((v) => Math.round(Number(v.replace(",", ".")) * 100)).pipe(z.number().min(100).max(1000000));
 
 export async function saveOption(_: OptionFormState, fd: FormData): Promise<OptionFormState> {

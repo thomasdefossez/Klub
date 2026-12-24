@@ -13,6 +13,7 @@ import { currentReader, loadAccount, readerUrls, siteBySlug, stripeAccountOf, ty
 import { nextOffer, previewYearly, type NextOffer } from "@/lib/reader-plan";
 import { cancelSubscription, changeCard, keepPlan, readerLogout, resumeSubscription, switchPlan } from "@/lib/actions/reader";
 import { assistantConfig, currentConversation } from "@/lib/assistant";
+import { hasOption } from "@/lib/options";
 import type { Site } from "@/lib/paywall";
 import { LangSwitch } from "@/components/LangSwitch";
 import { ReaderAssistant } from "@/components/ReaderAssistant";
@@ -148,7 +149,7 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   }
 
   const assistant = await assistantConfig(site.tenantId);
-  const talk = assistant ? await currentConversation(site.tenantId, reader.id) : null;
+  const [talk, tickets] = assistant ? await Promise.all([currentConversation(site.tenantId, reader.id), hasOption(site.tenantId, "tickets")]) : [null, false];
 
   return shell(
     <>
@@ -168,7 +169,7 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} planned={s.plannedCents === null ? null : money(s.plannedCents, s.currency)} />)
       )}
-      {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} brand={site.name} home={urls.home} canContact={emailConfigured()} initial={talk} />}
+      {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} brand={site.name} home={urls.home} canContact={emailConfigured()} tickets={tickets} initial={talk} />}
       {loaded && loaded.invoices.length > 0 && (
         <section className="pub-card">
           <h2>{t("reader.invoices")}</h2>
