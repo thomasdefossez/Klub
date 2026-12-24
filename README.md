@@ -39,6 +39,10 @@ Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J
 
 La fiche abonné enregistre une adresse, la compare à la Base Adresse Nationale (service de géocodage de l'IGN, `data.geopf.fr`, ouvert et sans clé) et la marque distribuable, à confirmer, introuvable ou non vérifiée (étranger, service indisponible). Seule l'adresse est envoyée, sans nom ni e-mail. « Distribuable » veut dire que le numéro existe dans la base, pas que l'abonné y habite. La migration `20261223000019_subscriber_addresses.sql` doit être appliquée **avant** de déployer le code.
 
+## Réglages du paywall
+
+Onglet Paywall, table `paywall_settings` : titre, texte, bouton, nombre de paragraphes visibles, bloc dans l'article ou fenêtre. Champ vide = texte de Klubo, traduit. `data-klubo-keep` sur une page l'emporte sur le nombre réglé. La fenêtre se ferme, mais l'article reste coupé. Migration `20261224000026_paywall_settings.sql` à appliquer pour pouvoir enregistrer ; sans elle, le paywall garde ses réglages d'origine.
+
 ## Aperçu du paywall
 
 Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article (liens de l'accueil, sinon flux RSS) et y pose le vrai `paywall.js`, avec les réglages de « Ma page ». Rien n'est installé ni enregistré, sauf le nom du site dans le journal d'audit (limite : 30 aperçus par heure et par compte).

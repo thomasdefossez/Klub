@@ -544,7 +544,8 @@
   "logout": "Log out",
   "mailSubject": "{code} is your {brand} login code",
   "mailIntro": "Here is your code to log in to {brand}:",
-  "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email."
+  "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email.",
+  "close": "Close"
  },
  "paywall": {
   "title": "Keep your articles for your subscribers.",
@@ -558,7 +559,7 @@
   "regenConfirm": "The current key will stop working at once: your developer will have to put in the new one.",
   "secretOnce": "Copy it now and send it to your developer securely: for safety, it will never be shown again.",
   "step1Title": "1. Paste this script on your article pages",
-  "step1Lead": "Put it just before '</body>', and add data-klubo-locked to the element that holds the article. The script keeps the first 3 paragraphs (change it with data-klubo-keep), fades the text out and shows the block in your page’s colours.",
+  "step1Lead": "Put it just before '</body>', and add data-klubo-locked to the element that holds the article. The script keeps the paragraphs you chose above (data-klubo-keep changes it for one page), fades the text out and shows the block in your page’s colours.",
   "step2Title": "2. Recommended: check access on your server",
   "step2Lead": "Before sending an article, your server reads the klubo_token cookie and asks Klubo. If access is false, it only sends the beginning of the article.",
   "step3Title": "3. Test it",
@@ -591,7 +592,7 @@
    "example": "Example page",
    "frame": "Preview of your paywall",
    "shown": "Article shown: {title}",
-   "note": "This is a still copy of your page: ads, videos and some fonts may be missing. The block’s colours and logo are set in My page.",
+   "note": "This is a still copy of your page: ads, videos and some fonts may be missing.",
    "demoTitle": "Your article’s title",
    "issue": {
     "badUrl": "This address can’t be read. Check it: it should look like www.mysite.com.",
@@ -604,6 +605,25 @@
     "tooMany": "That’s a lot of previews in an hour. Try again a little later.",
     "generic": "The preview didn’t work. Please try again."
    }
+  },
+  "set": {
+   "texts": "Your texts",
+   "headline": "Title",
+   "message": "Text",
+   "button": "Button",
+   "textsHint": "Leave a field empty to keep Klubo’s text, translated into your site’s language.",
+   "layout": "Where it shows",
+   "layouts": {
+    "inline": "In the article",
+    "modal": "In a window on top"
+   },
+   "modalHint": "The reader can close the window, but the article stays blocked: the block goes back to the end of the visible text.",
+   "keep": "Visible paragraphs",
+   "less": "One less",
+   "more": "One more",
+   "look": "Colours, font and logo: <a>My page</a>.",
+   "saved": "Saved. Your site follows within a minute.",
+   "readonly": "Only the owner and admins can change the paywall."
   }
  },
  "reader": {

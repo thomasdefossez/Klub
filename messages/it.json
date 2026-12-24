@@ -544,7 +544,8 @@
   "logout": "Esci",
   "mailSubject": "{code} è il tuo codice di accesso {brand}",
   "mailIntro": "Ecco il tuo codice per accedere a {brand}:",
-  "mailOutro": "Vale 10 minuti. Se non l’hai richiesto, puoi ignorare questa email."
+  "mailOutro": "Vale 10 minuti. Se non l’hai richiesto, puoi ignorare questa email.",
+  "close": "Chiudi"
  },
  "paywall": {
   "title": "Riserva i tuoi articoli agli abbonati.",
@@ -558,7 +559,7 @@
   "regenConfirm": "La chiave attuale smetterà subito di funzionare: lo sviluppatore dovrà inserire quella nuova.",
   "secretOnce": "Copiala ora e inviala allo sviluppatore in modo sicuro: per sicurezza non verrà più mostrata.",
   "step1Title": "1. Incolla questo script nelle pagine degli articoli",
-  "step1Lead": "Mettilo subito prima di '</body>' e aggiungi data-klubo-locked all’elemento che contiene l’articolo. Lo script mantiene i primi 3 paragrafi (modificabile con data-klubo-keep), sfuma il testo e mostra il blocco con i colori della tua pagina.",
+  "step1Lead": "Mettilo subito prima di '</body>' e aggiungi data-klubo-locked all’elemento che contiene l’articolo. Lo script mantiene i paragrafi scelti sopra (data-klubo-keep lo cambia per una singola pagina), sfuma il testo e mostra il blocco con i colori della tua pagina.",
   "step2Title": "2. Consigliato: verifica l’accesso sul tuo server",
   "step2Lead": "Prima di inviare un articolo, il tuo server legge il cookie klubo_token e interroga Klubo. Se access è false, invia solo l’inizio dell’articolo.",
   "step3Title": "3. Prova",
@@ -591,7 +592,7 @@
    "example": "Pagina di esempio",
    "frame": "Anteprima del tuo paywall",
    "shown": "Articolo mostrato: {title}",
-   "note": "È una copia statica della tua pagina: pubblicità, video e alcuni caratteri possono mancare. I colori e il logo del blocco si impostano in La mia pagina.",
+   "note": "È una copia statica della tua pagina: pubblicità, video e alcuni caratteri possono mancare.",
    "demoTitle": "Il titolo del tuo articolo",
    "issue": {
     "badUrl": "Questo indirizzo non può essere letto. Controllalo: deve essere simile a www.miosito.it.",
@@ -604,6 +605,25 @@
     "tooMany": "Sono molte anteprime in un’ora. Riprova un po’ più tardi.",
     "generic": "L’anteprima non ha funzionato. Riprova."
    }
+  },
+  "set": {
+   "texts": "I tuoi testi",
+   "headline": "Titolo",
+   "message": "Testo",
+   "button": "Pulsante",
+   "textsHint": "Lascia un campo vuoto per mantenere il testo di Klubo, tradotto nella lingua del tuo sito.",
+   "layout": "Dove appare",
+   "layouts": {
+    "inline": "Nell’articolo",
+    "modal": "In una finestra sopra"
+   },
+   "modalHint": "Il lettore può chiudere la finestra, ma l’articolo resta bloccato: il blocco torna alla fine del testo visibile.",
+   "keep": "Paragrafi visibili",
+   "less": "Uno in meno",
+   "more": "Uno in più",
+   "look": "Colori, carattere e logo: <a>La mia pagina</a>.",
+   "saved": "Salvato. Il tuo sito si aggiorna entro un minuto.",
+   "readonly": "Solo il proprietario e gli admin possono modificare il paywall."
   }
  },
  "reader": {

@@ -67,20 +67,29 @@
   // À refaire une fois les feuilles de style chargées, qui seules disent s'il y a des colonnes.
   function settle() {
     var box = document.querySelector("[data-klubo-paywall]");
-    var body = box && box.previousElementSibling;
-    if (!body || !/flex|grid/.test(getComputedStyle(box.parentElement).display)) return;
+    if (!box || !box.previousElementSibling || !/flex|grid/.test(getComputedStyle(box.parentElement).display)) return;
     var inner = wrapInside(body);
     inner.style.webkitMaskImage = inner.style.maskImage = body.style.maskImage || body.style.webkitMaskImage;
     body.style.webkitMaskImage = body.style.maskImage = "none";
     body.appendChild(box);
   }
-  // Trois vrais paragraphes, sans compter les images, les boutons de partage ou les intertitres.
-  function keepFor(body) {
-    var seen = 0;
-    for (var i = 0; i < body.children.length; i++) {
-      if (body.children[i].tagName === "P" && textOf(body.children[i]) && ++seen === 3) return i + 1;
-    }
-    return body.children.length;
+
+  // Affiche le paywall sur l'article d'origine : au chargement, puis à chaque réglage changé dans Klubo.
+  var body, original;
+  function draw(config) {
+    each("[data-klubo-paywall]", function (n) { n.remove(); });
+    body.replaceChildren.apply(body, original.map(function (n) { return n.cloneNode(true); }));
+    window.__kluboPaywall = false;
+    window.__kluboPreview = config;
+    var s = document.createElement("script");
+    s.nonce = opts.nonce;
+    s.setAttribute("data-site", "preview");
+    s.setAttribute("data-lang", opts.lang);
+    s.textContent = opts.paywall;
+    document.head.appendChild(s);
+    s.remove();
+    // Le bloc est dessiné juste après, dans une promesse.
+    return new Promise(function (ok) { setTimeout(function () { settle(); show(); ok(); }, 30); });
   }
 
   var moved = false;
@@ -95,28 +104,20 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     revive();
-    var body = findBody();
+    body = findBody();
     if (!body) return tell({ issue: "noArticle", url: opts.url });
-    if (!body.hasAttribute("data-klubo-locked")) {
-      body.setAttribute("data-klubo-locked", "");
-      body.setAttribute("data-klubo-keep", String(keepFor(body)));
-    }
-    window.__kluboPreview = opts.config;
-    var s = document.createElement("script");
-    s.nonce = opts.nonce;
-    s.setAttribute("data-site", "preview");
-    s.setAttribute("data-lang", opts.lang);
-    s.textContent = opts.paywall;
-    document.head.appendChild(s);
-
+    body.setAttribute("data-klubo-locked", "");
+    original = Array.prototype.slice.call(body.childNodes);
     var title = document.querySelector('meta[property="og:title"]');
-    // Le bloc est dessiné juste après, dans une promesse.
-    setTimeout(function () {
-      settle();
+    draw(opts.config).then(function () {
       clearOverlays();
-      show();
       tell({ ok: true, demo: !!opts.demo, url: opts.url, title: ((title && title.content) || document.title || "").trim().slice(0, 160) });
-    }, 50);
+    });
+    addEventListener("message", function (e) {
+      if (e.source !== parent || !e.data || e.data.from !== "klubo-app") return;
+      var d = e.data;
+      draw(Object.assign({}, opts.config, { keep: d.keep, layout: d.layout, t: Object.assign({}, opts.config.t, d.t) }));
+    });
     addEventListener("load", function () { settle(); clearOverlays(); show(); });
     addEventListener("resize", show); // passage ordinateur / téléphone
   });

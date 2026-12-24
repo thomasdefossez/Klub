@@ -544,7 +544,8 @@
   "logout": "Abmelden",
   "mailSubject": "{code} ist dein Anmeldecode für {brand}",
   "mailIntro": "Hier ist dein Code für die Anmeldung bei {brand}:",
-  "mailOutro": "Er gilt 10 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail."
+  "mailOutro": "Er gilt 10 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail.",
+  "close": "Schließen"
  },
  "paywall": {
   "title": "Behalte deine Artikel deinen Abonnenten vor.",
@@ -558,7 +559,7 @@
   "regenConfirm": "Der aktuelle Schlüssel funktioniert sofort nicht mehr: Dein Entwickler muss den neuen eintragen.",
   "secretOnce": "Kopiere ihn jetzt und gib ihn sicher an deinen Entwickler weiter: Aus Sicherheitsgründen wird er nie wieder angezeigt.",
   "step1Title": "1. Füge dieses Skript in deine Artikelseiten ein",
-  "step1Lead": "Setze es direkt vor '</body>' und ergänze data-klubo-locked am Element mit dem Artikel. Das Skript behält die ersten 3 Absätze (änderbar mit data-klubo-keep), blendet den Text aus und zeigt den Block in den Farben deiner Seite.",
+  "step1Lead": "Setze es direkt vor '</body>' und ergänze data-klubo-locked am Element mit dem Artikel. Das Skript behält die oben gewählten Absätze (data-klubo-keep ändert das für eine einzelne Seite), blendet den Text aus und zeigt den Block in den Farben deiner Seite.",
   "step2Title": "2. Empfohlen: Zugang auf deinem Server prüfen",
   "step2Lead": "Bevor ein Artikel ausgeliefert wird, liest dein Server das Cookie klubo_token und fragt Klubo. Ist access false, sendet er nur den Anfang des Artikels.",
   "step3Title": "3. Testen",
@@ -591,7 +592,7 @@
    "example": "Beispielseite",
    "frame": "Vorschau deiner Paywall",
    "shown": "Gezeigter Artikel: {title}",
-   "note": "Das ist eine starre Kopie deiner Seite: Werbung, Videos und manche Schriften können fehlen. Farben und Logo des Blocks stellst du in Meine Seite ein.",
+   "note": "Das ist eine starre Kopie deiner Seite: Werbung, Videos und manche Schriften können fehlen.",
    "demoTitle": "Der Titel deines Artikels",
    "issue": {
     "badUrl": "Diese Adresse kann nicht gelesen werden. Prüfe sie: Sie sollte aussehen wie www.meineseite.de.",
@@ -604,6 +605,25 @@
     "tooMany": "Das waren viele Vorschauen in einer Stunde. Versuche es etwas später erneut.",
     "generic": "Die Vorschau hat nicht geklappt. Bitte versuche es erneut."
    }
+  },
+  "set": {
+   "texts": "Deine Texte",
+   "headline": "Titel",
+   "message": "Text",
+   "button": "Button",
+   "textsHint": "Lass ein Feld leer, um den Text von Klubo zu behalten, übersetzt in die Sprache deiner Website.",
+   "layout": "Wo sie erscheint",
+   "layouts": {
+    "inline": "Im Artikel",
+    "modal": "Als Fenster darüber"
+   },
+   "modalHint": "Der Leser kann das Fenster schließen, der Artikel bleibt aber gesperrt: Der Block rückt ans Ende des sichtbaren Textes.",
+   "keep": "Sichtbare Absätze",
+   "less": "Einer weniger",
+   "more": "Einer mehr",
+   "look": "Farben, Schrift und Logo: <a>Meine Seite</a>.",
+   "saved": "Gespeichert. Deine Website zieht innerhalb einer Minute nach.",
+   "readonly": "Nur Inhaber und Admins können die Paywall ändern."
   }
  },
  "reader": {

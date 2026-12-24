@@ -188,6 +188,11 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .snippet>button{position:absolute;top:8px;right:8px;background:#fff}
 details>summary{cursor:pointer;font-weight:700}
 /* Aperçu du paywall sur le site du média */
+.paywall-studio{grid-template-columns:minmax(280px,360px) 1fr}
+@media(max-width:860px){.paywall-studio{grid-template-columns:1fr}}
+.stepper{display:flex;align-items:center;gap:12px}.stepper output{min-width:32px;text-align:center;font:900 24px var(--fd)}
+.stepper button{width:44px;height:44px;border:var(--b);border-radius:50%;background:#fff;font-weight:700;font-size:20px}
+.stepper button:disabled{opacity:.4;cursor:default}
 .pv-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.pv-form label{flex:1 1 300px}
 .pv-stage{overflow:clip;border:var(--b);border-radius:20px;background:#fff;box-sizing:content-box}
 .pv-stage iframe{display:block;border:0;outline:1px solid #CFC4F5;transform-origin:0 0;transition:opacity .2s}

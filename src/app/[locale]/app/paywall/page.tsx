@@ -6,10 +6,10 @@ import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { newSiteKey } from "@/lib/paywall";
-import { subscribeUrl } from "@/lib/paywall-config";
+import { paywallSettings, subscribeUrl } from "@/lib/paywall-config";
 import { emailIssues } from "@/lib/email";
 import { Copy } from "@/components/DomainCard";
-import { PaywallPreview } from "@/components/PaywallPreview";
+import { PaywallStudio } from "@/components/PaywallStudio";
 import { PaywallSecret } from "@/components/PaywallSecret";
 
 type KeyRow = { site_key: string; secret_hint: string | null; secret_created_at: string | null };
@@ -40,6 +40,7 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const k = await keys(tenant.id);
+  const settings = await paywallSettings(tenant.id);
   const issues = emailIssues();
   const base = env().NEXT_PUBLIC_SITE_URL;
   const script = `<script src="${base}/paywall.js" data-site="${k.site_key}" data-lang="${locale}" defer></script>`;
@@ -66,7 +67,11 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
         </div>
       )}
 
-      <PaywallPreview />
+      <PaywallStudio
+        initial={settings}
+        defaults={{ headline: t("pw.headline"), message: t("pw.sub", { brand: tenant.name }), button: t("pw.subscribe") }}
+        canEdit={canEditOffers(role)}
+      />
 
       <section className="box">
         <div className="stack" style={{ gap: 6 }}>

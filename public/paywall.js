@@ -55,7 +55,7 @@
   ]).then(function (res) {
     var cfg = res[0], state = res[1];
     if (!cfg || state.access) return;
-    for (var i = 0; i < targets.length; i++) render(targets[i], cfg, state.loggedIn);
+    for (var i = 0; i < targets.length; i++) render(targets[i], cfg, state.loggedIn, i === 0);
   }).catch(function () { /* hors ligne : le serveur a déjà limité le contenu */ });
 
   // Aucun cookie : le parcours voyage dans le lien, et n'est enregistré que si la personne s'abonne.
@@ -67,10 +67,35 @@
     return u.toString();
   }
 
-  function render(target, cfg, loggedIn) {
+  // Nombre d'éléments à garder pour montrer « max » paragraphes : images, boutons et intertitres ne comptent pas.
+  function keepFor(target, max) {
+    var seen = 0, blocks = target.children;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].textContent.trim().length > 40 && ++seen >= max) return max > 0 ? i + 1 : 0;
+    }
+    return seen ? blocks.length : max;
+  }
+
+  // Fenêtre par-dessus la page. La fermer ne débloque rien : le bloc reprend sa place à la fin du texte visible.
+  function openModal(root, box, t) {
+    var win = el("dialog", { "aria-label": t.headline });
+    if (!win.showModal) return;
+    var veil = el("div", { class: "veil" });
+    var x = el("button", { class: "close", type: "button", "aria-label": t.close }, "\u00d7");
+    x.onclick = function () { win.close(); };
+    win.addEventListener("close", function () { x.remove(); veil.remove(); root.appendChild(box); win.remove(); });
+    root.appendChild(veil);
+    root.appendChild(win);
+    win.appendChild(box);
+    box.appendChild(x);
+    // Dans l'aperçu, la fenêtre s'affiche sans prendre le curseur à la personne qui écrit ses textes.
+    if (PREVIEW) win.setAttribute("open", ""); else win.showModal();
+  }
+
+  function render(target, cfg, loggedIn, first) {
     var s = cfg.style, t = cfg.t;
     // Paywall strict : si le serveur n'a pas déjà coupé l'article, on ne garde que les premiers paragraphes.
-    var keep = parseInt(target.getAttribute("data-klubo-keep") || "3", 10);
+    var keep = keepFor(target, parseInt(target.getAttribute("data-klubo-keep") || cfg.keep || "3", 10));
     if (keep >= 0 && target.children.length > keep) {
       while (target.children.length > keep) target.removeChild(target.lastElementChild);
     }
@@ -97,12 +122,16 @@
       "form .btn{padding:13px 22px;font-size:14px}" +
       "input{flex:1 1 200px;max-width:280px;padding:12px;border:0;border-radius:8px;font:15px " + s.font + ";color:#111;background:#fff}" +
       ".msg{font-size:14px;margin:14px 0 0}.err{display:inline-block;background:#fff;color:#B00020;border-radius:8px;padding:6px 10px}" +
+      "dialog{position:fixed;inset:0;margin:auto;width:min(560px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 32px);overflow:auto;border:0;padding:0;background:none;z-index:2147483647}dialog .box{margin:0;padding:48px 28px 36px;position:relative}" +
+      "dialog::backdrop{background:none}.veil{position:fixed;inset:0;background:rgb(0 0 0/.6);z-index:2147483646}" +
+      ".close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:inherit;font:28px/1 sans-serif;cursor:pointer}" +
       ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
     );
     root.appendChild(css);
     root.appendChild(el("p", { class: "locked" }, t.locked));
     var box = el("div", { class: "box", role: "region", "aria-label": t.headline });
     root.appendChild(box);
+    if (cfg.layout === "modal" && first) openModal(root, box, t);
 
     if (s.logo) box.appendChild(el("img", { class: "logo", src: s.logo, alt: cfg.name }));
     box.appendChild(el("h2", null, t.headline));

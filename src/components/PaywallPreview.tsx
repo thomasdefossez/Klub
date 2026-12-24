@@ -9,7 +9,9 @@ const WIDTH = { desktop: 1280, mobile: 390 } as const;
 const HEIGHT = { desktop: 820, mobile: 700 } as const;
 
 // Aperçu du paywall sur le site du média. Le cadre affiche /api/paywall/preview, qui répond par un message : la page montrée, ou le problème.
-export function PaywallPreview() {
+export type LiveSettings = { keep: number; layout: string; t: Record<string, string> };
+
+export function PaywallPreview({ live }: { live: LiveSettings }) {
   const t = useTranslations("paywall.preview");
   const locale = useLocale();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -21,6 +23,15 @@ export function PaywallPreview() {
   const [shown, setShown] = useState<Shown | null>(null);
   const [device, setDevice] = useState<keyof typeof WIDTH>("desktop");
   const [room, setRoom] = useState(0);
+  const [ready, setReady] = useState(0);
+
+  // Chaque réglage changé est redessiné dans le cadre, sans relire le site.
+  const sent = JSON.stringify(live);
+  useEffect(() => {
+    if (!ready) return;
+    const later = setTimeout(() => frame.current?.contentWindow?.postMessage({ from: "klubo-app", ...JSON.parse(sent) }, "*"), 120);
+    return () => clearTimeout(later);
+  }, [sent, ready]);
 
   useEffect(() => {
     const el = stage.current;
@@ -39,7 +50,9 @@ export function PaywallPreview() {
       setLoad((l) => ({ url: "", n: l.n + 1 }));
     };
     const onMessage = (e: MessageEvent) => {
-      if (e.source !== frame.current?.contentWindow || e.data?.from !== "klubo-preview" || !load.url) return;
+      if (e.source !== frame.current?.contentWindow || e.data?.from !== "klubo-preview") return;
+      if (e.data.ok) setReady((n) => n + 1);
+      if (!load.url) return;
       if (e.data.ok) {
         setBusy(false);
         setShown({ title: String(e.data.title ?? ""), url: String(e.data.url ?? "") });
@@ -58,9 +71,9 @@ export function PaywallPreview() {
   const query = new URLSearchParams({ lang: locale, ...(load.url && { url: load.url }) });
 
   return (
-    <section className="box">
+    <section className="box preview">
       <h2>{t("title")}</h2>
-      <p style={{ margin: 0 }}>{t("lead")}</p>
+      <p className="hint">{t("lead")}</p>
       <form
         className="pv-form"
         onSubmit={(e) => {
