@@ -5,12 +5,12 @@ import { countApiCall } from "@/lib/api-usage";
 import { CORS, json, normEmail, siteByKey } from "@/lib/paywall";
 import { paywallSettings } from "@/lib/paywall-config";
 import { visitAfterSignup } from "@/lib/paywall-visit";
-import { adminClient } from "@/lib/supabase/admin";
+import { requestSignup } from "@/lib/newsletter";
 
-// Garde-fou contre le remplissage automatique : au-delà, plus aucune adresse n'est enregistrée pendant l'heure.
-const MAX_PER_HOUR = 1000;
-
-// POST /api/paywall/newsletter { site, email, lang, page, visitor? } : inscrit à l'infolettre du média et ouvre l'article.
+// POST /api/paywall/newsletter { site, email, lang, page, visitor? } : demande l'inscription à l'infolettre du média et ouvre l'article.
+// L'adresse n'entre dans la liste qu'après le clic dans l'e-mail de confirmation (src/lib/newsletter.ts).
+// La réponse est toujours la même (adresse nouvelle, en attente, déjà inscrite ou plafond atteint) : elle ne dit rien sur la liste,
+// et un robot qui remplit le formulaire ne bloque jamais la lecture des autres.
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { site?: unknown; email?: unknown; lang?: unknown; page?: unknown; visitor?: unknown } | null;
   const site = await siteByKey(body?.site);
@@ -21,20 +21,11 @@ export async function POST(req: Request) {
   const email = normEmail(body?.email);
   if (!email) return json({ error: "invalid_email" }, 400);
 
-  const db = adminClient();
-  const since = new Date(Date.now() - 3600_000).toISOString();
-  const { count, error: failed } = await db.from("newsletter_signups").select("email", { count: "exact", head: true }).eq("tenant_id", site.tenantId).gte("consented_at", since);
-  if (failed) return json({ error: "unavailable" }, 503);
-  if ((count ?? 0) >= MAX_PER_HOUR) return json({ error: "too_many" }, 429);
   const l = typeof body?.lang === "string" ? body.lang.slice(0, 2).toLowerCase() : "";
-  const t = await getTranslations({ locale: isLocale(l) ? l : defaultLocale, namespace: "pw" });
-  const row = { tenant_id: site.tenantId, email, consent_text: t("nlConsent", { brand: site.name }).slice(0, 500), consented_at: new Date().toISOString(), page: cleanPage(body?.page) };
-  const { error } = await db.from("newsletter_signups").upsert(row as never, { onConflict: "tenant_id,email" });
-  if (error) {
-    console.error("newsletter signup", error.code);
-    return json({ error: "unavailable" }, 503);
-  }
-  // Même réponse que l'adresse soit nouvelle ou déjà inscrite.
+  const locale = isLocale(l) ? l : defaultLocale;
+  const t = await getTranslations({ locale, namespace: "pw" });
+  const outcome = await requestSignup(site, email, locale, t("nlConsent", { brand: site.name }).slice(0, 500), cleanPage(body?.page));
+  if (outcome === "capped") console.warn("newsletter: hourly cap reached", site.slug);
   return json(visitAfterSignup(site.tenantId, rules, body!));
 }
 export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });

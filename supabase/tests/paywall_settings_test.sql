@@ -52,6 +52,11 @@ do $$ declare n int; begin
   begin insert into public.newsletter_signups(tenant_id, email, consent_text) values (current_setting('t.tn')::uuid, 'a@b.fr', 'x'); raise exception 'écriture navigateur'; exception when insufficient_privilege then null; end;
   delete from public.newsletter_signups where email = 'max@lecteur.fr'; get diagnostics n = row_count;
   assert n = 1, 'effacement';
+  -- Double opt-in : l'équipe voit si l'adresse est confirmée, jamais le jeton du lien de confirmation
+  perform confirmed_at from public.newsletter_signups;
+  begin perform token_hash from public.newsletter_signups; raise exception 'jeton lisible'; exception when insufficient_privilege then null; end;
+  begin perform sent_at from public.newsletter_signups; raise exception 'date d''envoi lisible'; exception when insufficient_privilege then null; end;
+  begin update public.newsletter_signups set confirmed_at = now(); raise exception 'confirmation par le navigateur'; exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 insert into public.subscribers(id, tenant_id, email) values ('00000000-0000-0000-0000-00002000f901', :'tn', 'Zoe@lecteur.fr');

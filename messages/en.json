@@ -511,6 +511,14 @@
    "title": "Reply to your request",
    "recap": "Your question: “{question}”",
    "more": "To add something, just reply to this email."
+  },
+  "nlConfirm": {
+   "subject": "Confirm your subscription to the {brand} newsletter",
+   "title": "One last step",
+   "intro": "Someone, probably you, asked to receive the {brand} newsletter at this address. Click the button to confirm.",
+   "cta": "Confirm my subscription",
+   "ignore": "If this wasn’t you, ignore this email: you won’t receive anything.",
+   "footer": "You are receiving this email because this address was entered on the {brand} website."
   }
  },
  "rem": {
@@ -653,9 +661,9 @@
   },
   "nl": {
    "title": "Your newsletter addresses",
-   "count": "{n, plural, =0 {No address yet.} one {# address collected.} other {# addresses collected.}}",
+   "count": "{n, plural, =0 {No address yet.} one {# confirmed address.} other {# confirmed addresses.}}",
    "export": "Download (CSV)",
-   "hint": "Import the file into the tool that sends your newsletter: Klubo doesn’t send it. The addresses aren’t verified, and are deleted after 3 years. Unsubscribes are handled in your tool.",
+   "hint": "Import the file into the tool that sends your newsletter: Klubo doesn’t send it. It only holds addresses confirmed by their owner (link in an email). They are deleted after 3 years. Unsubscribes are handled in your tool.",
    "forget": "A reader asks to be deleted",
    "forgetEmail": "Their email",
    "forgetGo": "Delete",
@@ -895,5 +903,14 @@
    "empty": "Write your reply first (4,000 characters at most).",
    "notSent": "Your reply wasn’t sent. Please try again."
   }
+ },
+ "nlConfirm": {
+  "title": "Confirm your subscription",
+  "lead": "Click the button to receive the {brand} newsletter.",
+  "button": "Confirm",
+  "doneTitle": "All set",
+  "done": "You are subscribed to the {brand} newsletter. You can unsubscribe at any time.",
+  "expiredTitle": "Link expired",
+  "expired": "This link is no longer valid or has already been used. You can enter your address again on the publication’s website."
  }
 }

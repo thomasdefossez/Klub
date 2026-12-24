@@ -511,6 +511,14 @@
    "title": "Risposta alla tua richiesta",
    "recap": "La tua domanda: «{question}»",
    "more": "Per aggiungere qualcosa, rispondi a questa email."
+  },
+  "nlConfirm": {
+   "subject": "Conferma l’iscrizione alla newsletter di {brand}",
+   "title": "Un ultimo passo",
+   "intro": "Qualcuno, probabilmente tu, ha chiesto di ricevere la newsletter di {brand} a questo indirizzo. Clicca sul pulsante per confermare.",
+   "cta": "Conferma l’iscrizione",
+   "ignore": "Se non sei stato tu, ignora questa email: non riceverai nulla.",
+   "footer": "Ricevi questa email perché questo indirizzo è stato inserito sul sito di {brand}."
   }
  },
  "rem": {
@@ -653,9 +661,9 @@
   },
   "nl": {
    "title": "Gli indirizzi della tua newsletter",
-   "count": "{n, plural, =0 {Ancora nessun indirizzo.} one {# indirizzo raccolto.} other {# indirizzi raccolti.}}",
+   "count": "{n, plural, =0 {Ancora nessun indirizzo.} one {# indirizzo confermato.} other {# indirizzi confermati.}}",
    "export": "Scarica (CSV)",
-   "hint": "Importa il file nello strumento che invia la tua newsletter: Klubo non la invia. Gli indirizzi non sono verificati e vengono eliminati dopo 3 anni. Le disiscrizioni si gestiscono nel tuo strumento.",
+   "hint": "Importa il file nello strumento che invia la tua newsletter: Klubo non la invia. Contiene solo gli indirizzi confermati dal titolare (link in un’email). Vengono eliminati dopo 3 anni. Le disiscrizioni si gestiscono nel tuo strumento.",
    "forget": "Un lettore chiede di essere eliminato",
    "forgetEmail": "La sua email",
    "forgetGo": "Elimina",
@@ -895,5 +903,14 @@
    "empty": "Scrivi prima la risposta (massimo 4.000 caratteri).",
    "notSent": "La risposta non è stata inviata. Riprova."
   }
+ },
+ "nlConfirm": {
+  "title": "Conferma l’iscrizione",
+  "lead": "Clicca sul pulsante per ricevere la newsletter di {brand}.",
+  "button": "Conferma",
+  "doneTitle": "Fatto",
+  "done": "Sei iscritto alla newsletter di {brand}. Puoi annullare l’iscrizione in qualsiasi momento.",
+  "expiredTitle": "Link scaduto",
+  "expired": "Questo link non è più valido o è già stato usato. Puoi inserire di nuovo il tuo indirizzo sul sito della testata."
  }
 }

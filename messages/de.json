@@ -511,6 +511,14 @@
    "title": "Antwort auf Ihre Anfrage",
    "recap": "Ihre Frage: „{question}“",
    "more": "Wenn Sie etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail."
+  },
+  "nlConfirm": {
+   "subject": "Bestätige dein Abonnement des Newsletters von {brand}",
+   "title": "Ein letzter Schritt",
+   "intro": "Jemand, wahrscheinlich du, möchte den Newsletter von {brand} an diese Adresse erhalten. Klicke auf die Schaltfläche, um zu bestätigen.",
+   "cta": "Abonnement bestätigen",
+   "ignore": "Wenn du das nicht warst, ignoriere diese E-Mail: Du erhältst nichts.",
+   "footer": "Du erhältst diese E-Mail, weil diese Adresse auf der Website von {brand} eingegeben wurde."
   }
  },
  "rem": {
@@ -653,9 +661,9 @@
   },
   "nl": {
    "title": "Deine Newsletter-Adressen",
-   "count": "{n, plural, =0 {Noch keine Adresse.} one {# Adresse gesammelt.} other {# Adressen gesammelt.}}",
+   "count": "{n, plural, =0 {Noch keine Adresse.} one {# bestätigte Adresse.} other {# bestätigte Adressen.}}",
    "export": "Herunterladen (CSV)",
-   "hint": "Importiere die Datei in das Tool, das deinen Newsletter verschickt: Klubo verschickt ihn nicht. Die Adressen sind nicht überprüft und werden nach 3 Jahren gelöscht. Abmeldungen verwaltest du in deinem Tool.",
+   "hint": "Importiere die Datei in das Tool, das deinen Newsletter verschickt: Klubo verschickt ihn nicht. Sie enthält nur Adressen, die ihr Inhaber bestätigt hat (Link in einer E-Mail). Sie werden nach 3 Jahren gelöscht. Abmeldungen verwaltest du in deinem Tool.",
    "forget": "Ein Leser möchte gelöscht werden",
    "forgetEmail": "Seine E-Mail",
    "forgetGo": "Löschen",
@@ -895,5 +903,14 @@
    "empty": "Schreibe zuerst deine Antwort (höchstens 4.000 Zeichen).",
    "notSent": "Deine Antwort wurde nicht gesendet. Bitte versuche es erneut."
   }
+ },
+ "nlConfirm": {
+  "title": "Abonnement bestätigen",
+  "lead": "Klicke auf die Schaltfläche, um den Newsletter von {brand} zu erhalten.",
+  "button": "Bestätigen",
+  "doneTitle": "Erledigt",
+  "done": "Du hast den Newsletter von {brand} abonniert. Du kannst dich jederzeit abmelden.",
+  "expiredTitle": "Link abgelaufen",
+  "expired": "Dieser Link ist nicht mehr gültig oder wurde bereits verwendet. Du kannst deine Adresse erneut auf der Website des Mediums eingeben."
  }
 }
