@@ -912,5 +912,102 @@
   "done": "Sei iscritto alla newsletter di {brand}. Puoi annullare l’iscrizione in qualsiasi momento.",
   "expiredTitle": "Link scaduto",
   "expired": "Questo link non è più valido o è già stato usato. Puoi inserire di nuovo il tuo indirizzo sul sito della testata."
+ },
+ "footer": {
+  "label": "Pagine di Klubo",
+  "terms": "Termini",
+  "privacy": "GDPR"
+ },
+ "legal": {
+  "termsTitle": "Condizioni d’uso",
+  "termsSoon": "Le nostre condizioni sono in fase di stesura. Saranno pubblicate su questa pagina.",
+  "privacyTitle": "I tuoi dati e il GDPR",
+  "privacySoon": "La nostra informativa sulla privacy è in fase di stesura. Sarà pubblicata su questa pagina.",
+  "already": "Cosa fa già Klubo",
+  "fact1": "Il database di Klubo è ospitato a Parigi.",
+  "fact2": "Ogni cliente ha accesso solo ai propri abbonati.",
+  "fact3": "Un abbonato che chiede l’oblio può essere anonimizzato dalla sua scheda.",
+  "fact4": "La cronologia di navigazione degli abbonati viene eliminata dopo 12 mesi."
+ },
+ "tools": {
+  "title": "Scopri quanto rendono davvero i tuoi abbonamenti.",
+  "lead": "Cinque strumenti gratuiti, senza creare un account. I tuoi dati restano nel tuo browser.",
+  "endTitle": "Vuoi lanciare i tuoi abbonamenti?",
+  "churn": {
+   "name": "Abbandono",
+   "title": "Quanti abbonati perdi?",
+   "hint": "Il tuo tasso di abbandono, il suo effetto su un anno e quanto resta un abbonato.",
+   "period": "Periodo",
+   "month": "Un mese",
+   "quarter": "Un trimestre",
+   "year": "Un anno",
+   "start": "Abbonati all’inizio",
+   "lost": "Di questi, quanti se ne sono andati",
+   "rate": "Tasso di abbandono",
+   "retention": "Abbonati mantenuti",
+   "yearly": "Persi in un anno a questo ritmo",
+   "life": "Permanenza media di un abbonato",
+   "months": "{n} mesi",
+   "noLoss": "Nessun abbandono",
+   "fix": "Inserisci un numero di abbonati maggiore di zero e non più abbandoni che abbonati."
+  },
+  "fees": {
+   "name": "Commissioni Stripe",
+   "title": "Quanto ti resta dopo Stripe?",
+   "hint": "Quanto trattiene Stripe su ogni pagamento, a seconda di come paga il tuo abbonato.",
+   "price": "Prezzo pagato (€)",
+   "method": "Metodo di pagamento",
+   "eea": "Carta europea",
+   "uk": "Carta britannica",
+   "sepa": "Addebito diretto SEPA",
+   "billing": "Aggiungi Stripe Billing, che gestisce i pagamenti ricorrenti (0,7%)",
+   "net": "Ricevi",
+   "fee": "Commissioni di Stripe",
+   "share": "Quota del prezzo",
+   "fix": "Inserisci un prezzo maggiore di zero, per esempio 9,90.",
+   "note": "Prima della tua IVA e del prezzo di Klubo. <a>Tariffe pubbliche di Stripe in Francia</a>, dicembre 2026; le carte premium e le altre carte estere possono costare di più."
+  },
+  "change": {
+   "name": "Cambio di piano",
+   "title": "Quanto costa cambiare piano a metà periodo?",
+   "hint": "Quanto addebitare a un abbonato che cambia piano prima della prossima scadenza, al giorno.",
+   "from": "Prezzo attuale (€)",
+   "to": "Nuovo prezzo (€)",
+   "days": "Giorni nel periodo",
+   "left": "Giorni rimanenti",
+   "due": "Da pagare oggi",
+   "owed": "Credito per l’abbonato",
+   "credit": "Parte non usata del vecchio piano",
+   "charge": "Nuovo piano fino alla scadenza",
+   "next": "Prossima scadenza",
+   "fix": "Inserisci i due prezzi e non più giorni rimanenti che giorni nel periodo."
+  },
+  "revenue": {
+   "name": "Ricavo per 1.000 letture",
+   "title": "Quanto ti rendono 1.000 pagine lette?",
+   "hint": "Confronta quanto rendono abbonamenti e pubblicità a parità di pubblico.",
+   "reads": "Pagine lette al mese",
+   "subs": "Abbonamenti al mese (€)",
+   "ads": "Pubblicità al mese (€)",
+   "total": "Per 1.000 pagine lette",
+   "fromSubs": "Dagli abbonamenti",
+   "fromAds": "Dalla pubblicità",
+   "lift": "Il 10% in più, in un anno",
+   "fix": "Inserisci un numero di pagine maggiore di zero, e 0 se non hai pubblicità."
+  },
+  "robots": {
+   "name": "Robot IA",
+   "title": "Quali robot IA possono leggere i tuoi articoli?",
+   "hint": "Scegli chi escludere, poi incolla il risultato nel file robots.txt del tuo sito.",
+   "block": "Escludi",
+   "training": "L’addestramento delle IA",
+   "trainingHint": "I tuoi articoli servono ad addestrare modelli. Escluderli non ti toglie dalla ricerca Google.",
+   "search": "I motori di ricerca delle IA",
+   "searchHint": "Possono citarti con un link. Se li escludi, rischi di non comparire più nelle loro risposte.",
+   "visit": "Le visite richieste da un utente",
+   "visitHint": "Qualcuno chiede al proprio assistente di aprire la tua pagina. Alcuni assistenti in questo caso non seguono robots.txt.",
+   "note": "robots.txt è una richiesta, non un blocco: solo un paywall che taglia l’articolo lato server lo protegge davvero. Elenco di dicembre 2026.",
+   "none": "Niente da aggiungere: lasci entrare tutti i robot IA."
+  }
  }
 }

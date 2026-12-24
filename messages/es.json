@@ -912,5 +912,102 @@
   "done": "Te has suscrito al boletín de {brand}. Puedes darte de baja en cualquier momento.",
   "expiredTitle": "Enlace caducado",
   "expired": "Este enlace ya no es válido o ya se ha usado. Puedes volver a dejar tu dirección en el sitio del medio."
+ },
+ "footer": {
+  "label": "Páginas de Klubo",
+  "terms": "Condiciones",
+  "privacy": "RGPD"
+ },
+ "legal": {
+  "termsTitle": "Condiciones de uso",
+  "termsSoon": "Estamos redactando nuestras condiciones. Se publicarán en esta página.",
+  "privacyTitle": "Tus datos y el RGPD",
+  "privacySoon": "Estamos redactando nuestra política de privacidad. Se publicará en esta página.",
+  "already": "Lo que Klubo ya hace",
+  "fact1": "La base de datos de Klubo está alojada en París.",
+  "fact2": "Cada cliente solo tiene acceso a sus propios suscriptores.",
+  "fact3": "Un suscriptor que pide el olvido puede anonimizarse desde su ficha.",
+  "fact4": "El historial de navegación de los suscriptores se borra a los 12 meses."
+ },
+ "tools": {
+  "title": "Descubre cuánto rinden de verdad tus suscripciones.",
+  "lead": "Cinco herramientas gratuitas, sin crear cuenta. Tus cifras se quedan en tu navegador.",
+  "endTitle": "¿Quieres lanzar tus propias suscripciones?",
+  "churn": {
+   "name": "Bajas",
+   "title": "¿Cuántos suscriptores pierdes?",
+   "hint": "Tu tasa de bajas, lo que supone en un año y cuánto tiempo se queda un suscriptor.",
+   "period": "Periodo",
+   "month": "Un mes",
+   "quarter": "Un trimestre",
+   "year": "Un año",
+   "start": "Suscriptores al inicio",
+   "lost": "De ellos, cuántos se fueron",
+   "rate": "Tasa de bajas",
+   "retention": "Suscriptores conservados",
+   "yearly": "Perdidos en un año a este ritmo",
+   "life": "Permanencia media de un suscriptor",
+   "months": "{n} meses",
+   "noLoss": "Ninguna baja",
+   "fix": "Introduce un número de suscriptores mayor que cero y no más bajas que suscriptores."
+  },
+  "fees": {
+   "name": "Comisiones de Stripe",
+   "title": "¿Cuánto te queda después de Stripe?",
+   "hint": "Lo que cobra Stripe por cada pago, según cómo pague tu suscriptor.",
+   "price": "Precio pagado (€)",
+   "method": "Método de pago",
+   "eea": "Tarjeta europea",
+   "uk": "Tarjeta británica",
+   "sepa": "Adeudo directo SEPA",
+   "billing": "Añadir Stripe Billing, que gestiona los pagos recurrentes (0,7 %)",
+   "net": "Recibes",
+   "fee": "Comisiones de Stripe",
+   "share": "Parte del precio",
+   "fix": "Introduce un precio mayor que cero, por ejemplo 9,90.",
+   "note": "Antes de tu IVA y del precio de Klubo. <a>Tarifas públicas de Stripe en Francia</a>, diciembre de 2026; las tarjetas premium y otras tarjetas extranjeras pueden costar más."
+  },
+  "change": {
+   "name": "Cambio de plan",
+   "title": "¿Cuánto cuesta cambiar de plan a mitad de periodo?",
+   "hint": "Lo que hay que cobrar a un suscriptor que cambia de plan antes de su próxima factura, al día.",
+   "from": "Precio actual (€)",
+   "to": "Precio nuevo (€)",
+   "days": "Días del periodo",
+   "left": "Días restantes",
+   "due": "A pagar hoy",
+   "owed": "Saldo a favor del suscriptor",
+   "credit": "Parte no usada del plan anterior",
+   "charge": "Plan nuevo hasta la próxima factura",
+   "next": "Próxima factura",
+   "fix": "Introduce los dos precios y no más días restantes que días del periodo."
+  },
+  "revenue": {
+   "name": "Ingresos por 1000 lecturas",
+   "title": "¿Cuánto te dan 1000 páginas leídas?",
+   "hint": "Compara lo que aportan tus suscripciones y tu publicidad con la misma audiencia.",
+   "reads": "Páginas leídas al mes",
+   "subs": "Suscripciones al mes (€)",
+   "ads": "Publicidad al mes (€)",
+   "total": "Por 1000 páginas leídas",
+   "fromSubs": "Por suscripciones",
+   "fromAds": "Por publicidad",
+   "lift": "Un 10 % más, en un año",
+   "fix": "Introduce un número de páginas mayor que cero, y 0 si no tienes publicidad."
+  },
+  "robots": {
+   "name": "Robots de IA",
+   "title": "¿Qué robots de IA pueden leer tus artículos?",
+   "hint": "Elige a quién rechazas y pega el resultado en el archivo robots.txt de tu sitio.",
+   "block": "Rechazar",
+   "training": "El entrenamiento de las IA",
+   "trainingHint": "Tus artículos sirven para entrenar modelos. Rechazarlos no te quita de la búsqueda de Google.",
+   "search": "Los buscadores de IA",
+   "searchHint": "Pueden citarte con un enlace. Si los rechazas, puede que ya no aparezcas en sus respuestas.",
+   "visit": "Las visitas pedidas por un usuario",
+   "visitHint": "Alguien pide a su asistente que abra tu página. Algunos asistentes no siguen robots.txt en ese caso.",
+   "note": "robots.txt es una petición, no un candado: solo un paywall que corta el artículo en el servidor lo protege de verdad. Lista de diciembre de 2026.",
+   "none": "Nada que añadir: dejas entrar a todos los robots de IA."
+  }
  }
 }

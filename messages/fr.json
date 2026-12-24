@@ -912,5 +912,102 @@
   "done": "Vous êtes inscrit à l’infolettre de {brand}. Vous pourrez vous désinscrire à tout moment.",
   "expiredTitle": "Lien expiré",
   "expired": "Ce lien n’est plus valable ou a déjà servi. Vous pouvez laisser à nouveau votre adresse sur le site du média."
+ },
+ "footer": {
+  "label": "Pages de Klubo",
+  "terms": "CGU",
+  "privacy": "RGPD"
+ },
+ "legal": {
+  "termsTitle": "Conditions générales d’utilisation",
+  "termsSoon": "Nos conditions sont en cours de rédaction. Elles seront publiées sur cette page.",
+  "privacyTitle": "Tes données et le RGPD",
+  "privacySoon": "Notre politique de confidentialité est en cours de rédaction. Elle sera publiée sur cette page.",
+  "already": "Ce que Klubo fait déjà",
+  "fact1": "La base de données de Klubo est hébergée à Paris.",
+  "fact2": "Chaque client n’a accès qu’à ses propres abonnés.",
+  "fact3": "Un abonné qui demande l’oubli peut être anonymisé depuis sa fiche.",
+  "fact4": "L’historique de navigation des abonnés est effacé après 12 mois."
+ },
+ "tools": {
+  "title": "Sache ce que tes abonnements rapportent vraiment.",
+  "lead": "Cinq outils gratuits, sans créer de compte. Tes chiffres restent dans ton navigateur.",
+  "endTitle": "Prêt à lancer tes propres abonnements ?",
+  "churn": {
+   "name": "Désabonnement",
+   "title": "Combien d’abonnés perds-tu ?",
+   "hint": "Ton taux de désabonnement, ce qu’il donne sur un an, et combien de temps reste un abonné.",
+   "period": "Période",
+   "month": "Un mois",
+   "quarter": "Un trimestre",
+   "year": "Un an",
+   "start": "Abonnés au début",
+   "lost": "Parmi eux, combien sont partis",
+   "rate": "Taux de désabonnement",
+   "retention": "Abonnés gardés",
+   "yearly": "Perdus en un an à ce rythme",
+   "life": "Durée moyenne d’un abonné",
+   "months": "{n} mois",
+   "noLoss": "Aucun départ",
+   "fix": "Entre un nombre d’abonnés supérieur à zéro, et pas plus de départs que d’abonnés."
+  },
+  "fees": {
+   "name": "Frais Stripe",
+   "title": "Que te reste-t-il après Stripe ?",
+   "hint": "Ce que Stripe prend sur chaque paiement, selon la façon dont ton abonné paie.",
+   "price": "Prix payé (€)",
+   "method": "Moyen de paiement",
+   "eea": "Carte européenne",
+   "uk": "Carte britannique",
+   "sepa": "Prélèvement SEPA",
+   "billing": "Ajouter Stripe Billing, qui gère les paiements récurrents (0,7 %)",
+   "net": "Tu reçois",
+   "fee": "Frais de Stripe",
+   "share": "Part du prix",
+   "fix": "Entre un prix supérieur à zéro, par exemple 9,90.",
+   "note": "Avant ta TVA et le prix de Klubo. <a>Tarifs publics de Stripe en France</a>, décembre 2026 ; les cartes premium et les autres cartes étrangères peuvent coûter plus."
+  },
+  "change": {
+   "name": "Changement de formule",
+   "title": "Combien coûte un changement de formule en cours de route ?",
+   "hint": "Ce qu’il faut facturer à un abonné qui change de formule avant sa prochaine échéance, au jour près.",
+   "from": "Prix actuel (€)",
+   "to": "Nouveau prix (€)",
+   "days": "Jours dans la période",
+   "left": "Jours restants",
+   "due": "À payer aujourd’hui",
+   "owed": "Avoir pour l’abonné",
+   "credit": "Part non utilisée de l’ancienne formule",
+   "charge": "Nouvelle formule jusqu’à l’échéance",
+   "next": "Prochaine échéance",
+   "fix": "Entre les deux prix, et pas plus de jours restants que de jours dans la période."
+  },
+  "revenue": {
+   "name": "Revenu pour 1 000 lectures",
+   "title": "Que te rapportent 1 000 pages lues ?",
+   "hint": "Compare ce que rapportent tes abonnements et ta publicité pour la même audience.",
+   "reads": "Pages lues par mois",
+   "subs": "Abonnements par mois (€)",
+   "ads": "Publicité par mois (€)",
+   "total": "Pour 1 000 pages lues",
+   "fromSubs": "Grâce aux abonnements",
+   "fromAds": "Grâce à la publicité",
+   "lift": "10 % de plus, sur un an",
+   "fix": "Entre un nombre de pages supérieur à zéro, et 0 si tu n’as pas de publicité."
+  },
+  "robots": {
+   "name": "Robots d’IA",
+   "title": "Quels robots d’IA peuvent lire tes articles ?",
+   "hint": "Choisis qui tu refuses, puis colle le résultat dans le fichier robots.txt de ton site.",
+   "block": "Refuser",
+   "training": "L’entraînement des IA",
+   "trainingHint": "Tes articles servent à entraîner des modèles. Les refuser ne te retire pas de la recherche Google.",
+   "search": "Les moteurs de recherche des IA",
+   "searchHint": "Ils peuvent te citer avec un lien. Si tu les refuses, tu risques de ne plus apparaître dans leurs réponses.",
+   "visit": "Les visites demandées par un utilisateur",
+   "visitHint": "Quelqu’un demande à son assistant d’ouvrir ta page. Certains assistants ne suivent pas robots.txt dans ce cas.",
+   "note": "robots.txt est une demande, pas un verrou : seul un paywall qui coupe l’article côté serveur le protège vraiment. Liste de décembre 2026.",
+   "none": "Rien à ajouter : tu laisses entrer tous les robots d’IA."
+  }
  }
 }

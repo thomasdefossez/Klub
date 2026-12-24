@@ -52,6 +52,10 @@ Trois modes : tout le monde (par défaut), après des articles offerts, ou infol
 - Infolettre : `newsletter_signups` garde l'adresse, la phrase acceptée, la date et la page. Adresses non vérifiées, export CSV, effacement à la demande, à l'anonymisation de l'abonné et après 3 ans. Klubo n'envoie pas l'infolettre.
 - Migration `20261224000027_paywall_rules.sql`, à appliquer après la 26. Sans elles, tout le monde est bloqué, comme avant.
 
+## Goodies & Tools
+
+Page publique `/fr/tools`, liée au pied de page de l'accueil. Les calculs (`src/lib/tools.ts`) se font dans le navigateur, rien n'est enregistré. Deux listes datées sont à relire de temps en temps : les tarifs de Stripe et les noms des robots d'IA. Les pages `/fr/terms` et `/fr/privacy` sont des pages d'attente, à remplacer par les textes d'un juriste.
+
 ## Aperçu du paywall
 
 Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article (liens de l'accueil, sinon flux RSS) et y pose le vrai `paywall.js`, avec les réglages de « Ma page ». Rien n'est installé ni enregistré, sauf le nom du site dans le journal d'audit (limite : 30 aperçus par heure et par compte).

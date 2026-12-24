@@ -912,5 +912,102 @@
   "done": "Du hast den Newsletter von {brand} abonniert. Du kannst dich jederzeit abmelden.",
   "expiredTitle": "Link abgelaufen",
   "expired": "Dieser Link ist nicht mehr gültig oder wurde bereits verwendet. Du kannst deine Adresse erneut auf der Website des Mediums eingeben."
+ },
+ "footer": {
+  "label": "Klubo-Seiten",
+  "terms": "AGB",
+  "privacy": "DSGVO"
+ },
+ "legal": {
+  "termsTitle": "Allgemeine Geschäftsbedingungen",
+  "termsSoon": "Unsere AGB werden gerade verfasst. Sie werden auf dieser Seite veröffentlicht.",
+  "privacyTitle": "Deine Daten und die DSGVO",
+  "privacySoon": "Unsere Datenschutzerklärung wird gerade verfasst. Sie wird auf dieser Seite veröffentlicht.",
+  "already": "Was Klubo schon tut",
+  "fact1": "Die Datenbank von Klubo wird in Paris gehostet.",
+  "fact2": "Jeder Kunde hat nur Zugriff auf seine eigenen Abonnenten.",
+  "fact3": "Wer vergessen werden möchte, kann über sein Abonnentenprofil anonymisiert werden.",
+  "fact4": "Der Browserverlauf der Abonnenten wird nach 12 Monaten gelöscht."
+ },
+ "tools": {
+  "title": "Finde heraus, was deine Abos wirklich einbringen.",
+  "lead": "Fünf kostenlose Tools, ohne Konto. Deine Zahlen bleiben in deinem Browser.",
+  "endTitle": "Bereit für deine eigenen Abos?",
+  "churn": {
+   "name": "Kündigungsrate",
+   "title": "Wie viele Abonnenten verlierst du?",
+   "hint": "Deine Kündigungsrate, ihre Wirkung über ein Jahr und wie lange ein Abonnent bleibt.",
+   "period": "Zeitraum",
+   "month": "Ein Monat",
+   "quarter": "Ein Quartal",
+   "year": "Ein Jahr",
+   "start": "Abonnenten zu Beginn",
+   "lost": "Davon gekündigt",
+   "rate": "Kündigungsrate",
+   "retention": "Gehaltene Abonnenten",
+   "yearly": "Verlust pro Jahr bei diesem Tempo",
+   "life": "Durchschnittliche Abodauer",
+   "months": "{n} Monate",
+   "noLoss": "Keine Kündigung",
+   "fix": "Gib mehr als null Abonnenten ein und nicht mehr Kündigungen als Abonnenten."
+  },
+  "fees": {
+   "name": "Stripe-Gebühren",
+   "title": "Was bleibt dir nach Stripe?",
+   "hint": "Was Stripe von jeder Zahlung nimmt, je nachdem, wie dein Abonnent zahlt.",
+   "price": "Gezahlter Preis (€)",
+   "method": "Zahlungsart",
+   "eea": "Europäische Karte",
+   "uk": "Britische Karte",
+   "sepa": "SEPA-Lastschrift",
+   "billing": "Stripe Billing für wiederkehrende Zahlungen hinzufügen (0,7 %)",
+   "net": "Du erhältst",
+   "fee": "Gebühren von Stripe",
+   "share": "Anteil am Preis",
+   "fix": "Gib einen Preis über null ein, zum Beispiel 9,90.",
+   "note": "Vor deiner Mehrwertsteuer und dem Preis von Klubo. <a>Öffentliche Preise von Stripe in Frankreich</a>, Dezember 2026; Premium- und andere ausländische Karten können mehr kosten."
+  },
+  "change": {
+   "name": "Tarifwechsel",
+   "title": "Was kostet ein Tarifwechsel mittendrin?",
+   "hint": "Was du einem Abonnenten berechnest, der vor der nächsten Rechnung wechselt, taggenau.",
+   "from": "Aktueller Preis (€)",
+   "to": "Neuer Preis (€)",
+   "days": "Tage im Zeitraum",
+   "left": "Verbleibende Tage",
+   "due": "Heute zu zahlen",
+   "owed": "Guthaben für den Abonnenten",
+   "credit": "Ungenutzter Teil des alten Tarifs",
+   "charge": "Neuer Tarif bis zur nächsten Rechnung",
+   "next": "Nächste Rechnung",
+   "fix": "Gib beide Preise ein und nicht mehr verbleibende Tage als Tage im Zeitraum."
+  },
+  "revenue": {
+   "name": "Umsatz pro 1.000 Aufrufe",
+   "title": "Was bringen dir 1.000 Seitenaufrufe?",
+   "hint": "Vergleiche, was deine Abos und deine Werbung bei gleicher Reichweite einbringen.",
+   "reads": "Seitenaufrufe pro Monat",
+   "subs": "Abos pro Monat (€)",
+   "ads": "Werbung pro Monat (€)",
+   "total": "Pro 1.000 Aufrufe",
+   "fromSubs": "Aus Abos",
+   "fromAds": "Aus Werbung",
+   "lift": "10 % mehr, übers Jahr",
+   "fix": "Gib mehr als null Aufrufe ein, und 0, wenn du keine Werbung hast."
+  },
+  "robots": {
+   "name": "KI-Bots",
+   "title": "Welche KI-Bots dürfen deine Artikel lesen?",
+   "hint": "Wähle aus, wen du aussperrst, und füge das Ergebnis in die robots.txt deiner Website ein.",
+   "block": "Aussperren",
+   "training": "KI-Training",
+   "trainingHint": "Deine Artikel dienen zum Trainieren von Modellen. Wenn du sie sperrst, bleibst du in der Google-Suche.",
+   "search": "KI-Suchmaschinen",
+   "searchHint": "Sie können dich mit Link zitieren. Sperrst du sie, erscheinst du womöglich nicht mehr in ihren Antworten.",
+   "visit": "Von Nutzern angeforderte Besuche",
+   "visitHint": "Jemand bittet seinen Assistenten, deine Seite zu öffnen. Manche Assistenten beachten robots.txt dann nicht.",
+   "note": "robots.txt ist eine Bitte, kein Schloss: Nur eine Paywall, die den Artikel auf dem Server kürzt, schützt ihn wirklich. Liste vom Dezember 2026.",
+   "none": "Nichts hinzuzufügen: Du lässt alle KI-Bots herein."
+  }
  }
 }
