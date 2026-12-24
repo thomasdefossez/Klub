@@ -108,7 +108,8 @@
   "trial": "Prova",
   "duo": "Opzione duo",
   "price": "Prezzo (€)",
-  "active": "Attivo"
+  "active": "Attivo",
+  "print": "Include la versione cartacea"
  },
  "offerDesc": {
   "month": "Senza vincoli, si rinnova ogni mese.",
@@ -124,7 +125,8 @@
   "account": "Il mio account",
   "brand": "La mia pagina",
   "paywall": "Paywall",
-  "requests": "Richieste"
+  "requests": "Richieste",
+  "mailings": "Spedizioni"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -224,7 +226,8 @@
    "street": "Il nome della via è simile, ma non identico.",
    "not_found": "Nessun indirizzo simile nella base nazionale francese. Controlla i dati inseriti.",
    "foreign": "Si possono verificare solo gli indirizzi in Francia.",
-   "unavailable": "Il servizio indirizzi non ha risposto. L’indirizzo è salvato: salvalo di nuovo più tardi per verificarlo."
+   "unavailable": "Il servizio indirizzi non ha risposto. L’indirizzo è salvato: salvalo di nuovo più tardi per verificarlo.",
+   "returned": "Una copia è tornata indietro. Correggi l’indirizzo o confermalo per riprendere le spedizioni."
   },
   "useProposal": "Usa l’indirizzo proposto",
   "keepMine": "Conferma l’indirizzo inserito",
@@ -237,7 +240,8 @@
   "country": "Paese",
   "save": "Verifica e salva",
   "delete": "Elimina l’indirizzo",
-  "errFields": "Controlla l’indirizzo: servono numero e via, un CAP di 5 cifre per la Francia e la città."
+  "errFields": "Controlla l’indirizzo: servono numero e via, un CAP di 5 cifre per la Francia e la città.",
+  "recipient": "Nome sulla busta (se diverso)"
  },
  "activity": {
   "title": "Attività",
@@ -346,7 +350,8 @@
   "unavailable": "Questo piano non è disponibile al momento.",
   "thanksTitle": "Benvenuto a bordo!",
   "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella.",
-  "saveBadge": "−{n}%"
+  "saveBadge": "−{n}%",
+  "print": "Edizione cartacea consegnata al tuo indirizzo"
  },
  "brand": {
   "title": "La tua pagina di abbonamento, con i tuoi colori.",
@@ -723,7 +728,11 @@
    "error": "L’operazione non è riuscita. Riprova.",
    "switchedYear": "Ora hai la formula annuale.",
    "switchedMonth": "Il passaggio al mensile è programmato.",
-   "review": "L’importo è stato aggiornato. Controllalo prima di confermare."
+   "review": "L’importo è stato aggiornato. Controllalo prima di confermare.",
+   "addressSaved": "Il tuo indirizzo è salvato. Sarà usato per la prossima spedizione.",
+   "pauseSaved": "Le spedizioni sono sospese in queste date.",
+   "pauseEnded": "Le spedizioni riprendono.",
+   "reported": "Grazie, la segnalazione è stata inviata."
   },
   "switch": {
    "year": "Passa all’annuale",
@@ -741,6 +750,43 @@
    "planned": "Passerai al mensile il {date}, a {price} al mese.",
    "awaiting": "Il passaggio all’annuale è in attesa di pagamento: paga la fattura qui sotto per completarlo. Altrimenti viene annullato entro 24 ore e la formula attuale continua.",
    "undo": "Resta all’annuale"
+  },
+  "print": {
+   "title": "Edizione cartacea",
+   "noAddress": "Aggiungi il tuo indirizzo per ricevere l’edizione cartacea.",
+   "returned": "Una copia inviata a questo indirizzo è tornata indietro. Controllalo per ricevere i prossimi numeri.",
+   "proposal": "Intendevi {address}?",
+   "accept": "Usa questo indirizzo",
+   "unknown": "Questo indirizzo non è stato riconosciuto. Controllalo; se è giusto, {brand} lo confermerà.",
+   "add": "Aggiungi il mio indirizzo",
+   "edit": "Cambia il mio indirizzo",
+   "name": "Nome sulla busta",
+   "save": "Salva il mio indirizzo",
+   "pauseTitle": "Vai in vacanza?",
+   "pauseLead": "Sospendi le spedizioni mentre sei via. Mantieni l’accesso online.",
+   "paused": "Nessuna spedizione dal {from} al {until}.",
+   "pause": "Sospendi le mie spedizioni",
+   "pauseEdit": "Cambia le date",
+   "resume": "Riprendi ora",
+   "from": "Dal",
+   "until": "Al (incluso)",
+   "pauseHelp": "I numeri spediti in queste date non ti verranno inviati, nemmeno più tardi. Il prezzo dell’abbonamento non cambia.",
+   "pauseSave": "Sospendi",
+   "err": {
+    "fields": "Servono nome, numero e via, CAP e città.",
+    "dates": "Scegli date a partire da oggi, entro sei mesi."
+   },
+   "copies": "Ultimi numeri",
+   "planned": "Spedizione prevista il {date}",
+   "sentOn": "Spedito il {date}",
+   "report": "Non l’ho ricevuto",
+   "state": {
+    "onway": "In arrivo",
+    "returned": "Tornato indietro: controlla l’indirizzo",
+    "reported": "Segnalato come non ricevuto",
+    "resent": "Nuova copia spedita",
+    "closed": "Segnalazione chiusa"
+   }
   }
  },
  "assist": {
@@ -799,14 +845,16 @@
    "segments": "Segmenti su misura",
    "assistant": "Assistente IA",
    "tickets": "Gestione delle richieste",
-   "onboarding": "Avvio assistito"
+   "onboarding": "Avvio assistito",
+   "print": "Spedizioni cartacee"
   },
   "d": {
    "institutions": "Vendi una licenza a un’università, una biblioteca o un’azienda.",
    "segments": "Crea le tue liste di abbonati.",
    "assistant": "Risponde alle domande dei tuoi abbonati.",
    "tickets": "Ritrova le richieste inviate dall’assistente IA, rispondi e segui quelle ancora da gestire.",
-   "onboarding": "Importiamo i tuoi abbonati e creiamo la tua pagina con te."
+   "onboarding": "Importiamo i tuoi abbonati e creiamo la tua pagina con te.",
+   "print": "Per ogni numero, l’elenco degli abbonati da servire e il file per la tipografia."
   },
   "priceMonth": "{amount} + IVA / mese",
   "priceOnce": "{amount} + IVA, una sola volta",
@@ -1004,6 +1052,76 @@
    "visitHint": "Qualcuno chiede al proprio assistente di aprire la tua pagina. Alcuni assistenti in questo caso non seguono robots.txt.",
    "note": "robots.txt è una richiesta, non un blocco: solo un paywall che taglia l’articolo lato server lo protegge davvero. Elenco di dicembre 2026.",
    "none": "Niente da aggiungere: lasci entrare tutti i robot IA."
+  }
+ },
+ "mailing": {
+  "count": "{n, plural, one {# copia non ricevuta da gestire} other {# copie non ricevute da gestire}}",
+  "lead": "Prepara un numero: Klubo trova chi deve riceverlo e ti dà il file per la tipografia.",
+  "noOffer": "Per iniziare, scegli quale piano include la versione cartacea.",
+  "toOffers": "Scegli il piano",
+  "new": "Prepara una spedizione",
+  "issue": "Numero",
+  "issueExample": "N. 42, gennaio",
+  "shipOn": "Data di spedizione",
+  "prepare": "Vedi l’elenco",
+  "err": {
+   "fields": "Indica il numero e una data di spedizione entro un anno.",
+   "empty": "Nessuno da servire per ora."
+  },
+  "reports": "Copie non ricevute",
+  "reportsHelp": "Segnalate dai tuoi abbonati. Rispedisci una copia o chiudi senza rispedire.",
+  "resent": "Copia rispedita",
+  "dismiss": "Chiudi",
+  "history": "Le tue spedizioni",
+  "none": "Ancora nessuna spedizione.",
+  "copies": "{n, plural, one {# copia} other {# copie}}",
+  "status": {
+   "draft": "Da confermare",
+   "ready": "Elenco pronto"
+  },
+  "all": "← Tutte le spedizioni",
+  "shipDate": "Spedizione il {date}",
+  "toSend": "{n, plural, one {copia da spedire} other {copie da spedire}}",
+  "lockHelp": "Una volta confermato, l’elenco non cambia più e scarichi il file.",
+  "lock": "{n, plural, one {Conferma # copia} other {Conferma # copie}}",
+  "aside": "Messi da parte",
+  "asideHelp": "Questi abbonati non riceveranno questo numero. Correggi quello che puoi: l’elenco si aggiorna fino alla conferma.",
+  "reason": {
+   "address": "{n, plural, one {# indirizzo da correggere} other {# indirizzi da correggere}}",
+   "missing": "{n, plural, one {# senza indirizzo o nome} other {# senza indirizzo o nome}}",
+   "unpaid": "{n, plural, one {# non pagato} other {# non pagati}}",
+   "holiday": "{n, plural, one {# in vacanza} other {# in vacanza}}",
+   "ended": "{n, plural, one {# abbonamento terminato a quella data} other {# abbonamenti terminati a quella data}}"
+  },
+  "fix": {
+   "address": "Apri la scheda per correggere o confermare l’indirizzo.",
+   "missing": "Aggiungi l’indirizzo e il nome sulla busta. Anche l’abbonato può farlo nella sua area.",
+   "unpaid": "Tornano nell’elenco appena hanno pagato.",
+   "holiday": "Hanno chiesto di sospendere le consegne in questa data.",
+   "ended": "La loro disdetta ha effetto prima della data di spedizione."
+  },
+  "more": "e altri {n}",
+  "delete": "Elimina questa spedizione",
+  "locked": "{n, plural, one {copia nel file} other {copie nel file}}",
+  "lockedMore": "Messi da parte: {aside} · Tornate: {back}",
+  "fileHelp": "Una riga per copia, in ordine di CAP. Contiene nomi e indirizzi: invialo solo alla tipografia o a chi spedisce.",
+  "file": "Scarica il file",
+  "returns": "Copie tornate indietro",
+  "returnsHelp": "È tornata una busta? Trova il nome: l’indirizzo resta da parte finché non viene corretto.",
+  "search": "Nome, CAP o città",
+  "returned": "Tornata",
+  "return": "Segna come tornata",
+  "returnUndo": "Annulla",
+  "noMatch": "Nessuna copia con questo nome o città.",
+  "erased": "Nomi e indirizzi vengono eliminati dopo 12 mesi.",
+  "csv": {
+   "name": "Nome",
+   "line1": "Indirizzo",
+   "line2": "Complemento",
+   "postcode": "CAP",
+   "city": "Città",
+   "country": "Paese",
+   "copies": "Copie"
   }
  }
 }

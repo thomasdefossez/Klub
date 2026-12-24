@@ -5,13 +5,14 @@ import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 // « Mon compte » est dans le menu de droite (AccountMenu) : ici, seulement le travail du média.
-const TABS = [["dash", ""], ["subs", "/subscribers"], ["requests", "/requests"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"]] as const;
+const TABS = [["dash", ""], ["subs", "/subscribers"], ["requests", "/requests"], ["mailings", "/mailings"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"]] as const;
 
-/** `requests` : demandes à traiter, ou null pour cacher l'onglet (média sans l'option « tickets ») */
-export function Tabs({ requests }: { requests: number | null }) {
+/** Onglets des options, avec ce qui reste à traiter ; null cache l'onglet (média sans l'option). */
+export function Tabs({ requests, mailings }: { requests: number | null; mailings: number | null }) {
   const t = useTranslations();
   const locale = useLocale();
   const path = usePathname();
+  const todo: Partial<Record<(typeof TABS)[number][0], number | null>> = { requests, mailings };
   const base = `/${locale}/app`;
   const nav = useRef<HTMLElement>(null);
 
@@ -24,13 +25,14 @@ export function Tabs({ requests }: { requests: number | null }) {
 
   return (
     <nav className="tabs" aria-label="Menu" ref={nav}>
-      {TABS.filter(([k]) => k !== "requests" || requests !== null).map(([k, p]) => {
+      {TABS.filter(([k]) => todo[k] !== null).map(([k, p]) => {
         const href = base + p;
+        const n = todo[k];
         const cur = p === "" ? path === base : path.startsWith(href);
         return (
           <Link key={k} className="st" href={href} aria-current={cur ? "page" : undefined}>
             {t(`nav.${k}`)}
-            {k === "requests" && !!requests && <><span className="st-n" aria-hidden="true">{requests > 99 ? "99+" : requests}</span><span className="sr"> ({t("req.count", { n: requests })})</span></>}
+            {!!n && <><span className="st-n" aria-hidden="true">{n > 99 ? "99+" : n}</span><span className="sr"> ({t(k === "mailings" ? "mailing.count" : "req.count", { n })})</span></>}
           </Link>
         );
       })}

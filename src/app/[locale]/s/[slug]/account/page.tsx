@@ -18,13 +18,14 @@ import type { Site } from "@/lib/paywall";
 import { LangSwitch } from "@/components/LangSwitch";
 import { ReaderAssistant } from "@/components/ReaderAssistant";
 import { PubShell } from "@/components/PubShell";
+import { ReaderPrint } from "@/components/ReaderPrint";
 import { ReaderLogin } from "@/components/ReaderLogin";
 import { Submit } from "@/components/Submit";
 
 export const maxDuration = 60; // réponse de l’assistant IA comprise
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
-const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "review", "error"] as const;
+const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "review", "addressSaved", "pauseSaved", "pauseEnded", "reported", "error"] as const;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -169,6 +170,7 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} planned={s.plannedCents === null ? null : money(s.plannedCents, s.currency)} />)
       )}
+      <ReaderPrint site={site} reader={reader} locale={locale} />
       {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} brand={site.name} home={urls.home} canContact={emailConfigured()} tickets={tickets} initial={talk} />}
       {loaded && loaded.invoices.length > 0 && (
         <section className="pub-card">

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { purgeActivity } from "@/lib/activity";
 import { purgeAssistant } from "@/lib/assistant";
+import { purgeMailings } from "@/lib/mailings";
 import { purgeNewsletter } from "@/lib/newsletter";
 import { isCronRequest, runReminders } from "@/lib/payment-reminders";
 
@@ -12,6 +13,7 @@ export async function GET(request: Request) {
   await purgeActivity().catch(() => console.error("activity purge", "unavailable"));
   await purgeAssistant().catch(() => console.error("assistant purge", "unavailable"));
   await purgeNewsletter().catch(() => console.error("newsletter purge", "unavailable"));
+  await purgeMailings().catch(() => console.error("mailings purge", "unavailable"));
   try {
     const stats = await runReminders();
     console.info("payment reminders", stats);

@@ -55,7 +55,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           </div>
         ) : <p className="note">{t("subs.readonly")}</p>}
       </section>
-      {!s.anonymized_at && <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} />}
+      {!s.anonymized_at && <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} name={[s.first_name, s.last_name].filter(Boolean).join(" ")} />}
       <div className="duo">
         <section className="box">
           <h2>{t("subs.payments")}</h2>

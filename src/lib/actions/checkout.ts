@@ -5,6 +5,8 @@ import { isLocale, defaultLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
 import { env } from "@/lib/env";
+import { hasOption } from "@/lib/options";
+import { addressCountries } from "@/lib/validation";
 import { journeyMetadata } from "@/lib/activity";
 
 export type CheckoutState = { error?: "unavailable" | "genericError" } | undefined;
@@ -27,12 +29,13 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
     if (!tenant || tenant.suspended_at) return { error: "unavailable" };
     const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
       db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
-      db.from("offers").select("id, kind, price_cents, active, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),
+      db.from("offers").select("id, kind, price_cents, active, print, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),
       db.from("custom_domains").select("hostname").eq("tenant_id", tenant.id).eq("verified", true).eq("dns_ok", true).maybeSingle(),
     ]);
     const account = acc as { account_id: string; charges_enabled: boolean } | null;
-    const offer = off as { id: string; kind: SellableKind; price_cents: number; active: boolean; stripe_price_id: string | null; stripe_price_cents: number | null } | null;
+    const offer = off as { id: string; kind: SellableKind; price_cents: number; active: boolean; print: boolean; stripe_price_id: string | null; stripe_price_cents: number | null } | null;
     if (!account?.charges_enabled || !offer?.active || offer.price_cents <= 0) return { error: "unavailable" };
+    const paper = offer.print && (await hasOption(tenant.id, "print"));
     const price = await ensurePrice(offer, account.account_id, tenant.name);
     // Retour sur le domaine du client s'il est actif, sinon sur l'adresse Klubo
     const host = (dom as { hostname: string } | null)?.hostname;
@@ -44,6 +47,8 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
         success_url: `${base}?ok=1`,
         cancel_url: base,
         locale: locale,
+        // Papier compris : Stripe demande le nom et l'adresse de livraison, repris au retour du webhook
+        ...(paper && { shipping_address_collection: { allowed_countries: [...addressCountries] } }),
         metadata: { klubo_offer_id: offer.id, ...journeyMetadata(fd) },
         subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
       },

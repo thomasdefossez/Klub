@@ -108,7 +108,8 @@
   "trial": "Testphase",
   "duo": "Duo-Option",
   "price": "Preis (€)",
-  "active": "Aktiv"
+  "active": "Aktiv",
+  "print": "Enthält die Printausgabe"
  },
  "offerDesc": {
   "month": "Ohne Bindung, monatlich verlängert.",
@@ -124,7 +125,8 @@
   "account": "Mein Konto",
   "brand": "Meine Seite",
   "paywall": "Paywall",
-  "requests": "Anfragen"
+  "requests": "Anfragen",
+  "mailings": "Versand"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
@@ -224,7 +226,8 @@
    "street": "Der Straßenname ist ähnlich, aber nicht gleich.",
    "not_found": "Keine ähnliche Adresse in der französischen Adressdatenbank. Prüfe die Eingabe.",
    "foreign": "Nur Adressen in Frankreich können geprüft werden.",
-   "unavailable": "Der Adressdienst hat nicht geantwortet. Die Adresse ist gespeichert: Speichere sie später erneut, um sie zu prüfen."
+   "unavailable": "Der Adressdienst hat nicht geantwortet. Die Adresse ist gespeichert: Speichere sie später erneut, um sie zu prüfen.",
+   "returned": "Ein Exemplar kam zurück. Korrigiere die Adresse oder bestätige sie, um wieder zu versenden."
   },
   "useProposal": "Vorgeschlagene Adresse verwenden",
   "keepMine": "Eingegebene Adresse bestätigen",
@@ -237,7 +240,8 @@
   "country": "Land",
   "save": "Prüfen und speichern",
   "delete": "Adresse löschen",
-  "errFields": "Prüfe die Adresse: Hausnummer und Straße, eine 5-stellige Postleitzahl für Frankreich und der Ort sind nötig."
+  "errFields": "Prüfe die Adresse: Hausnummer und Straße, eine 5-stellige Postleitzahl für Frankreich und der Ort sind nötig.",
+  "recipient": "Name auf dem Umschlag (falls abweichend)"
  },
  "activity": {
   "title": "Aktivität",
@@ -346,7 +350,8 @@
   "unavailable": "Dieser Tarif ist gerade nicht verfügbar.",
   "thanksTitle": "Willkommen an Bord!",
   "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach.",
-  "saveBadge": "−{n} %"
+  "saveBadge": "−{n} %",
+  "print": "Printausgabe an Ihre Adresse geliefert"
  },
  "brand": {
   "title": "Deine Abo-Seite in deinen Farben.",
@@ -723,7 +728,11 @@
    "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
    "switchedYear": "Sie haben jetzt das Jahresabo.",
    "switchedMonth": "Ihr Wechsel zum Monatsabo ist vorgemerkt.",
-   "review": "Der Betrag wurde aktualisiert. Bitte prüfen Sie ihn vor der Bestätigung."
+   "review": "Der Betrag wurde aktualisiert. Bitte prüfen Sie ihn vor der Bestätigung.",
+   "addressSaved": "Ihre Adresse ist gespeichert. Sie gilt ab dem nächsten Versand.",
+   "pauseSaved": "Der Versand ist für diesen Zeitraum ausgesetzt.",
+   "pauseEnded": "Der Versand läuft wieder.",
+   "reported": "Danke, Ihre Meldung wurde übermittelt."
   },
   "switch": {
    "year": "Zum Jahresabo wechseln",
@@ -741,6 +750,43 @@
    "planned": "Sie wechseln am {date} zum Monatsabo für {price} pro Monat.",
    "awaiting": "Ihr Wechsel zum Jahresabo wartet auf die Zahlung: Bezahlen Sie die Rechnung unten, um ihn abzuschließen. Andernfalls verfällt er innerhalb von 24 Stunden und Ihr aktuelles Abo läuft weiter.",
    "undo": "Beim Jahresabo bleiben"
+  },
+  "print": {
+   "title": "Printausgabe",
+   "noAddress": "Geben Sie Ihre Adresse an, um die Printausgabe zu erhalten.",
+   "returned": "Ein Exemplar an diese Adresse kam zurück. Bitte prüfen Sie sie, um die nächsten Ausgaben zu erhalten.",
+   "proposal": "Meinten Sie {address}?",
+   "accept": "Diese Adresse verwenden",
+   "unknown": "Diese Adresse wurde nicht erkannt. Bitte prüfen Sie sie; wenn sie stimmt, bestätigt {brand} sie.",
+   "add": "Adresse hinzufügen",
+   "edit": "Adresse ändern",
+   "name": "Name auf dem Umschlag",
+   "save": "Adresse speichern",
+   "pauseTitle": "Im Urlaub?",
+   "pauseLead": "Setzen Sie den Versand während Ihrer Abwesenheit aus. Ihr Online-Zugang bleibt bestehen.",
+   "paused": "Kein Versand vom {from} bis {until}.",
+   "pause": "Versand aussetzen",
+   "pauseEdit": "Zeitraum ändern",
+   "resume": "Jetzt fortsetzen",
+   "from": "Von",
+   "until": "Bis (einschließlich)",
+   "pauseHelp": "In diesem Zeitraum versandte Ausgaben erhalten Sie nicht, auch nicht später. Der Preis Ihres Abos ändert sich nicht.",
+   "pauseSave": "Aussetzen",
+   "err": {
+    "fields": "Name, Hausnummer und Straße, Postleitzahl und Ort sind erforderlich.",
+    "dates": "Wählen Sie Daten ab heute, höchstens sechs Monate im Voraus."
+   },
+   "copies": "Letzte Ausgaben",
+   "planned": "Versand geplant am {date}",
+   "sentOn": "Versandt am {date}",
+   "report": "Nicht erhalten",
+   "state": {
+    "onway": "Unterwegs",
+    "returned": "Zurückgekommen: Adresse prüfen",
+    "reported": "Als fehlend gemeldet",
+    "resent": "Neues Exemplar versandt",
+    "closed": "Meldung bearbeitet"
+   }
   }
  },
  "assist": {
@@ -799,14 +845,16 @@
    "segments": "Eigene Segmente",
    "assistant": "KI-Assistent",
    "tickets": "Anfragen-Verwaltung",
-   "onboarding": "Begleiteter Start"
+   "onboarding": "Begleiteter Start",
+   "print": "Print-Versand"
   },
   "d": {
    "institutions": "Verkaufe eine Lizenz an eine Universität, eine Bibliothek oder ein Unternehmen.",
    "segments": "Erstelle deine eigenen Abonnentenlisten.",
    "assistant": "Er beantwortet die Fragen deiner Abonnenten.",
    "tickets": "Finde die Anfragen aus dem KI-Assistenten, antworte und behalte offene im Blick.",
-   "onboarding": "Wir übernehmen deine Abonnenten und erstellen deine Seite mit dir."
+   "onboarding": "Wir übernehmen deine Abonnenten und erstellen deine Seite mit dir.",
+   "print": "Für jede Ausgabe die Empfängerliste und die Datei für deine Druckerei."
   },
   "priceMonth": "{amount} zzgl. USt. / Monat",
   "priceOnce": "{amount} zzgl. USt., einmalig",
@@ -1004,6 +1052,76 @@
    "visitHint": "Jemand bittet seinen Assistenten, deine Seite zu öffnen. Manche Assistenten beachten robots.txt dann nicht.",
    "note": "robots.txt ist eine Bitte, kein Schloss: Nur eine Paywall, die den Artikel auf dem Server kürzt, schützt ihn wirklich. Liste vom Dezember 2026.",
    "none": "Nichts hinzuzufügen: Du lässt alle KI-Bots herein."
+  }
+ },
+ "mailing": {
+  "count": "{n, plural, one {# fehlendes Exemplar offen} other {# fehlende Exemplare offen}}",
+  "lead": "Bereite eine Ausgabe vor: Klubo findet die Empfänger und gibt dir die Datei für deine Druckerei.",
+  "noOffer": "Wähle zuerst, welcher Tarif die Printausgabe enthält.",
+  "toOffers": "Tarif wählen",
+  "new": "Versand vorbereiten",
+  "issue": "Ausgabe",
+  "issueExample": "Nr. 42, Januar",
+  "shipOn": "Versanddatum",
+  "prepare": "Liste ansehen",
+  "err": {
+   "fields": "Gib die Ausgabe und ein Versanddatum innerhalb eines Jahres an.",
+   "empty": "Derzeit niemand zu beliefern."
+  },
+  "reports": "Fehlende Exemplare",
+  "reportsHelp": "Von deinen Abonnenten gemeldet. Schicke ein neues Exemplar oder schließe die Meldung.",
+  "resent": "Neu verschickt",
+  "dismiss": "Schließen",
+  "history": "Deine Sendungen",
+  "none": "Noch kein Versand.",
+  "copies": "{n, plural, one {# Exemplar} other {# Exemplare}}",
+  "status": {
+   "draft": "Zu bestätigen",
+   "ready": "Liste fertig"
+  },
+  "all": "← Alle Sendungen",
+  "shipDate": "Versand am {date}",
+  "toSend": "{n, plural, one {Exemplar zu versenden} other {Exemplare zu versenden}}",
+  "lockHelp": "Nach der Bestätigung ändert sich die Liste nicht mehr und du lädst die Datei herunter.",
+  "lock": "{n, plural, one {# Exemplar bestätigen} other {# Exemplare bestätigen}}",
+  "aside": "Zurückgestellt",
+  "asideHelp": "Diese Abonnenten erhalten die Ausgabe nicht. Behebe, was du kannst: Die Liste aktualisiert sich bis zur Bestätigung.",
+  "reason": {
+   "address": "{n, plural, one {# Adresse zu korrigieren} other {# Adressen zu korrigieren}}",
+   "missing": "{n, plural, one {# ohne Adresse oder Namen} other {# ohne Adresse oder Namen}}",
+   "unpaid": "{n, plural, one {# unbezahlt} other {# unbezahlt}}",
+   "holiday": "{n, plural, one {# im Urlaub} other {# im Urlaub}}",
+   "ended": "{n, plural, one {# Abo bis dahin beendet} other {# Abos bis dahin beendet}}"
+  },
+  "fix": {
+   "address": "Öffne das Profil, um die Adresse zu korrigieren oder zu bestätigen.",
+   "missing": "Ergänze Adresse und Namen. Abonnenten können das auch in ihrem Bereich tun.",
+   "unpaid": "Sie kommen zurück auf die Liste, sobald sie bezahlt haben.",
+   "holiday": "Sie haben die Lieferung an diesem Datum ausgesetzt.",
+   "ended": "Ihre Kündigung wird vor dem Versanddatum wirksam."
+  },
+  "more": "und {n} weitere",
+  "delete": "Diesen Versand löschen",
+  "locked": "{n, plural, one {Exemplar in der Datei} other {Exemplare in der Datei}}",
+  "lockedMore": "Zurückgestellt: {aside} · Zurück: {back}",
+  "fileHelp": "Eine Zeile pro Exemplar, nach Postleitzahl sortiert. Sie enthält Namen und Adressen: Gib sie nur an Druckerei oder Versanddienstleister.",
+  "file": "Datei herunterladen",
+  "returns": "Zurückgekommene Exemplare",
+  "returnsHelp": "Ein Umschlag kam zurück? Suche den Namen: Die Adresse wird bis zur Korrektur zurückgestellt.",
+  "search": "Name, Postleitzahl oder Ort",
+  "returned": "Zurück",
+  "return": "Als zurück markieren",
+  "returnUndo": "Rückgängig",
+  "noMatch": "Kein Exemplar mit diesem Namen oder Ort.",
+  "erased": "Namen und Adressen werden nach 12 Monaten gelöscht.",
+  "csv": {
+   "name": "Name",
+   "line1": "Adresse",
+   "line2": "Adresszusatz",
+   "postcode": "Postleitzahl",
+   "city": "Ort",
+   "country": "Land",
+   "copies": "Exemplare"
   }
  }
 }
