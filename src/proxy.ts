@@ -16,13 +16,14 @@ function pickLocale(req: NextRequest): Locale {
   return defaultLocale;
 }
 
-function csp(nonce: string, supabaseUrl: string) {
+// tiles : le fond de carte des tournées (IGN). Sur tout Klubo, car la politique de la première page vaut pour la navigation qui suit.
+function csp(nonce: string, supabaseUrl: string, tiles = "") {
   const dev = process.env.NODE_ENV === "development";
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' blob: data: ${supabaseUrl}`,
+    `img-src 'self' blob: data: ${supabaseUrl}${tiles}`,
     "font-src 'self'",
     `connect-src 'self' ${supabaseUrl}`,
     "object-src 'none'",
@@ -120,7 +121,7 @@ export async function proxy(request: NextRequest) {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const policy = csp(nonce, supabaseUrl);
+  const policy = csp(nonce, supabaseUrl, " https://data.geopf.fr");
   const buildHeaders = () => {
     const h = new Headers(request.headers);
     h.set("x-nonce", nonce);

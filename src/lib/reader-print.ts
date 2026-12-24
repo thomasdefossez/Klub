@@ -18,17 +18,17 @@ export async function loadPrint(tenantId: string, subscriberId: string): Promise
   const [sub, address, lines] = await Promise.all([
     db.from("subscribers").select("first_name, last_name, print_pause_from, print_pause_until, offers!inner(print)").eq("id", subscriberId).eq("tenant_id", tenantId).eq("status", "active").is("anonymized_at", null).eq("offers.print", true).maybeSingle(),
     db.from("subscriber_addresses").select("recipient, line1, line2, postcode, city, country, status, reason, std_line1, std_postcode, std_city").eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).maybeSingle(),
-    db.from("mailing_lines").select("id, returned_at, reported_at, resent, mailings!inner(title, ship_on)").eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).order("mailings(ship_on)", { ascending: false }).limit(3),
+    db.from("mailing_lines").select("id, returned_at, reported_at, resent, sector_id, mailings!inner(title, ship_on)").eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).order("mailings(ship_on)", { ascending: false }).limit(3),
   ]);
   const failed = sub.error ?? address.error ?? lines.error;
   if (failed) throw new Error(`reader print: ${failed.code}`);
   const s = sub.data as { first_name: string | null; last_name: string | null; print_pause_from: string | null; print_pause_until: string | null } | null;
   if (!s) return null;
-  type Line = Omit<Copy, "title" | "ship_on"> & { mailings: { title: string; ship_on: string } };
+  type Line = Omit<Copy, "title" | "ship_on" | "carried"> & { sector_id: string | null; mailings: { title: string; ship_on: string } };
   return {
     name: [s.first_name, s.last_name].filter(Boolean).join(" "),
     address: address.data as ReaderAddress | null,
     pause: s.print_pause_from && s.print_pause_until && s.print_pause_until >= parisDay() ? { from: s.print_pause_from, until: s.print_pause_until } : null,
-    copies: (lines.data as unknown as Line[]).map(({ mailings, ...l }) => ({ ...l, ...mailings })),
+    copies: (lines.data as unknown as Line[]).map(({ mailings, sector_id, ...l }) => ({ ...l, ...mailings, carried: sector_id !== null })),
   };
 }

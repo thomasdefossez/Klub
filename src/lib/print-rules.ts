@@ -6,14 +6,14 @@ export function validPause(from: string, until: string, today: string, current: 
   return (from >= today || from === current) && until >= from && until >= today && until <= addDays(today, 183);
 }
 
-export type Copy = { id: string; title: string; ship_on: string; returned_at: string | null; reported_at: string | null; resent: boolean | null };
+export type Copy = { id: string; title: string; ship_on: string; returned_at: string | null; reported_at: string | null; resent: boolean | null; /** déposé par un porteur, pas posté */ carried: boolean };
 export type CopyState = "planned" | "onway" | "canReport" | "sent" | "returned" | "reported" | "resent" | "closed";
 
-/** Non reçu : de 7 à 60 jours après l'envoi, une fois. Même règle que mailing_report en base. */
+/** Non reçu : dès le jour même pour un exemplaire porté, après 7 jours par la poste, et jusqu'à 60 jours, une fois. Même règle que mailing_report en base. */
 export function copyState(c: Copy, today: string): CopyState {
   if (c.returned_at) return "returned";
   if (c.reported_at) return c.resent === null ? "reported" : c.resent ? "resent" : "closed";
   if (c.ship_on > today) return "planned";
-  if (today < addDays(c.ship_on, 7)) return "onway";
+  if (!c.carried && today < addDays(c.ship_on, 7)) return "onway";
   return today <= addDays(c.ship_on, 60) ? "canReport" : "sent";
 }

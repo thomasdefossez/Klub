@@ -212,7 +212,7 @@ export const PRIVACY: LegalDoc = {
         "Pour le compte de cette organisation, Klubo peut traiter :",
         {
           list: [
-            "votre prénom, votre nom, votre e-mail et, si elle est renseignée, votre adresse postale. Si votre abonnement comprend le papier : les numéros envoyés, vos dates d’absence et les numéros non reçus que vous signalez ;",
+            "votre prénom, votre nom, votre e-mail et, si elle est renseignée, votre adresse postale. Si votre abonnement comprend le papier : les numéros envoyés, vos dates d’absence, votre porteur s’il y en a un, et les numéros non reçus ou non livrés ;",
             "votre formule, ses dates, son état et vos paiements. Le numéro de votre carte est saisi chez Stripe et n’arrive jamais chez Klubo ;",
             "quand vous êtes reconnu comme abonné : les articles lus, les paywalls affichés, vos connexions et le site d’où vous venez (son nom de domaine seulement) ;",
             "vos questions à l’assistant et à l’équipe, si l’organisation propose ces services ;",
@@ -244,7 +244,7 @@ export const PRIVACY: LegalDoc = {
             ["Brevo", "Envoi des e-mails", "[[à vérifier]]"],
             ["Anthropic", "Assistant et création de page par IA", "Traitement non garanti dans l’Union européenne"],
             ["Google", "Connexion avec un compte Google, si vous la choisissez", "[[à vérifier]]"],
-            ["IGN (Géoplateforme)", "Vérification d’une adresse postale, envoyée sans nom ni e-mail", "France"],
+            ["IGN (Géoplateforme)", "Vérification d’une adresse postale. Pour les tournées de portage : position des adresses, trajet et fond de carte. Tout est envoyé sans nom ni e-mail ; pour le fond de carte, l’IGN reçoit l’adresse IP du membre de l’équipe qui regarde la carte", "France"],
           ],
         },
         "Certains de ces prestataires peuvent traiter des données hors de l’Union européenne. Garantie applicable à chacun : [[clauses contractuelles types ou Data Privacy Framework, à vérifier dans chaque contrat]].",
@@ -263,6 +263,7 @@ export const PRIVACY: LegalDoc = {
             ["Données reçues par Anthropic", "30 jours"],
             ["Demandes envoyées à l’équipe d’un client", "12 mois"],
             ["Nom et adresse de chaque exemplaire papier envoyé", "12 mois"],
+            ["Nom des porteurs et leurs relevés", "Durée du contrat, puis [[durée à fixer]]"],
             ["Adresses de l’infolettre", "3 ans ; 7 jours sans confirmation"],
             ["Compte Klubo et fiches d’abonnés", "Durée du contrat, puis [[durée à fixer]]"],
             ["Journal des actions sensibles et codes de connexion", "[[durée à fixer]]"],
