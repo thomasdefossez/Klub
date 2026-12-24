@@ -83,9 +83,18 @@ Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une qu
 - Envoyé à Anthropic : la question, l’état de l’abonnement, les montants, les dates, l’expiration de la carte et les notes du média. Jamais envoyés par Klubo : l’email, le nom, les chiffres de la carte. Le traitement n’est pas garanti dans l’UE, et Anthropic conserve les données 30 jours : à inscrire dans la liste des sous-traitants (RGPD).
 - Limites : 20 questions par lecteur en 24 h, 500 caractères par question, forfait mensuel. Une conversation est comptée à sa première réponse.
 - Échanges lisibles par le serveur seulement, effacés après 30 jours et à l’anonymisation.
-- Le lecteur peut envoyer la conversation au service abonnés du média (une fois par conversation).
+- Le lecteur peut envoyer la conversation à l’équipe du média (une fois par conversation) : voir « Demandes ».
 
 Nécessite `ANTHROPIC_API_KEY`, `BREVO_API_KEY` et `EMAIL_FROM`. La migration `20261223000023_assistant.sql` doit être appliquée après celle des options et **avant** de déployer le code.
+
+## Demandes des abonnés
+
+Ce que les lecteurs envoient depuis l’assistant arrive dans l’onglet **Demandes** du média (`/app/requests`) et déclenche un e-mail d’alerte. L’équipe lit la conversation, répond (e-mail aux couleurs du média, dans la langue du lecteur) et la demande passe à « Traitée ». Le rôle lecture seule consulte sans répondre.
+
+- L’onglet s’affiche si le média a l’option `assistant`, ou d’anciennes demandes.
+- Si le lecteur répond à l’e-mail, son message arrive au service abonnés du média, pas dans Klubo.
+- Conservation : 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l’anonymisation.
+- La migration `20261224000024_support_requests.sql` doit être appliquée **avant** de déployer le code. L’ancien code continue de marcher avec elle.
 
 ## Options payantes
 

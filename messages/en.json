@@ -122,7 +122,8 @@
   "offers": "Plans",
   "account": "My account",
   "brand": "My page",
-  "paywall": "Paywall"
+  "paywall": "Paywall",
+  "requests": "Requests"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -496,10 +497,17 @@
   "handover": {
    "subject": "Subscriber request: {email}",
    "title": "A subscriber is waiting for your reply",
-   "intro": "{email} asked the AI assistant to pass this conversation on to you. Reply to this email to write to them directly.",
+   "intro": "{email} asked the AI assistant to pass this conversation on to you. Reply from Klubo: your reply goes out by email and the request is marked as handled.",
+   "cta": "Open the request",
    "reader": "Subscriber",
    "assistant": "Assistant",
    "footer": "Sent from the subscriber area of {brand}."
+  },
+  "reply": {
+   "subject": "{brand} replied to your request",
+   "title": "Reply to your request",
+   "recap": "Your question: “{question}”",
+   "more": "To add something, just reply to this email."
   }
  },
  "rem": {
@@ -645,7 +653,7 @@
   "close": "Close the conversation",
   "role": "AI assistant",
   "hello": "Hello! I can help with your {brand} subscription: payments, invoices, card, plan or cancellation. What would you like to know?",
-  "notice": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days.",
+  "notice": "You are talking to an AI assistant, which can make mistakes. It can’t change anything without you. Don’t write any password or card number here. Conversations are deleted after 30 days, or 12 months if you send them to the team.",
   "you": "You:",
   "name": "Assistant:",
   "thinking": "The assistant is writing…",
@@ -761,6 +769,41 @@
    "no_method": "Payment method missing",
    "void": "Cancelled",
    "see": "View"
+  }
+ },
+ "req": {
+  "count": "{n, plural, one {# request to handle} other {# requests to handle}}",
+  "lead": "What your subscribers send you from the AI assistant. Requests are deleted after 12 months.",
+  "filter": "Show",
+  "tab": {
+   "open": "To handle",
+   "done": "Handled"
+  },
+  "status": {
+   "open": "To handle",
+   "done": "Handled"
+  },
+  "none": {
+   "open": "Nothing to handle.",
+   "done": "No handled request yet."
+  },
+  "all": "← All requests",
+  "received": "Received on {date}",
+  "profile": "View subscriber",
+  "close": "Mark as handled",
+  "reopen": "Put back to handle",
+  "talk": "Conversation",
+  "assistant": "AI assistant",
+  "team": "Your team, by email on {date}",
+  "reply": "Your reply",
+  "replyHelp": "{email} receives it by email, in your colours. If they write back, their message arrives at {support}, not in Klubo.",
+  "send": "Send and mark as handled",
+  "sent": "Your reply has been sent.",
+  "readonly": "Your role lets you read requests, not reply.",
+  "noAddress": "Add the email of your subscriber service in My account to reply from here.",
+  "err": {
+   "empty": "Write your reply first (4,000 characters at most).",
+   "notSent": "Your reply wasn’t sent. Please try again."
   }
  }
 }

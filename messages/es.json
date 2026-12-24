@@ -122,7 +122,8 @@
   "offers": "Ofertas",
   "account": "Mi cuenta",
   "brand": "Mi página",
-  "paywall": "Paywall"
+  "paywall": "Paywall",
+  "requests": "Solicitudes"
  },
  "dash": {
   "hello": "¡Hola {name}! Aquí está {brand}.",
@@ -496,10 +497,17 @@
   "handover": {
    "subject": "Solicitud de un suscriptor: {email}",
    "title": "Un suscriptor espera tu respuesta",
-   "intro": "{email} ha pedido al asistente de IA que te envíe esta conversación. Responde a este email para escribirle directamente.",
+   "intro": "{email} ha pedido al asistente de IA que te envíe esta conversación. Responde desde Klubo: tu respuesta sale por email y la solicitud queda resuelta.",
+   "cta": "Abrir la solicitud",
    "reader": "Suscriptor",
    "assistant": "Asistente",
    "footer": "Enviado desde el área de suscriptores de {brand}."
+  },
+  "reply": {
+   "subject": "{brand} ha respondido a su solicitud",
+   "title": "Respuesta a su solicitud",
+   "recap": "Su pregunta: «{question}»",
+   "more": "Para añadir algo, responda a este email."
   }
  },
  "rem": {
@@ -645,7 +653,7 @@
   "close": "Cerrar la conversación",
   "role": "Asistente de IA",
   "hello": "¡Hola! Puedo ayudarle con su suscripción a {brand}: pagos, facturas, tarjeta, fórmula o cancelación. ¿Qué desea saber?",
-  "notice": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días.",
+  "notice": "Está hablando con un asistente de IA, que puede equivocarse. No cambia nada sin usted. No escriba aquí contraseñas ni números de tarjeta. Las conversaciones se borran a los 30 días, o a los 12 meses si las envía al equipo.",
   "you": "Usted:",
   "name": "Asistente:",
   "thinking": "El asistente está escribiendo…",
@@ -761,6 +769,41 @@
    "no_method": "Falta el método de pago",
    "void": "Anulada",
    "see": "Ver"
+  }
+ },
+ "req": {
+  "count": "{n, plural, one {# solicitud pendiente} other {# solicitudes pendientes}}",
+  "lead": "Lo que tus suscriptores te envían desde el asistente de IA. Las solicitudes se eliminan a los 12 meses.",
+  "filter": "Mostrar",
+  "tab": {
+   "open": "Pendientes",
+   "done": "Resueltas"
+  },
+  "status": {
+   "open": "Pendiente",
+   "done": "Resuelta"
+  },
+  "none": {
+   "open": "Ninguna solicitud pendiente.",
+   "done": "Aún no hay solicitudes resueltas."
+  },
+  "all": "← Todas las solicitudes",
+  "received": "Recibida el {date}",
+  "profile": "Ver el suscriptor",
+  "close": "Marcar como resuelta",
+  "reopen": "Volver a pendiente",
+  "talk": "Conversación",
+  "assistant": "Asistente de IA",
+  "team": "Tu equipo, por email el {date}",
+  "reply": "Tu respuesta",
+  "replyHelp": "{email} la recibe por email, con tus colores. Si contesta, su mensaje llega a {support}, no a Klubo.",
+  "send": "Enviar y resolver",
+  "sent": "Tu respuesta se ha enviado.",
+  "readonly": "Tu rol permite leer las solicitudes, no responder.",
+  "noAddress": "Indica el email de tu servicio de suscriptores en Mi cuenta para responder desde aquí.",
+  "err": {
+   "empty": "Escribe primero tu respuesta (4000 caracteres como máximo).",
+   "notSent": "Tu respuesta no se ha enviado. Inténtalo de nuevo."
   }
  }
 }

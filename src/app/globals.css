@@ -317,3 +317,12 @@ h3{margin:0;font-size:16px;font-family:var(--fd)}
 .cat{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 0;border-top:2px dashed #CFC4F5}
 .cat-what{flex:1 1 300px}.cat select{width:230px}
 .cat-price{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}.cat-price input[type=text]{width:100px;text-align:right}
+/* Demandes des abonnés */
+.st-n{display:grid;place-items:center;min-width:24px;height:24px;margin:0 -6px 0 8px;padding:0 7px;border-radius:99px;background:var(--pink);color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.req-what{flex:1 1 220px}.req-q{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.talk{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.talk li{display:flex;flex-direction:column;gap:4px;align-self:flex-end;align-items:flex-end;max-width:min(85%,640px)}
+.talk li.them{align-self:flex-start;align-items:flex-start}
+.talk p{margin:0;padding:10px 16px;border:2px solid var(--ink);border-radius:20px 20px 5px 20px;background:var(--bg);white-space:pre-line;overflow-wrap:anywhere}
+.talk .them p{border-radius:20px 20px 20px 5px;background:var(--cream)}
+.talk .team p{background:#DDF9EC}

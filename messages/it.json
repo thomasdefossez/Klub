@@ -122,7 +122,8 @@
   "offers": "Offerte",
   "account": "Il mio account",
   "brand": "La mia pagina",
-  "paywall": "Paywall"
+  "paywall": "Paywall",
+  "requests": "Richieste"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -496,10 +497,17 @@
   "handover": {
    "subject": "Richiesta di un abbonato: {email}",
    "title": "Un abbonato aspetta la tua risposta",
-   "intro": "{email} ha chiesto all’assistente IA di inoltrarti questa conversazione. Rispondi a questa email per scrivergli direttamente.",
+   "intro": "{email} ha chiesto all’assistente IA di inoltrarti questa conversazione. Rispondi da Klubo: la risposta parte via email e la richiesta viene archiviata.",
+   "cta": "Apri la richiesta",
    "reader": "Abbonato",
    "assistant": "Assistente",
    "footer": "Inviato dall’area abbonati di {brand}."
+  },
+  "reply": {
+   "subject": "{brand} ha risposto alla tua richiesta",
+   "title": "Risposta alla tua richiesta",
+   "recap": "La tua domanda: «{question}»",
+   "more": "Per aggiungere qualcosa, rispondi a questa email."
   }
  },
  "rem": {
@@ -645,7 +653,7 @@
   "close": "Chiudi la conversazione",
   "role": "Assistente IA",
   "hello": "Ciao! Posso aiutarti con il tuo abbonamento a {brand}: pagamenti, fatture, carta, formula o disdetta. Cosa vuoi sapere?",
-  "notice": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni.",
+  "notice": "Stai parlando con un assistente IA, che può sbagliare. Non modifica nulla senza di te. Non scrivere qui password o numeri di carta. Le conversazioni vengono cancellate dopo 30 giorni, o dopo 12 mesi se le invii al team.",
   "you": "Tu:",
   "name": "Assistente:",
   "thinking": "L’assistente sta scrivendo…",
@@ -761,6 +769,41 @@
    "no_method": "Metodo di pagamento mancante",
    "void": "Annullata",
    "see": "Vedi"
+  }
+ },
+ "req": {
+  "count": "{n, plural, one {# richiesta da gestire} other {# richieste da gestire}}",
+  "lead": "Quello che i tuoi abbonati ti inviano dall’assistente IA. Le richieste vengono eliminate dopo 12 mesi.",
+  "filter": "Mostra",
+  "tab": {
+   "open": "Da gestire",
+   "done": "Gestite"
+  },
+  "status": {
+   "open": "Da gestire",
+   "done": "Gestita"
+  },
+  "none": {
+   "open": "Nessuna richiesta da gestire.",
+   "done": "Ancora nessuna richiesta gestita."
+  },
+  "all": "← Tutte le richieste",
+  "received": "Ricevuta il {date}",
+  "profile": "Vedi l’abbonato",
+  "close": "Segna come gestita",
+  "reopen": "Rimetti da gestire",
+  "talk": "Conversazione",
+  "assistant": "Assistente IA",
+  "team": "Il tuo team, via email il {date}",
+  "reply": "La tua risposta",
+  "replyHelp": "{email} la riceve via email, con i tuoi colori. Se risponde, il messaggio arriva a {support}, non in Klubo.",
+  "send": "Invia e archivia",
+  "sent": "La tua risposta è stata inviata.",
+  "readonly": "Il tuo ruolo ti permette di leggere le richieste, non di rispondere.",
+  "noAddress": "Indica l’email del tuo servizio abbonati in Il mio account per rispondere da qui.",
+  "err": {
+   "empty": "Scrivi prima la risposta (massimo 4.000 caratteri).",
+   "notSent": "La risposta non è stata inviata. Riprova."
   }
  }
 }

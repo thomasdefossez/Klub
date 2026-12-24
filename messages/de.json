@@ -122,7 +122,8 @@
   "offers": "Angebote",
   "account": "Mein Konto",
   "brand": "Meine Seite",
-  "paywall": "Paywall"
+  "paywall": "Paywall",
+  "requests": "Anfragen"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
@@ -496,10 +497,17 @@
   "handover": {
    "subject": "Anfrage eines Abonnenten: {email}",
    "title": "Ein Abonnent wartet auf deine Antwort",
-   "intro": "{email} hat den KI-Assistenten gebeten, dir dieses Gespräch weiterzuleiten. Antworte auf diese E-Mail, um direkt zu schreiben.",
+   "intro": "{email} hat den KI-Assistenten gebeten, dir dieses Gespräch weiterzuleiten. Antworte in Klubo: Deine Antwort geht per E-Mail raus und die Anfrage gilt als erledigt.",
+   "cta": "Anfrage öffnen",
    "reader": "Abonnent",
    "assistant": "Assistent",
    "footer": "Gesendet aus dem Abo-Bereich von {brand}."
+  },
+  "reply": {
+   "subject": "{brand} hat auf Ihre Anfrage geantwortet",
+   "title": "Antwort auf Ihre Anfrage",
+   "recap": "Ihre Frage: „{question}“",
+   "more": "Wenn Sie etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail."
   }
  },
  "rem": {
@@ -645,7 +653,7 @@
   "close": "Unterhaltung schließen",
   "role": "KI-Assistent",
   "hello": "Hallo! Ich helfe Ihnen gern bei Ihrem Abo von {brand}: Zahlungen, Rechnungen, Karte, Abo-Modell oder Kündigung. Was möchten Sie wissen?",
-  "notice": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht.",
+  "notice": "Sie sprechen mit einem KI-Assistenten, der sich irren kann. Er ändert nichts ohne Sie. Schreiben Sie hier weder Passwörter noch Kartennummern. Gespräche werden nach 30 Tagen gelöscht, oder nach 12 Monaten, wenn Sie sie an das Team senden.",
   "you": "Sie:",
   "name": "Assistent:",
   "thinking": "Der Assistent schreibt…",
@@ -761,6 +769,41 @@
    "no_method": "Zahlungsmittel fehlt",
    "void": "Storniert",
    "see": "Ansehen"
+  }
+ },
+ "req": {
+  "count": "{n, plural, one {# offene Anfrage} other {# offene Anfragen}}",
+  "lead": "Was dir deine Abonnenten über den KI-Assistenten schicken. Anfragen werden nach 12 Monaten gelöscht.",
+  "filter": "Anzeigen",
+  "tab": {
+   "open": "Offen",
+   "done": "Erledigt"
+  },
+  "status": {
+   "open": "Offen",
+   "done": "Erledigt"
+  },
+  "none": {
+   "open": "Keine offenen Anfragen.",
+   "done": "Noch keine erledigten Anfragen."
+  },
+  "all": "← Alle Anfragen",
+  "received": "Eingegangen am {date}",
+  "profile": "Abonnent ansehen",
+  "close": "Als erledigt markieren",
+  "reopen": "Wieder öffnen",
+  "talk": "Gespräch",
+  "assistant": "KI-Assistent",
+  "team": "Dein Team, per E-Mail am {date}",
+  "reply": "Deine Antwort",
+  "replyHelp": "{email} erhält sie per E-Mail, in deinen Farben. Kommt eine Rückantwort, landet sie bei {support}, nicht in Klubo.",
+  "send": "Senden und erledigen",
+  "sent": "Deine Antwort wurde gesendet.",
+  "readonly": "Mit deiner Rolle kannst du Anfragen lesen, aber nicht beantworten.",
+  "noAddress": "Gib unter „Mein Konto“ die E-Mail deines Abo-Service an, um hier zu antworten.",
+  "err": {
+   "empty": "Schreibe zuerst deine Antwort (höchstens 4.000 Zeichen).",
+   "notSent": "Deine Antwort wurde nicht gesendet. Bitte versuche es erneut."
   }
  }
 }
