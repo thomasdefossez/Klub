@@ -77,6 +77,7 @@ reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000029c1');
 do $$ declare m uuid := current_setting('t.m')::uuid; begin
   assert (select count(*) from public.mailings) = 1, 'lecture seule : lit';
+  assert (select count(*) from public.mailing_candidates(m)) = 0 and (select count(*) from public.mailing_counts(m)) > 0, 'lecture seule : comptes sans noms';
   delete from public.mailings;
   begin perform public.mailing_lock(m); raise exception 'lecture seule fige'; exception when insufficient_privilege then null; end;
 end $$;
@@ -129,6 +130,7 @@ end $$;
 do $$ declare u text; begin
   foreach u in array array['00000000-0000-0000-0000-0000000029b1', '00000000-0000-0000-0000-0000000029c1'] loop
     perform pg_temp.as_user(u);
+    assert (select count(*) from public.mailing_lines) = 0 and (u like '%b1' or (select count(*) from public.subscriber_addresses) = 0), 'adresses cachées : ' || u;
     begin perform public.mailing_report_close(current_setting('t.l')::uuid, true); raise exception 'classé à tort'; exception when insufficient_privilege then null; end;
     begin perform public.mailing_return(current_setting('t.l')::uuid, true); raise exception 'retour à tort'; exception when insufficient_privilege then null; end;
     reset role;

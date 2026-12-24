@@ -46,14 +46,15 @@ async function Draft({ m, locale, edit }: Props) {
   const supabase = await createClient();
   const [counts, ...lists] = await Promise.all([
     supabase.rpc("mailing_counts", { p_mailing: m.id }),
-    ...ASIDE.map((reason) => supabase.rpc("mailing_candidates", { p_mailing: m.id }).select("subscriber_id, email, recipient, reason").eq("reason", reason).order("email").limit(SHOWN)),
+    // Les noms et e-mails sont réservés à ceux qui peuvent modifier les abonnés (la base ne les donne qu'à eux)
+    ...(edit ? ASIDE : []).map((reason) => supabase.rpc("mailing_candidates", { p_mailing: m.id }).select("subscriber_id, email, recipient, reason").eq("reason", reason).order("email").limit(SHOWN)),
   ]);
   // Un compte faux ferait imprimer trop ou trop peu : mieux vaut une page d'erreur
   const failed = counts.error ?? lists.find((l) => l.error)?.error;
   if (failed) throw new Error(`mailing: ${failed.code}`);
   const n = new Map((counts.data as { reason: Aside | null; n: number }[]).map((r) => [r.reason, Number(r.n)]));
   const send = n.get(null) ?? 0;
-  const aside = ASIDE.map((reason, i) => ({ reason, n: n.get(reason) ?? 0, people: lists[i].data as { subscriber_id: string; email: string; recipient: string | null }[] })).filter((r) => r.n > 0);
+  const aside = ASIDE.map((reason, i) => ({ reason, n: n.get(reason) ?? 0, people: (lists[i]?.data ?? []) as { subscriber_id: string; email: string; recipient: string | null }[] })).filter((r) => r.n > 0);
   return (
     <>
       <section className="box">
@@ -71,7 +72,7 @@ async function Draft({ m, locale, edit }: Props) {
               <div className="list">
                 {r.people.map((s) => <Link key={s.subscriber_id} className="li" href={`/${locale}/app/subscribers/${s.subscriber_id}${r.reason === "address" || r.reason === "missing" ? "#address" : ""}`}><span className="ship-who"><b>{s.recipient ?? s.email}</b>{s.recipient && <><br /><span className="s">{s.email}</span></>}</span></Link>)}
               </div>
-              {r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
+              {edit && r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
             </details>
           ))}
         </section>
@@ -100,6 +101,8 @@ async function Ready({ m, locale, edit, query }: Props & { query: { q?: string; 
         <div className="row"><span className="ship-n">{m.copies}</span><b style={{ flex: "1 1 200px" }}>{t("mailing.locked", { n: m.copies ?? 0 })}<br /><span className="s">{t("mailing.lockedMore", { aside: m.aside ?? 0, back: back ?? 0 })}</span></b></div>
         {edit && <><p className="hint">{t("mailing.fileHelp")}</p><div><a className="btn" href={`/api/mailings/${m.id}/export?l=${locale}`} download>{t("mailing.file")}</a></div></>}
       </section>
+      {edit && (
+        <>
       <section className="box">
         <div><h2>{t("mailing.returns")}</h2><p className="hint">{t("mailing.returnsHelp")}</p></div>
         <form role="search" style={{ maxWidth: 400 }}>
@@ -118,7 +121,9 @@ async function Ready({ m, locale, edit, query }: Props & { query: { q?: string; 
           </div>
         ) : <p className="note" style={{ margin: 0 }}>{t(q ? "mailing.noMatch" : "mailing.erased")}</p>}
       </section>
-      {pages > 1 && (
+        </>
+      )}
+      {edit && pages > 1 && (
         <nav className="row between" aria-label={t("subs.pager")}>
           {page > 1 ? <Link className="ghost" href={href(page - 1)} rel="prev">{t("subs.prev")}</Link> : <span />}
           <span className="s">{t("subs.page", { from: (page - 1) * PER + 1, to: Math.min(page * PER, total), total })}</span>
