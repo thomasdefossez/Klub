@@ -511,6 +511,14 @@
    "title": "Réponse à votre demande",
    "recap": "Votre question : « {question} »",
    "more": "Pour compléter, répondez simplement à cet email."
+  },
+  "nlConfirm": {
+   "subject": "Confirmez votre inscription à l’infolettre de {brand}",
+   "title": "Une dernière étape",
+   "intro": "Quelqu’un, sans doute vous, a demandé à recevoir l’infolettre de {brand} avec cette adresse. Cliquez sur le bouton pour confirmer.",
+   "cta": "Confirmer mon inscription",
+   "ignore": "Si ce n’est pas vous, ignorez cet e-mail : vous ne recevrez rien.",
+   "footer": "Vous recevez cet e-mail parce que cette adresse a été saisie sur le site de {brand}."
   }
  },
  "rem": {
@@ -653,9 +661,9 @@
   },
   "nl": {
    "title": "Les adresses de ton infolettre",
-   "count": "{n, plural, =0 {Aucune adresse pour l’instant.} one {# adresse recueillie.} other {# adresses recueillies.}}",
+   "count": "{n, plural, =0 {Aucune adresse pour l’instant.} one {# adresse confirmée.} other {# adresses confirmées.}}",
    "export": "Télécharger (CSV)",
-   "hint": "Importe le fichier dans l’outil qui envoie ton infolettre : Klubo ne l’envoie pas. Les adresses ne sont pas vérifiées, et sont effacées après 3 ans. Les désinscriptions se gèrent dans ton outil.",
+   "hint": "Importe le fichier dans l’outil qui envoie ton infolettre : Klubo ne l’envoie pas. Seules les adresses confirmées par leur propriétaire (lien dans un e-mail) y figurent. Elles sont effacées après 3 ans. Les désinscriptions se gèrent dans ton outil.",
    "forget": "Un lecteur demande à être effacé",
    "forgetEmail": "Son e-mail",
    "forgetGo": "Effacer",
@@ -895,5 +903,14 @@
    "empty": "Écris d’abord ta réponse (4 000 caractères au plus).",
    "notSent": "Ta réponse n’est pas partie. Réessaie."
   }
+ },
+ "nlConfirm": {
+  "title": "Confirmer votre inscription",
+  "lead": "Cliquez sur le bouton pour recevoir l’infolettre de {brand}.",
+  "button": "Confirmer",
+  "doneTitle": "C’est fait",
+  "done": "Vous êtes inscrit à l’infolettre de {brand}. Vous pourrez vous désinscrire à tout moment.",
+  "expiredTitle": "Lien expiré",
+  "expired": "Ce lien n’est plus valable ou a déjà servi. Vous pouvez laisser à nouveau votre adresse sur le site du média."
  }
 }

@@ -511,6 +511,14 @@
    "title": "Respuesta a su solicitud",
    "recap": "Su pregunta: «{question}»",
    "more": "Para añadir algo, responda a este email."
+  },
+  "nlConfirm": {
+   "subject": "Confirma tu suscripción al boletín de {brand}",
+   "title": "Un último paso",
+   "intro": "Alguien, probablemente tú, ha pedido recibir el boletín de {brand} en esta dirección. Haz clic en el botón para confirmar.",
+   "cta": "Confirmar mi suscripción",
+   "ignore": "Si no has sido tú, ignora este email: no recibirás nada.",
+   "footer": "Recibes este email porque esta dirección se introdujo en el sitio de {brand}."
   }
  },
  "rem": {
@@ -653,9 +661,9 @@
   },
   "nl": {
    "title": "Las direcciones de tu boletín",
-   "count": "{n, plural, =0 {Aún no hay direcciones.} one {# dirección recogida.} other {# direcciones recogidas.}}",
+   "count": "{n, plural, =0 {Aún no hay direcciones.} one {# dirección confirmada.} other {# direcciones confirmadas.}}",
    "export": "Descargar (CSV)",
-   "hint": "Importa el archivo en la herramienta que envía tu boletín: Klubo no lo envía. Las direcciones no están verificadas y se borran después de 3 años. Las bajas se gestionan en tu herramienta.",
+   "hint": "Importa el archivo en la herramienta que envía tu boletín: Klubo no lo envía. Solo contiene direcciones confirmadas por su titular (enlace en un email). Se borran después de 3 años. Las bajas se gestionan en tu herramienta.",
    "forget": "Un lector pide que se borren sus datos",
    "forgetEmail": "Su email",
    "forgetGo": "Borrar",
@@ -895,5 +903,14 @@
    "empty": "Escribe primero tu respuesta (4000 caracteres como máximo).",
    "notSent": "Tu respuesta no se ha enviado. Inténtalo de nuevo."
   }
+ },
+ "nlConfirm": {
+  "title": "Confirma tu suscripción",
+  "lead": "Haz clic en el botón para recibir el boletín de {brand}.",
+  "button": "Confirmar",
+  "doneTitle": "Listo",
+  "done": "Te has suscrito al boletín de {brand}. Puedes darte de baja en cualquier momento.",
+  "expiredTitle": "Enlace caducado",
+  "expired": "Este enlace ya no es válido o ya se ha usado. Puedes volver a dejar tu dirección en el sitio del medio."
  }
 }
