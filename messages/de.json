@@ -920,14 +920,10 @@
  },
  "legal": {
   "termsTitle": "Allgemeine Geschäftsbedingungen",
-  "termsSoon": "Unsere AGB werden gerade verfasst. Sie werden auf dieser Seite veröffentlicht.",
-  "privacyTitle": "Deine Daten und die DSGVO",
-  "privacySoon": "Unsere Datenschutzerklärung wird gerade verfasst. Sie wird auf dieser Seite veröffentlicht.",
-  "already": "Was Klubo schon tut",
-  "fact1": "Die Datenbank von Klubo wird in Paris gehostet.",
-  "fact2": "Jeder Kunde hat nur Zugriff auf seine eigenen Abonnenten.",
-  "fact3": "Wer vergessen werden möchte, kann über sein Abonnentenprofil anonymisiert werden.",
-  "fact4": "Der Browserverlauf der Abonnenten wird nach 12 Monaten gelöscht."
+  "privacyTitle": "Datenschutz und DSGVO",
+  "updated": "Letzte Aktualisierung: {date}",
+  "draft": "Dies ist ein Entwurf, noch nicht juristisch geprüft. Markierte Stellen sind noch zu ergänzen.",
+  "frenchOnly": "Er ist vorerst nur auf Französisch verfügbar."
  },
  "tools": {
   "title": "Finde heraus, was deine Abos wirklich einbringen.",

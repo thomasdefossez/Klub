@@ -920,14 +920,10 @@
  },
  "legal": {
   "termsTitle": "Condizioni d’uso",
-  "termsSoon": "Le nostre condizioni sono in fase di stesura. Saranno pubblicate su questa pagina.",
-  "privacyTitle": "I tuoi dati e il GDPR",
-  "privacySoon": "La nostra informativa sulla privacy è in fase di stesura. Sarà pubblicata su questa pagina.",
-  "already": "Cosa fa già Klubo",
-  "fact1": "Il database di Klubo è ospitato a Parigi.",
-  "fact2": "Ogni cliente ha accesso solo ai propri abbonati.",
-  "fact3": "Un abbonato che chiede l’oblio può essere anonimizzato dalla sua scheda.",
-  "fact4": "La cronologia di navigazione degli abbonati viene eliminata dopo 12 mesi."
+  "privacyTitle": "Privacy e GDPR",
+  "updated": "Ultimo aggiornamento: {date}",
+  "draft": "Questa è una bozza, non ancora convalidata da un legale. I passaggi evidenziati sono da completare.",
+  "frenchOnly": "Per ora è disponibile solo in francese."
  },
  "tools": {
   "title": "Scopri quanto rendono davvero i tuoi abbonamenti.",

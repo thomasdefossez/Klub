@@ -54,7 +54,11 @@ Trois modes : tout le monde (par défaut), après des articles offerts, ou infol
 
 ## Goodies & Tools
 
-Page publique `/fr/tools`, liée au pied de page de l'accueil. Les calculs (`src/lib/tools.ts`) se font dans le navigateur, rien n'est enregistré. Deux listes datées sont à relire de temps en temps : les tarifs de Stripe et les noms des robots d'IA. Les pages `/fr/terms` et `/fr/privacy` sont des pages d'attente, à remplacer par les textes d'un juriste.
+Page publique `/fr/tools`, liée au pied de page de l'accueil. Les calculs (`src/lib/tools.ts`) se font dans le navigateur, rien n'est enregistré. Deux listes datées sont à relire de temps en temps : les tarifs de Stripe et les noms des robots d'IA.
+
+## CGU et RGPD
+
+`/fr/terms` et `/fr/privacy`, texte dans `src/content/legal.ts`, en français seulement. Ce sont des **brouillons** à faire valider par un juriste : les `[[…]]` sont à compléter. Tout nouveau prestataire, cookie ou délai d'effacement doit y être reporté.
 
 ## Aperçu du paywall
 

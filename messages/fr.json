@@ -920,14 +920,10 @@
  },
  "legal": {
   "termsTitle": "Conditions générales d’utilisation",
-  "termsSoon": "Nos conditions sont en cours de rédaction. Elles seront publiées sur cette page.",
-  "privacyTitle": "Tes données et le RGPD",
-  "privacySoon": "Notre politique de confidentialité est en cours de rédaction. Elle sera publiée sur cette page.",
-  "already": "Ce que Klubo fait déjà",
-  "fact1": "La base de données de Klubo est hébergée à Paris.",
-  "fact2": "Chaque client n’a accès qu’à ses propres abonnés.",
-  "fact3": "Un abonné qui demande l’oubli peut être anonymisé depuis sa fiche.",
-  "fact4": "L’historique de navigation des abonnés est effacé après 12 mois."
+  "privacyTitle": "Confidentialité et RGPD",
+  "updated": "Mise à jour : {date}",
+  "draft": "Ceci est un brouillon, pas encore validé par un juriste. Les passages surlignés restent à compléter.",
+  "frenchOnly": "Il est disponible seulement en français pour l’instant."
  },
  "tools": {
   "title": "Sache ce que tes abonnements rapportent vraiment.",

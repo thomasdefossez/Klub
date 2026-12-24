@@ -920,14 +920,10 @@
  },
  "legal": {
   "termsTitle": "Condiciones de uso",
-  "termsSoon": "Estamos redactando nuestras condiciones. Se publicarán en esta página.",
-  "privacyTitle": "Tus datos y el RGPD",
-  "privacySoon": "Estamos redactando nuestra política de privacidad. Se publicará en esta página.",
-  "already": "Lo que Klubo ya hace",
-  "fact1": "La base de datos de Klubo está alojada en París.",
-  "fact2": "Cada cliente solo tiene acceso a sus propios suscriptores.",
-  "fact3": "Un suscriptor que pide el olvido puede anonimizarse desde su ficha.",
-  "fact4": "El historial de navegación de los suscriptores se borra a los 12 meses."
+  "privacyTitle": "Privacidad y RGPD",
+  "updated": "Última actualización: {date}",
+  "draft": "Esto es un borrador, aún no validado por un jurista. Los pasajes resaltados están por completar.",
+  "frenchOnly": "Por ahora solo está disponible en francés."
  },
  "tools": {
   "title": "Descubre cuánto rinden de verdad tus suscripciones.",
