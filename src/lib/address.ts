@@ -3,7 +3,7 @@
 const SEARCH_URL = "https://data.geopf.fr/geocodage/search";
 
 export type AddressStatus = "ok" | "review" | "not_found" | "unchecked";
-export type AddressReason = "number" | "postcode" | "city" | "street" | "foreign" | "unavailable" | "manual";
+export type AddressReason = "number" | "postcode" | "city" | "street" | "foreign" | "unavailable" | "manual" | "returned";
 export type AddressInput = { line1: string; line2: string | null; postcode: string; city: string; country: string };
 export type AddressCheck = {
   status: AddressStatus;

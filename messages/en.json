@@ -108,7 +108,8 @@
   "trial": "Trial",
   "duo": "Duo option",
   "price": "Price (€)",
-  "active": "Active"
+  "active": "Active",
+  "print": "Includes the print edition"
  },
  "offerDesc": {
   "month": "No commitment, renews every month.",
@@ -124,7 +125,8 @@
   "account": "My account",
   "brand": "My page",
   "paywall": "Paywall",
-  "requests": "Requests"
+  "requests": "Requests",
+  "mailings": "Mailings"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -224,7 +226,8 @@
    "street": "The street name is close, but not identical.",
    "not_found": "No similar address in the French national address database. Check what was typed.",
    "foreign": "Only addresses in France can be checked.",
-   "unavailable": "The address service didn’t answer. The address is saved: save it again later to check it."
+   "unavailable": "The address service didn’t answer. The address is saved: save it again later to check it.",
+   "returned": "A copy came back. Correct the address, or confirm it to start sending again."
   },
   "useProposal": "Use the proposed address",
   "keepMine": "Confirm the address as entered",
@@ -237,7 +240,8 @@
   "country": "Country",
   "save": "Check and save",
   "delete": "Delete the address",
-  "errFields": "Check the address: number and street, 5-digit postcode for France, and town are required."
+  "errFields": "Check the address: number and street, 5-digit postcode for France, and town are required.",
+  "recipient": "Name on the envelope (if different)"
  },
  "activity": {
   "title": "Activity",
@@ -346,7 +350,8 @@
   "unavailable": "This plan isn’t available right now.",
   "thanksTitle": "Welcome aboard!",
   "thanksLead": "Your subscription is active. A receipt is on its way to your inbox.",
-  "saveBadge": "Save {n}%"
+  "saveBadge": "Save {n}%",
+  "print": "Print edition delivered to your address"
  },
  "brand": {
   "title": "Your subscription page, your colours.",
@@ -723,7 +728,11 @@
    "error": "That didn’t work. Please try again.",
    "switchedYear": "You are now on the yearly plan.",
    "switchedMonth": "Your switch to monthly is scheduled.",
-   "review": "The amount has been updated. Check it before confirming."
+   "review": "The amount has been updated. Check it before confirming.",
+   "addressSaved": "Your address is saved. It will be used for the next mailing.",
+   "pauseSaved": "Your mailings are paused on these dates.",
+   "pauseEnded": "Your mailings start again.",
+   "reported": "Thank you, your report has been sent."
   },
   "switch": {
    "year": "Switch to yearly",
@@ -741,6 +750,43 @@
    "planned": "You will switch to monthly on {date}, at {price} per month.",
    "awaiting": "Your switch to yearly is waiting for payment: pay the invoice below to complete it. Otherwise it is dropped within 24 hours and your current plan continues.",
    "undo": "Stay on yearly"
+  },
+  "print": {
+   "title": "Print edition",
+   "noAddress": "Add your address to receive the print edition.",
+   "returned": "A copy came back to us from this address. Check it to receive the next issues.",
+   "proposal": "Did you mean {address}?",
+   "accept": "Use this address",
+   "unknown": "This address was not recognised. Check it; if it is right, {brand} will confirm it.",
+   "add": "Add my address",
+   "edit": "Change my address",
+   "name": "Name on the envelope",
+   "save": "Save my address",
+   "pauseTitle": "Away?",
+   "pauseLead": "Pause the mailings while you are away. You keep your online access.",
+   "paused": "No mailing from {from} to {until}.",
+   "pause": "Pause my mailings",
+   "pauseEdit": "Change the dates",
+   "resume": "Start again now",
+   "from": "From",
+   "until": "Until (included)",
+   "pauseHelp": "Issues mailed on these dates will not be sent to you, even later. The price of your subscription does not change.",
+   "pauseSave": "Pause",
+   "err": {
+    "fields": "Name, number and street, postcode and town are required.",
+    "dates": "Choose dates from today, up to six months ahead."
+   },
+   "copies": "Latest issues",
+   "planned": "Mailing planned on {date}",
+   "sentOn": "Mailed on {date}",
+   "report": "I didn’t receive it",
+   "state": {
+    "onway": "On its way",
+    "returned": "Came back: check your address",
+    "reported": "Reported as missing",
+    "resent": "New copy sent",
+    "closed": "Report closed"
+   }
   }
  },
  "assist": {
@@ -799,14 +845,16 @@
    "segments": "Custom segments",
    "assistant": "AI assistant",
    "tickets": "Request tracking",
-   "onboarding": "Hands-on setup"
+   "onboarding": "Hands-on setup",
+   "print": "Print mailings"
   },
   "d": {
    "institutions": "Sell one licence to a university, a library or a company.",
    "segments": "Create your own subscriber lists.",
    "assistant": "It answers your subscribers’ questions.",
    "tickets": "Find the requests sent from the AI assistant, reply and track what’s left to handle.",
-   "onboarding": "We bring in your subscribers and create your page with you."
+   "onboarding": "We bring in your subscribers and create your page with you.",
+   "print": "For each issue, the list of subscribers to serve and the file for your printer."
   },
   "priceMonth": "{amount} excl. VAT / month",
   "priceOnce": "{amount} excl. VAT, one time",
@@ -1004,6 +1052,76 @@
    "visitHint": "Someone asks their assistant to open your page. Some assistants don’t follow robots.txt in this case.",
    "note": "robots.txt is a request, not a lock: only a paywall that cuts the article on the server really protects it. List from December 2026.",
    "none": "Nothing to add: you let every AI robot in."
+  }
+ },
+ "mailing": {
+  "count": "{n, plural, one {# missing copy to handle} other {# missing copies to handle}}",
+  "lead": "Prepare an issue: Klubo finds who should receive it and gives you the file for your printer.",
+  "noOffer": "First, choose which plan includes the print edition.",
+  "toOffers": "Choose the plan",
+  "new": "Prepare a mailing",
+  "issue": "Issue",
+  "issueExample": "No. 42, January",
+  "shipOn": "Mailing date",
+  "prepare": "See the list",
+  "err": {
+   "fields": "Enter the issue and a mailing date less than a year away.",
+   "empty": "Nobody to serve for now."
+  },
+  "reports": "Missing copies",
+  "reportsHelp": "Reported by your subscribers. Send a copy again, or close without sending.",
+  "resent": "Copy sent again",
+  "dismiss": "Close",
+  "history": "Your mailings",
+  "none": "No mailing yet.",
+  "copies": "{n, plural, one {# copy} other {# copies}}",
+  "status": {
+   "draft": "To confirm",
+   "ready": "List ready"
+  },
+  "all": "← All mailings",
+  "shipDate": "Mailing on {date}",
+  "toSend": "{n, plural, one {copy to send} other {copies to send}}",
+  "lockHelp": "Once confirmed, the list no longer changes and you download the file.",
+  "lock": "{n, plural, one {Confirm # copy} other {Confirm # copies}}",
+  "aside": "Set aside",
+  "asideHelp": "These subscribers won’t receive this issue. Fix what you can: the list updates itself until you confirm.",
+  "reason": {
+   "address": "{n, plural, one {# address to correct} other {# addresses to correct}}",
+   "missing": "{n, plural, one {# with no address or name} other {# with no address or name}}",
+   "unpaid": "{n, plural, one {# unpaid} other {# unpaid}}",
+   "holiday": "{n, plural, one {# away} other {# away}}",
+   "ended": "{n, plural, one {# subscription ended by then} other {# subscriptions ended by then}}"
+  },
+  "fix": {
+   "address": "Open the subscriber to correct or confirm their address.",
+   "missing": "Add the address and the name on the envelope. Subscribers can also do it in their account.",
+   "unpaid": "They come back to the list as soon as they have paid.",
+   "holiday": "They asked to pause their deliveries on this date.",
+   "ended": "Their cancellation takes effect before the mailing date."
+  },
+  "more": "and {n} more",
+  "delete": "Delete this mailing",
+  "locked": "{n, plural, one {copy in the file} other {copies in the file}}",
+  "lockedMore": "Set aside: {aside} · Returned: {back}",
+  "fileHelp": "One line per copy, sorted by postcode. It contains names and addresses: send it only to your printer or mailing house.",
+  "file": "Download the file",
+  "returns": "Returned copies",
+  "returnsHelp": "An envelope came back? Find the name: the address is set aside until it is corrected.",
+  "search": "Name, postcode or town",
+  "returned": "Returned",
+  "return": "Mark as returned",
+  "returnUndo": "Undo",
+  "noMatch": "No copy with this name or town.",
+  "erased": "Names and addresses are deleted after 12 months.",
+  "csv": {
+   "name": "Name",
+   "line1": "Address",
+   "line2": "Address line 2",
+   "postcode": "Postcode",
+   "city": "Town",
+   "country": "Country",
+   "copies": "Copies"
   }
  }
 }

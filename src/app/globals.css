@@ -33,7 +33,7 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:8px}
 .sso{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;width:100%;border:var(--b);border-radius:99px;background:#fff;font-weight:700}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:2px dashed var(--ink)}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
-input[type=text],input[type=email],input[type=password],input[type=search],textarea,select{width:100%;height:52px;border:var(--b);border-radius:16px;background:#fff;padding:0 16px;font:600 17px var(--fb);color:var(--ink)}
+input[type=text],input[type=email],input[type=password],input[type=search],input[type=date],textarea,select{width:100%;height:52px;border:var(--b);border-radius:16px;background:#fff;padding:0 16px;font:600 17px var(--fb);color:var(--ink)}
 textarea{height:auto;min-height:100px;padding:12px;font-weight:400}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--ink);margin-top:2px}
 .form{display:flex;flex-direction:column;gap:14px;max-width:520px}
@@ -45,7 +45,7 @@ textarea{height:auto;min-height:100px;padding:12px;font-weight:400}
 .tile:has(input:checked){background:var(--cream);box-shadow:0 5px 0 var(--ink)}
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .offer{border:var(--b);border-radius:24px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
-.offer:has(input[type=checkbox]:not(:checked)){opacity:.6;background:transparent}
+.offer:has(input[name^=active_]:not(:checked)){opacity:.6;background:transparent}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .kpi{border:var(--b);border-radius:24px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 0 var(--ink)}
 .kpi b{font-family:var(--fd);font-size:34px;line-height:1}
@@ -106,8 +106,8 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .pub-auto{width:auto}
 .pub-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--txt);font:600 15px var(--pf-b);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pub label.f{color:var(--txt)}
-.pub input[type=text],.pub input[type=email]{border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:min(var(--r-btn),14px);background:#fff;color:#111;font:500 17px var(--pf-b)}
-.pub input:focus-visible,.pub button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.pub input[type=text],.pub input[type=email],.pub input[type=date],.pub select{border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:min(var(--r-btn),14px);background:#fff;color:#111;font:500 17px var(--pf-b)}
+.pub input:focus-visible,.pub select:focus-visible,.pub button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 .pub .msg.err{background:#fff;color:#B00020;border:1.5px solid #B00020}
 .pub-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}.pub-dl dt{opacity:.7}.pub-dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .pub-rows{list-style:none;margin:0;padding:0}
@@ -402,3 +402,10 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 .legal-table tbody th{font-weight:400}
 .legal-table thead{background:var(--cream)}
 @media(max-width:860px){.legal{grid-template-columns:minmax(0,1fr);gap:28px}.legal nav{position:static}.legal nav a{padding:10px 0}}
+/* Envois papier */
+.ship-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ship-form label:first-of-type{flex:1 1 260px}.ship-form label{flex:0 1 200px}
+.ship-n{font:900 56px/1 var(--fd)}
+.ship-who{flex:1 1 220px;overflow-wrap:anywhere}
+.pub-print{display:flex;flex-direction:column;gap:12px;border-top:1px solid color-mix(in srgb,var(--txt) 14%,transparent);padding-top:14px}
+.pub h3{font-family:var(--pf-d);color:var(--txt)}
+.pub-copies li{grid-template-columns:minmax(0,1fr) auto;padding:8px 0}

@@ -30,7 +30,7 @@ select set_config('t.tn', :'tn', false), set_config('t.tr', :'tr', false);
 -- O1. Au départ : tout est caché, sans prix, et rien n'est ouvert
 select pg_temp.as_user('00000000-0000-0000-0000-000000001bc7');
 do $$ begin
-  assert (select count(*) from public.option_catalog() where mode = 'off' and price_cents is null) = 5, 'catalogue vide au départ';
+  assert (select count(*) from public.option_catalog() where mode = 'off' and price_cents is null) = 6, 'catalogue vide au départ';
   assert not public.has_option(current_setting('t.tn')::uuid, 'onboarding'), 'rien ouvert';
 end $$;
 -- O2. Un média ne peut rien écrire directement ni appeler les fonctions de l'éditeur ou du serveur

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMembership, requireUser, canEditOffers } from "@/lib/dal";
 import { isLocale, defaultLocale } from "@/i18n/routing";
+import { hasOption } from "@/lib/options";
 import { brandSchema, offerKinds, parsePriceCents } from "@/lib/validation";
 
 export type FormState = { error?: string; ok?: boolean } | undefined;
@@ -31,13 +32,14 @@ export async function saveOffers(_: FormState, fd: FormData): Promise<FormState>
   await requireUser(locale);
   const m = await getMembership();
   if (!m || !canEditOffers(m.role)) return { error: "genericError" };
+  const paper = await hasOption(m.tenant.id, "print"); // sans l'option, le réglage du papier n'est pas touché
   const rows = [];
   for (const kind of offerKinds) {
     const active = fd.get(`active_${kind}`) === "on";
     const raw = fd.get(`price_${kind}`);
     const cents = parsePriceCents(raw);
     if (active && cents === null) return { error: "priceInvalid" };
-    if (cents !== null || active) rows.push({ tenant_id: m.tenant.id, kind, price_cents: cents ?? 0, active });
+    if (cents !== null || active) rows.push({ tenant_id: m.tenant.id, kind, price_cents: cents ?? 0, active, ...(paper && { print: fd.get(`print_${kind}`) === "on" }) });
   }
   if (!rows.some((r) => r.active && r.kind !== "duo")) return { error: "needOne" };
   const supabase = await createClient();

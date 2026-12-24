@@ -50,6 +50,8 @@ export const brandStyleSchema = z.object({
 // Adresse postale : pays limité à ceux qu'on propose ; code postal à 5 chiffres pour la France
 export const addressCountries = ["FR", "BE", "CH", "LU", "MC", "DE", "ES", "IT", "GB"] as const;
 const oneLine = (max: number) => z.string().trim().max(max).transform((v) => v.replace(/\s+/g, " "));
+/** Nom sur l'enveloppe */
+export const recipientSchema = oneLine(80);
 export const addressSchema = z
   .object({
     line1: oneLine(100).pipe(z.string().min(3)),

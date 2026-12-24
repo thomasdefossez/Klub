@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 import { journeyFromQuery } from "@/lib/activity";
 import { missingServerVars, stripeConfigured } from "@/lib/server-env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
+import { hasOption } from "@/lib/options";
 import { readerUrls } from "@/lib/reader-account";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { LangSwitch } from "@/components/LangSwitch";
@@ -21,16 +22,18 @@ async function load(slug: string) {
   if (error) console.error("public page: tenant lookup failed", error.code, error.message);
   if (!tenant) return null;
   const t = tenant as { id: string; name: string; suspended_at: string | null };
-  const [{ data: acc }, { data: offers }, { data: brand }] = await Promise.all([
+  const [{ data: acc }, { data: offers }, { data: brand }, paper] = await Promise.all([
     db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).maybeSingle(),
-    db.from("offers").select("kind, price_cents").eq("tenant_id", t.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
+    db.from("offers").select("kind, price_cents, print").eq("tenant_id", t.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
     db.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", t.id).maybeSingle(),
+    hasOption(t.id, "print"),
   ]);
   return {
     id: t.id,
+    paper,
     name: t.name,
     open: !t.suspended_at && !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
-    offers: ((offers ?? []) as { kind: "month" | "year"; price_cents: number }[]).sort((a) => (a.kind === "month" ? -1 : 1)),
+    offers: ((offers ?? []) as { kind: "month" | "year"; price_cents: number; print: boolean }[]).sort((a) => (a.kind === "month" ? -1 : 1)),
     brand: { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand,
   };
 }
@@ -57,7 +60,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
   const t = await getTranslations({ locale });
   const data = await load(slug);
   if (!data) notFound();
-  const { id, name, open, offers, brand } = data;
+  const { id, name, paper, open, offers, brand } = data;
   const { account } = await readerUrls({ tenantId: id, name, slug }, locale);
   const fmt = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: "EUR" });
   const month = offers.find((o) => o.kind === "month")?.price_cents;
@@ -84,6 +87,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
                   <b>{t(`offer.${o.kind}`)}</b>
                   <span><span className="pub-price">{fmt.format(o.price_cents / 100)}</span> <span className="s">{t(o.kind === "month" ? "pub.perMonth" : "pub.perYear")}</span></span>
                   <span className="s">{t(`offerDesc.${o.kind}`)}</span>
+                  {paper && o.print && <span className="s">{t("pub.print")}</span>}
                   <CheckoutButton slug={slug} kind={o.kind} label={t("pub.subscribe")} journey={journey} />
                 </div>
               ))}

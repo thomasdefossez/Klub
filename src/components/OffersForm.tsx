@@ -4,11 +4,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { saveOffers } from "@/lib/actions/tenant";
 import { Submit } from "@/components/Submit";
 
-type Offer = { kind: "month" | "year" | "trial" | "duo"; price_cents: number; active: boolean };
+type Offer = { kind: "month" | "year" | "trial" | "duo"; price_cents: number; active: boolean; print?: boolean };
 const KINDS = ["month", "year", "trial", "duo"] as const;
 const DEFAULTS: Record<string, string> = { month: "7.99", year: "79", trial: "1", duo: "3" };
 
-export function OffersForm({ offers, submitLabel, canEdit = true }: { offers: Offer[]; submitLabel: string; canEdit?: boolean }) {
+export function OffersForm({ offers, submitLabel, canEdit = true, print = false }: { offers: Offer[]; submitLabel: string; canEdit?: boolean; /** option « Envois papier » ouverte */ print?: boolean }) {
   const t = useTranslations();
   const locale = useLocale();
   const [state, action] = useActionState(saveOffers, undefined);
@@ -30,6 +30,7 @@ export function OffersForm({ offers, submitLabel, canEdit = true }: { offers: Of
                 </label>
                 <span className="s">{t(`offerDesc.${k}`)}</span>
                 <label className="f">{t("offer.price")}<input type="text" inputMode="decimal" name={`price_${k}`} defaultValue={price} maxLength={8} pattern="[0-9]{1,5}([.,][0-9]{1,2})?" autoComplete="off" /></label>
+                {print && <label className="chk"><input type="checkbox" name={`print_${k}`} defaultChecked={!!o?.print} /><span>{t("offer.print")}</span></label>}
               </div>
             );
           })}
