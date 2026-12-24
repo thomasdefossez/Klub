@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { adminClient } from "@/lib/supabase/admin";
+import type { Visitor } from "@/lib/meter";
 import { serverEnv } from "@/lib/server-env";
 
 // Paywall : clés du média, codes de connexion des abonnés et jetons de lecture.
@@ -29,7 +30,7 @@ export const normEmail = (raw: unknown) => {
 
 // Jeton de lecture signé (HMAC-SHA256) avec une clé dérivée de la clé serveur Supabase : pas de variable en plus.
 // Une clé par usage : un jeton de lecture (lisible par le site du média) n'ouvre jamais l'espace abonné, et inversement.
-type Purpose = "klubo-paywall-token-v1" | "klubo-reader-account-v1";
+type Purpose = "klubo-paywall-token-v1" | "klubo-reader-account-v1" | "klubo-visitor-v1";
 function tokenKey(purpose: Purpose) {
   return createHmac("sha256", serverEnv("SUPABASE_SECRET_KEY")).update(purpose).digest();
 }
@@ -58,6 +59,21 @@ export function unseal(purpose: Purpose, token: unknown): Claims | null {
 
 export const signToken = (tenantId: string, subscriberId: string) => seal("klubo-paywall-token-v1", tenantId, subscriberId, TOKEN_DAYS * 86400);
 export const readToken = (token: unknown) => unseal("klubo-paywall-token-v1", token);
+
+// Compteur d'un visiteur anonyme : signé pour qu'il ne puisse pas se rajouter des articles, sans rien qui l'identifie.
+export function signVisitor(v: Visitor) {
+  const body = b64(JSON.stringify(v));
+  return `${body}.${b64(createHmac("sha256", tokenKey("klubo-visitor-v1")).update(body).digest())}`;
+}
+export function openVisitor(raw: unknown): Visitor | null {
+  if (typeof raw !== "string" || raw.length > 1200) return null;
+  const [body, sig] = raw.split(".");
+  if (!body || !sig) return null;
+  const want = createHmac("sha256", tokenKey("klubo-visitor-v1")).update(body).digest();
+  const got = Buffer.from(sig, "base64url");
+  if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
+  return JSON.parse(Buffer.from(body, "base64url").toString()) as Visitor;
+}
 
 export type Site = { tenantId: string; name: string; slug: string };
 

@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, HEX, inkOn, logoUrl, type Brand } from "@/lib/brand";
 import { emailConfigured, emailIssues } from "@/lib/email";
+import { PAYWALL_DEFAULT, type PaywallSettings } from "@/lib/paywall-settings";
 import type { Locale } from "@/i18n/routing";
 import type { Site } from "@/lib/paywall";
 
@@ -26,8 +27,16 @@ function logEmailIssues() {
   if (issues.length) console.warn(`[email] configuration incomplète : ${issues.join(", ")}`);
 }
 
+/** Réglages du média, ou ceux d'origine (rien d'enregistré, ou lecture impossible : le paywall ne doit jamais disparaître). */
+export async function paywallSettings(tenantId: string): Promise<PaywallSettings> {
+  const { data, error } = await adminClient().from("paywall_settings").select("*").eq("tenant_id", tenantId).maybeSingle();
+  if (error) console.error("paywall settings", error.code);
+  return { ...PAYWALL_DEFAULT, ...((data as Partial<PaywallSettings> | null) ?? {}) };
+}
+
 export async function paywallConfig(site: Site, locale: Locale) {
   logEmailIssues();
+  const settings = await paywallSettings(site.tenantId);
   const { data } = await adminClient().from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, logo_path").eq("tenant_id", site.tenantId).maybeSingle();
   const b = { ...BRAND_DEFAULT, ...((data as Partial<Brand> | null) ?? {}) } as Brand;
   const safe = (v: string, d: string) => (HEX.test(v) ? v : d);
@@ -39,6 +48,10 @@ export async function paywallConfig(site: Site, locale: Locale) {
     name: site.name,
     subscribeUrl: await subscribeUrl(site, locale),
     login: emailConfigured(),
+    // Le script ne demande le droit de lire à Klubo que si le média laisse passer certains visiteurs.
+    gate: settings.mode !== "strict" || settings.open_social || settings.open_search,
+    keep: settings.keep_paragraphs,
+    layout: settings.layout,
     style: {
       primary,
       primaryInk: inkOn(primary),
@@ -52,9 +65,9 @@ export async function paywallConfig(site: Site, locale: Locale) {
     },
     t: {
       locked: t("locked"),
-      headline: t("headline"),
-      sub: t("sub", { brand: site.name }),
-      subscribe: t("subscribe"),
+      headline: settings.headline ?? t("headline"),
+      sub: settings.message ?? t("sub", { brand: site.name }),
+      subscribe: settings.button ?? t("subscribe"),
       haveSubQ: t("haveSubQ"),
       login: t("login"),
       email: t("email"),
@@ -68,6 +81,12 @@ export async function paywallConfig(site: Site, locale: Locale) {
       noAccess: t("noAccess"),
       unavailable: t("unavailable"),
       logout: t("logout"),
+      close: t("close"),
+      nlHeadline: settings.nl_headline ?? t("nlHeadline"),
+      nlSub: settings.nl_message ?? t("nlSub", { n: settings.free_articles }),
+      nlButton: t("nlButton"),
+      nlConsent: t("nlConsent", { brand: site.name }),
+      nlError: t("nlError"),
     },
   };
 }

@@ -39,6 +39,27 @@ Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J
 
 La fiche abonné enregistre une adresse, la compare à la Base Adresse Nationale (service de géocodage de l'IGN, `data.geopf.fr`, ouvert et sans clé) et la marque distribuable, à confirmer, introuvable ou non vérifiée (étranger, service indisponible). Seule l'adresse est envoyée, sans nom ni e-mail. « Distribuable » veut dire que le numéro existe dans la base, pas que l'abonné y habite. La migration `20261223000019_subscriber_addresses.sql` doit être appliquée **avant** de déployer le code.
 
+## Réglages du paywall
+
+Onglet Paywall, table `paywall_settings` : titre, texte, bouton, nombre de paragraphes visibles, bloc dans l'article ou fenêtre. Champ vide = texte de Klubo, traduit. `data-klubo-keep` sur une page l'emporte sur le nombre réglé. La fenêtre se ferme, mais l'article reste coupé. Migration `20261224000026_paywall_settings.sql` à appliquer pour pouvoir enregistrer ; sans elle, le paywall garde ses réglages d'origine.
+
+### Qui est bloqué
+
+Trois modes : tout le monde (par défaut), après des articles offerts, ou infolettre (l'e-mail d'abord, puis les articles offerts). En plus, le média peut laisser lire les visiteurs venus des réseaux sociaux ou d'un moteur de recherche.
+
+- Une seule règle (`src/lib/meter.ts`), appliquée par `/api/paywall/visit` (script) et `/api/paywall/access` (serveur du média). Le serveur doit envoyer `visitor` (cookie `klubo_visitor`), `page` et `referrer`, et remettre le cookie `visitor` reçu : sinon, seuls les abonnés passent.
+- Le compteur est dans un cookie signé, sans identité, remis à zéro chaque mois ; Klubo ne garde rien. Comme tout compteur, il repart à zéro si le lecteur efface ses cookies, et la provenance annoncée par un navigateur peut être imitée. Pour un article vraiment réservé, choisir « Tout le monde ».
+- Infolettre : `newsletter_signups` garde l'adresse, la phrase acceptée, la date et la page. Adresses non vérifiées, export CSV, effacement à la demande, à l'anonymisation de l'abonné et après 3 ans. Klubo n'envoie pas l'infolettre.
+- Migration `20261224000027_paywall_rules.sql`, à appliquer après la 26. Sans elles, tout le monde est bloqué, comme avant.
+
+## Aperçu du paywall
+
+Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article (liens de l'accueil, sinon flux RSS) et y pose le vrai `paywall.js`, avec les réglages de « Ma page ». Rien n'est installé ni enregistré, sauf le nom du site dans le journal d'audit (limite : 30 aperçus par heure et par compte).
+
+- **Lecture de l'adresse** (`src/lib/safe-fetch.ts`) : ports web et IPv4 publiques seulement ; l'IP contrôlée est celle utilisée pour la connexion, et chaque redirection est revérifiée. 12 secondes et 3 Mo au plus.
+- **Affichage** (`/api/paywall/preview`) : cadre isolé sans accès aux cookies de Klubo, scripts du site retirés et interdits par la CSP, aucun formulaire. La réponse ne s'ouvre pas en dehors de Klubo.
+- Limites : un site qui bloque les robots, ou dont le texte n'apparaît qu'avec du JavaScript, ne peut pas être montré. Le paywall s'affiche alors sur une page d'exemple.
+
 ## Activité d'un abonné
 
 La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.

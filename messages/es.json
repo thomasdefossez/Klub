@@ -544,7 +544,13 @@
   "logout": "Cerrar sesión",
   "mailSubject": "{code} es tu código de acceso a {brand}",
   "mailIntro": "Aquí tienes tu código para entrar en {brand}:",
-  "mailOutro": "Vale 10 minutos. Si no lo has pedido, puedes ignorar este email."
+  "mailOutro": "Vale 10 minutos. Si no lo has pedido, puedes ignorar este email.",
+  "close": "Cerrar",
+  "nlHeadline": "Sigue leyendo gratis",
+  "nlSub": "{n, plural, one {Deja tu email: # artículo al mes es gratis.} other {Deja tu email: # artículos al mes son gratis.}}",
+  "nlButton": "Seguir leyendo",
+  "nlConsent": "Al continuar, aceptas recibir el boletín de {brand}. Puedes darte de baja en cualquier momento.",
+  "nlError": "No ha funcionado. Revisa tu email e inténtalo de nuevo."
  },
  "paywall": {
   "title": "Reserva tus artículos a tus suscriptores.",
@@ -558,9 +564,9 @@
   "regenConfirm": "La clave actual dejará de funcionar enseguida: tu desarrollador tendrá que poner la nueva.",
   "secretOnce": "Cópiala ahora y envíala a tu desarrollador de forma segura: por seguridad, no se volverá a mostrar.",
   "step1Title": "1. Pega este script en tus páginas de artículos",
-  "step1Lead": "Colócalo justo antes de '</body>' y añade data-klubo-locked al elemento que contiene el artículo. El script conserva los 3 primeros párrafos (modificable con data-klubo-keep), difumina el texto y muestra el bloque con los colores de tu página.",
+  "step1Lead": "Colócalo justo antes de '</body>' y añade data-klubo-locked al elemento que contiene el artículo. El script conserva los párrafos elegidos arriba (data-klubo-keep lo cambia para una página concreta), difumina el texto y muestra el bloque con los colores de tu página.",
   "step2Title": "2. Recomendado: comprueba el acceso en tu servidor",
-  "step2Lead": "Antes de enviar un artículo, tu servidor lee la cookie klubo_token y consulta a Klubo. Si access es false, solo envía el principio del artículo.",
+  "step2Lead": "Antes de enviar un artículo, tu servidor lee las cookies klubo_token y klubo_visitor y consulta a Klubo. Si access es false, solo envía el principio del artículo.",
   "step3Title": "3. Prueba",
   "step3Lead": "Abre un artículo en una ventana privada: aparece el banner. Entra con el email de un suscriptor activo: aparece el artículo completo.",
   "whyServer": "¿Por qué en el servidor? Un texto solo oculto en el navegador lo puede leer cualquiera que sepa mirar. Aquí, el artículo completo solo sale de tu servidor para los suscriptores reales.",
@@ -577,7 +583,85 @@
    "forbidden": "Solo el propietario y los admins pueden gestionar las claves."
   },
   "step4Title": "4. Añade el enlace «Mi suscripción»",
-  "step4Lead": "Ponlo al pie de tu web. Tus suscriptores cambian su tarjeta, encuentran sus facturas o cancelan por sí solos."
+  "step4Lead": "Ponlo al pie de tu web. Tus suscriptores cambian su tarjeta, encuentran sus facturas o cancelan por sí solos.",
+  "preview": {
+   "title": "Mira tu paywall en tu web",
+   "lead": "Pon la dirección de tu web: tomamos uno de tus artículos y le ponemos tu paywall. Nada que instalar y nada cambia en tu web.",
+   "label": "Dirección de tu web o de un artículo",
+   "placeholder": "www.miweb.es",
+   "go": "Ver la vista previa",
+   "loading": "Leyendo tu web…",
+   "device": "Tamaño de pantalla",
+   "desktop": "Ordenador",
+   "mobile": "Teléfono",
+   "example": "Página de ejemplo",
+   "frame": "Vista previa de tu paywall",
+   "shown": "Artículo mostrado: {title}",
+   "note": "Es una copia fija de tu página: pueden faltar anuncios, vídeos y algunas fuentes.",
+   "demoTitle": "El título de tu artículo",
+   "issue": {
+    "badUrl": "Esta dirección no se puede leer. Compruébala: debe parecerse a www.miweb.es.",
+    "notFound": "No hay ninguna página en esta dirección. Revisa la ortografía.",
+    "refused": "Esta web no nos deja leer sus páginas (protección contra robots o página privada). Tu paywall se muestra en la página de ejemplo.",
+    "timeout": "La web ha tardado demasiado en responder. Inténtalo de nuevo o pega la dirección de un artículo.",
+    "notPage": "Esta dirección no es una página web. Pega la dirección de un artículo.",
+    "tooBig": "Esta página pesa demasiado para la vista previa. Prueba con otro artículo.",
+    "noArticle": "No hemos encontrado el texto de un artículo en esta página. Pega la dirección de un artículo.",
+    "tooMany": "Son muchas vistas previas en una hora. Inténtalo un poco más tarde.",
+    "generic": "La vista previa no ha funcionado. Inténtalo de nuevo."
+   }
+  },
+  "set": {
+   "texts": "Tus textos",
+   "headline": "Título",
+   "message": "Texto",
+   "button": "Botón",
+   "textsHint": "Deja un campo vacío para conservar el texto de Klubo, traducido al idioma de tu web.",
+   "layout": "Dónde aparece",
+   "layouts": {
+    "inline": "En el artículo",
+    "modal": "En una ventana encima"
+   },
+   "modalHint": "El lector puede cerrar la ventana, pero el artículo sigue bloqueado: el bloque vuelve al final del texto visible.",
+   "keep": "Párrafos visibles",
+   "less": "Uno menos",
+   "more": "Uno más",
+   "look": "Colores, fuente y logo: <a>Mi página</a>.",
+   "saved": "Guardado. Tu web se actualiza en un minuto.",
+   "readonly": "Solo el propietario y los admins pueden modificar el paywall.",
+   "mode": "Quién queda bloqueado",
+   "modes": {
+    "strict": "Todos",
+    "metered": "Tras artículos gratis",
+    "newsletter": "Boletín"
+   },
+   "modeHint": {
+    "strict": "Solo tus suscriptores leen el artículo entero.",
+    "metered": "Cada visitante lee unos artículos al mes y luego tiene que suscribirse.",
+    "newsletter": "El visitante deja su email para leer unos artículos al mes y luego tiene que suscribirse. Tú recibes las direcciones para tu boletín."
+   },
+   "free": "Artículos gratis al mes",
+   "open": "Dejar leer siempre a los visitantes que llegan de:",
+   "open_social": "redes sociales",
+   "open_search": "un buscador",
+   "nlTexts": "Para pedir el email",
+   "subTexts": "Después, para suscribirse",
+   "view": "Lo que ve tu lector",
+   "viewEmail": "Al llegar",
+   "viewAfter": "Artículos gratis agotados",
+   "meteredView": "{n, plural, one {Lo que ve tu lector tras # artículo gratis.} other {Lo que ve tu lector tras # artículos gratis.}}"
+  },
+  "nl": {
+   "title": "Las direcciones de tu boletín",
+   "count": "{n, plural, =0 {Aún no hay direcciones.} one {# dirección recogida.} other {# direcciones recogidas.}}",
+   "export": "Descargar (CSV)",
+   "hint": "Importa el archivo en la herramienta que envía tu boletín: Klubo no lo envía. Las direcciones no están verificadas y se borran después de 3 años. Las bajas se gestionan en tu herramienta.",
+   "forget": "Un lector pide que se borren sus datos",
+   "forgetEmail": "Su email",
+   "forgetGo": "Borrar",
+   "forgotten": "Esta dirección se ha borrado. Quítala también de tu herramienta de boletines.",
+   "unknown": "Esta dirección no está en la lista."
+  }
  },
  "reader": {
   "link": "Gestionar o cancelar mi suscripción",

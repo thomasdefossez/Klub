@@ -544,7 +544,13 @@
   "logout": "Se déconnecter",
   "mailSubject": "{code} est votre code de connexion {brand}",
   "mailIntro": "Voici votre code pour vous connecter à {brand} :",
-  "mailOutro": "Il est valable 10 minutes. Si vous ne l’avez pas demandé, vous pouvez ignorer cet email."
+  "mailOutro": "Il est valable 10 minutes. Si vous ne l’avez pas demandé, vous pouvez ignorer cet email.",
+  "close": "Fermer",
+  "nlHeadline": "Continuez à lire gratuitement",
+  "nlSub": "{n, plural, one {Laissez votre e-mail : # article par mois vous est offert.} other {Laissez votre e-mail : # articles par mois vous sont offerts.}}",
+  "nlButton": "Continuer la lecture",
+  "nlConsent": "En continuant, vous acceptez de recevoir l’infolettre de {brand}. Vous pourrez vous désinscrire à tout moment.",
+  "nlError": "Ça n’a pas fonctionné. Vérifiez votre e-mail et réessayez."
  },
  "paywall": {
   "title": "Réserve tes articles à tes abonnés.",
@@ -558,9 +564,9 @@
   "regenConfirm": "La clé actuelle cessera de fonctionner tout de suite : ton développeur devra mettre la nouvelle.",
   "secretOnce": "Copie-la maintenant et transmets-la à ton développeur de façon sûre : par sécurité, elle ne sera plus jamais affichée.",
   "step1Title": "1. Colle ce script sur tes pages d’articles",
-  "step1Lead": "Place-le juste avant '</body>', et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les 3 premiers paragraphes (modifiable avec data-klubo-keep), estompe le texte et affiche le bloc aux couleurs de ta page.",
+  "step1Lead": "Place-le juste avant '</body>', et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les paragraphes choisis plus haut (data-klubo-keep le change pour une page précise), estompe le texte et affiche le bloc aux couleurs de ta page.",
   "step2Title": "2. Recommandé : vérifie l’accès sur ton serveur",
-  "step2Lead": "Avant d’envoyer un article, ton serveur lit le cookie klubo_token et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
+  "step2Lead": "Avant d’envoyer un article, ton serveur lit les cookies klubo_token et klubo_visitor et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
   "step3Title": "3. Teste",
   "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’email d’un abonné actif : l’article complet s’affiche.",
   "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
@@ -577,7 +583,85 @@
    "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
   },
   "step4Title": "4. Ajoute le lien « Mon abonnement »",
-  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls."
+  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls.",
+  "preview": {
+   "title": "Vois ton paywall sur ton site",
+   "lead": "Mets l’adresse de ton site : on prend un de tes articles et on y pose ton paywall. Rien à installer, et rien ne change sur ton site.",
+   "label": "Adresse de ton site ou d’un article",
+   "placeholder": "www.monsite.fr",
+   "go": "Voir l’aperçu",
+   "loading": "Lecture de ton site…",
+   "device": "Taille d’écran",
+   "desktop": "Ordinateur",
+   "mobile": "Téléphone",
+   "example": "Page d’exemple",
+   "frame": "Aperçu de ton paywall",
+   "shown": "Article affiché : {title}",
+   "note": "C’est une copie figée de ta page : publicités, vidéos et certaines polices peuvent manquer.",
+   "demoTitle": "Le titre de ton article",
+   "issue": {
+    "badUrl": "Cette adresse ne peut pas être lue. Vérifie-la : elle doit ressembler à www.monsite.fr.",
+    "notFound": "Aucune page à cette adresse. Vérifie l’orthographe.",
+    "refused": "Ce site ne nous laisse pas lire ses pages (protection contre les robots, ou page privée). Ton paywall s’affiche sur la page d’exemple.",
+    "timeout": "Le site a mis trop de temps à répondre. Réessaie, ou colle l’adresse d’un article.",
+    "notPage": "Cette adresse n’est pas une page web. Colle l’adresse d’un article.",
+    "tooBig": "Cette page est trop lourde pour l’aperçu. Essaie un autre article.",
+    "noArticle": "On n’a pas trouvé de texte d’article sur cette page. Colle l’adresse d’un article.",
+    "tooMany": "Ça fait beaucoup d’aperçus en une heure. Réessaie un peu plus tard.",
+    "generic": "L’aperçu n’a pas marché. Réessaie."
+   }
+  },
+  "set": {
+   "texts": "Tes textes",
+   "headline": "Titre",
+   "message": "Texte",
+   "button": "Bouton",
+   "textsHint": "Laisse un champ vide pour garder le texte de Klubo, traduit dans la langue de ton site.",
+   "layout": "Où il s’affiche",
+   "layouts": {
+    "inline": "Dans l’article",
+    "modal": "En fenêtre par-dessus"
+   },
+   "modalHint": "Le lecteur peut fermer la fenêtre, mais l’article reste bloqué : le bloc se remet à la fin du texte visible.",
+   "keep": "Paragraphes visibles",
+   "less": "Un de moins",
+   "more": "Un de plus",
+   "look": "Couleurs, police et logo : <a>Ma page</a>.",
+   "saved": "C’est enregistré. Ton site suit dans la minute.",
+   "readonly": "Seuls le propriétaire et les admins peuvent modifier le paywall.",
+   "mode": "Qui est bloqué",
+   "modes": {
+    "strict": "Tout le monde",
+    "metered": "Après des articles offerts",
+    "newsletter": "Infolettre"
+   },
+   "modeHint": {
+    "strict": "Seuls tes abonnés lisent l’article en entier.",
+    "metered": "Chaque visiteur lit quelques articles par mois, puis doit s’abonner.",
+    "newsletter": "Le visiteur laisse son e-mail pour lire quelques articles par mois, puis doit s’abonner. Tu récupères les adresses pour ton infolettre."
+   },
+   "free": "Articles offerts par mois",
+   "open": "Toujours laisser lire les visiteurs venus :",
+   "open_social": "des réseaux sociaux",
+   "open_search": "d’un moteur de recherche",
+   "nlTexts": "Pour demander l’e-mail",
+   "subTexts": "Ensuite, pour s’abonner",
+   "view": "Ce que voit ton lecteur",
+   "viewEmail": "En arrivant",
+   "viewAfter": "Articles offerts épuisés",
+   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}"
+  },
+  "nl": {
+   "title": "Les adresses de ton infolettre",
+   "count": "{n, plural, =0 {Aucune adresse pour l’instant.} one {# adresse recueillie.} other {# adresses recueillies.}}",
+   "export": "Télécharger (CSV)",
+   "hint": "Importe le fichier dans l’outil qui envoie ton infolettre : Klubo ne l’envoie pas. Les adresses ne sont pas vérifiées, et sont effacées après 3 ans. Les désinscriptions se gèrent dans ton outil.",
+   "forget": "Un lecteur demande à être effacé",
+   "forgetEmail": "Son e-mail",
+   "forgetGo": "Effacer",
+   "forgotten": "Cette adresse est effacée. Retire-la aussi de ton outil d’infolettre.",
+   "unknown": "Cette adresse n’est pas dans la liste."
+  }
  },
  "reader": {
   "link": "Gérer ou résilier mon abonnement",

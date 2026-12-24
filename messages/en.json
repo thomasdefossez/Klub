@@ -544,7 +544,13 @@
   "logout": "Log out",
   "mailSubject": "{code} is your {brand} login code",
   "mailIntro": "Here is your code to log in to {brand}:",
-  "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email."
+  "mailOutro": "It’s valid for 10 minutes. If you didn’t ask for it, you can ignore this email.",
+  "close": "Close",
+  "nlHeadline": "Keep reading for free",
+  "nlSub": "{n, plural, one {Leave your email: # article a month is yours.} other {Leave your email: # articles a month are yours.}}",
+  "nlButton": "Keep reading",
+  "nlConsent": "By continuing, you agree to receive the newsletter from {brand}. You can unsubscribe at any time.",
+  "nlError": "That didn’t work. Check your email and try again."
  },
  "paywall": {
   "title": "Keep your articles for your subscribers.",
@@ -558,9 +564,9 @@
   "regenConfirm": "The current key will stop working at once: your developer will have to put in the new one.",
   "secretOnce": "Copy it now and send it to your developer securely: for safety, it will never be shown again.",
   "step1Title": "1. Paste this script on your article pages",
-  "step1Lead": "Put it just before '</body>', and add data-klubo-locked to the element that holds the article. The script keeps the first 3 paragraphs (change it with data-klubo-keep), fades the text out and shows the block in your page’s colours.",
+  "step1Lead": "Put it just before '</body>', and add data-klubo-locked to the element that holds the article. The script keeps the paragraphs you chose above (data-klubo-keep changes it for one page), fades the text out and shows the block in your page’s colours.",
   "step2Title": "2. Recommended: check access on your server",
-  "step2Lead": "Before sending an article, your server reads the klubo_token cookie and asks Klubo. If access is false, it only sends the beginning of the article.",
+  "step2Lead": "Before sending an article, your server reads the klubo_token and klubo_visitor cookies and asks Klubo. If access is false, it only sends the beginning of the article.",
   "step3Title": "3. Test it",
   "step3Lead": "Open an article in a private window: the banner shows. Log in with the email of an active subscriber: the whole article shows.",
   "whyServer": "Why on the server? Text that is only hidden in the browser can be read by anyone who knows where to look. Here, the full article only leaves your server for real subscribers.",
@@ -577,7 +583,85 @@
    "forbidden": "Only the owner and admins can manage the keys."
   },
   "step4Title": "4. Add the “My subscription” link",
-  "step4Lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own."
+  "step4Lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own.",
+  "preview": {
+   "title": "See your paywall on your own site",
+   "lead": "Enter your site’s address: we take one of your articles and place your paywall on it. Nothing to install, and nothing changes on your site.",
+   "label": "Address of your site or of an article",
+   "placeholder": "www.mysite.com",
+   "go": "See the preview",
+   "loading": "Reading your site…",
+   "device": "Screen size",
+   "desktop": "Computer",
+   "mobile": "Phone",
+   "example": "Example page",
+   "frame": "Preview of your paywall",
+   "shown": "Article shown: {title}",
+   "note": "This is a still copy of your page: ads, videos and some fonts may be missing.",
+   "demoTitle": "Your article’s title",
+   "issue": {
+    "badUrl": "This address can’t be read. Check it: it should look like www.mysite.com.",
+    "notFound": "No page at this address. Check the spelling.",
+    "refused": "This site doesn’t let us read its pages (protection against robots, or the page is private). Your paywall is shown on the example page.",
+    "timeout": "The site took too long to answer. Try again, or paste the address of an article.",
+    "notPage": "This address isn’t a web page. Paste the address of an article.",
+    "tooBig": "This page is too heavy for the preview. Try another article.",
+    "noArticle": "We found no article text on this page. Paste the address of an article.",
+    "tooMany": "That’s a lot of previews in an hour. Try again a little later.",
+    "generic": "The preview didn’t work. Please try again."
+   }
+  },
+  "set": {
+   "texts": "Your texts",
+   "headline": "Title",
+   "message": "Text",
+   "button": "Button",
+   "textsHint": "Leave a field empty to keep Klubo’s text, translated into your site’s language.",
+   "layout": "Where it shows",
+   "layouts": {
+    "inline": "In the article",
+    "modal": "In a window on top"
+   },
+   "modalHint": "The reader can close the window, but the article stays blocked: the block goes back to the end of the visible text.",
+   "keep": "Visible paragraphs",
+   "less": "One less",
+   "more": "One more",
+   "look": "Colours, font and logo: <a>My page</a>.",
+   "saved": "Saved. Your site follows within a minute.",
+   "readonly": "Only the owner and admins can change the paywall.",
+   "mode": "Who is blocked",
+   "modes": {
+    "strict": "Everyone",
+    "metered": "After free articles",
+    "newsletter": "Newsletter"
+   },
+   "modeHint": {
+    "strict": "Only your subscribers read the whole article.",
+    "metered": "Each visitor reads a few articles a month, then has to subscribe.",
+    "newsletter": "The visitor leaves their email to read a few articles a month, then has to subscribe. You get the addresses for your newsletter."
+   },
+   "free": "Free articles per month",
+   "open": "Always let in visitors from:",
+   "open_social": "social networks",
+   "open_search": "a search engine",
+   "nlTexts": "To ask for the email",
+   "subTexts": "Then, to subscribe",
+   "view": "What your reader sees",
+   "viewEmail": "On arrival",
+   "viewAfter": "Free articles used up",
+   "meteredView": "{n, plural, one {What your reader sees after # free article.} other {What your reader sees after # free articles.}}"
+  },
+  "nl": {
+   "title": "Your newsletter addresses",
+   "count": "{n, plural, =0 {No address yet.} one {# address collected.} other {# addresses collected.}}",
+   "export": "Download (CSV)",
+   "hint": "Import the file into the tool that sends your newsletter: Klubo doesn’t send it. The addresses aren’t verified, and are deleted after 3 years. Unsubscribes are handled in your tool.",
+   "forget": "A reader asks to be deleted",
+   "forgetEmail": "Their email",
+   "forgetGo": "Delete",
+   "forgotten": "This address has been deleted. Remove it from your newsletter tool too.",
+   "unknown": "This address isn’t in the list."
+  }
  },
  "reader": {
   "link": "Manage or cancel my subscription",
