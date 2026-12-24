@@ -912,5 +912,102 @@
   "done": "You are subscribed to the {brand} newsletter. You can unsubscribe at any time.",
   "expiredTitle": "Link expired",
   "expired": "This link is no longer valid or has already been used. You can enter your address again on the publication’s website."
+ },
+ "footer": {
+  "label": "Klubo pages",
+  "terms": "Terms",
+  "privacy": "GDPR"
+ },
+ "legal": {
+  "termsTitle": "Terms of use",
+  "termsSoon": "Our terms are being written. They will be published on this page.",
+  "privacyTitle": "Your data and the GDPR",
+  "privacySoon": "Our privacy policy is being written. It will be published on this page.",
+  "already": "What Klubo already does",
+  "fact1": "Klubo’s database is hosted in Paris.",
+  "fact2": "Each customer only has access to their own subscribers.",
+  "fact3": "A subscriber who asks to be forgotten can be anonymised from their profile.",
+  "fact4": "Subscribers’ browsing history is deleted after 12 months."
+ },
+ "tools": {
+  "title": "Know what your subscriptions really earn.",
+  "lead": "Five free tools, no account needed. Your figures stay in your browser.",
+  "endTitle": "Ready to launch your own subscriptions?",
+  "churn": {
+   "name": "Churn",
+   "title": "How many subscribers are you losing?",
+   "hint": "Your churn rate, what it means over a year, and how long a subscriber stays.",
+   "period": "Period",
+   "month": "One month",
+   "quarter": "One quarter",
+   "year": "One year",
+   "start": "Subscribers at the start",
+   "lost": "Of those, how many left",
+   "rate": "Churn rate",
+   "retention": "Subscribers kept",
+   "yearly": "Lost over a year at this pace",
+   "life": "Average time a subscriber stays",
+   "months": "{n} months",
+   "noLoss": "No one left",
+   "fix": "Enter a number of subscribers above zero, and no more departures than subscribers."
+  },
+  "fees": {
+   "name": "Stripe fees",
+   "title": "What do you keep after Stripe?",
+   "hint": "What Stripe takes from each payment, depending on how your subscriber pays.",
+   "price": "Price paid (€)",
+   "method": "Payment method",
+   "eea": "European card",
+   "uk": "UK card",
+   "sepa": "SEPA direct debit",
+   "billing": "Add Stripe Billing, which handles recurring payments (0.7%)",
+   "net": "You receive",
+   "fee": "Stripe’s fees",
+   "share": "Share of the price",
+   "fix": "Enter a price above zero, for example 9.90.",
+   "note": "Before your VAT and Klubo’s price. <a>Stripe’s public prices in France</a>, December 2026; premium cards and other foreign cards may cost more."
+  },
+  "change": {
+   "name": "Plan change",
+   "title": "How much is a plan change mid-period?",
+   "hint": "What to charge a subscriber who switches plans before the next bill, to the day.",
+   "from": "Current price (€)",
+   "to": "New price (€)",
+   "days": "Days in the period",
+   "left": "Days left",
+   "due": "To pay today",
+   "owed": "Credit for the subscriber",
+   "credit": "Unused part of the old plan",
+   "charge": "New plan until the next bill",
+   "next": "Next bill",
+   "fix": "Enter both prices, and no more days left than days in the period."
+  },
+  "revenue": {
+   "name": "Revenue per 1,000 reads",
+   "title": "What do 1,000 page views earn you?",
+   "hint": "Compare what your subscriptions and your ads earn for the same audience.",
+   "reads": "Pages read per month",
+   "subs": "Subscriptions per month (€)",
+   "ads": "Advertising per month (€)",
+   "total": "For 1,000 pages read",
+   "fromSubs": "From subscriptions",
+   "fromAds": "From advertising",
+   "lift": "10% more, over a year",
+   "fix": "Enter a number of pages above zero, and 0 if you have no advertising."
+  },
+  "robots": {
+   "name": "AI robots",
+   "title": "Which AI robots can read your articles?",
+   "hint": "Choose who to keep out, then paste the result into your site’s robots.txt file.",
+   "block": "Keep out",
+   "training": "AI training",
+   "trainingHint": "Your articles are used to train models. Blocking them doesn’t remove you from Google Search.",
+   "search": "AI search engines",
+   "searchHint": "They can quote you with a link. If you block them, you may no longer appear in their answers.",
+   "visit": "Visits requested by a user",
+   "visitHint": "Someone asks their assistant to open your page. Some assistants don’t follow robots.txt in this case.",
+   "note": "robots.txt is a request, not a lock: only a paywall that cuts the article on the server really protects it. List from December 2026.",
+   "none": "Nothing to add: you let every AI robot in."
+  }
  }
 }

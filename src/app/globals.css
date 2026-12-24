@@ -359,3 +359,28 @@ header.top .st:not([aria-current=page]):hover{background:#fff}
 a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);color:var(--yel)}
 #language{scroll-margin-top:16px}
 @media(max-width:1080px){header.top:has(nav.tabs){flex-wrap:wrap;gap:12px;justify-content:space-between}header.top nav.tabs{order:3;flex:0 0 calc(100% + 40px);margin:0 -20px;padding:4px 20px;overflow-x:auto;scrollbar-width:none}header.top nav.tabs::-webkit-scrollbar{display:none}}
+/* Site public : pied de page, pages légales, outils gratuits */
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-top:88px;padding-top:20px;border-top:var(--b);font-weight:700}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-thickness:2px}
+.foot a:hover{text-decoration-color:var(--pink)}
+.site{display:flex;flex-direction:column;min-height:100vh;padding-bottom:20px}
+.site main{flex:1;margin-top:48px}
+.site .foot{width:100%}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin-top:14px}
+.tool{display:flex;flex-direction:column;gap:16px;padding:22px;border:var(--b);border-radius:28px;background:#fff;scroll-margin-top:16px}
+.tool:last-child{grid-column:1/-1}
+.tool-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end}
+.tool-out{margin-top:auto;padding:16px;border-radius:20px;background:var(--cream)}
+.tool-out p,.tool-out dl,.tool-out dd{margin:0}
+.tool-out p{font-weight:700}
+.tool-out dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:4px 0}
+.tool-out dd{flex:none;max-width:60%;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.tool-out dl>div:first-child{font-weight:700}
+.tool-out dl>div:first-child dd{font:900 clamp(24px,7vw,30px)/1.1 var(--fd)}
+.tool-robots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:start}
+.tool-robots fieldset{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;border:0}
+.tool-robots legend{margin-bottom:14px;padding:0;font-weight:700}
+.tool-robots .stack{gap:10px}
+.tools-end{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:40px}
+.tools-end h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;text-wrap:balance}

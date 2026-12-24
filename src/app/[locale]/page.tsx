@@ -9,6 +9,7 @@ import { LaunchDemo } from "@/components/LaunchDemo";
 import { Simulator } from "@/components/Simulator";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -54,6 +55,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Simulator free={pricing.free} tiers={tiers(pricing)} />
         </section>
       </main>
+      <SiteFooter locale={locale} />
     </div>
   );
 }
