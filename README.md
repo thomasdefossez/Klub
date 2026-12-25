@@ -162,6 +162,16 @@ Le propriétaire d'un média active ses options dans « Mon compte ». Le catalo
 - **Rien de réel par défaut** : avec une clé Stripe réelle, tout reste fermé tant que `KLUBO_BILLING_LIVE=1` n'est pas posé. La TVA est ajoutée si `KLUBO_TAX_RATE_ID` contient un taux Stripe.
 - **Développer une option** : vérifier le droit avec `hasOption(tenantId, key)` (`src/lib/options.ts`) côté serveur, ou `has_option` en base, puis passer `available` à vrai dans la migration de l'option. Avant cela, les médias voient « Bientôt » et ne peuvent pas payer.
 
+## TVA et adresse de facturation des abonnés
+
+Le média choisit son taux dans Offres (`tenants.vat_bps`, en centièmes de point). Klubo crée le taux sur son compte Stripe au premier paiement (`stripe_tax_rates`) et l'attache à l'abonnement : factures, renouvellements et changements de formule le reprennent.
+
+- **Prix TTC** : la TVA est comprise dans le prix, l'abonné ne paie rien de plus. Sans taux choisi, la vente continue et la facture n'affiche pas de TVA.
+- **Changer de taux** ne touche que les nouveaux abonnements.
+- **Adresse de facturation** : demandée à tous par Stripe Checkout et gardée sur la fiche client Stripe, pas dans Klubo.
+- **Dans le Stripe du média** : numéro de TVA, mentions légales, numérotation et envoi des factures par e-mail se règlent là-bas.
+- La migration `20261225000035_vat.sql` doit être appliquée **avant** de déployer le code.
+
 ## Qui lit, qui paie
 
 Un abonné est celui qui lit ou reçoit le média : une personne, ou une organisation (`subscribers.kind`). Par défaut il paie pour lui-même. Sinon, la fiche « Qui paie ? » le rattache à un payeur (`payers` : nom, e-mail, adresse de facturation, SIRET ou TVA), qui peut payer pour plusieurs abonnés.

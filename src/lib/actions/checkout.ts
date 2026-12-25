@@ -3,12 +3,13 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
-import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
+import { ensurePrice, ensureTaxRate, stripe, type SellableKind } from "@/lib/stripe";
 import { env } from "@/lib/env";
 import { hasOption } from "@/lib/options";
 import { addressCountries } from "@/lib/validation";
 import { journeyMetadata } from "@/lib/activity";
 import { stripeLive } from "@/lib/server-env";
+import type { VatBps } from "@/lib/vat-rules";
 
 export type CheckoutState = { error?: "unavailable" | "genericError" } | undefined;
 const input = z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60), kind: z.enum(["month", "year"]) });
@@ -25,8 +26,8 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
   const db = adminClient();
   let url: string | null = null;
   try {
-    const { data: t } = await db.from("tenants").select("id, name, slug, suspended_at").eq("slug", parsed.data.slug).maybeSingle();
-    const tenant = t as { id: string; name: string; slug: string; suspended_at: string | null } | null;
+    const { data: t } = await db.from("tenants").select("id, name, slug, suspended_at, vat_bps").eq("slug", parsed.data.slug).maybeSingle();
+    const tenant = t as { id: string; name: string; slug: string; suspended_at: string | null; vat_bps: VatBps | null } | null;
     if (!tenant || tenant.suspended_at) return { error: "unavailable" };
     const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
       db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
@@ -38,6 +39,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
     if (!account?.charges_enabled || !offer?.active || offer.price_cents <= 0) return { error: "unavailable" };
     const paper = offer.print && (await hasOption(tenant.id, "print"));
     const price = await ensurePrice(offer, account.account_id, tenant.name);
+    const tax = tenant.vat_bps === null ? null : await ensureTaxRate(tenant.id, account.account_id, tenant.vat_bps);
     // Retour sur le domaine du client s'il est actif, sinon sur l'adresse Klubo
     const host = (dom as { hostname: string } | null)?.hostname;
     const base = host ? `https://${host}/${locale}` : `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`;
@@ -48,10 +50,12 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
         success_url: `${base}?ok=1`,
         cancel_url: base,
         locale: locale,
+        // Nom et adresse de l'acheteur, exigés sur une facture : Stripe les garde sur sa fiche client
+        billing_address_collection: "required",
         // Papier compris : Stripe demande le nom et l'adresse de livraison, repris au retour du webhook
         ...(paper && { shipping_address_collection: { allowed_countries: [...addressCountries] } }),
         metadata: { klubo_offer_id: offer.id, ...journeyMetadata(fd) },
-        subscription_data: { metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
+        subscription_data: { ...(tax && { default_tax_rates: [tax] }), metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
       },
       { stripeAccount: account.account_id },
     );

@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { env } from "@/lib/env";
 import { serverEnv } from "@/lib/server-env";
 import { adminClient } from "@/lib/supabase/admin";
+import { taxRateParams, type VatBps } from "@/lib/vat-rules";
 
 let client: Stripe | undefined;
 
@@ -99,4 +100,17 @@ export async function ensurePrice(o: { id: string; kind: SellableKind; price_cen
   );
   await adminClient().from("offers").update({ stripe_price_id: price.id, stripe_price_cents: o.price_cents } as never).eq("id", o.id);
   return price.id;
+}
+
+/** Taux de TVA du média sur son propre compte Stripe, créé au premier paiement puis réutilisé. */
+export async function ensureTaxRate(tenantId: string, accountId: string, bps: VatBps): Promise<string> {
+  const db = adminClient();
+  const { data, error } = await db.from("stripe_tax_rates").select("tax_rate_id").eq("account_id", accountId).eq("vat_bps", bps).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (data) return (data as { tax_rate_id: string }).tax_rate_id;
+  const rate = await stripe().taxRates.create(taxRateParams(bps), { stripeAccount: accountId, idempotencyKey: `vat-${accountId}-${bps}` });
+  // Un échec ici ne bloque pas la vente : le taux sera seulement recréé la fois suivante
+  const saved = await db.from("stripe_tax_rates").upsert({ account_id: accountId, vat_bps: bps, tenant_id: tenantId, tax_rate_id: rate.id } as never, { onConflict: "account_id,vat_bps" });
+  if (saved.error) console.error("stripe tax rate not saved", saved.error.message);
+  return rate.id;
 }

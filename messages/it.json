@@ -107,7 +107,7 @@
   "year": "Annuale",
   "trial": "Prova",
   "duo": "Opzione duo",
-  "price": "Prezzo (€)",
+  "price": "Prezzo IVA inclusa (€)",
   "active": "Attivo",
   "print": "Include la versione cartacea"
  },
@@ -1345,5 +1345,17 @@
   "tax": "Partita IVA (facoltativo)",
   "also": "Paga anche per",
   "err": "Controlla il nome e l’email."
+ },
+ "vat": {
+  "title": "IVA dei tuoi abbonamenti",
+  "choose": "Scegli un’aliquota",
+  "r2000": "20%",
+  "r1000": "10%",
+  "r550": "5,5%",
+  "r210": "2,1% (stampa CPPAP)",
+  "r0": "Senza IVA (articolo 293 B)",
+  "missing": "Nessuna aliquota scelta: le fatture dei tuoi abbonati non mostrano l’IVA.",
+  "help": "I tuoi prezzi includono l’IVA: i tuoi abbonati non pagano nulla in più. Dubbi sull’aliquota? Chiedi al tuo commercialista.",
+  "scope": "Una nuova aliquota vale per i nuovi abbonamenti. Quelli in corso mantengono la loro."
  }
 }

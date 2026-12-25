@@ -107,7 +107,7 @@
   "year": "Annuel",
   "trial": "Essai",
   "duo": "Option duo",
-  "price": "Prix (€)",
+  "price": "Prix TTC (€)",
   "active": "Active",
   "print": "Comprend le papier"
  },
@@ -1345,5 +1345,17 @@
   "tax": "SIRET ou numéro de TVA (facultatif)",
   "also": "Paie aussi pour",
   "err": "Vérifie le nom et l’e-mail."
+ },
+ "vat": {
+  "title": "TVA de tes abonnements",
+  "choose": "Choisis un taux",
+  "r2000": "20 %",
+  "r1000": "10 %",
+  "r550": "5,5 %",
+  "r210": "2,1 % (presse CPPAP)",
+  "r0": "Pas de TVA (article 293 B)",
+  "missing": "Aucun taux choisi : les factures de tes abonnés n’affichent pas de TVA.",
+  "help": "Tes prix comprennent la TVA : tes abonnés ne paient rien de plus. Un doute sur le taux ? Demande à ton comptable.",
+  "scope": "Un nouveau taux vaut pour les nouveaux abonnements. Ceux en cours gardent le leur."
  }
 }
