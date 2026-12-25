@@ -1396,6 +1396,7 @@
   },
   "invoices": "E-Rechnungen",
   "none": "Noch keine Rechnung versendet.",
+  "needsPayer": "Um eine E-Rechnung zu senden, füge zuerst die Organisation hinzu, die für diesen Abonnenten zahlt.",
   "new": "Neue Rechnung",
   "refresh": "Status aktualisieren",
   "markPaid": "Zahlung erhalten",

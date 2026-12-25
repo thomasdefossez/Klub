@@ -1396,6 +1396,7 @@
   },
   "invoices": "Facturas electrónicas",
   "none": "Aún no se ha enviado ninguna factura.",
+  "needsPayer": "Para enviar una factura electrónica, añade primero la organización que paga por este suscriptor.",
   "new": "Nueva factura",
   "refresh": "Actualizar los estados",
   "markPaid": "Pago recibido",
