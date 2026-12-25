@@ -9,20 +9,23 @@ export function metres(a: Place, b: Place): number {
 }
 export const lengthOf = (path: Place[]) => path.slice(1).reduce((sum, p, i) => sum + metres(path[i], p), 0);
 
+/** Distances entre toutes les places, à vol d'oiseau. Avec un dépôt, il a le dernier rang. */
+export function crow(places: Place[], depot: Place | null = null): Float64Array[] {
+  const all = depot ? [...places, depot] : places;
+  return all.map((a) => Float64Array.from(all, (b) => metres(a, b)));
+}
+
 /**
- * Un ordre de passage court, du dépôt (s'il y en a un) au dernier abonné, sans retour. Rend les rangs dans « places ».
- * Départs : toujours le plus proche, et l'ordre actuel. Chacun est amélioré tant qu'un morceau retourné ou déplacé raccourcit la tournée.
- * Le résultat n'est donc jamais plus long que l'ordre actuel, mais il n'est pas garanti le plus court de tous.
+ * Un ordre de passage court, du dépôt (s'il y en a un, au dernier rang de « between ») au dernier abonné, sans retour. Rend les rangs.
+ * Plusieurs départs (toujours le plus proche, et l'ordre actuel), chacun amélioré tant qu'un morceau retourné ou déplacé raccourcit la tournée,
+ * puis des essais au hasard, toujours les mêmes. Jamais plus long que l'ordre actuel ; le plus court possible sur les petites tournées, très proche sur les grandes.
  */
-export function shortTour(places: Place[], depot: Place | null = null): number[] {
-  const n = places.length;
-  const current = places.map((_, i) => i);
+export function shortTour(between: Float64Array[], hasDepot: boolean): number[] {
+  const n = between.length - (hasDepot ? 1 : 0);
+  const current = Array.from({ length: n }, (_, i) => i);
   if (n < 2) return current;
-  // d[i][j], avec le dépôt au rang n. Sans dépôt, commencer où l'on veut ne coûte rien.
-  const d = Array.from({ length: n + 1 }, (_, i) => Float64Array.from({ length: n + 1 }, (_, j) => {
-    const [a, b] = [i < n ? places[i] : depot, j < n ? places[j] : depot];
-    return a && b ? metres(a, b) : 0;
-  }));
+  // Sans dépôt, commencer où l'on veut ne coûte rien
+  const d = hasDepot ? between : [...between.map((row) => Float64Array.from([...row, 0])), new Float64Array(n + 1)];
   const total = (t: number[]) => t.reduce((sum, p, i) => sum + d[i ? t[i - 1] : n][p], 0);
 
   const nearest = (first: number | null) => {
@@ -84,12 +87,23 @@ export function shortTour(places: Place[], depot: Place | null = null): number[]
   };
 
   // Sans dépôt, on essaie plusieurs premiers abonnés ; peu au-delà de 60, où chaque essai devient long
-  const firsts = depot ? [null] : n <= 60 ? current : [0, 1, 2, 3].map((k) => Math.floor((k * n) / 4));
+  const firsts = hasDepot ? [null] : n <= 60 ? current : [0, 1, 2, 3].map((k) => Math.floor((k * n) / 4));
   let [win, short] = [current, total(current)];
   for (const start of [[...current], ...firsts.map(nearest)]) {
     const t = improve(start);
     const m = total(t);
     if (m < short - 0.01) [win, short] = [t, m];
+  }
+  // Quatre morceaux remis dans un autre ordre, puis améliorés : sort des impasses que les petits changements ne voient pas
+  if (n > 4) {
+    let seed = 20261225;
+    const pick = (max: number) => { seed = (seed * 48271) % 2147483647; return seed % max; };
+    for (let left = Math.min(1000, Math.floor(400_000 / (n * n))); left > 0; left--) {
+      const [a, b, c] = [1 + pick(n - 1), 1 + pick(n - 1), 1 + pick(n - 1)].sort((x, y) => x - y);
+      const t = improve([...win.slice(0, a), ...win.slice(b, c), ...win.slice(a, b), ...win.slice(c)]);
+      const m = total(t);
+      if (m < short - 0.01) [win, short] = [t, m];
+    }
   }
   return win;
 }

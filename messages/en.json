@@ -1223,6 +1223,7 @@
    "insteadOf": "instead of {before}",
    "calculate": "Calculate the round",
    "calculating": "Calculating…",
+   "fresh": "{n, plural, one {# new subscriber at the end of the round: calculate again to give them a good spot.} other {# new subscribers at the end of the round: calculate again to give them a good spot.}}",
    "already": "The current order is already the shortest one found.",
    "back": "Go back to the previous order",
    "earlier": "Earlier",

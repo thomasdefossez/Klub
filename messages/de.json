@@ -1223,6 +1223,7 @@
    "insteadOf": "statt {before}",
    "calculate": "Tour berechnen",
    "calculating": "Wird berechnet…",
+   "fresh": "{n, plural, one {# neuer Abonnent am Ende der Tour: Berechne sie neu, um ihn passend einzuordnen.} other {# neue Abonnenten am Ende der Tour: Berechne sie neu, um sie passend einzuordnen.}}",
    "already": "Die aktuelle Reihenfolge ist bereits die kürzeste gefundene.",
    "back": "Zur vorigen Reihenfolge zurück",
    "earlier": "Früher",
