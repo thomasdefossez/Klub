@@ -210,6 +210,15 @@ Un compte connecté en test est alors ignoré : la page d'abonnement se ferme et
 
 Tout le site demande aux moteurs de recherche de ne pas l'afficher. Le jour du lancement, poser `KLUBO_INDEX=1` dans Vercel (Production) puis redéployer : seul l'accueil s'ouvre, dans ses 5 langues, avec `NEXT_PUBLIC_SITE_URL` comme adresse officielle. Cette variable doit donc déjà contenir le vrai domaine. Connexion, espace média, pages des médias et textes légaux restent cachés.
 
+## Facturation électronique (Super PDP)
+
+Un média relie son compte Super PDP dans Mon compte (OAuth, `src/lib/superpdp.ts`), puis envoie des factures aux organisations et payeurs professionnels depuis la fiche abonné. Il facture sous son nom : Klubo n'est qu'un logiciel, aucun mandat de facturation n'est nécessaire. Jetons chiffrés avec une clé tirée de `SUPERPDP_CLIENT_SECRET` : changer ce secret oblige chaque média à relier son compte.
+
+- Chaque facture est convertie en Factur-X et contrôlée par le validateur de Super PDP avant de partir. Refusée avant son départ, elle rend son numéro. Une facture partie ne s'efface plus.
+- `/api/cron/superpdp` (5 h UTC) relit l'état des factures et exige `CRON_SECRET`.
+- Passer au réel : créer une application de production dans Super PDP (contrat API), remplacer les deux clés, redéployer, puis `SUPERPDP_OPEN=1`. Les comptes reliés en bac à sable sont à relier de nouveau.
+- Pas encore fait : avoirs, factures de Klubo aux médias, déclaration des ventes aux particuliers.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.

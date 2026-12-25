@@ -7,6 +7,7 @@ import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
 import { AssistantCard } from "@/components/AssistantCard";
 import { CompanyForm } from "@/components/CompanyForm";
+import { EInvoicingCard } from "@/components/EInvoicingCard";
 import { AccountBilling } from "@/components/AccountBilling";
 import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
@@ -14,7 +15,7 @@ import { initials } from "@/lib/initials";
 
 const NOTICES = ["method", "methodError", "on", "stop", "keep"] as const;
 
-export default async function Account({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ n?: string | string[] }> }) {
+export default async function Account({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ n?: string | string[]; pdp?: string | string[] }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { tenant, role } = await requireTenant(locale);
@@ -29,7 +30,7 @@ export default async function Account({ params, searchParams }: { params: Promis
     getPricing(),
     supabase.from("tenants").select("suspended_at, legal_name, siren, vat_number").eq("id", tenant.id).maybeSingle(),
   ]);
-  const n = (await searchParams).n;
+  const { n, pdp } = await searchParams;
   const notice = NOTICES.find((x) => x === n);
   const manage = canManageTeam(role);
   return (
@@ -45,6 +46,7 @@ export default async function Account({ params, searchParams }: { params: Promis
           <CompanyForm initial={{ legal_name: tenantQ.data?.legal_name ?? "", siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
         </section>
       )}
+      {manage && <EInvoicingCard tenantId={tenant.id} owner={role === "owner"} locale={locale} result={pdp} />}
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
       <section className="box">
         <h2>{t("acc.team")}</h2>
