@@ -1396,6 +1396,7 @@
   },
   "invoices": "E-invoices",
   "none": "No invoice sent yet.",
+  "needsPayer": "To send an e-invoice, first add the organisation that pays for this subscriber.",
   "new": "New invoice",
   "refresh": "Update the statuses",
   "markPaid": "Payment received",

@@ -1160,6 +1160,7 @@ R = [
 ["einv.result.cancelled","You did not give access. Nothing was linked.","Tu n’as pas donné l’accès. Rien n’a été relié.","Non hai dato l’accesso. Nulla è stato collegato.","No has dado acceso. No se ha vinculado nada.","Du hast keinen Zugriff erteilt. Es wurde nichts verknüpft."],
 ["einv.invoices","E-invoices","Factures électroniques","Fatture elettroniche","Facturas electrónicas","E-Rechnungen"],
 ["einv.none","No invoice sent yet.","Aucune facture envoyée pour l’instant.","Ancora nessuna fattura inviata.","Aún no se ha enviado ninguna factura.","Noch keine Rechnung versendet."],
+["einv.needsPayer","To send an e-invoice, first add the organisation that pays for this subscriber.","Pour envoyer une facture électronique, ajoute d’abord l’organisation qui paie pour cet abonné.","Per inviare una fattura elettronica, aggiungi prima l’organizzazione che paga per questo abbonato.","Para enviar una factura electrónica, añade primero la organización que paga por este suscriptor.","Um eine E-Rechnung zu senden, füge zuerst die Organisation hinzu, die für diesen Abonnenten zahlt."],
 ["einv.new","New invoice","Nouvelle facture","Nuova fattura","Nueva factura","Neue Rechnung"],
 ["einv.refresh","Update the statuses","Actualiser les états","Aggiorna gli stati","Actualizar los estados","Status aktualisieren"],
 ["einv.markPaid","Payment received","Paiement reçu","Pagamento ricevuto","Pago recibido","Zahlung erhalten"],

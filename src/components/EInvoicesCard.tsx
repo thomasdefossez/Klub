@@ -53,8 +53,8 @@ export async function EInvoicesCard({ subscriberId, tenantId, tenantName, payerI
         : vat === null || vat === undefined ? <p className="msg err" style={{ margin: 0 }}>{t("err.vat")} <Link href={`/${locale}/app/offers`}>{t("goOffers")}</Link></p>
         : <>
           {list.length > 0 && <FollowButton label={t("refresh")} />}
-          <details open={!list.length}>
-            <summary>{t("new")}</summary>
+          <details>
+            <summary className="ghost">{t("new")}</summary>
             <div style={{ marginTop: 14 }}>
               <InvoiceForm key={list[0]?.id ?? "first"} id={randomUUID()} subscriber={subscriberId} sandbox={c.sandbox} rate={vat ? f.number(vat / 10000, { style: "percent", maximumFractionDigits: 1 }) : "none"} initial={{
                 name: (payerId ? payer?.name : org?.name) ?? "", siren, address: c.sandbox ? "" : siren.slice(0, 9), ...place,
