@@ -12,6 +12,7 @@ import { readerUrls } from "@/lib/reader-account";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { LangSwitch } from "@/components/LangSwitch";
 import { PubShell } from "@/components/PubShell";
+import { stripeLive } from "@/lib/server-env";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -23,7 +24,7 @@ async function load(slug: string) {
   if (!tenant) return null;
   const t = tenant as { id: string; name: string; suspended_at: string | null };
   const [{ data: acc }, { data: offers }, { data: brand }, paper] = await Promise.all([
-    db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).maybeSingle(),
+    db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).eq("livemode", stripeLive()).maybeSingle(),
     db.from("offers").select("kind, price_cents, print").eq("tenant_id", t.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
     db.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", t.id).maybeSingle(),
     hasOption(t.id, "print"),

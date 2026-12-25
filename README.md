@@ -184,6 +184,18 @@ Une licence pour une université, une bibliothèque ou une entreprise : c'est un
 - **Limite** : 500 codes par heure et par fin d'e-mail, pour que personne ne puisse faire écrire Klubo à toute une université.
 - La migration `20261225000032_institutions.sql` doit être appliquée **avant** de déployer le code. Elle rend l'option vendable ; elle reste cachée tant que son prix n'est pas fixé dans `/fr/admin/options`.
 
+## Passer Stripe du test au réel
+
+1. Appliquer la migration `20261225000034_stripe_go_live.sql` **avant** de déployer le code.
+2. Dans Stripe en mode réel : activer Connect, puis créer le webhook `/api/webhooks/stripe` pour les événements des **comptes connectés**.
+3. Dans Vercel : remplacer `STRIPE_SECRET_KEY` et `STRIPE_WEBHOOK_SECRET` ensemble, puis redéployer.
+
+Un compte connecté en test est alors ignoré : la page d'abonnement se ferme et l'app redemande au média de connecter Stripe. Quand son propriétaire le fait, `stripe_go_live` enregistre le vrai compte et retire ce que le test a laissé : paiements, relances et prix de test, et les abonnements payés avec une carte de test sont résiliés. Les abonnés ajoutés à la main ou importés ne changent pas. Si une clé de test revient par erreur, les comptes réels sont ignorés mais jamais modifiés.
+
+## Ouvrir l'accueil à Google
+
+Tout le site demande aux moteurs de recherche de ne pas l'afficher. Le jour du lancement, poser `KLUBO_INDEX=1` dans Vercel (Production) puis redéployer : seul l'accueil s'ouvre, dans ses 5 langues, avec `NEXT_PUBLIC_SITE_URL` comme adresse officielle. Cette variable doit donc déjà contenir le vrai domaine. Connexion, espace média, pages des médias et textes légaux restent cachés.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.

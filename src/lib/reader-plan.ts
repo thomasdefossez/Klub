@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
 import type { Site } from "@/lib/paywall";
 import type { ReaderSub } from "@/lib/reader-account";
+import { stripeLive } from "@/lib/server-env";
 
 // Changement de formule par le lecteur.
 // Mensuel vers annuel : tout de suite, une fois le paiement accepté. Annuel vers mensuel : à la fin de l'année déjà payée.
@@ -18,7 +19,7 @@ export async function nextOffer(site: Site, sub: ReaderSub): Promise<NextOffer |
   const db = adminClient();
   const [{ data: t }, { data: acc }, { data: off }] = await Promise.all([
     db.from("tenants").select("suspended_at").eq("id", site.tenantId).maybeSingle(),
-    db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).maybeSingle(),
+    db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle(),
     db.from("offers").select("id, kind, price_cents, stripe_price_id, stripe_price_cents").eq("tenant_id", site.tenantId).eq("kind", sub.interval === "month" ? "year" : "month").eq("active", true).gt("price_cents", 0).maybeSingle(),
   ]);
   if (!t || (t as { suspended_at: string | null }).suspended_at || !(acc as { charges_enabled: boolean } | null)?.charges_enabled) return null;

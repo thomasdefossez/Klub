@@ -7,6 +7,7 @@ import { deleteCustomer } from "@/lib/stripe";
 import { isLocale } from "@/i18n/routing";
 import { statusSchema, uuidSchema } from "@/lib/validation";
 import { z } from "zod";
+import { stripeLive } from "@/lib/server-env";
 
 // Actions sensibles : rôle vérifié ici ET par la RLS ; chaque action est journalisée (LOG-01).
 export async function setStatus(fd: FormData) {
@@ -52,7 +53,7 @@ export async function anonymize(_: AnonymizeState, fd: FormData): Promise<Anonym
   if (!s) return { error: "generic" };
   if (s.stripe_customer_id) {
     try {
-      const { data: acc } = await db.from("stripe_accounts").select("account_id").eq("tenant_id", m.tenant.id).maybeSingle();
+      const { data: acc } = await db.from("stripe_accounts").select("account_id").eq("tenant_id", m.tenant.id).eq("livemode", stripeLive()).maybeSingle();
       const account = (acc as { account_id: string } | null)?.account_id;
       if (!account) return { error: "stripe" };
       if ((await deleteCustomer(s.stripe_customer_id, s.stripe_subscription_id, account)) === "other_subscription") return { error: "other" };

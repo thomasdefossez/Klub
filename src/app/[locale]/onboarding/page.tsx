@@ -10,7 +10,7 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
 import { StripeConnect } from "@/components/StripeConnect";
 import { stripe, syncAccount } from "@/lib/stripe";
-import { stripeConfigured } from "@/lib/server-env";
+import { stripeConfigured, stripeLive } from "@/lib/server-env";
 
 const TOTAL = 4;
 
@@ -31,12 +31,12 @@ export default async function Onboarding({ params, searchParams }: { params: Pro
     body = (<><h1>{t("onb.offersTitle")}</h1><p className="lead">{t("onb.offersLead")}</p><OffersForm offers={data ?? []} submitLabel={t("onb.next")} /></>);
   } else {
     const supabase = await createClient();
-    let { data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).maybeSingle();
+    let { data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).eq("livemode", stripeLive()).maybeSingle();
     // Retour de Stripe : l'état est relu chez Stripe, jamais déduit de l'URL.
     if (back === "return" && acc && stripeConfigured()) {
       try {
         await syncAccount(await stripe().accounts.retrieve(acc.account_id));
-        ({ data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).maybeSingle());
+        ({ data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).eq("livemode", stripeLive()).maybeSingle());
       } catch { /* le webhook account.updated prendra le relais */ }
     }
     const page = `/${locale}/s/${m!.tenant.slug}`;

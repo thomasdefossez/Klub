@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
-import { serverEnv, stripeConfigured } from "@/lib/server-env";
+import { stripeConfigured, stripeLive } from "@/lib/server-env";
 import { stripe } from "@/lib/stripe";
 import { monthlyCost } from "@/lib/pricing";
 import { toPricing } from "@/lib/pricing-server";
@@ -14,7 +14,7 @@ import { invoiceLines, monthOf, parisDay, totalCents, type CatalogOption, type C
 // Rien à voir avec les paiements des lecteurs, qui vont directement sur le compte Stripe de chaque média.
 type Db = ReturnType<typeof adminClient>;
 
-export const billingLive = () => /^(sk|rk)_live_/.test(serverEnv("STRIPE_SECRET_KEY"));
+export const billingLive = stripeLive;
 /** Ouvert avec une clé Stripe de test. Avec une vraie clé, il faut en plus l'accord explicite KLUBO_BILLING_LIVE=1. */
 export const billingOpen = () => stripeConfigured() && (!billingLive() || process.env.KLUBO_BILLING_LIVE === "1");
 
@@ -37,6 +37,8 @@ export async function paymentMethodUrl(p: { tenantId: string; name: string; emai
       { idempotencyKey: `klubo-customer-${p.tenantId}-${p.email}-${p.locale}` },
     );
     customer = c.id;
+    // Passage au réel : une option exige un moyen de paiement du bon mode, donc tout montant en attente ici date du test.
+    if (live && row) check(await db.from("klubo_charges").delete().eq("tenant_id", p.tenantId).is("invoice_id", null));
     check(await db.from("klubo_billing").upsert({ tenant_id: p.tenantId, customer_id: customer, livemode: live, method_label: null, updated_at: new Date().toISOString() } as never));
   }
   const base = env().NEXT_PUBLIC_SITE_URL;

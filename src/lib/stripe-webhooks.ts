@@ -7,6 +7,7 @@ import { journeyEvents, recordEvents } from "@/lib/activity";
 import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
 import { saveShipping } from "@/lib/mailings";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
+import { stripeLive } from "@/lib/server-env";
 
 type Db = ReturnType<typeof adminClient>;
 type Status = "active" | "paused" | "cancelled";
@@ -20,7 +21,7 @@ function mapStatus(s: Stripe.Subscription.Status, paused: boolean): Status {
 
 async function tenantFor(db: Db, account: string | undefined) {
   if (!account) return null;
-  const { data } = await db.from("stripe_accounts").select("tenant_id").eq("account_id", account).maybeSingle();
+  const { data } = await db.from("stripe_accounts").select("tenant_id").eq("account_id", account).eq("livemode", stripeLive()).maybeSingle();
   return (data as { tenant_id: string } | null)?.tenant_id ?? null;
 }
 
@@ -112,6 +113,8 @@ async function unpaidPlanChange(inv: Stripe.Invoice, account: string): Promise<b
 
 /** Traite un événement Stripe déjà vérifié, une seule fois (SEC-05 : idempotence par identifiant d'événement). */
 export async function handleStripeEvent(event: Stripe.Event): Promise<"processed" | "duplicate" | "ignored"> {
+  // Une adresse de webhook réelle reçoit aussi les événements de test des comptes connectés : ils ne comptent pas.
+  if (event.livemode !== stripeLive()) return "ignored";
   const db = adminClient();
   const { error: dup } = await db.from("webhook_events").insert({ provider: "stripe", event_id: event.id, type: event.type } as never);
   if (dup) {

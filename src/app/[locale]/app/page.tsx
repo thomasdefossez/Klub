@@ -8,6 +8,7 @@ import { initials } from "@/lib/initials";
 import { subscriberName } from "@/lib/subscriber-name";
 import { bounds, curve, kpis, type PayRow, type SubRow } from "@/lib/dashboard";
 import { ActiveChart } from "@/components/ActiveChart";
+import { stripeLive } from "@/lib/server-env";
 
 // Tableau de bord volontairement simple : 4 chiffres, 1 courbe, 3 alertes max, 5 derniers abonnés.
 export default async function Dashboard({ params }: { params: Promise<{ locale: string }> }) {
@@ -25,7 +26,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
     supabase.from("payments").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "failed").gte("paid_at", new Date(now.getTime() - 30 * 864e5).toISOString()),
     supabase.from("subscribers").select("id, email, first_name, last_name, org_name, status, started_at, anonymized_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
     supabase.from("brand_settings").select("logo_path").eq("tenant_id", tenant.id).maybeSingle(),
-    supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
+    supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
   ]);
   const subs = (subsQ.data ?? []) as SubRow[];
   const k = kpis(subs, (paysQ.data ?? []) as PayRow[], now);
