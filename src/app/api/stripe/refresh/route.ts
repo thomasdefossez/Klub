@@ -4,6 +4,7 @@ import { getMembership, getUser } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { onboardingLink } from "@/lib/stripe";
 import { env } from "@/lib/env";
+import { stripeLive } from "@/lib/server-env";
 
 // Stripe renvoie ici quand un lien d'onboarding a expiré : on en génère un neuf (propriétaire uniquement).
 export async function GET(request: NextRequest) {
@@ -14,7 +15,7 @@ export async function GET(request: NextRequest) {
   const m = await getMembership();
   if (!m || m.role !== "owner") return NextResponse.redirect(`${base}/${locale}/onboarding`, 303);
   const supabase = await createClient();
-  const { data } = await supabase.from("stripe_accounts").select("account_id").eq("tenant_id", m.tenant.id).maybeSingle();
+  const { data } = await supabase.from("stripe_accounts").select("account_id").eq("tenant_id", m.tenant.id).eq("livemode", stripeLive()).maybeSingle();
   if (!data) return NextResponse.redirect(`${base}/${locale}/onboarding`, 303);
   const link = await onboardingLink(data.account_id, locale);
   return NextResponse.redirect(link.url, 303);

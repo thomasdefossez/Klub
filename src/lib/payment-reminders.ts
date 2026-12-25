@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { emailConfigured } from "@/lib/email";
 import { stripe } from "@/lib/stripe";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
+import { stripeLive } from "@/lib/server-env";
 
 // Relances de paiement. Le premier e-mail part dès le refus (webhook) ; ensuite 3 rappels, à J+3, J+7 et J+12,
 // donc avant la fin des nouvelles tentatives de Stripe (2 semaines par défaut).
@@ -107,7 +108,7 @@ export async function runReminders(now = Date.now(), budgetMs = 240_000) {
   const rows = (data ?? []) as unknown as Row[];
   if (!rows.length) return stats;
 
-  const { data: accs, error: accError } = await db.from("stripe_accounts").select("tenant_id, account_id").in("tenant_id", [...new Set(rows.map((r) => r.tenant_id))]);
+  const { data: accs, error: accError } = await db.from("stripe_accounts").select("tenant_id, account_id").eq("livemode", stripeLive()).in("tenant_id", [...new Set(rows.map((r) => r.tenant_id))]);
   if (accError) throw new Error(accError.message);
   const accounts = new Map(((accs ?? []) as { tenant_id: string; account_id: string }[]).map((a) => [a.tenant_id, a.account_id]));
 

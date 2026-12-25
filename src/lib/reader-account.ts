@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { stripe } from "@/lib/stripe";
 import { seal, unseal, type Site } from "@/lib/paywall";
 import type { Locale } from "@/i18n/routing";
+import { stripeLive } from "@/lib/server-env";
 
 // Espace abonné : session du lecteur, puis lecture en direct chez Stripe (abonnement, carte, factures).
 // Session courte, dans un cookie HttpOnly propre à la marque, distincte du jeton de lecture du paywall.
@@ -54,7 +55,7 @@ export async function currentReader(tenantId: string): Promise<Reader | null> {
 }
 
 export async function stripeAccountOf(tenantId: string): Promise<string | null> {
-  const { data } = await adminClient().from("stripe_accounts").select("account_id").eq("tenant_id", tenantId).maybeSingle();
+  const { data } = await adminClient().from("stripe_accounts").select("account_id").eq("tenant_id", tenantId).eq("livemode", stripeLive()).maybeSingle();
   return (data as { account_id: string } | null)?.account_id ?? null;
 }
 

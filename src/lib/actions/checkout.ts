@@ -8,6 +8,7 @@ import { env } from "@/lib/env";
 import { hasOption } from "@/lib/options";
 import { addressCountries } from "@/lib/validation";
 import { journeyMetadata } from "@/lib/activity";
+import { stripeLive } from "@/lib/server-env";
 
 export type CheckoutState = { error?: "unavailable" | "genericError" } | undefined;
 const input = z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60), kind: z.enum(["month", "year"]) });
@@ -28,7 +29,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
     const tenant = t as { id: string; name: string; slug: string; suspended_at: string | null } | null;
     if (!tenant || tenant.suspended_at) return { error: "unavailable" };
     const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
-      db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
+      db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
       db.from("offers").select("id, kind, price_cents, active, print, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("kind", parsed.data.kind).maybeSingle(),
       db.from("custom_domains").select("hostname").eq("tenant_id", tenant.id).eq("verified", true).eq("dns_ok", true).maybeSingle(),
     ]);
