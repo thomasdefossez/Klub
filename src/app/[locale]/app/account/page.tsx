@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
 import { AssistantCard } from "@/components/AssistantCard";
+import { CompanyForm } from "@/components/CompanyForm";
 import { AccountBilling } from "@/components/AccountBilling";
 import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
@@ -26,7 +27,7 @@ export default async function Account({ params, searchParams }: { params: Promis
     supabase.from("memberships").select("user_id, role, profiles(email, first_name)").eq("tenant_id", tenant.id).order("created_at"),
     canManageTeam(role) ? supabase.from("invitations").select("id, email, role, expires_at").eq("tenant_id", tenant.id).is("accepted_at", null) : Promise.resolve({ data: [] as Array<{ id: string; email: string; role: string; expires_at: string }> }),
     getPricing(),
-    supabase.from("tenants").select("suspended_at").eq("id", tenant.id).maybeSingle(),
+    supabase.from("tenants").select("suspended_at, siren, vat_number").eq("id", tenant.id).maybeSingle(),
   ]);
   const n = (await searchParams).n;
   const notice = NOTICES.find((x) => x === n);
@@ -38,6 +39,12 @@ export default async function Account({ params, searchParams }: { params: Promis
       {notice && <p className={`msg ${notice === "methodError" ? "err" : ""}`} role="status">{t(`opt.notice.${notice}`)}</p>}
       <LanguageCard locale={locale} />
       <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage} />
+      {manage && (
+        <section className="box" id="company">
+          <div><h2>{t("company.title")}</h2><p className="hint">{t("company.lead")}</p></div>
+          <CompanyForm initial={{ siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
+        </section>
+      )}
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
       <section className="box">
         <h2>{t("acc.team")}</h2>

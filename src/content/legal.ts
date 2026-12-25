@@ -196,7 +196,7 @@ export const PRIVACY: LegalDoc = {
           head: ["Données", "Pourquoi", "Base légale"],
           rows: [
             ["Prénom, e-mail, mot de passe (enregistré sous forme illisible) ou connexion Google", "Créer votre compte et vous connecter", "Contrat"],
-            ["Nom de l’organisation, réglages, logo, rôle de chaque membre de l’équipe", "Fournir le service", "Contrat"],
+            ["Nom de l’organisation, SIREN et numéro de TVA, réglages, logo, rôle de chaque membre de l’équipe", "Fournir le service", "Contrat"],
             ["Factures Klubo et libellé du moyen de paiement (jamais le numéro complet)", "Facturer le service", "Contrat et obligation comptable"],
             ["Journal des actions sensibles, données techniques de connexion", "Protéger les comptes et comprendre un incident", "Intérêt légitime : la sécurité"],
             ["Description que vous écrivez pour créer votre page avec l’IA", "Proposer des couleurs et des textes", "Contrat"],
