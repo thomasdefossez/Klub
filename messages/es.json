@@ -107,7 +107,7 @@
   "year": "Anual",
   "trial": "Prueba",
   "duo": "Opción dúo",
-  "price": "Precio (€)",
+  "price": "Precio con IVA (€)",
   "active": "Activo",
   "print": "Incluye la edición en papel"
  },
@@ -1345,5 +1345,17 @@
   "tax": "NIF o número de IVA (opcional)",
   "also": "También paga por",
   "err": "Revisa el nombre y el correo."
+ },
+ "vat": {
+  "title": "IVA de tus suscripciones",
+  "choose": "Elige un tipo",
+  "r2000": "20 %",
+  "r1000": "10 %",
+  "r550": "5,5 %",
+  "r210": "2,1 % (prensa CPPAP)",
+  "r0": "Sin IVA (artículo 293 B)",
+  "missing": "Ningún tipo elegido: las facturas de tus suscriptores no muestran el IVA.",
+  "help": "Tus precios incluyen el IVA: tus suscriptores no pagan nada más. ¿Dudas con el tipo? Pregunta a tu contable.",
+  "scope": "Un tipo nuevo se aplica a las suscripciones nuevas. Las actuales conservan el suyo."
  }
 }

@@ -6,6 +6,7 @@ import { getMembership, requireUser, canEditOffers } from "@/lib/dal";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { hasOption } from "@/lib/options";
 import { brandSchema, offerKinds, parsePriceCents } from "@/lib/validation";
+import { parseVat } from "@/lib/vat-rules";
 
 export type FormState = { error?: string; ok?: boolean } | undefined;
 const loc = (fd: FormData) => {
@@ -42,10 +43,14 @@ export async function saveOffers(_: FormState, fd: FormData): Promise<FormState>
     if (cents !== null || active) rows.push({ tenant_id: m.tenant.id, kind, price_cents: cents ?? 0, active, ...(paper && { print: fd.get(`print_${kind}`) === "on" }) });
   }
   if (!rows.some((r) => r.active && r.kind !== "duo")) return { error: "needOne" };
+  const vat = parseVat(fd.get("vat"));
+  if (vat === undefined) return { error: "genericError" };
   const supabase = await createClient();
+  const saved = await supabase.from("tenants").update({ vat_bps: vat }).eq("id", m.tenant.id);
+  if (saved.error) return { error: "genericError" };
   const { error } = await supabase.from("offers").upsert(rows, { onConflict: "tenant_id,kind" });
   if (error) return { error: "genericError" };
-  await supabase.rpc("log_action", { tid: m.tenant.id, act: "offers.update", tgt: rows.map((r) => `${r.kind}:${r.price_cents}`).join(",") });
+  await supabase.rpc("log_action", { tid: m.tenant.id, act: "offers.update", tgt: rows.map((r) => `${r.kind}:${r.price_cents}`).concat(`vat:${vat ?? "none"}`).join(",") });
   if (m.tenant.onboarding_step < 3) {
     await supabase.from("tenants").update({ onboarding_step: 3 }).eq("id", m.tenant.id);
     redirect(`/${locale}/onboarding`);

@@ -107,7 +107,7 @@
   "year": "Yearly",
   "trial": "Trial",
   "duo": "Duo option",
-  "price": "Price (€)",
+  "price": "Price, VAT included (€)",
   "active": "Active",
   "print": "Includes the print edition"
  },
@@ -1345,5 +1345,17 @@
   "tax": "Company or VAT number (optional)",
   "also": "Also pays for",
   "err": "Check the name and the email."
+ },
+ "vat": {
+  "title": "VAT on your subscriptions",
+  "choose": "Choose a rate",
+  "r2000": "20%",
+  "r1000": "10%",
+  "r550": "5.5%",
+  "r210": "2.1% (CPPAP press)",
+  "r0": "No VAT (article 293 B)",
+  "missing": "No rate chosen: your subscribers’ invoices do not show any VAT.",
+  "help": "Your prices include VAT: your subscribers pay nothing extra. Not sure of the rate? Ask your accountant.",
+  "scope": "A new rate applies to new subscriptions. Current ones keep theirs."
  }
 }

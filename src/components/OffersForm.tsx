@@ -3,12 +3,13 @@ import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { saveOffers } from "@/lib/actions/tenant";
 import { Submit } from "@/components/Submit";
+import { vatRates, type VatBps } from "@/lib/vat-rules";
 
 type Offer = { kind: "month" | "year" | "trial" | "duo"; price_cents: number; active: boolean; print?: boolean };
 const KINDS = ["month", "year", "trial", "duo"] as const;
 const DEFAULTS: Record<string, string> = { month: "7.99", year: "79", trial: "1", duo: "3" };
 
-export function OffersForm({ offers, submitLabel, canEdit = true, print = false }: { offers: Offer[]; submitLabel: string; canEdit?: boolean; /** option « Envois papier » ouverte */ print?: boolean }) {
+export function OffersForm({ offers, submitLabel, vat, canEdit = true, print = false }: { offers: Offer[]; submitLabel: string; /** `null` : pas encore choisi */ vat: VatBps | null; canEdit?: boolean; /** option « Envois papier » ouverte */ print?: boolean }) {
   const t = useTranslations();
   const locale = useLocale();
   const [state, action] = useActionState(saveOffers, undefined);
@@ -34,6 +35,17 @@ export function OffersForm({ offers, submitLabel, canEdit = true, print = false 
               </div>
             );
           })}
+        </div>
+        <div className="offer" style={{ marginTop: 16, maxWidth: 640 }}>
+          <label className="f">{t("vat.title")}
+            <select name="vat" defaultValue={vat ?? ""}>
+              <option value="">{t("vat.choose")}</option>
+              {vatRates.map((r) => <option key={r} value={r}>{t(`vat.r${r}`)}</option>)}
+            </select>
+          </label>
+          {vat === null && <p className="msg" style={{ margin: 0 }}>{t("vat.missing")}</p>}
+          <span className="s">{t("vat.help")}</span>
+          <span className="s">{t("vat.scope")}</span>
         </div>
       </fieldset>
       {state?.error && <p className="msg err" role="alert">{state.error === "genericError" ? t("common.genericError") : t(`onb.${state.error}`)}</p>}

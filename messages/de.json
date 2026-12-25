@@ -107,7 +107,7 @@
   "year": "Jährlich",
   "trial": "Testphase",
   "duo": "Duo-Option",
-  "price": "Preis (€)",
+  "price": "Preis inkl. MwSt. (€)",
   "active": "Aktiv",
   "print": "Enthält die Printausgabe"
  },
@@ -1345,5 +1345,17 @@
   "tax": "Firmen- oder USt-Nummer (optional)",
   "also": "Zahlt auch für",
   "err": "Prüfe Name und E-Mail."
+ },
+ "vat": {
+  "title": "MwSt. auf deine Abos",
+  "choose": "Satz auswählen",
+  "r2000": "20 %",
+  "r1000": "10 %",
+  "r550": "5,5 %",
+  "r210": "2,1 % (CPPAP-Presse)",
+  "r0": "Keine MwSt. (Artikel 293 B)",
+  "missing": "Kein Satz gewählt: Die Rechnungen deiner Abonnenten zeigen keine MwSt.",
+  "help": "Deine Preise enthalten die MwSt.: Deine Abonnenten zahlen nichts extra. Unsicher beim Satz? Frag deine Steuerberatung.",
+  "scope": "Ein neuer Satz gilt für neue Abos. Laufende behalten ihren."
  }
 }
