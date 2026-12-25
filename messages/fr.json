@@ -126,8 +126,7 @@
   "brand": "Ma page",
   "paywall": "Paywall",
   "requests": "Demandes",
-  "mailings": "Envois",
-  "institutions": "Institutions"
+  "mailings": "Envois"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -203,6 +202,14 @@
     "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Réessaie dans quelques minutes.",
     "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie."
    }
+  },
+  "type": {
+   "all": "Tous",
+   "individual": "Individuels",
+   "organization": "Organisations",
+   "one": "Organisation",
+   "label": "Type d’abonné",
+   "none": "Aucun abonné de ce type pour l’instant."
   }
  },
  "addr": {
@@ -462,7 +469,9 @@
    "subject": "Votre paiement pour {brand} n’est pas passé",
    "title": "Un souci avec votre paiement",
    "body": "Nous n’avons pas pu prélever {amount} pour votre abonnement à {brand}. Pour garder votre accès, mettez à jour votre moyen de paiement.",
-   "cta": "Mettre à jour mon paiement"
+   "cta": "Mettre à jour mon paiement",
+   "pay": "Régler la facture",
+   "beneficiary": "Nous n’avons pas pu prélever {amount} pour l’abonnement de {name} à {brand}. Vous recevez cet e-mail parce que vous réglez cet abonnement."
   },
   "reminder": {
    "paid": "Vous avez déjà réglé ? Ne tenez pas compte de cet email.",
@@ -1269,22 +1278,13 @@
   "reportNote": "Si l’exemplaire était porté, le renvoyer le retire du relevé du porteur."
  },
  "inst": {
-  "lead": "Une licence par institution, et tous ses membres lisent tes articles.",
-  "add": "Ajouter une institution",
-  "none": "Aucune institution pour l’instant. Ajoute la première : une université, une bibliothèque, une entreprise…",
-  "all": "← Toutes les institutions",
-  "new": "Nouvelle institution",
   "readersOf": "{n, number} sur {max, plural, one {# lecteur} other {# lecteurs}}",
   "readers": "{n, plural, =0 {Aucun lecteur} one {# lecteur} other {# lecteurs}}",
-  "until": "Jusqu’au {date}",
   "state": {
-   "active": "Active",
    "soon": "À renouveler",
    "full": "Complète",
-   "ended": "Terminée",
-   "cut": "Accès coupé"
+   "ended": "Terminée"
   },
-  "name": "Son nom",
   "nameEx": "Exemple : Université des Lacs",
   "domains": "La fin de ses e-mails",
   "domainsHelp": "Ce qui vient après le @. S’il y en a plusieurs, sépare-les par une virgule. Les étudiants ont souvent la leur.",
@@ -1295,28 +1295,55 @@
   "whoTitle": "Qui pourra lire ?",
   "who1": "Toute personne qui reçoit ses e-mails à l’une de ces adresses.",
   "who2": "Elle tape son adresse sur ton site, reçoit un code, et lit. Tu n’as aucun compte à créer pour elle.",
-  "who3": "Tu factures l’institution comme d’habitude : ici, tu ouvres seulement l’accès.",
-  "itsReaders": "Ses lecteurs",
+  "who3": "Tu factures l’organisation comme d’habitude : ici, tu ouvres seulement l’accès.",
   "reads": "{n, plural, =0 {Aucun article lu ces 30 derniers jours} one {# article lu ces 30 derniers jours} other {# articles lus ces 30 derniers jours}}",
   "privacy": "Tu vois les chiffres, pas les noms. Un lecteur qui ne s’est pas connecté depuis 90 jours libère sa place.",
-  "licence": "Sa licence",
   "emails": "E-mails reconnus",
   "unlimited": "Sans limite",
   "edit": "Modifier la licence",
   "editHelp": "Retirer une fin d’e-mail ferme tout de suite l’accès de ses lecteurs.",
   "extend": "Prolonger d’un an",
-  "cut": "Couper l’accès",
-  "cutHelp": "Ses lecteurs ne peuvent plus ouvrir tes articles. Tu peux rétablir l’accès quand tu veux.",
-  "restore": "Rétablir l’accès",
-  "delete": "Supprimer",
-  "confirmDelete": "Oui, supprimer avec ses chiffres",
   "err": {
-   "name": "Donne un nom à l’institution.",
    "domains": "Vérifie les fins d’e-mail : elles ressemblent à « univ-lyon.fr ».",
-   "public": "Les adresses comme gmail.com sont ouvertes à tous : n’importe qui lirait gratuitement. Utilise celle de l’institution.",
-   "taken": "Une de ces fins d’e-mail appartient déjà à une autre de tes institutions.",
+   "public": "Les adresses comme gmail.com sont ouvertes à tous : n’importe qui lirait gratuitement. Utilise celle de l’organisation.",
+   "taken": "Une de ces fins d’e-mail appartient déjà à une autre de tes organisations.",
    "seats": "Indique un nombre de lecteurs, ou laisse vide.",
-   "date": "Choisis une date entre aujourd’hui et dans dix ans."
-  }
+   "date": "Choisis une date entre aujourd’hui et dans dix ans.",
+   "name": "Donne un nom à l’organisation.",
+   "email": "Vérifie l’e-mail du contact.",
+   "emailTaken": "Une autre organisation a déjà cet e-mail de contact."
+  },
+  "add": "Ajouter une organisation",
+  "lead": "Une université, une bibliothèque, une entreprise : un seul abonné, et tous ses membres lisent tes articles.",
+  "name": "Nom de l’organisation",
+  "contactFirst": "Prénom du contact",
+  "contactLast": "Nom du contact",
+  "contactEmail": "E-mail du contact",
+  "paper": "Reçoit aussi l’édition papier",
+  "paperNo": "Non",
+  "paperHelp": "Ajoute ensuite son adresse postale sur sa fiche.",
+  "itsReaders": "Ses lecteurs",
+  "licence": "Accès à tes articles",
+  "off": "L’option « Accès institutions » est arrêtée : ses lecteurs n’ont plus accès."
+ },
+ "payer": {
+  "title": "Qui paie ?",
+  "by": "payé par {name}",
+  "self": "{name} paie son propre abonnement.",
+  "lead": "{name} lit ou reçoit ton média. Le payeur ci-dessous est facturé et reçoit les relances de paiement.",
+  "other": "Quelqu’un d’autre paie",
+  "pick": "Un payeur déjà enregistré",
+  "choose": "Choisir",
+  "new": "Un nouveau payeur",
+  "edit": "Modifier le payeur",
+  "editShared": "{n, plural, one {Le changement vaut aussi pour l’autre abonné qu’il paie.} other {Le changement vaut aussi pour les # autres abonnés qu’il paie.}}",
+  "back": "L’abonné paie lui-même",
+  "name": "Nom de la personne ou de l’organisation",
+  "email": "E-mail pour les factures et les relances",
+  "contact": "Contact ou service (facultatif)",
+  "address": "Adresse de facturation (facultatif)",
+  "tax": "SIRET ou numéro de TVA (facultatif)",
+  "also": "Paie aussi pour",
+  "err": "Vérifie le nom et l’e-mail."
  }
 }

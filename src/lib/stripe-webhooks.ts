@@ -59,7 +59,7 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
   // Deux abonnements avec le même email : un événement sur l'ancien, ou sur un essai non payé, ne doit pas remplacer
   // celui qui est actif (sinon résilier le doublon couperait l'accès).
   if (!fromCheckout) {
-    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
+    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
     const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string } | null;
     if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
   }
@@ -69,13 +69,14 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     {
       tenant_id: tenantId,
       email: email.toLowerCase().slice(0, 120),
+      kind: "individual", // le contact d'une organisation peut aussi s'abonner pour lui-même
       offer_id: offer,
       stripe_subscription_id: sub.id,
       started_at: new Date(sub.start_date * 1000).toISOString(),
       source: "checkout",
       ...fields,
     } as never,
-    { onConflict: "tenant_id,email" },
+    { onConflict: "tenant_id,email,kind" },
   ).select("id").maybeSingle();
   return (row as { id: string } | null)?.id ?? null;
 }
@@ -179,6 +180,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
               locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
               amountCents: inv.amount_due,
               currency: inv.currency,
+              payUrl: inv.hosted_invoice_url,
             });
           }
           outcome = "processed";

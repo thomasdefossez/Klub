@@ -449,3 +449,4 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 /* Institutions : places d'une licence et formulaire */
 .inst-seats{display:grid;gap:4px;flex:0 1 200px;min-width:160px}.box>.inst-seats{flex:none;font-weight:700}
 .inst-pair{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.inst-pair label{flex:1 1 180px}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}@media(max-width:560px){.who{flex-basis:calc(100% - 90px)}}

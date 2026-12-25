@@ -128,7 +128,7 @@ export async function createCode(site: Site, email: string, institutions: boolea
   if ((count ?? 0) >= MAX_CODES_PER_HOUR) return { ok: false, reason: "too_many" };
   // Les deux recherches partent toujours ensemble : la durée de la réponse ne dit pas laquelle a abouti.
   const [{ data: sub }, licence] = await Promise.all([
-    db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle(),
+    db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("kind", "individual").eq("email", email).maybeSingle(),
     institutions ? institutionCode(site.tenantId, email) : null,
   ]);
   if (licence === "busy") return { ok: false, reason: "too_many" };
@@ -176,7 +176,7 @@ async function spendCode(site: Site, email: string, code: unknown): Promise<bool
 }
 
 async function subscriberByEmail(site: Site, email: string) {
-  const { data } = await adminClient().from("subscribers").select("id, status").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
+  const { data } = await adminClient().from("subscribers").select("id, status").eq("tenant_id", site.tenantId).eq("kind", "individual").eq("email", email).maybeSingle();
   return data as { id: string; status: string } | null;
 }
 

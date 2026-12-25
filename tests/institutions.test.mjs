@@ -8,8 +8,8 @@ test("les fins d'e-mail sont lues comme les gens les tapent", () => {
   for (const bad of ["", " , ", "univ", "univ lacs", "https://univ-lacs.fr/", "univ-lacs.fr, pas bon", "-univ.fr"]) assert.equal(parseDomains(bad), null, bad);
 });
 
-test("l'état d'une licence : coupée, puis finie, puis complète, puis à renouveler", () => {
-  const i = { cut: false, ends_on: "2027-06-30", seats: 10, readers: 3 };
+test("l'état d'une licence : finie, puis complète, puis à renouveler", () => {
+  const i = { ends_on: "2027-06-30", seats: 10, readers: 3 };
   const at = (over, day = "2026-12-25") => institutionState({ ...i, ...over }, day);
   assert.equal(at({}), "active");
   assert.equal(at({ seats: null, readers: 5000 }), "active");
@@ -18,5 +18,4 @@ test("l'état d'une licence : coupée, puis finie, puis complète, puis à renou
   assert.equal(at({}, "2027-04-30"), "active");
   assert.equal(at({}, "2027-06-30"), "soon"); // dernier jour : encore ouverte
   assert.equal(at({ readers: 10 }, "2027-07-01"), "ended");
-  assert.equal(at({ cut: true }, "2027-07-01"), "cut");
 });

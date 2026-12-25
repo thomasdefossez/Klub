@@ -21,23 +21,23 @@ reset role;
 insert into public.memberships(tenant_id, user_id, role) values (:'ta', '00000000-0000-0000-0000-0000000032c1', 'viewer');
 select set_config('t.ta', :'ta', false), set_config('t.tb', :'tb', false), set_config('t.d', public.paris_today()::text, false);
 create or replace function pg_temp.save(t text, id text, doms text, seats text default 'null', d int default 100) returns text language sql as $$
-  select format('select public.institution_save(%L, %L, ''Univ'', %L, %s, %L)', current_setting('t.' || t), nullif(id, ''), doms, seats, current_setting('t.d')::date + d) $$;
+  select format('select public.institution_save(%L, %L, ''Univ'', %L, ''Zoe'', '''', %L, %s, %L)', current_setting('t.' || t), nullif(id, ''), 'contact' || md5(doms) || '@univ.fr', doms, seats, current_setting('t.d')::date + d) $$;
 
 -- I1. Sans l'option, puis un lecteur seul, puis le voisin : refusés
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1');
 select pg_temp.refused(pg_temp.save('ta', '', '{univ.fr}'), 'forbidden');
-select pg_temp.refused(format('select * from public.institution_list(%L)', :'ta'), 'forbidden');
+select pg_temp.refused(format('select * from public.institution_list(%L, ''{}'')', :'ta'), 'forbidden');
 reset role;
 do $$ begin assert (select available from public.klubo_options where key = 'institutions'), 'option vendable'; end $$;
 insert into public.tenant_options(tenant_id, option_key, state) values (:'ta', 'institutions', 'gift'), (:'tb', 'institutions', 'gift')
   on conflict (tenant_id, option_key) do update set state = 'gift', ends_on = null;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032c1');
 select pg_temp.refused(pg_temp.save('ta', '', '{univ.fr}'), 'forbidden');
-do $$ begin assert (select count(*) from public.institution_list(current_setting('t.ta')::uuid)) = 0, 'un lecteur peut voir la liste'; end $$;
+do $$ begin assert (select count(*) from public.institution_list(current_setting('t.ta')::uuid, '{}')) = 0, 'un lecteur peut voir la liste'; end $$;
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032b1');
 select pg_temp.refused(pg_temp.save('ta', '', '{univ.fr}'), 'forbidden');
-select pg_temp.refused(format('select * from public.institution_list(%L)', :'ta'), 'forbidden');
+select pg_temp.refused(format('select * from public.institution_list(%L, ''{}'')', :'ta'), 'forbidden');
 reset role;
 
 -- I2. Saisie : domaines publics, mal écrits, vides, déjà pris, date passée
@@ -47,12 +47,12 @@ select pg_temp.refused(pg_temp.save('ta', '', d), 'violates check') from unnest(
 select pg_temp.refused(pg_temp.save('ta', '', '{}'), 'domains');
 select pg_temp.refused(pg_temp.save('ta', '', '{univ.fr}', 'null', -1), 'date');
 select pg_temp.refused(pg_temp.save('ta', '', '{univ.fr}', '0'), 'violates check');
-select public.institution_save(:'ta', null, ' Université ', '{ Univ.fr ,etu.univ.fr,univ.fr}', 2, current_setting('t.d')::date) as i1 \gset
+select public.institution_save(:'ta', null, ' Université ', ' Contact@Univ.fr', 'Zoe', '', '{ Univ.fr ,etu.univ.fr,univ.fr}', 2, current_setting('t.d')::date) as i1 \gset
 select set_config('t.i1', :'i1', false);
 select pg_temp.refused(pg_temp.save('ta', '', '{autre.fr,univ.fr}'), 'domain taken');
 do $$ declare r record; begin
-  select * into strict r from public.institution_list(current_setting('t.ta')::uuid);
-  assert r.name = 'Université' and r.domains = array['etu.univ.fr', 'univ.fr'] and r.seats = 2 and not r.cut and r.readers = 0 and r.reads_30 = 0, 'licence : ' || r::text;
+  select l.*, s.org_name, s.kind, s.email, s.status into strict r from public.subscribers s, public.institution_list(s.tenant_id, array[s.id]) l where s.id = current_setting('t.i1')::uuid;
+  assert r.org_name = 'Université' and r.kind = 'organization' and r.email = 'contact@univ.fr' and r.status = 'active' and r.domains = array['etu.univ.fr', 'univ.fr'] and r.seats = 2 and r.readers = 0 and r.reads_30 = 0, 'licence : ' || r::text;
 end $$;
 
 -- I3. Rien en direct, ni les fonctions du serveur, ni la licence du voisin
@@ -68,14 +68,14 @@ do $$ declare q text; begin
 end $$;
 reset role;
 set role anon;
-select pg_temp.refused(format('select * from public.institution_list(%L)', :'ta'), 'permission denied');
+select pg_temp.refused(format('select * from public.institution_list(%L, ''{}'')', :'ta'), 'permission denied');
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032b1');
 select pg_temp.refused(pg_temp.save('tb', :'i1', '{pirate.fr}'), 'not found');
-select public.institution_set(:'tb', :'i1', 'cut');
-select public.institution_save(:'tb', null, 'La même', '{univ.fr}', null, current_setting('t.d')::date + 10) as i2 \gset
+select public.institution_extend(:'tb', :'i1');
+select public.institution_save(:'tb', null, 'La même', 'contact@univ.fr', '', '', '{univ.fr}', null, current_setting('t.d')::date + 10) as i2 \gset
 reset role;
-do $$ begin assert (select count(*) from public.institutions where cut_at is not null) = 0, 'le voisin ne coupe rien'; end $$;
+do $$ begin assert (select ends_on = public.paris_today() from public.institutions where tenant_id = current_setting('t.ta')::uuid), 'le voisin ne prolonge rien'; end $$;
 
 -- I4. Lecteurs : reconnus par la fin exacte de l'e-mail, une place chacun, complet ensuite
 select pg_temp.as_user('');
@@ -108,20 +108,22 @@ delete from public.reader_codes where tenant_id = :'ta';
 
 -- I6. Couper, laisser finir, arrêter l'option : fermé tout de suite, rouvert sans nouvelle connexion
 create or replace function pg_temp.open() returns boolean language sql as $$ select open from public.institution_access(current_setting('t.ta')::uuid, current_setting('t.a')::uuid) $$;
-select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1'); select public.institution_set(:'ta', :'i1', 'delete'), public.institution_set(:'ta', :'i1', 'cut'); reset role; select pg_temp.as_user('');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1'); update public.subscribers set status = 'paused' where id = :'i1'; reset role; select pg_temp.as_user('');
 do $$ begin
-  assert not pg_temp.open() and not public.institution_offered(current_setting('t.ta')::uuid) and public.institution_code(current_setting('t.ta')::uuid, 'a@univ.fr') is null, 'coupée';
+  assert not pg_temp.open() and not public.institution_offered(current_setting('t.ta')::uuid) and public.institution_code(current_setting('t.ta')::uuid, 'a@univ.fr') is null, 'suspendue';
   assert (select count(*) from public.institution_join(current_setting('t.ta')::uuid, 'a@univ.fr')) = 0, 'plus d''entrée';
 end $$;
-select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1'); select public.institution_set(:'ta', :'i1', 'restore'); reset role; select pg_temp.as_user('');
+select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1'); update public.subscribers set status = 'active' where id = :'i1'; reset role; select pg_temp.as_user('');
 do $$ begin assert pg_temp.open(), 'rétablie'; end $$;
-update public.institutions set ends_on = public.paris_today() - 1 where id = :'i1';
+update public.institutions set ends_on = public.paris_today() - 1 where subscriber_id = :'i1';
 do $$ begin assert not pg_temp.open(), 'finie'; end $$;
+select public.purge_institutions();
+do $$ begin assert (select status = 'cancelled' from public.subscribers where id = current_setting('t.i1')::uuid), 'licence finie : ne compte plus'; end $$;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1');
-select public.institution_set(:'ta', :'i1', 'extend'), public.institution_set(:'ta', :'i1', 'extend'); reset role; select pg_temp.as_user('');
+select public.institution_extend(:'ta', :'i1'), public.institution_extend(:'ta', :'i1'); reset role; select pg_temp.as_user('');
 do $$ begin
   assert pg_temp.open(), 'prolongée';
-  assert (select ends_on from public.institutions where id = current_setting('t.i1')::uuid) = (public.paris_today() + interval '1 year')::date, 'un an depuis aujourd''hui, une seule fois';
+  assert (select ends_on from public.institutions where subscriber_id = current_setting('t.i1')::uuid) = (public.paris_today() + interval '1 year')::date, 'un an depuis aujourd''hui, une seule fois';
 end $$;
 update public.tenant_options set ends_on = public.paris_today() where tenant_id = :'ta' and option_key = 'institutions';
 do $$ begin assert not pg_temp.open(), 'option arrêtée'; end $$;
@@ -129,7 +131,7 @@ update public.tenant_options set ends_on = null where tenant_id = :'ta' and opti
 
 -- I7. Retirer un domaine retire ses lecteurs et libère les places ; les autres gardent l'accès
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1');
-select public.institution_save(:'ta', :'i1', 'Université', '{univ.fr,campus.fr}', 2, current_setting('t.d')::date + 30);
+select public.institution_save(:'ta', :'i1', 'Université', 'contact@univ.fr', 'Zoe', 'Roy', '{univ.fr,campus.fr}', 2, current_setting('t.d')::date + 30);
 reset role; select pg_temp.as_user('');
 do $$ begin
   assert pg_temp.open() and not exists (select 1 from public.institution_access(current_setting('t.ta')::uuid, current_setting('t.b')::uuid)), 'lecteurs du domaine retiré';
@@ -141,20 +143,32 @@ insert into public.subscribers(id, tenant_id, email) values ('00000000-0000-0000
 select public.anonymize_subscriber(:'ta', '00000000-0000-0000-0000-000000320001', '00000000-0000-0000-0000-0000000032a1');
 do $$ begin assert (select count(*) from public.institution_readers where tenant_id = current_setting('t.ta')::uuid) = 1, 'place effacée'; end $$;
 update public.institution_readers set last_login_at = now() - interval '91 days';
-insert into public.institution_reads values (:'i1', public.paris_today() - 401, 5);
+insert into public.institution_reads select id, public.paris_today() - 401, 5 from public.institutions where subscriber_id = :'i1';
 select public.purge_institutions();
 do $$ begin
   assert (select count(*) from public.institution_readers) = 0, 'lecteurs absents retirés';
   assert (select count(*) from public.institution_reads) = 1, 'vieux chiffres effacés';
 end $$;
 
--- I9. Supprimer demande d'avoir coupé ; tout part, et le journal garde les actions
+-- I9. Le contact peut aussi s'abonner pour lui-même. Un membre ne change pas le type directement ; un individuel n'a pas de licence
+insert into public.subscribers(tenant_id, email) values (:'ta', 'contact@univ.fr');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000032a1');
-select public.institution_set(:'ta', :'i1', 'cut'), public.institution_set(:'ta', :'i1', 'delete');
+select pg_temp.refused('update public.subscribers set kind = ''individual'', org_name = null', 'permission denied');
+select pg_temp.refused(format('select public.institution_save(%L, null, ''Autre'', ''contact@univ.fr'', null, null, ''{autre.fr}'', null, %L)', :'ta', current_setting('t.d')), 'email taken');
+select pg_temp.refused(format('select public.institution_save(%L, null, ''Autre'', ''pas un mail'', null, null, ''{autre.fr}'', null, %L)', :'ta', current_setting('t.d')), 'email');
+select pg_temp.refused(format('select public.institution_save(%L, %L, ''X'', ''x@univ.fr'', null, null, ''{autre.fr}'', null, %L)', :'ta', (select id from public.subscribers where email = 'contact@univ.fr' and kind = 'individual'), current_setting('t.d')), 'not found');
+-- Résiliée à la main : changer la licence ne la réactive pas
+update public.subscribers set status = 'cancelled' where id = :'i1';
+select public.institution_save(:'ta', :'i1', 'Université', 'contact@univ.fr', '', '', '{univ.fr}', null, current_setting('t.d')::date + 90);
+do $$ begin assert (select status = 'cancelled' from public.subscribers where id = current_setting('t.i1')::uuid), 'reste résiliée'; end $$;
 reset role;
+
+-- I10. Anonymiser l'organisation efface son nom, son contact et sa licence
+select public.anonymize_subscriber(:'ta', :'i1', '00000000-0000-0000-0000-0000000032a1');
 do $$ begin
-  assert (select count(*) from public.institutions where tenant_id = current_setting('t.ta')::uuid) + (select count(*) from public.institution_domains where tenant_id = current_setting('t.ta')::uuid) = 0, 'supprimée';
-  assert (select array_agg(distinct action order by action) from public.audit_log where tenant_id = current_setting('t.ta')::uuid and action like 'institution.%')
-    = array['institution.created', 'institution.cut', 'institution.delete', 'institution.extend', 'institution.restore', 'institution.updated'], 'journal';
+  assert (select org_name is null and email like 'anonyme-%' and first_name is null from public.subscribers where id = current_setting('t.i1')::uuid), 'organisation effacée';
+  assert (select count(*) from public.institutions where tenant_id = current_setting('t.ta')::uuid) + (select count(*) from public.institution_domains where tenant_id = current_setting('t.ta')::uuid) = 0, 'licence effacée';
+  assert (select array_agg(distinct action order by action) from public.audit_log where tenant_id = current_setting('t.ta')::uuid and action like 'organization.%')
+    = array['organization.created', 'organization.extended', 'organization.updated'], 'journal';
 end $$;
 \echo Accès institutions : OK

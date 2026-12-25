@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
 import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
+import { subscriberName } from "@/lib/subscriber-name";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
 
@@ -22,6 +23,7 @@ type Input = {
   locale?: string | null;
   amountCents?: number;
   currency?: string;
+  payUrl?: string | null; // page de paiement de la facture
   step?: number; // rappel de paiement : 1, 2 ou 3
 };
 
@@ -29,9 +31,12 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
   if (!emailConfigured()) return "skipped";
   const db = adminClient();
   try {
-    const { data: sub } = await db.from("subscribers").select("email, offers(kind)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
-    const s = sub as { email: string; offers: { kind: string } | { kind: string }[] | null } | null;
-    if (!s?.email || s.email.endsWith("@example.com")) return "skipped"; // jamais vers les données de démonstration
+    const { data: sub } = await db.from("subscribers").select("email, first_name, last_name, org_name, anonymized_at, offers(kind), payers(email)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
+    const s = sub as { email: string; first_name: string | null; last_name: string | null; org_name: string | null; anonymized_at: string | null; offers: { kind: string } | { kind: string }[] | null; payers: { email: string } | null } | null;
+    // Ce qui touche au paiement va au payeur, le reste à celui qui lit
+    const payer = i.kind === "payment_failed" || i.kind === "payment_reminder" ? s?.payers?.email : null;
+    const to = payer ?? s?.email;
+    if (!s || !to || to.endsWith("@example.com")) return "skipped"; // jamais vers les données de démonstration
     const { error: dup } = await db.from("subscriber_emails").insert({ tenant_id: i.tenantId, subscriber_id: i.subscriberId, kind: i.kind, ref: i.ref.slice(0, 120) } as never);
     if (dup) {
       if (dup.code === "23505") return "duplicate"; // déjà envoyé (ou en cours)
@@ -70,17 +75,24 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
         paragraphs = [t(`reminder.${n}.body`, { amount, brand: name }), t("reminder.paid")];
       }
       // Espace abonné : la nouvelle carte sert aussi aux prochaines échéances et relance la facture impayée.
-      cta = { label: t("failed.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
+      // Le payeur, lui, n'a pas cet espace : il règle la facture directement.
+      if (payer) {
+        const step = i.kind === "payment_failed" ? "failed" : "reminder.1"; // les textes suivants parlent de « votre accès »
+        subject = t(`${step}.subject`, { brand: name });
+        title = t(`${step}.title`);
+        paragraphs = [t("failed.beneficiary", { amount, name: subscriberName(s, ""), brand: name })];
+      }
+      cta = { label: t(payer && i.payUrl ? "failed.pay" : "failed.cta"), url: payer && i.payUrl ? i.payUrl : `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
     } else {
       subject = t("ended.subject", { brand: name });
       title = t("ended.title");
       paragraphs = [t("ended.body", { brand: name })];
       cta = { label: t("ended.cta"), url: await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale) };
     }
-    const footer = t("footer", { brand: name });
+    const footer = payer ? name : t("footer", { brand: name }); // « votre abonnement » serait faux pour un payeur
     try {
       await sendEmail({
-        to: s.email,
+        to,
         fromName: name,
         subject,
         text: [title, "", ...paragraphs, ...(cta ? ["", `${cta.label} : ${cta.url}`] : []), "", footer].join("\n"),
