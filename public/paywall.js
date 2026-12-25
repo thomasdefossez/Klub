@@ -62,9 +62,10 @@
     getToken() ? post("me", { site: SITE, token: getToken(), page: PAGE, ref: REF }) : Promise.resolve({ access: false, loggedIn: false }),
   ]).then(function (res) {
     var cfg = res[0], state = res[1];
-    if (!cfg || state.access) return;
+    if (!cfg) return;
+    if (state.access) { if (state.institution) via(targets[targets.length - 1], cfg, state.institution); return; }
     function block(ask) {
-      for (var i = 0; i < targets.length; i++) render(targets[i], cfg, state.loggedIn, i === 0, ask);
+      for (var i = 0; i < targets.length; i++) render(targets[i], cfg, state.loggedIn, i === 0, ask, state.institution);
     }
     if (PREVIEW) return block(PREVIEW.ask);
     if (!cfg.gate) return block(false);
@@ -140,7 +141,20 @@
     }
   }
 
-  function render(target, cfg, loggedIn, first, ask) {
+  // Lecture ouverte par un établissement : une ligne discrète, sans toucher à l'article.
+  function via(target, cfg, name) {
+    var host = el("div", { "data-klubo-via": "" });
+    target.parentNode.insertBefore(host, target.nextSibling);
+    var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+    root.appendChild(el("style", null, ":host{all:initial;display:block}p{font:14px/1.5 " + cfg.style.font + ";color:#666;text-align:center;margin:20px 0}button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}"));
+    var p = el("p", null, cfg.t.instVia.replace("{name}", function () { return name; }) + " \u00b7 ");
+    var out = el("button", { type: "button" }, cfg.t.logout);
+    out.onclick = window.Klubo.logout;
+    p.appendChild(out);
+    root.appendChild(p);
+  }
+
+  function render(target, cfg, loggedIn, first, ask, institution) {
     var s = cfg.style, t = cfg.t;
     // Paywall strict : si le serveur n'a pas déjà coupé l'article, on ne garde que les premiers paragraphes.
     var keep = keepFor(target, parseInt(target.getAttribute("data-klubo-keep") || cfg.keep || "3", 10));
@@ -165,6 +179,7 @@
       ".btn{display:inline-block;background:" + s.accent + ";color:" + s.accentInk + ";border:0;border-radius:" + s.radius + ";padding:16px 40px;font:700 16px/1 " + s.font + ";letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer}" +
       ".btn[disabled]{opacity:.6;cursor:wait}" +
       ".have{margin-top:20px;font-size:15px}" +
+      ".inst{margin-top:14px}" +
       ".link{background:none;border:0;color:inherit;font:700 15px " + s.font + ";cursor:pointer;padding:0;text-decoration:none}.link:hover{text-decoration:underline}" +
       "form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}" +
       "form .btn{padding:13px 22px;font-size:14px}" +
@@ -187,7 +202,7 @@
     else {
       ask = false;
       box.appendChild(el("h2", null, t.headline));
-      box.appendChild(el("p", null, loggedIn ? t.noAccess : t.sub));
+      box.appendChild(el("p", null, institution ? t.instNoAccess.replace("{name}", function () { return institution; }) : loggedIn ? t.noAccess : t.sub));
       box.appendChild(el("a", { class: "btn", href: subscribeHref(cfg.subscribeUrl), target: "_top" }, t.subscribe));
     }
     var zone = el("div", { class: "have" });
@@ -207,19 +222,28 @@
 
     zone.appendChild(document.createTextNode(t.haveSubQ + " "));
     var open = el("button", { class: "link", type: "button" }, t.login);
-    open.onclick = function () { emailStep(""); };
+    open.onclick = function () { emailStep("", false); };
     zone.appendChild(open);
+    if (cfg.institution) {
+      var line = el("div", { class: "inst" }, t.instQ + " ");
+      var school = el("button", { class: "link", type: "button" }, t.instLogin);
+      school.onclick = function () { emailStep("", true); };
+      line.appendChild(school);
+      zone.appendChild(line);
+    }
 
     function msg(text, isErr) {
       var p = el("p", { class: "msg" + (isErr ? " err" : ""), role: isErr ? "alert" : "status" }, text);
       zone.appendChild(p);
     }
 
-    function emailStep(prefill) {
+    // inst : connexion par l'établissement, seuls les textes changent
+    function emailStep(prefill, inst) {
+      var ask = inst ? t.instEmail : t.email;
       zone.textContent = "";
       var f = el("form");
-      var lab = el("label", { class: "sr", for: "klubo-email" }, t.email);
-      var inp = el("input", { id: "klubo-email", type: "email", required: "", autocomplete: "email", maxlength: "120", placeholder: t.email });
+      var lab = el("label", { class: "sr", for: "klubo-email" }, ask);
+      var inp = el("input", { id: "klubo-email", type: "email", required: "", autocomplete: "email", maxlength: "120", placeholder: ask });
       inp.value = prefill;
       var b = el("button", { class: "btn", type: "submit" }, t.sendCode);
       f.appendChild(lab); f.appendChild(inp); f.appendChild(b);
@@ -231,16 +255,16 @@
         var email = inp.value.trim();
         post("code", { site: SITE, email: email, lang: LANG }).then(function (r) {
           b.disabled = false;
-          if (r.ok) return codeStep(email);
+          if (r.ok) return codeStep(email, inst);
           var old = zone.querySelector(".msg"); if (old) old.remove();
-          msg(r.__status === 429 ? t.tooMany : r.__status === 503 ? t.unavailable : t.email, true);
+          msg(r.__status === 429 ? t.tooMany : r.__status === 503 ? t.unavailable : ask, true);
         }, function () { b.disabled = false; msg(t.unavailable, true); });
       };
     }
 
-    function codeStep(email) {
+    function codeStep(email, inst) {
       zone.textContent = "";
-      msg(t.codeSent.replace("{email}", email), false);
+      msg((inst ? t.instCodeSent : t.codeSent).replace("{email}", function () { return email; }), false);
       var f = el("form");
       var lab = el("label", { class: "sr", for: "klubo-code" }, t.code);
       var inp = el("input", { id: "klubo-code", inputmode: "numeric", autocomplete: "one-time-code", pattern: "[0-9]{6}", maxlength: "6", required: "", placeholder: t.code });
@@ -248,7 +272,7 @@
       f.appendChild(lab); f.appendChild(inp); f.appendChild(b);
       zone.appendChild(f);
       var other = el("button", { class: "link", type: "button" }, t.otherEmail);
-      other.onclick = function () { emailStep(email); };
+      other.onclick = function () { emailStep(email, inst); };
       zone.appendChild(other);
       inp.focus();
       f.onsubmit = function (e) {
@@ -258,7 +282,7 @@
           if (r.token) { setToken(r.token, r.days || 30); location.reload(); return; }
           b.disabled = false;
           var old = zone.querySelectorAll(".err"); for (var i = 0; i < old.length; i++) old[i].remove();
-          msg(t.badCode, true);
+          msg(r.error === "institution_full" ? t.instFull : t.badCode, true);
         }, function () { b.disabled = false; msg(t.unavailable, true); });
       };
     }

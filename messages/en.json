@@ -126,7 +126,8 @@
   "brand": "My page",
   "paywall": "Paywall",
   "requests": "Requests",
-  "mailings": "Mailings"
+  "mailings": "Mailings",
+  "institutions": "Institutions"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -563,7 +564,14 @@
   "nlSub": "{n, plural, one {Leave your email: # article a month is yours.} other {Leave your email: # articles a month are yours.}}",
   "nlButton": "Keep reading",
   "nlConsent": "By continuing, you agree to receive the newsletter from {brand}. You can unsubscribe at any time.",
-  "nlError": "That didn’t work. Check your email and try again."
+  "nlError": "That didn’t work. Check your email and try again.",
+  "instQ": "Is your university, library or company a subscriber?",
+  "instLogin": "Read with my institution",
+  "instEmail": "Your student or work email",
+  "instCodeSent": "If {email} belongs to a subscribing institution, a 6-digit code is on its way. It’s valid for 10 minutes.",
+  "instFull": "Your institution has no place left right now. Tell the person in charge of its subscriptions.",
+  "instNoAccess": "Your institution’s access ({name}) is closed right now.",
+  "instVia": "You’re reading thanks to your institution: {name}"
  },
  "paywall": {
   "title": "Keep your articles for your subscribers.",
@@ -1259,5 +1267,56 @@
   "isMissed": "Not delivered",
   "erased": "Names and addresses are deleted after 12 months.",
   "reportNote": "For a copy left by a carrier, sending another one takes it off their statement."
+ },
+ "inst": {
+  "lead": "One licence per institution, and all its members read your articles.",
+  "add": "Add an institution",
+  "none": "No institution yet. Add the first one: a university, a library, a company…",
+  "all": "← All institutions",
+  "new": "New institution",
+  "readersOf": "{n, number} of {max, plural, one {# reader} other {# readers}}",
+  "readers": "{n, plural, =0 {No reader yet} one {# reader} other {# readers}}",
+  "until": "Until {date}",
+  "state": {
+   "active": "Active",
+   "soon": "To renew",
+   "full": "Full",
+   "ended": "Ended",
+   "cut": "Access closed"
+  },
+  "name": "Its name",
+  "nameEx": "Example: Lakeside University",
+  "domains": "The end of its emails",
+  "domainsHelp": "What comes after the @. If there are several, separate them with a comma. Students often have their own.",
+  "seats": "Maximum readers",
+  "seatsHelp": "Leave empty for no limit.",
+  "end": "Last day of the licence",
+  "open": "Open access",
+  "whoTitle": "Who will be able to read?",
+  "who1": "Anyone who gets their email at one of these addresses.",
+  "who2": "They type their address on your site, get a code, and read. You have no account to create for them.",
+  "who3": "You invoice the institution as usual: here, you only open the access.",
+  "itsReaders": "Its readers",
+  "reads": "{n, plural, =0 {No article read in the last 30 days} one {# article read in the last 30 days} other {# articles read in the last 30 days}}",
+  "privacy": "You see numbers, not names. A reader who hasn’t logged in for 90 days gives their place back.",
+  "licence": "Its licence",
+  "emails": "Recognised emails",
+  "unlimited": "No limit",
+  "edit": "Edit the licence",
+  "editHelp": "Removing an email ending closes access for its readers right away.",
+  "extend": "Extend by one year",
+  "cut": "Close access",
+  "cutHelp": "Its readers can’t open your articles any more. You can restore access whenever you want.",
+  "restore": "Restore access",
+  "delete": "Delete",
+  "confirmDelete": "Yes, delete with its numbers",
+  "err": {
+   "name": "Give the institution a name.",
+   "domains": "Check the email endings: they look like “univ-lyon.fr”.",
+   "public": "Addresses like gmail.com are open to everyone: anyone could read for free. Use the institution’s own.",
+   "taken": "One of these email endings already belongs to another of your institutions.",
+   "seats": "Enter a number of readers, or leave it empty.",
+   "date": "Choose a date between today and ten years from now."
+  }
  }
 }

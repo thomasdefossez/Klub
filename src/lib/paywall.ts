@@ -3,6 +3,7 @@ import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 
 import { adminClient } from "@/lib/supabase/admin";
 import type { Visitor } from "@/lib/meter";
 import { serverEnv } from "@/lib/server-env";
+import { institutionAccess, institutionCode, joinInstitution } from "@/lib/institutions";
 
 // Paywall : clés du média, codes de connexion des abonnés et jetons de lecture.
 // Le vrai verrou est côté serveur du média : son CMS appelle /api/paywall/access avec sa clé secrète
@@ -58,6 +59,8 @@ export function unseal(purpose: Purpose, token: unknown): Claims | null {
 }
 
 export const signToken = (tenantId: string, subscriberId: string) => seal("klubo-paywall-token-v1", tenantId, subscriberId, TOKEN_DAYS * 86400);
+/** Lecteur d'une institution : même jeton, mais « i: » devant sa place. Il n'est jamais pris pour un abonné. */
+const INSTITUTION = "i:";
 export const readToken = (token: unknown) => unseal("klubo-paywall-token-v1", token);
 
 // Compteur d'un visiteur anonyme : signé pour qu'il ne puisse pas se rajouter des articles, sans rien qui l'identifie.
@@ -94,9 +97,16 @@ export async function siteBySecret(header: string | null): Promise<string | null
 }
 
 // Droit d'accès relu en base à chaque appel : une résiliation coupe l'accès tout de suite, même avec un jeton valide.
-export async function accessFor(tenantId: string, token: unknown) {
+// `read` compte un article lu pour l'institution du lecteur (les abonnés, eux, ont leur activité).
+export async function accessFor(tenantId: string, token: unknown, read = false) {
   const c = readToken(token);
   if (!c || c.t !== tenantId) return { access: false as const, reason: "no_token" as const };
+  const expires = new Date(c.x * 1000).toISOString();
+  if (c.s.startsWith(INSTITUTION)) {
+    const i = await institutionAccess(tenantId, c.s.slice(INSTITUTION.length), read);
+    if (!i) return { access: false as const, reason: "unknown" as const };
+    return { institution: i.name, access: i.open, status: i.open ? "active" : "cancelled", plan: "institution", expires };
+  }
   const { data } = await adminClient()
     .from("subscribers")
     .select("status, anonymized_at, offers(kind)")
@@ -106,30 +116,37 @@ export async function accessFor(tenantId: string, token: unknown) {
   const row = data as { status: string; anonymized_at: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
   if (!row || row.anonymized_at) return { access: false as const, reason: "unknown" as const };
   const offer = Array.isArray(row.offers) ? row.offers[0] : row.offers;
-  return { subscriberId: c.s, access: row.status === "active", status: row.status, plan: offer?.kind ?? null, expires: new Date(c.x * 1000).toISOString() };
+  return { subscriberId: c.s, access: row.status === "active", status: row.status, plan: offer?.kind ?? null, expires };
 }
 
 // Envoi d'un code : toujours la même réponse, que l'email soit abonné ou non (on ne révèle pas qui est abonné).
-export async function createCode(site: Site, email: string): Promise<{ ok: true; code: string | null } | { ok: false; reason: "too_many" }> {
+// `institutions` : le paywall accepte aussi les e-mails des licences ; l'espace abonné, jamais.
+export async function createCode(site: Site, email: string, institutions: boolean): Promise<{ ok: true; code: string | null } | { ok: false; reason: "too_many" }> {
   const db = adminClient();
   const since = new Date(Date.now() - 3600_000).toISOString();
   const { count } = await db.from("reader_codes").select("id", { count: "exact", head: true }).eq("tenant_id", site.tenantId).eq("email", email).gte("created_at", since);
   if ((count ?? 0) >= MAX_CODES_PER_HOUR) return { ok: false, reason: "too_many" };
-  const { data: sub } = await db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
+  // Les deux recherches partent toujours ensemble : la durée de la réponse ne dit pas laquelle a abouti.
+  const [{ data: sub }, licence] = await Promise.all([
+    db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle(),
+    institutions ? institutionCode(site.tenantId, email) : null,
+  ]);
+  if (licence === "busy") return { ok: false, reason: "too_many" };
+  const known = !!sub || licence === "yes";
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   await db.from("reader_codes").insert({
     tenant_id: site.tenantId,
     email,
     // Pour un email inconnu, on enregistre quand même une ligne (limite de débit) avec un code impossible à deviner.
-    code_hash: sha256(`${site.tenantId}:${email}:${sub ? code : randomBytes(16).toString("hex")}`),
+    code_hash: sha256(`${site.tenantId}:${email}:${known ? code : randomBytes(16).toString("hex")}`),
     expires_at: new Date(Date.now() + CODE_MINUTES * 60_000).toISOString(),
   } as never);
-  return { ok: true, code: sub ? code : null };
+  return { ok: true, code: known ? code : null };
 }
 
-// Vérifie un code et renvoie l'abonné concerné (paywall et espace abonné).
-export async function checkCode(site: Site, email: string, code: unknown): Promise<string | null> {
-  if (typeof code !== "string" || !/^\d{6}$/.test(code)) return null;
+// Vérifie un code et le consomme.
+async function spendCode(site: Site, email: string, code: unknown): Promise<boolean> {
+  if (typeof code !== "string" || !/^\d{6}$/.test(code)) return false;
   const db = adminClient();
   const { data } = await db
     .from("reader_codes")
@@ -140,7 +157,7 @@ export async function checkCode(site: Site, email: string, code: unknown): Promi
     .limit(1)
     .maybeSingle();
   const row = data as { id: string; code_hash: string; attempts: number; used_at: string | null; expires_at: string } | null;
-  if (!row || row.used_at || row.attempts >= MAX_ATTEMPTS || new Date(row.expires_at) < new Date()) return null;
+  if (!row || row.used_at || row.attempts >= MAX_ATTEMPTS || new Date(row.expires_at) < new Date()) return false;
   // L'essai est compté AVANT la comparaison, de façon atomique (la ligne n'est prise que si le compteur n'a pas bougé) :
   // des centaines de requêtes envoyées en même temps ne donnent toujours que 5 essais par code.
   const { data: claimed } = await db
@@ -150,19 +167,31 @@ export async function checkCode(site: Site, email: string, code: unknown): Promi
     .eq("attempts", row.attempts)
     .is("used_at", null)
     .select("id");
-  if (!claimed?.length) return null;
+  if (!claimed?.length) return false;
   const ok = timingSafeEqual(Buffer.from(row.code_hash), Buffer.from(sha256(`${site.tenantId}:${email}:${code}`)));
-  if (!ok) return null;
+  if (!ok) return false;
   // Usage unique, lui aussi atomique : un même code ne délivre qu'un seul jeton.
   const { data: used } = await db.from("reader_codes").update({ used_at: new Date().toISOString() } as never).eq("id", row.id).is("used_at", null).select("id");
-  if (!used?.length) return null;
-  const { data: sub } = await db.from("subscribers").select("id").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
-  return (sub as { id: string } | null)?.id ?? null;
+  return !!used?.length;
 }
 
-export async function verifyCode(site: Site, email: string, code: unknown): Promise<string | null> {
-  const id = await checkCode(site, email, code);
-  return id ? signToken(site.tenantId, id) : null;
+async function subscriberByEmail(site: Site, email: string) {
+  const { data } = await adminClient().from("subscribers").select("id, status").eq("tenant_id", site.tenantId).eq("email", email).maybeSingle();
+  return data as { id: string; status: string } | null;
+}
+
+/** Connexion à l'espace abonné : l'abonné concerné, ou null. */
+export async function checkCode(site: Site, email: string, code: unknown): Promise<string | null> {
+  return (await spendCode(site, email, code)) ? ((await subscriberByEmail(site, email))?.id ?? null) : null;
+}
+
+/** Connexion au paywall : un jeton de lecture. L'abonnement actif passe avant la licence de l'établissement. « full » : plus de place. */
+export async function verifyCode(site: Site, email: string, code: unknown): Promise<{ token: string } | "full" | null> {
+  if (!(await spendCode(site, email, code))) return null;
+  const sub = await subscriberByEmail(site, email);
+  const place = sub?.status === "active" ? null : await joinInstitution(site.tenantId, email);
+  if (place && place !== "full") return { token: signToken(site.tenantId, INSTITUTION + place.id) };
+  return sub ? { token: signToken(site.tenantId, sub.id) } : place;
 }
 
 // Appels depuis le site du média (autre domaine) : CORS ouvert, sans cookie. La clé publique n'ouvre aucun droit.

@@ -162,6 +162,17 @@ Le propriétaire d'un média active ses options dans « Mon compte ». Le catalo
 - **Rien de réel par défaut** : avec une clé Stripe réelle, tout reste fermé tant que `KLUBO_BILLING_LIVE=1` n'est pas posé. La TVA est ajoutée si `KLUBO_TAX_RATE_ID` contient un taux Stripe.
 - **Développer une option** : vérifier le droit avec `hasOption(tenantId, key)` (`src/lib/options.ts`) côté serveur, ou `has_option` en base, puis passer `available` à vrai dans la migration de l'option. Avant cela, les médias voient « Bientôt » et ne peuvent pas payer.
 
+## Accès institutions (option « institutions »)
+
+Une licence pour une université, une bibliothèque ou une entreprise. Le média la crée dans l'onglet « Institutions » (visible seulement avec l'option), et facture l'institution lui-même, hors de Klubo. L'option coûte au média un forfait par mois, quel que soit le nombre d'institutions ; ces lecteurs ne comptent pas dans ses abonnés actifs.
+
+- **Reconnaissance** : la fin exacte de l'e-mail (`univ.fr` n'ouvre pas `etu.univ.fr` : ajouter les deux), puis un code reçu par e-mail. Les messageries ouvertes à tous (gmail.com…) sont refusées. La reconnaissance par réseau (adresse IP) n'est pas faite.
+- **Paywall** : « Lire avec mon établissement » apparaît dès qu'une licence est ouverte. `/api/paywall/access` répond `plan: "institution"`. Le jeton de lecture n'ouvre jamais l'espace abonné ; un abonnement actif passe avant la licence.
+- **Fermeture immédiate** : le droit est relu en base à chaque article. Couper la licence, sa date de fin ou l'arrêt de l'option ferment l'accès tout de suite.
+- **Vie privée** : le média voit des nombres (places prises, articles lus sur 30 jours), jamais les lecteurs. L'e-mail n'est gardé que sous forme d'empreinte. Une place est libérée après 90 jours sans connexion ; les chiffres sont effacés après 13 mois.
+- **Limite** : 500 codes par heure et par fin d'e-mail, pour que personne ne puisse faire écrire Klubo à toute une université.
+- La migration `20261225000032_institutions.sql` doit être appliquée **avant** de déployer le code. Elle rend l'option vendable ; elle reste cachée tant que son prix n'est pas fixé dans `/fr/admin/options`.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.
