@@ -6,6 +6,7 @@ import { BRAND_DEFAULT, HEX, inkOn, logoUrl, type Brand } from "@/lib/brand";
 import { emailConfigured, emailIssues } from "@/lib/email";
 import { PAYWALL_DEFAULT, type PaywallSettings } from "@/lib/paywall-settings";
 import type { Locale } from "@/i18n/routing";
+import { institutionOffered } from "@/lib/institutions";
 import type { Site } from "@/lib/paywall";
 
 // Ce que le script du média a besoin de savoir : couleurs de « Ma page », lien d'abonnement et textes dans la langue du site.
@@ -48,6 +49,8 @@ export async function paywallConfig(site: Site, locale: Locale) {
     name: site.name,
     subscribeUrl: await subscribeUrl(site, locale),
     login: emailConfigured(),
+    // « Lire avec mon établissement » : seulement si le média a l'option et au moins une licence ouverte
+    institution: emailConfigured() && (await institutionOffered(site.tenantId)),
     // Le script ne demande le droit de lire à Klubo que si le média laisse passer certains visiteurs.
     gate: settings.mode !== "strict" || settings.open_social || settings.open_search,
     keep: settings.keep_paragraphs,
@@ -81,6 +84,13 @@ export async function paywallConfig(site: Site, locale: Locale) {
       noAccess: t("noAccess"),
       unavailable: t("unavailable"),
       logout: t("logout"),
+      instQ: t("instQ"),
+      instLogin: t("instLogin"),
+      instEmail: t("instEmail"),
+      instCodeSent: t.raw("instCodeSent") as string,
+      instFull: t("instFull"),
+      instNoAccess: t.raw("instNoAccess") as string,
+      instVia: t.raw("instVia") as string,
       close: t("close"),
       nlHeadline: settings.nl_headline ?? t("nlHeadline"),
       nlSub: settings.nl_message ?? t("nlSub", { n: settings.free_articles }),

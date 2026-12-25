@@ -126,7 +126,8 @@
   "brand": "Meine Seite",
   "paywall": "Paywall",
   "requests": "Anfragen",
-  "mailings": "Versand"
+  "mailings": "Versand",
+  "institutions": "Institutionen"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
@@ -563,7 +564,14 @@
   "nlSub": "{n, plural, one {Hinterlasse deine E-Mail: # Artikel pro Monat ist gratis.} other {Hinterlasse deine E-Mail: # Artikel pro Monat sind gratis.}}",
   "nlButton": "Weiterlesen",
   "nlConsent": "Mit dem Fortfahren stimmst du zu, den Newsletter von {brand} zu erhalten. Du kannst dich jederzeit abmelden.",
-  "nlError": "Das hat nicht geklappt. Prüfe deine E-Mail und versuche es erneut."
+  "nlError": "Das hat nicht geklappt. Prüfe deine E-Mail und versuche es erneut.",
+  "instQ": "Ist deine Uni, Bibliothek oder Firma Abonnent?",
+  "instLogin": "Über meine Einrichtung lesen",
+  "instEmail": "Deine Uni- oder Arbeits-E-Mail",
+  "instCodeSent": "Wenn {email} zu einer Einrichtung mit Abo gehört, ist ein 6-stelliger Code unterwegs. Er gilt 10 Minuten.",
+  "instFull": "Deine Einrichtung hat gerade keinen freien Platz. Sag der Person Bescheid, die ihre Abos verwaltet.",
+  "instNoAccess": "Der Zugang deiner Einrichtung ({name}) ist gerade geschlossen.",
+  "instVia": "Du liest dank deiner Einrichtung: {name}"
  },
  "paywall": {
   "title": "Behalte deine Artikel deinen Abonnenten vor.",
@@ -1259,5 +1267,56 @@
   "isMissed": "Nicht zugestellt",
   "erased": "Namen und Adressen werden nach 12 Monaten gelöscht.",
   "reportNote": "War ein Zusteller zuständig, wird das Exemplar beim erneuten Verschicken von seiner Abrechnung genommen."
+ },
+ "inst": {
+  "lead": "Eine Lizenz pro Institution, und alle ihre Mitglieder lesen deine Artikel.",
+  "add": "Institution hinzufügen",
+  "none": "Noch keine Institution. Füge die erste hinzu: eine Universität, eine Bibliothek, ein Unternehmen …",
+  "all": "← Alle Institutionen",
+  "new": "Neue Institution",
+  "readersOf": "{n, number} von {max, plural, one {# Leser} other {# Lesern}}",
+  "readers": "{n, plural, =0 {Noch keine Leser} one {# Leser} other {# Leser}}",
+  "until": "Bis {date}",
+  "state": {
+   "active": "Aktiv",
+   "soon": "Zu verlängern",
+   "full": "Voll",
+   "ended": "Beendet",
+   "cut": "Zugang gesperrt"
+  },
+  "name": "Name",
+  "nameEx": "Beispiel: Universität am See",
+  "domains": "Das Ende ihrer E-Mails",
+  "domainsHelp": "Was nach dem @ kommt. Mehrere mit Komma trennen. Studierende haben oft ein eigenes.",
+  "seats": "Maximale Leserzahl",
+  "seatsHelp": "Leer lassen für unbegrenzt.",
+  "end": "Letzter Tag der Lizenz",
+  "open": "Zugang öffnen",
+  "whoTitle": "Wer kann lesen?",
+  "who1": "Alle, die ihre E-Mails unter einer dieser Adressen erhalten.",
+  "who2": "Sie geben ihre Adresse auf deiner Website ein, erhalten einen Code und lesen. Du musst kein Konto anlegen.",
+  "who3": "Die Rechnung stellst du der Institution wie gewohnt: Hier öffnest du nur den Zugang.",
+  "itsReaders": "Ihre Leser",
+  "reads": "{n, plural, =0 {Kein Artikel in den letzten 30 Tagen gelesen} one {# Artikel in den letzten 30 Tagen gelesen} other {# Artikel in den letzten 30 Tagen gelesen}}",
+  "privacy": "Du siehst Zahlen, keine Namen. Wer sich 90 Tage nicht anmeldet, gibt seinen Platz frei.",
+  "licence": "Ihre Lizenz",
+  "emails": "Erkannte E-Mails",
+  "unlimited": "Unbegrenzt",
+  "edit": "Lizenz bearbeiten",
+  "editHelp": "Entfernst du ein E-Mail-Ende, verlieren dessen Leser sofort den Zugang.",
+  "extend": "Um ein Jahr verlängern",
+  "cut": "Zugang sperren",
+  "cutHelp": "Die Leser können deine Artikel nicht mehr öffnen. Du kannst den Zugang jederzeit wieder öffnen.",
+  "restore": "Zugang wieder öffnen",
+  "delete": "Löschen",
+  "confirmDelete": "Ja, mitsamt Zahlen löschen",
+  "err": {
+   "name": "Gib der Institution einen Namen.",
+   "domains": "Prüfe die E-Mail-Enden: Sie sehen aus wie „univ-lyon.fr“.",
+   "public": "Adressen wie gmail.com stehen allen offen: Jeder könnte gratis lesen. Nimm die der Institution.",
+   "taken": "Eines dieser E-Mail-Enden gehört schon zu einer anderen Institution.",
+   "seats": "Gib eine Leserzahl an oder lass das Feld leer.",
+   "date": "Wähle ein Datum zwischen heute und in zehn Jahren."
+  }
  }
 }

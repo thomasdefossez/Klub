@@ -126,7 +126,8 @@
   "brand": "La mia pagina",
   "paywall": "Paywall",
   "requests": "Richieste",
-  "mailings": "Spedizioni"
+  "mailings": "Spedizioni",
+  "institutions": "Istituzioni"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -563,7 +564,14 @@
   "nlSub": "{n, plural, one {Lascia la tua email: # articolo al mese è in omaggio.} other {Lascia la tua email: # articoli al mese sono in omaggio.}}",
   "nlButton": "Continua a leggere",
   "nlConsent": "Continuando, accetti di ricevere la newsletter di {brand}. Puoi annullare l’iscrizione in qualsiasi momento.",
-  "nlError": "Non ha funzionato. Controlla l’email e riprova."
+  "nlError": "Non ha funzionato. Controlla l’email e riprova.",
+  "instQ": "La tua università, biblioteca o azienda è abbonata?",
+  "instLogin": "Leggi con il mio istituto",
+  "instEmail": "La tua email di studente o di lavoro",
+  "instCodeSent": "Se {email} appartiene a un istituto abbonato, sta arrivando un codice di 6 cifre. Vale 10 minuti.",
+  "instFull": "Il tuo istituto non ha più posti al momento. Avvisa chi gestisce i suoi abbonamenti.",
+  "instNoAccess": "L’accesso del tuo istituto ({name}) è chiuso al momento.",
+  "instVia": "Leggi grazie al tuo istituto: {name}"
  },
  "paywall": {
   "title": "Riserva i tuoi articoli agli abbonati.",
@@ -1259,5 +1267,56 @@
   "isMissed": "Non consegnata",
   "erased": "Nomi e indirizzi vengono cancellati dopo 12 mesi.",
   "reportNote": "Se la copia era affidata a un portatore, rispedirla la toglie dal suo resoconto."
+ },
+ "inst": {
+  "lead": "Una licenza per istituzione e tutti i suoi membri leggono i tuoi articoli.",
+  "add": "Aggiungi un’istituzione",
+  "none": "Ancora nessuna istituzione. Aggiungi la prima: un’università, una biblioteca, un’azienda…",
+  "all": "← Tutte le istituzioni",
+  "new": "Nuova istituzione",
+  "readersOf": "{n, number} su {max, plural, one {# lettore} other {# lettori}}",
+  "readers": "{n, plural, =0 {Nessun lettore} one {# lettore} other {# lettori}}",
+  "until": "Fino al {date}",
+  "state": {
+   "active": "Attiva",
+   "soon": "Da rinnovare",
+   "full": "Completa",
+   "ended": "Terminata",
+   "cut": "Accesso chiuso"
+  },
+  "name": "Il suo nome",
+  "nameEx": "Esempio: Università dei Laghi",
+  "domains": "La fine delle sue email",
+  "domainsHelp": "Ciò che segue la @. Se sono più di una, separale con una virgola. Spesso gli studenti hanno la propria.",
+  "seats": "Numero massimo di lettori",
+  "seatsHelp": "Lascia vuoto per non mettere limiti.",
+  "end": "Ultimo giorno della licenza",
+  "open": "Apri l’accesso",
+  "whoTitle": "Chi potrà leggere?",
+  "who1": "Chiunque riceva le email a uno di questi indirizzi.",
+  "who2": "Scrive il suo indirizzo sul tuo sito, riceve un codice e legge. Non devi creare nessun account.",
+  "who3": "Fatturi all’istituzione come al solito: qui apri solo l’accesso.",
+  "itsReaders": "I suoi lettori",
+  "reads": "{n, plural, =0 {Nessun articolo letto negli ultimi 30 giorni} one {# articolo letto negli ultimi 30 giorni} other {# articoli letti negli ultimi 30 giorni}}",
+  "privacy": "Vedi i numeri, non i nomi. Un lettore che non accede da 90 giorni libera il suo posto.",
+  "licence": "La sua licenza",
+  "emails": "Email riconosciute",
+  "unlimited": "Senza limiti",
+  "edit": "Modifica la licenza",
+  "editHelp": "Togliere una fine di email chiude subito l’accesso ai suoi lettori.",
+  "extend": "Prolunga di un anno",
+  "cut": "Chiudi l’accesso",
+  "cutHelp": "I suoi lettori non possono più aprire i tuoi articoli. Puoi riaprire l’accesso quando vuoi.",
+  "restore": "Riapri l’accesso",
+  "delete": "Elimina",
+  "confirmDelete": "Sì, elimina con i suoi numeri",
+  "err": {
+   "name": "Dai un nome all’istituzione.",
+   "domains": "Controlla le fini delle email: assomigliano a «univ-lyon.fr».",
+   "public": "Gli indirizzi come gmail.com sono aperti a tutti: chiunque leggerebbe gratis. Usa quello dell’istituzione.",
+   "taken": "Una di queste fini di email appartiene già a un’altra delle tue istituzioni.",
+   "seats": "Indica un numero di lettori o lascia vuoto.",
+   "date": "Scegli una data tra oggi e dieci anni."
+  }
  }
 }

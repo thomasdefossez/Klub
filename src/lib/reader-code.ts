@@ -10,9 +10,9 @@ import { BRAND_DEFAULT, HEX } from "@/lib/brand";
 // Envoi du code de connexion d'un abonné, partagé par le paywall et l'espace abonné.
 // « sent » ne dit pas si l'email est abonné : l'appelant doit afficher le même message dans tous les cas.
 // « unavailable » ne vient que de la configuration, jamais de l'envoi lui-même.
-export async function sendReaderCode(site: Site, email: string, locale: Locale): Promise<"sent" | "too_many" | "unavailable"> {
+export async function sendReaderCode(site: Site, email: string, locale: Locale, institutions = false): Promise<"sent" | "too_many" | "unavailable"> {
   if (!emailConfigured()) return "unavailable";
-  const r = await createCode(site, email);
+  const r = await createCode(site, email, institutions);
   if (!r.ok) return "too_many";
   // L'e-mail part APRÈS la réponse : abonné ou non, la réponse arrive dans le même temps et avec le même résultat.
   // (Envoyé avant, il rendait la réponse plus lente pour un abonné, et un échec d'envoi ne touchait que les abonnés :

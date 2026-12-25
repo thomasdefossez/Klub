@@ -8,10 +8,10 @@ export async function POST(req: Request) {
   const site = await siteByKey(body?.site);
   if (!site) return json({ error: "unknown_site" }, 404);
   countApiCall(site.tenantId, "me");
-  const a = await accessFor(site.tenantId, body?.token);
   // Lecteur reconnu sur un article réservé : article lu s'il a accès, paywall affiché sinon.
   const page = cleanPage(body?.page);
-  if (page && !("reason" in a)) recordLater(site.tenantId, a.subscriberId, { type: a.access ? "article_view" : "paywall_view", page, source: cleanSource(body?.ref) });
-  return json({ access: a.access, loggedIn: !("reason" in a) });
+  const a = await accessFor(site.tenantId, body?.token, !!page);
+  if (page && a.subscriberId) recordLater(site.tenantId, a.subscriberId, { type: a.access ? "article_view" : "paywall_view", page, source: cleanSource(body?.ref) });
+  return json({ access: a.access, loggedIn: !("reason" in a), institution: a.institution });
 }
 export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });

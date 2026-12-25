@@ -10,6 +10,7 @@ import { visit } from "@/lib/paywall-visit";
 //   POST accepte aussi { visitor, page, referrer } : cookie klubo_visitor, adresse de l'article et provenance.
 //   Ils servent aux articles offerts, à l'infolettre et aux visiteurs laissés libres ; sans eux, seuls les abonnés passent.
 // Réponse : { access: true|false, status, plan, expires }, ou { access, reason, visitor? } pour un visiteur sans abonnement actif.
+// Lecteur d'une institution : plan "institution".
 // `visitor`, quand il est là, est à remettre dans le cookie klubo_visitor.
 const H = { "Cache-Control": "no-store" };
 
