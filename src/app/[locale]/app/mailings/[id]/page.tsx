@@ -48,7 +48,8 @@ async function Draft({ m, locale, edit, carriers }: Props) {
   const supabase = await createClient();
   const [counts, ...lists] = await Promise.all([
     supabase.rpc("mailing_counts", { p_mailing: m.id }),
-    ...ASIDE.map((reason) => supabase.rpc("mailing_candidates", { p_mailing: m.id }).select("subscriber_id, email, recipient, reason").eq("reason", reason).order("email").limit(SHOWN)),
+    // Les noms et e-mails sont réservés à ceux qui peuvent modifier les abonnés (la base ne les donne qu'à eux)
+    ...(edit ? ASIDE : []).map((reason) => supabase.rpc("mailing_candidates", { p_mailing: m.id }).select("subscriber_id, email, recipient, reason").eq("reason", reason).order("email").limit(SHOWN)),
   ]);
   // Un compte faux ferait imprimer trop ou trop peu : mieux vaut une page d'erreur
   const failed = counts.error ?? lists.find((l) => l.error)?.error;
@@ -58,7 +59,7 @@ async function Draft({ m, locale, edit, carriers }: Props) {
   const parts = ((split?.data ?? []) as { carrier_id: string | null; n: number }[]).map((x) => ({ name: x.carrier_id && carriers!.get(x.carrier_id), n: Number(x.n) })).sort((a, b) => (a.name ? 0 : 1) - (b.name ? 0 : 1) || b.n - a.n);
   const n = new Map((counts.data as { reason: Aside | null; n: number }[]).map((r) => [r.reason, Number(r.n)]));
   const send = n.get(null) ?? 0;
-  const aside = ASIDE.map((reason, i) => ({ reason, n: n.get(reason) ?? 0, people: lists[i].data as { subscriber_id: string; email: string; recipient: string | null }[] })).filter((r) => r.n > 0);
+  const aside = ASIDE.map((reason, i) => ({ reason, n: n.get(reason) ?? 0, people: (lists[i]?.data ?? []) as { subscriber_id: string; email: string; recipient: string | null }[] })).filter((r) => r.n > 0);
   return (
     <>
       <section className="box">
@@ -77,7 +78,7 @@ async function Draft({ m, locale, edit, carriers }: Props) {
               <div className="list">
                 {r.people.map((s) => <Link key={s.subscriber_id} className="li" href={`/${locale}/app/subscribers/${s.subscriber_id}${r.reason === "address" || r.reason === "missing" ? "#address" : ""}`}><span className="ship-who"><b>{s.recipient ?? s.email}</b>{s.recipient && <><br /><span className="s">{s.email}</span></>}</span></Link>)}
               </div>
-              {r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
+              {edit && r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
             </details>
           ))}
         </section>
@@ -124,7 +125,7 @@ async function Ready({ m, locale, edit, carriers, query }: Props & { query: { q?
           </div>
         </section>
       )}
-      {posted > 0 && (
+      {edit && posted > 0 && (
         <section className="box">
           <div><h2>{t("mailing.returns")}</h2><p className="hint">{t("mailing.returnsHelp")}</p></div>
           <form role="search" style={{ maxWidth: 400 }}>
@@ -144,7 +145,7 @@ async function Ready({ m, locale, edit, carriers, query }: Props & { query: { q?
           ) : <p className="note" style={{ margin: 0 }}>{t(q ? "mailing.noMatch" : "mailing.erased")}</p>}
         </section>
       )}
-      {pages > 1 && (
+      {edit && posted > 0 && pages > 1 && (
         <nav className="row between" aria-label={t("subs.pager")}>
           {page > 1 ? <Link className="ghost" href={href(page - 1)} rel="prev">{t("subs.prev")}</Link> : <span />}
           <span className="s">{t("subs.page", { from: (page - 1) * PER + 1, to: Math.min(page * PER, total), total })}</span>
