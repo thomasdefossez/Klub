@@ -1,12 +1,13 @@
 "use client";
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { CompanyFields } from "@/components/CompanyForm";
 import { Submit } from "@/components/Submit";
 import { choosePayer, savePayer, type PayerState, type PayerValues } from "@/lib/actions/payers";
 
 function Err({ state }: { state: PayerState }) {
   const t = useTranslations();
-  return state?.error ? <p className="msg err" role="alert" style={{ margin: 0 }}>{t(state.error === "fields" ? "payer.err" : "common.genericError")}</p> : null;
+  return state?.error ? <p className="msg err" role="alert" style={{ margin: 0 }}>{t(state.error === "fields" ? "payer.err" : state.error === "failed" ? "common.genericError" : `company.err.${state.error}`)}</p> : null;
 }
 const Ids = ({ id, payer }: { id: string; payer?: string }) => <><input type="hidden" name="id" value={id} /><input type="hidden" name="locale" value={useLocale()} />{payer !== undefined && <input type="hidden" name="payer" value={payer} />}</>;
 
@@ -22,7 +23,8 @@ export function PayerForm({ id, payer, initial }: { id: string; payer?: string; 
       <label className="f">{t("payer.email")}<input type="email" name="email" required maxLength={120} defaultValue={v?.email} /></label>
       <label className="f">{t("payer.contact")}<input type="text" name="contact" maxLength={80} defaultValue={v?.contact} /></label>
       <label className="f">{t("payer.address")}<textarea name="address" maxLength={400} rows={3} defaultValue={v?.address} /></label>
-      <label className="f">{t("payer.tax")}<input type="text" name="tax_id" maxLength={40} defaultValue={v?.tax_id} /></label>
+      <CompanyFields v={v} siret />
+      <p className="hint" style={{ margin: 0 }}>{t("company.payerHelp")}</p>
       <div><Submit>{t("common.save")}</Submit></div>
       <Err state={state} />
     </form>

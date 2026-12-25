@@ -1342,9 +1342,28 @@
   "email": "Email per fatture e solleciti",
   "contact": "Contatto o ufficio (facoltativo)",
   "address": "Indirizzo di fatturazione (facoltativo)",
-  "tax": "Partita IVA (facoltativo)",
   "also": "Paga anche per",
   "err": "Controlla il nome e l’email."
+ },
+ "company": {
+  "title": "La tua azienda",
+  "lead": "Questi dati compaiono sulle tue fatture Klubo. Serviranno per la fatturazione elettronica.",
+  "siren": "SIREN",
+  "siret": "SIREN o SIRET",
+  "siretShort": "SIRET",
+  "vat": "Partita IVA",
+  "orgHelp": "Per le sue fatture: il SIREN o SIRET e la partita IVA, se ne ha una.",
+  "payerHelp": "Lascia vuoti i due numeri per un privato.",
+  "saved": "Salvato.",
+  "legalName": "Ragione sociale",
+  "legalHelp": "Il nome ufficiale della tua azienda. Se è vuoto, si usa il nome del tuo brand.",
+  "onInvoiceSiren": "SIREN del cliente",
+  "onInvoiceVat": "Partita IVA del cliente",
+  "err": {
+   "siren": "Controlla il SIREN (9 cifre) o il SIRET (14 cifre).",
+   "vat": "Controlla la partita IVA. In Francia: FR, 2 caratteri, poi il SIREN.",
+   "mismatch": "La partita IVA non corrisponde a questo SIREN."
+  }
  },
  "vat": {
   "title": "IVA dei tuoi abbonamenti",

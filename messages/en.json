@@ -1342,9 +1342,28 @@
   "email": "Email for invoices and reminders",
   "contact": "Contact or department (optional)",
   "address": "Billing address (optional)",
-  "tax": "Company or VAT number (optional)",
   "also": "Also pays for",
   "err": "Check the name and the email."
+ },
+ "company": {
+  "title": "Your company",
+  "lead": "These details appear on your Klubo invoices. They will be needed for electronic invoicing.",
+  "siren": "SIREN",
+  "siret": "SIREN or SIRET",
+  "siretShort": "SIRET",
+  "vat": "VAT number",
+  "orgHelp": "For its invoices: its company number and VAT number, if it has one.",
+  "payerHelp": "Leave both numbers empty for a private person.",
+  "saved": "Saved.",
+  "legalName": "Company legal name",
+  "legalHelp": "The official name of your company. If empty, your brand name is used.",
+  "onInvoiceSiren": "Customer SIREN",
+  "onInvoiceVat": "Customer VAT number",
+  "err": {
+   "siren": "Check the SIREN (9 digits) or SIRET (14 digits).",
+   "vat": "Check the VAT number. In France: FR, 2 characters, then the SIREN.",
+   "mismatch": "The VAT number doesn’t match this SIREN."
+  }
  },
  "vat": {
   "title": "VAT on your subscriptions",

@@ -174,7 +174,7 @@ Le média choisit son taux dans Offres (`tenants.vat_bps`, en centièmes de poin
 
 ## Qui lit, qui paie
 
-Un abonné est celui qui lit ou reçoit le média : une personne, ou une organisation (`subscribers.kind`). Par défaut il paie pour lui-même. Sinon, la fiche « Qui paie ? » le rattache à un payeur (`payers` : nom, e-mail, adresse de facturation, SIRET ou TVA), qui peut payer pour plusieurs abonnés.
+Un abonné est celui qui lit ou reçoit le média : une personne, ou une organisation (`subscribers.kind`). Par défaut il paie pour lui-même. Sinon, la fiche « Qui paie ? » le rattache à un payeur (`payers` : nom, e-mail, adresse de facturation, SIREN ou SIRET, numéro de TVA), qui peut payer pour plusieurs abonnés.
 
 - **Au bénéficiaire** : l'accès aux articles, l'espace abonné, les envois papier, les e-mails de bienvenue et de fin.
 - **Au payeur** : les e-mails de paiement refusé et de relance, avec un bouton vers la facture Stripe (il n'a pas d'espace abonné).
@@ -182,6 +182,10 @@ Un abonné est celui qui lit ou reçoit le média : une personne, ou une organis
 - Un payeur qui ne paie plus pour personne est effacé. Seuls ceux qui gèrent les abonnés voient les payeurs.
 - Le contact d'une organisation peut aussi être abonné à titre individuel avec le même e-mail : les connexions et paiements Stripe cherchent toujours l'abonné individuel.
 - La migration `20261225000033_organizations.sql` doit être appliquée juste **avant** de déployer le code. Entre les deux, un premier paiement Stripe peut échouer à s'enregistrer ; Stripe le renvoie tout seul.
+
+## Raison sociale, SIREN et numéro de TVA
+
+Saisis dans « Mon compte » (média), « Qui paie ? » (organisation ou payeur), vérifiés sans appel extérieur (`src/lib/company-ids.ts`). La raison sociale du média (à défaut, sa marque) et ses numéros sont imprimés sur ses factures Klubo et visibles dans sa fiche client. Ceux des organisations et payeurs restent dans Klubo : le média les facture lui-même. La migration `20261225000036_company_ids.sql` doit être appliquée juste **avant** de déployer le code.
 
 ## Accès institutions (option « institutions »)
 

@@ -1342,9 +1342,28 @@
   "email": "E-mail pour les factures et les relances",
   "contact": "Contact ou service (facultatif)",
   "address": "Adresse de facturation (facultatif)",
-  "tax": "SIRET ou numéro de TVA (facultatif)",
   "also": "Paie aussi pour",
   "err": "Vérifie le nom et l’e-mail."
+ },
+ "company": {
+  "title": "Ton entreprise",
+  "lead": "Ces informations figurent sur tes factures Klubo. Elles serviront à la facturation électronique.",
+  "siren": "SIREN",
+  "siret": "SIREN ou SIRET",
+  "siretShort": "SIRET",
+  "vat": "Numéro de TVA",
+  "orgHelp": "Pour ses factures : son SIREN ou SIRET, et son numéro de TVA si elle en a un.",
+  "payerHelp": "Laisse ces deux numéros vides pour un particulier.",
+  "saved": "C’est enregistré.",
+  "legalName": "Raison sociale",
+  "legalHelp": "Le nom officiel de ton entreprise. Si c’est vide, ton nom de marque est utilisé.",
+  "onInvoiceSiren": "SIREN du client",
+  "onInvoiceVat": "N° de TVA du client",
+  "err": {
+   "siren": "Vérifie le SIREN (9 chiffres) ou le SIRET (14 chiffres).",
+   "vat": "Vérifie le numéro de TVA. En France : FR, 2 caractères, puis le SIREN.",
+   "mismatch": "Le numéro de TVA ne correspond pas à ce SIREN."
+  }
  },
  "vat": {
   "title": "TVA de tes abonnements",

@@ -33,7 +33,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
@@ -72,7 +72,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
       {licence && <LicenceCards org={{ ...s, org_name: s.org_name! }} i={licence} today={today} tenantId={tenant.id} locale={locale} edit={edit} />}
       {!s.anonymized_at && edit && (
         <div className="duo">
-          <PayerCard subscriberId={s.id} tenantId={tenant.id} payerId={s.payer_id} name={name} locale={locale} />
+          <PayerCard subscriberId={s.id} tenantId={tenant.id} payerId={s.payer_id} name={name} org={org ? { siren: s.siren ?? "", vat_number: s.vat_number ?? "" } : null} locale={locale} />
           <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} name={s.org_name ?? [s.first_name, s.last_name].filter(Boolean).join(" ")} />
         </div>
       )}

@@ -20,6 +20,9 @@ export async function ClientOptions({ id, locale }: { id: string; locale: string
       </section>
       <section className="box">
         <h2>Ses factures Klubo</h2>
+        <div className="row between"><span>Raison sociale</span><b>{mine.legal_name ?? "Pas indiquée"}</b></div>
+        <div className="row between"><span>SIREN</span><b>{mine.siren ?? "Pas indiqué"}</b></div>
+        <div className="row between"><span>Numéro de TVA</span><b>{mine.vat_number ?? "Pas indiqué"}</b></div>
         <div className="row between"><span>Moyen de paiement</span><b>{mine.method ?? "Aucun"}</b></div>
         {mine.charges.map((c, i) => <div className="tier" key={i}><span>{t(`n.${c.key}`)}{c.kind === "prorata" ? ", reste du mois" : ""}, à la prochaine facture</span><b>{eur(c.cents / 100)}</b></div>)}
         {mine.invoices.map((i) => (
