@@ -23,7 +23,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
     supabase.from("subscribers").select("started_at, cancelled_at, status").eq("tenant_id", tenant.id).limit(50000),
     supabase.from("payments").select("amount_cents, paid_at").eq("tenant_id", tenant.id).eq("status", "paid").gte("paid_at", prevStart.toISOString()),
     supabase.from("payments").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "failed").gte("paid_at", new Date(now.getTime() - 30 * 864e5).toISOString()),
-    supabase.from("subscribers").select("id, email, first_name, last_name, status, started_at, anonymized_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
+    supabase.from("subscribers").select("id, email, first_name, last_name, org_name, status, started_at, anonymized_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
     supabase.from("brand_settings").select("logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).maybeSingle(),
   ]);

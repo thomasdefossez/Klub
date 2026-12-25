@@ -3,12 +3,13 @@ import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { Institution } from "@/lib/institutions-rules";
 
-// Accès institutions (option « institutions »). La base décide : voir la migration 32.
+// Accès institutions (option « institutions »). La base décide : voir les migrations 32 et 33.
 
-/** Licences du média, lues au nom de la personne connectée. Des nombres seulement, jamais les lecteurs. */
-export async function getInstitutions(tenantId: string): Promise<Institution[]> {
+/** Licences de ces abonnés (organisations), lues au nom de la personne connectée. Des nombres seulement, jamais les lecteurs. */
+export async function getInstitutions(tenantId: string, subscribers: string[]): Promise<Institution[]> {
+  if (!subscribers.length) return [];
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("institution_list", { p_tenant: tenantId });
+  const { data, error } = await supabase.rpc("institution_list", { p_tenant: tenantId, p_subscribers: subscribers });
   if (error) throw new Error(`institutions: ${error.code}`);
   return data as Institution[];
 }

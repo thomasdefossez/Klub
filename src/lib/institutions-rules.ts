@@ -1,16 +1,16 @@
 // Règles des licences institutions, sans accès à la base (testées dans tests/institutions.test.mjs).
 
-export type Institution = { id: string; name: string; domains: string[]; seats: number | null; ends_on: string; cut: boolean; readers: number; reads_30: number };
-export type InstitutionState = "cut" | "ended" | "soon" | "full" | "active";
+/** Licence d'un abonné de type « organisation ». Son nom et son statut sont ceux de l'abonné. */
+export type Institution = { subscriber_id: string; domains: string[]; seats: number | null; ends_on: string; readers: number; reads_30: number };
+export type InstitutionState = "ended" | "soon" | "full" | "active";
 
-/** Une licence se prolonge dans ses 60 derniers jours (même règle en base, institution_set). */
+/** Une licence se prolonge dans ses 60 derniers jours (même règle en base, institution_extend). */
 export const RENEW_DAYS = 60;
 
 export const daysLeft = (endsOn: string, today: string) => Math.round((Date.parse(endsOn) - Date.parse(today)) / 864e5);
 
 /** Ce qui demande une action au média passe avant le reste. */
-export function institutionState(i: Pick<Institution, "cut" | "ends_on" | "seats" | "readers">, today: string): InstitutionState {
-  if (i.cut) return "cut";
+export function institutionState(i: Pick<Institution, "ends_on" | "seats" | "readers">, today: string): InstitutionState {
   const left = daysLeft(i.ends_on, today);
   if (left < 0) return "ended";
   if (i.seats !== null && i.readers >= i.seats) return "full";

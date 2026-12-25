@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { Institution, InstitutionState } from "@/lib/institutions-rules";
 
-const TAG: Record<InstitutionState, string> = { active: "active", soon: "pending", full: "pending", ended: "cancelled", cut: "cancelled" };
+const TAG: Record<InstitutionState, string> = { active: "active", soon: "pending", full: "pending", ended: "cancelled" };
 export function InstitutionTag({ state, big }: { state: InstitutionState; big?: boolean }) {
   const t = useTranslations("inst.state");
   return <span className={`tag ${TAG[state]}`} style={big ? { fontSize: 14, padding: "6px 14px" } : undefined}>{t(state)}</span>;

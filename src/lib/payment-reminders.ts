@@ -78,6 +78,7 @@ async function remind(db: Db, r: Row, account: string, now: number): Promise<"se
     locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
     amountCents: inv.amount_remaining,
     currency: inv.currency,
+    payUrl: inv.hosted_invoice_url,
   });
   if (outcome === "failed") return "retry"; // nouvel essai demain
   if (outcome === "skipped") return close("stopped"); // aucune adresse à qui écrire

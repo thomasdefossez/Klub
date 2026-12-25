@@ -5,14 +5,14 @@ import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 // « Mon compte » est dans le menu de droite (AccountMenu) : ici, seulement le travail du média.
-const TABS = [["dash", ""], ["subs", "/subscribers"], ["requests", "/requests"], ["mailings", "/mailings"], ["institutions", "/institutions"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"]] as const;
+const TABS = [["dash", ""], ["subs", "/subscribers"], ["requests", "/requests"], ["mailings", "/mailings"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"]] as const;
 
 /** Onglets des options, avec ce qui reste à traiter ; null cache l'onglet (média sans l'option). */
-export function Tabs({ requests, mailings, institutions }: { requests: number | null; mailings: number | null; institutions: 0 | null }) {
+export function Tabs({ requests, mailings }: { requests: number | null; mailings: number | null }) {
   const t = useTranslations();
   const locale = useLocale();
   const path = usePathname();
-  const todo: Partial<Record<(typeof TABS)[number][0], number | null>> = { requests, mailings, institutions };
+  const todo: Partial<Record<(typeof TABS)[number][0], number | null>> = { requests, mailings };
   const base = `/${locale}/app`;
   const nav = useRef<HTMLElement>(null);
 

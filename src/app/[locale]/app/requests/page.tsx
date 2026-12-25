@@ -26,7 +26,7 @@ export default async function Requests({ params, searchParams }: { params: Promi
   // À traiter : la plus ancienne d'abord, c'est elle qui attend depuis le plus longtemps
   const { data, count } = await supabase
     .from("support_requests")
-    .select("id, messages, created_at, subscribers(email, first_name, last_name, anonymized_at)", { count: "exact" })
+    .select("id, messages, created_at, subscribers(email, first_name, last_name, org_name, anonymized_at)", { count: "exact" })
     .eq("tenant_id", tenant.id)
     .eq("status", status)
     .order("created_at", { ascending: status === "open" })

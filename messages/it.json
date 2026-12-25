@@ -126,8 +126,7 @@
   "brand": "La mia pagina",
   "paywall": "Paywall",
   "requests": "Richieste",
-  "mailings": "Spedizioni",
-  "institutions": "Istituzioni"
+  "mailings": "Spedizioni"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -203,6 +202,14 @@
     "stripe": "Stripe non ha risposto come previsto, quindi nulla è stato cancellato in Klubo. Riprova tra qualche minuto.",
     "other": "Questa persona ha un altro abbonamento in corso nel tuo account Stripe. Interrompilo prima in Stripe, poi riprova."
    }
+  },
+  "type": {
+   "all": "Tutti",
+   "individual": "Individuali",
+   "organization": "Organizzazioni",
+   "one": "Organizzazione",
+   "label": "Tipo di abbonato",
+   "none": "Ancora nessun abbonato di questo tipo."
   }
  },
  "addr": {
@@ -462,7 +469,9 @@
    "subject": "Il pagamento per {brand} non è andato a buon fine",
    "title": "C’è un problema con il pagamento",
    "body": "Non siamo riusciti ad addebitare {amount} per il tuo abbonamento a {brand}. Per mantenere l’accesso, aggiorna il metodo di pagamento.",
-   "cta": "Aggiorna il pagamento"
+   "cta": "Aggiorna il pagamento",
+   "pay": "Paga la fattura",
+   "beneficiary": "Non siamo riusciti ad addebitare {amount} per l’abbonamento di {name} a {brand}. Ricevi questa email perché paghi questo abbonamento."
   },
   "reminder": {
    "paid": "Hai già pagato? Ignora questa email.",
@@ -1269,22 +1278,13 @@
   "reportNote": "Se la copia era affidata a un portatore, rispedirla la toglie dal suo resoconto."
  },
  "inst": {
-  "lead": "Una licenza per istituzione e tutti i suoi membri leggono i tuoi articoli.",
-  "add": "Aggiungi un’istituzione",
-  "none": "Ancora nessuna istituzione. Aggiungi la prima: un’università, una biblioteca, un’azienda…",
-  "all": "← Tutte le istituzioni",
-  "new": "Nuova istituzione",
   "readersOf": "{n, number} su {max, plural, one {# lettore} other {# lettori}}",
   "readers": "{n, plural, =0 {Nessun lettore} one {# lettore} other {# lettori}}",
-  "until": "Fino al {date}",
   "state": {
-   "active": "Attiva",
    "soon": "Da rinnovare",
    "full": "Completa",
-   "ended": "Terminata",
-   "cut": "Accesso chiuso"
+   "ended": "Terminata"
   },
-  "name": "Il suo nome",
   "nameEx": "Esempio: Università dei Laghi",
   "domains": "La fine delle sue email",
   "domainsHelp": "Ciò che segue la @. Se sono più di una, separale con una virgola. Spesso gli studenti hanno la propria.",
@@ -1295,28 +1295,55 @@
   "whoTitle": "Chi potrà leggere?",
   "who1": "Chiunque riceva le email a uno di questi indirizzi.",
   "who2": "Scrive il suo indirizzo sul tuo sito, riceve un codice e legge. Non devi creare nessun account.",
-  "who3": "Fatturi all’istituzione come al solito: qui apri solo l’accesso.",
-  "itsReaders": "I suoi lettori",
+  "who3": "Fatturi all’organizzazione come al solito: qui apri solo l’accesso.",
   "reads": "{n, plural, =0 {Nessun articolo letto negli ultimi 30 giorni} one {# articolo letto negli ultimi 30 giorni} other {# articoli letti negli ultimi 30 giorni}}",
   "privacy": "Vedi i numeri, non i nomi. Un lettore che non accede da 90 giorni libera il suo posto.",
-  "licence": "La sua licenza",
   "emails": "Email riconosciute",
   "unlimited": "Senza limiti",
   "edit": "Modifica la licenza",
   "editHelp": "Togliere una fine di email chiude subito l’accesso ai suoi lettori.",
   "extend": "Prolunga di un anno",
-  "cut": "Chiudi l’accesso",
-  "cutHelp": "I suoi lettori non possono più aprire i tuoi articoli. Puoi riaprire l’accesso quando vuoi.",
-  "restore": "Riapri l’accesso",
-  "delete": "Elimina",
-  "confirmDelete": "Sì, elimina con i suoi numeri",
   "err": {
-   "name": "Dai un nome all’istituzione.",
    "domains": "Controlla le fini delle email: assomigliano a «univ-lyon.fr».",
-   "public": "Gli indirizzi come gmail.com sono aperti a tutti: chiunque leggerebbe gratis. Usa quello dell’istituzione.",
-   "taken": "Una di queste fini di email appartiene già a un’altra delle tue istituzioni.",
+   "public": "Gli indirizzi come gmail.com sono aperti a tutti: chiunque leggerebbe gratis. Usa quello dell’organizzazione.",
+   "taken": "Una di queste fini di email appartiene già a un’altra delle tue organizzazioni.",
    "seats": "Indica un numero di lettori o lascia vuoto.",
-   "date": "Scegli una data tra oggi e dieci anni."
-  }
+   "date": "Scegli una data tra oggi e dieci anni.",
+   "name": "Dai un nome all’organizzazione.",
+   "email": "Controlla l’email del contatto.",
+   "emailTaken": "Un’altra organizzazione ha già questa email di contatto."
+  },
+  "add": "Aggiungi un’organizzazione",
+  "lead": "Un’università, una biblioteca, un’azienda: un solo abbonato e tutti i suoi membri leggono i tuoi articoli.",
+  "name": "Nome dell’organizzazione",
+  "contactFirst": "Nome del contatto",
+  "contactLast": "Cognome del contatto",
+  "contactEmail": "Email del contatto",
+  "paper": "Riceve anche l’edizione cartacea",
+  "paperNo": "No",
+  "paperHelp": "Aggiungi poi l’indirizzo postale nella sua scheda.",
+  "itsReaders": "I suoi lettori",
+  "licence": "Accesso ai tuoi articoli",
+  "off": "L’opzione «Accesso per istituzioni» è interrotta: i suoi lettori non hanno più accesso."
+ },
+ "payer": {
+  "title": "Chi paga?",
+  "by": "pagato da {name}",
+  "self": "{name} paga il proprio abbonamento.",
+  "lead": "{name} legge o riceve il tuo media. Il pagante qui sotto riceve la fattura e i solleciti.",
+  "other": "Paga qualcun altro",
+  "pick": "Un pagante già registrato",
+  "choose": "Scegli",
+  "new": "Un nuovo pagante",
+  "edit": "Modifica il pagante",
+  "editShared": "{n, plural, one {La modifica vale anche per l’altro abbonato che paga.} other {La modifica vale anche per gli altri # abbonati che paga.}}",
+  "back": "L’abbonato paga da sé",
+  "name": "Nome della persona o dell’organizzazione",
+  "email": "Email per fatture e solleciti",
+  "contact": "Contatto o ufficio (facoltativo)",
+  "address": "Indirizzo di fatturazione (facoltativo)",
+  "tax": "Partita IVA (facoltativo)",
+  "also": "Paga anche per",
+  "err": "Controlla il nome e l’email."
  }
 }

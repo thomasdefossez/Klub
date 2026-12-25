@@ -24,7 +24,7 @@ export default async function RequestPage({ params }: { params: Promise<{ locale
   const f = await getFormatter({ locale });
   const supabase = await createClient();
   const [{ data: r }, { data: replies }, { data: settings }] = await Promise.all([
-    supabase.from("support_requests").select("id, messages, status, created_at, subscriber_id, subscribers(email, first_name, last_name, anonymized_at)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle(),
+    supabase.from("support_requests").select("id, messages, status, created_at, subscriber_id, subscribers(email, first_name, last_name, org_name, anonymized_at)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("support_replies").select("id, body, sent_at").eq("request_id", id).eq("tenant_id", tenant.id).order("sent_at"),
     supabase.from("assistant_settings").select("support_email").eq("tenant_id", tenant.id).maybeSingle(),
   ]);

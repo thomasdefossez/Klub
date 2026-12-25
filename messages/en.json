@@ -126,8 +126,7 @@
   "brand": "My page",
   "paywall": "Paywall",
   "requests": "Requests",
-  "mailings": "Mailings",
-  "institutions": "Institutions"
+  "mailings": "Mailings"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -203,6 +202,14 @@
     "stripe": "Stripe didn’t respond as expected, so nothing was erased in Klubo. Try again in a few minutes.",
     "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again."
    }
+  },
+  "type": {
+   "all": "All",
+   "individual": "Individuals",
+   "organization": "Organisations",
+   "one": "Organisation",
+   "label": "Type of subscriber",
+   "none": "No subscriber of this type yet."
   }
  },
  "addr": {
@@ -462,7 +469,9 @@
    "subject": "Your {brand} payment didn’t go through",
    "title": "There’s a problem with your payment",
    "body": "We couldn’t collect {amount} for your {brand} subscription. To keep your access, please update your payment method.",
-   "cta": "Update my payment"
+   "cta": "Update my payment",
+   "pay": "Pay the invoice",
+   "beneficiary": "We couldn’t collect {amount} for {name}’s subscription to {brand}. You receive this email because you pay for it."
   },
   "reminder": {
    "paid": "Already paid? You can ignore this email.",
@@ -1269,22 +1278,13 @@
   "reportNote": "For a copy left by a carrier, sending another one takes it off their statement."
  },
  "inst": {
-  "lead": "One licence per institution, and all its members read your articles.",
-  "add": "Add an institution",
-  "none": "No institution yet. Add the first one: a university, a library, a company…",
-  "all": "← All institutions",
-  "new": "New institution",
   "readersOf": "{n, number} of {max, plural, one {# reader} other {# readers}}",
   "readers": "{n, plural, =0 {No reader yet} one {# reader} other {# readers}}",
-  "until": "Until {date}",
   "state": {
-   "active": "Active",
    "soon": "To renew",
    "full": "Full",
-   "ended": "Ended",
-   "cut": "Access closed"
+   "ended": "Ended"
   },
-  "name": "Its name",
   "nameEx": "Example: Lakeside University",
   "domains": "The end of its emails",
   "domainsHelp": "What comes after the @. If there are several, separate them with a comma. Students often have their own.",
@@ -1295,28 +1295,55 @@
   "whoTitle": "Who will be able to read?",
   "who1": "Anyone who gets their email at one of these addresses.",
   "who2": "They type their address on your site, get a code, and read. You have no account to create for them.",
-  "who3": "You invoice the institution as usual: here, you only open the access.",
-  "itsReaders": "Its readers",
+  "who3": "You invoice the organisation as usual: here, you only open the access.",
   "reads": "{n, plural, =0 {No article read in the last 30 days} one {# article read in the last 30 days} other {# articles read in the last 30 days}}",
   "privacy": "You see numbers, not names. A reader who hasn’t logged in for 90 days gives their place back.",
-  "licence": "Its licence",
   "emails": "Recognised emails",
   "unlimited": "No limit",
   "edit": "Edit the licence",
   "editHelp": "Removing an email ending closes access for its readers right away.",
   "extend": "Extend by one year",
-  "cut": "Close access",
-  "cutHelp": "Its readers can’t open your articles any more. You can restore access whenever you want.",
-  "restore": "Restore access",
-  "delete": "Delete",
-  "confirmDelete": "Yes, delete with its numbers",
   "err": {
-   "name": "Give the institution a name.",
    "domains": "Check the email endings: they look like “univ-lyon.fr”.",
-   "public": "Addresses like gmail.com are open to everyone: anyone could read for free. Use the institution’s own.",
-   "taken": "One of these email endings already belongs to another of your institutions.",
+   "public": "Addresses like gmail.com are open to everyone: anyone could read for free. Use the organisation’s own.",
+   "taken": "One of these email endings already belongs to another of your organisations.",
    "seats": "Enter a number of readers, or leave it empty.",
-   "date": "Choose a date between today and ten years from now."
-  }
+   "date": "Choose a date between today and ten years from now.",
+   "name": "Give the organisation a name.",
+   "email": "Check the contact’s email.",
+   "emailTaken": "Another organisation already has this contact email."
+  },
+  "add": "Add an organisation",
+  "lead": "A university, a library, a company: one subscriber, and all its members read your articles.",
+  "name": "Name of the organisation",
+  "contactFirst": "Contact’s first name",
+  "contactLast": "Contact’s last name",
+  "contactEmail": "Contact’s email",
+  "paper": "Also receives the print edition",
+  "paperNo": "No",
+  "paperHelp": "Then add its postal address on its page.",
+  "itsReaders": "Its readers",
+  "licence": "Access to your articles",
+  "off": "The institutions option is stopped: its readers no longer have access."
+ },
+ "payer": {
+  "title": "Who pays?",
+  "by": "paid for by {name}",
+  "self": "{name} pays for their own subscription.",
+  "lead": "{name} reads or receives your media. The payer below is invoiced and gets the payment reminders.",
+  "other": "Someone else pays",
+  "pick": "An existing payer",
+  "choose": "Choose",
+  "new": "A new payer",
+  "edit": "Edit the payer",
+  "editShared": "{n, plural, one {The change also applies to the other subscriber they pay for.} other {The change also applies to the # other subscribers they pay for.}}",
+  "back": "The subscriber pays directly",
+  "name": "Name of the person or organisation",
+  "email": "Email for invoices and reminders",
+  "contact": "Contact or department (optional)",
+  "address": "Billing address (optional)",
+  "tax": "Company or VAT number (optional)",
+  "also": "Also pays for",
+  "err": "Check the name and the email."
  }
 }
