@@ -1,0 +1,69 @@
+"use client";
+import { useActionState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Submit } from "@/components/Submit";
+import { connectSuperPdp, disconnectSuperPdp, followEInvoices, sendEInvoice, type InvoiceValues } from "@/lib/actions/superpdp";
+
+const Locale = () => <input type="hidden" name="locale" value={useLocale()} />;
+
+export function LinkSuperPdp() {
+  const t = useTranslations();
+  const [state, action] = useActionState(connectSuperPdp, undefined);
+  return <form action={action}><Locale /><Submit>{t("einv.link")}</Submit>{state?.error && <p className="msg err" role="alert">{t("common.genericError")}</p>}</form>;
+}
+export function UnlinkSuperPdp() {
+  const t = useTranslations();
+  const [state, action] = useActionState(disconnectSuperPdp, undefined);
+  return <form action={action}><Locale /><Submit className="ghost danger">{t("einv.unlink")}</Submit>{state?.error && <p className="msg err" role="alert">{t("common.genericError")}</p>}</form>;
+}
+
+/** Sans facture : relire l'état de toutes. Avec : déclarer son paiement. */
+export function FollowButton({ invoice, label }: { invoice?: string; label: string }) {
+  const t = useTranslations();
+  const [state, action] = useActionState(followEInvoices, undefined);
+  return (
+    <form action={action}>
+      <Locale />{invoice && <input type="hidden" name="invoice" value={invoice} />}
+      <Submit className="ghost">{label}</Submit>
+      {state?.error && <p className="msg err" role="alert">{t(state.error === "link" ? "einv.err.link" : "common.genericError")}</p>}
+    </form>
+  );
+}
+
+/** `id` : identifiant de la future facture, neuf à chaque affichage. Renvoyer le même formulaire ne crée pas de deuxième facture. */
+export function InvoiceForm({ id, subscriber, initial, rate, sandbox }: { id: string; subscriber: string; initial: InvoiceValues; rate: string; sandbox: boolean }) {
+  const t = useTranslations("einv");
+  const common = useTranslations("common");
+  const [state, action] = useActionState(sendEInvoice, undefined);
+  const v = state?.typed ?? initial;
+  return (
+    <form action={action} className="stack" autoComplete="off">
+      <Locale /><input type="hidden" name="id" value={id} /><input type="hidden" name="subscriber" value={subscriber} />
+      <label className="f">{t("buyer")}<input type="text" name="name" required maxLength={80} defaultValue={v.name} /></label>
+      <div className="inst-pair">
+        <label className="f">{t("siren")}<input type="text" name="siren" required maxLength={24} inputMode="numeric" defaultValue={v.siren} /></label>
+        <label className="f">{t("address")}<input type="text" name="address" required={sandbox} maxLength={120} spellCheck={false} placeholder={sandbox ? "315143296_…" : undefined} defaultValue={v.address} /></label>
+      </div>
+      <p className="hint" style={{ margin: 0 }}>{t(sandbox ? "addressSandbox" : "addressHelp")}</p>
+      <label className="f">{t("line1")}<input type="text" name="line1" required maxLength={120} defaultValue={v.line1} /></label>
+      <div className="inst-pair">
+        <label className="f">{t("postcode")}<input type="text" name="postcode" required maxLength={5} inputMode="numeric" defaultValue={v.postcode} /></label>
+        <label className="f">{t("city")}<input type="text" name="city" required maxLength={60} defaultValue={v.city} /></label>
+      </div>
+      <label className="f">{t("label")}<input type="text" name="label" required maxLength={120} defaultValue={v.label} /></label>
+      <div className="inst-pair">
+        <label className="f">{t("from")}<input type="date" name="from" defaultValue={v.from} /></label>
+        <label className="f">{t("to")}<input type="date" name="to" defaultValue={v.to} /></label>
+      </div>
+      <div className="inst-pair">
+        <label className="f">{t("amount")}<input type="text" name="amount" required maxLength={14} inputMode="decimal" defaultValue={v.amount} /><span className="hint" style={{ fontWeight: 400 }}>{t("amountHelp", { rate })}</span></label>
+        <label className="f">{t("due")}<input type="date" name="due" required defaultValue={v.due} /></label>
+      </div>
+      <label className="f">{t("iban")}<input type="text" name="iban" required maxLength={42} spellCheck={false} defaultValue={v.iban} /></label>
+      <p className="hint" style={{ margin: 0 }}>{t(sandbox ? "sendSandbox" : "sendHelp")}</p>
+      <div><Submit>{t("send")}</Submit></div>
+      {state?.error && <p className="msg err" role="alert" style={{ margin: 0, overflowWrap: "anywhere" }}>{state.error === "failed" ? common("genericError") : t(`err.${state.error}`)}{state.detail && <><br /><span className="s">{state.detail}</span></>}</p>}
+      {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("sent", { number: state.ok })}</p>}
+    </form>
+  );
+}

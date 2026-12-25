@@ -9,6 +9,7 @@ import { saveNote, setStatus } from "@/lib/actions/subscribers";
 import { initials } from "@/lib/initials";
 import { subscriberName } from "@/lib/subscriber-name";
 import { LicenceCards } from "@/components/LicenceCards";
+import { EInvoicesCard } from "@/components/EInvoicesCard";
 import { PayerCard } from "@/components/PayerCard";
 import { getInstitutions } from "@/lib/institutions";
 import { institutionState } from "@/lib/institutions-rules";
@@ -76,6 +77,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} name={s.org_name ?? [s.first_name, s.last_name].filter(Boolean).join(" ")} />
         </div>
       )}
+      {!s.anonymized_at && edit && <EInvoicesCard subscriberId={s.id} tenantId={tenant.id} tenantName={tenant.name} payerId={s.payer_id} org={org ? { name: s.org_name!, siren: s.siren } : null} locale={locale} />}
       <div className="duo">
         {(!org || !!pays?.length) && <section className="box">
           <h2>{t("subs.payments")}</h2>
