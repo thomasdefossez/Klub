@@ -1347,14 +1347,16 @@
  },
  "company": {
   "title": "Your company",
-  "lead": "These numbers appear on your Klubo invoices. They will be needed for electronic invoicing.",
+  "lead": "These details appear on your Klubo invoices. They will be needed for electronic invoicing.",
   "siren": "SIREN",
   "siret": "SIREN or SIRET",
   "siretShort": "SIRET",
   "vat": "VAT number",
   "orgHelp": "For its invoices: its company number and VAT number, if it has one.",
   "payerHelp": "Leave both numbers empty for a private person.",
-  "saved": "Numbers saved.",
+  "saved": "Saved.",
+  "legalName": "Company legal name",
+  "legalHelp": "The official name of your company. If empty, your brand name is used.",
   "onInvoiceSiren": "Customer SIREN",
   "onInvoiceVat": "Customer VAT number",
   "err": {

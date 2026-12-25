@@ -27,7 +27,7 @@ export default async function Account({ params, searchParams }: { params: Promis
     supabase.from("memberships").select("user_id, role, profiles(email, first_name)").eq("tenant_id", tenant.id).order("created_at"),
     canManageTeam(role) ? supabase.from("invitations").select("id, email, role, expires_at").eq("tenant_id", tenant.id).is("accepted_at", null) : Promise.resolve({ data: [] as Array<{ id: string; email: string; role: string; expires_at: string }> }),
     getPricing(),
-    supabase.from("tenants").select("suspended_at, siren, vat_number").eq("id", tenant.id).maybeSingle(),
+    supabase.from("tenants").select("suspended_at, legal_name, siren, vat_number").eq("id", tenant.id).maybeSingle(),
   ]);
   const n = (await searchParams).n;
   const notice = NOTICES.find((x) => x === n);
@@ -42,7 +42,7 @@ export default async function Account({ params, searchParams }: { params: Promis
       {manage && (
         <section className="box" id="company">
           <div><h2>{t("company.title")}</h2><p className="hint">{t("company.lead")}</p></div>
-          <CompanyForm initial={{ siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
+          <CompanyForm initial={{ legal_name: tenantQ.data?.legal_name ?? "", siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
         </section>
       )}
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />

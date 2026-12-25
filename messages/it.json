@@ -1347,14 +1347,16 @@
  },
  "company": {
   "title": "La tua azienda",
-  "lead": "Questi numeri compaiono sulle tue fatture Klubo. Serviranno per la fatturazione elettronica.",
+  "lead": "Questi dati compaiono sulle tue fatture Klubo. Serviranno per la fatturazione elettronica.",
   "siren": "SIREN",
   "siret": "SIREN o SIRET",
   "siretShort": "SIRET",
   "vat": "Partita IVA",
   "orgHelp": "Per le sue fatture: il SIREN o SIRET e la partita IVA, se ne ha una.",
   "payerHelp": "Lascia vuoti i due numeri per un privato.",
-  "saved": "Numeri salvati.",
+  "saved": "Salvato.",
+  "legalName": "Ragione sociale",
+  "legalHelp": "Il nome ufficiale della tua azienda. Se è vuoto, si usa il nome del tuo brand.",
   "onInvoiceSiren": "SIREN del cliente",
   "onInvoiceVat": "Partita IVA del cliente",
   "err": {

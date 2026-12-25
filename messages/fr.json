@@ -1347,14 +1347,16 @@
  },
  "company": {
   "title": "Ton entreprise",
-  "lead": "Ces numéros figurent sur tes factures Klubo. Ils serviront à la facturation électronique.",
+  "lead": "Ces informations figurent sur tes factures Klubo. Elles serviront à la facturation électronique.",
   "siren": "SIREN",
   "siret": "SIREN ou SIRET",
   "siretShort": "SIRET",
   "vat": "Numéro de TVA",
   "orgHelp": "Pour ses factures : son SIREN ou SIRET, et son numéro de TVA si elle en a un.",
   "payerHelp": "Laisse ces deux numéros vides pour un particulier.",
-  "saved": "Numéros enregistrés.",
+  "saved": "C’est enregistré.",
+  "legalName": "Raison sociale",
+  "legalHelp": "Le nom officiel de ton entreprise. Si c’est vide, ton nom de marque est utilisé.",
   "onInvoiceSiren": "SIREN du client",
   "onInvoiceVat": "N° de TVA du client",
   "err": {

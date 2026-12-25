@@ -74,7 +74,7 @@ do $$ begin
 end $$;
 -- P5. Numéros : le média et l'organisation ; ni une personne, ni un lecteur seul, ni le voisin
 select pg_temp.as_user('00000000-0000-0000-0000-0000000033a1');
-update public.tenants set siren = '732829320', vat_number = 'FR44732829320' where id = :'ta';
+update public.tenants set legal_name = 'Eva Presse SAS', siren = '732829320', vat_number = 'FR44732829320' where id = :'ta';
 update public.subscribers set siren = '73282932000074' where id = :'org';
 select pg_temp.refused(format('update public.subscribers set siren = ''732829320'' where id = %L', :'a'), 'violates check');
 reset role;
@@ -88,7 +88,7 @@ update public.subscribers set siren = null where id = :'org';
 reset role;
 select set_config('t.org', :'org', false);
 do $$ begin
-  assert (select siren = '732829320' and vat_number = 'FR44732829320' from public.tenants where id = current_setting('t.ta')::uuid), 'numéros du média gardés';
+  assert (select legal_name = 'Eva Presse SAS' and siren = '732829320' and vat_number = 'FR44732829320' from public.tenants where id = current_setting('t.ta')::uuid), 'numéros du média gardés';
   assert (select siren = '73282932000074' from public.subscribers where id = current_setting('t.org')::uuid), 'numéro de l''organisation gardé';
 end $$;
 select public.anonymize_subscriber(:'ta', :'org', '00000000-0000-0000-0000-0000000033a1');

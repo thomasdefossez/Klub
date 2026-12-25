@@ -183,9 +183,9 @@ Un abonné est celui qui lit ou reçoit le média : une personne, ou une organis
 - Le contact d'une organisation peut aussi être abonné à titre individuel avec le même e-mail : les connexions et paiements Stripe cherchent toujours l'abonné individuel.
 - La migration `20261225000033_organizations.sql` doit être appliquée juste **avant** de déployer le code. Entre les deux, un premier paiement Stripe peut échouer à s'enregistrer ; Stripe le renvoie tout seul.
 
-## SIREN et numéro de TVA
+## Raison sociale, SIREN et numéro de TVA
 
-Saisis dans « Mon compte » (média), « Qui paie ? » (organisation ou payeur), vérifiés sans appel extérieur (`src/lib/company-ids.ts`). Ceux du média sont imprimés sur ses factures Klubo et visibles dans sa fiche client. Ceux des organisations et payeurs restent dans Klubo : le média les facture lui-même. La migration `20261225000036_company_ids.sql` doit être appliquée juste **avant** de déployer le code.
+Saisis dans « Mon compte » (média), « Qui paie ? » (organisation ou payeur), vérifiés sans appel extérieur (`src/lib/company-ids.ts`). La raison sociale du média (à défaut, sa marque) et ses numéros sont imprimés sur ses factures Klubo et visibles dans sa fiche client. Ceux des organisations et payeurs restent dans Klubo : le média les facture lui-même. La migration `20261225000036_company_ids.sql` doit être appliquée juste **avant** de déployer le code.
 
 ## Accès institutions (option « institutions »)
 

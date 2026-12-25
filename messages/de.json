@@ -1347,14 +1347,16 @@
  },
  "company": {
   "title": "Dein Unternehmen",
-  "lead": "Diese Nummern stehen auf deinen Klubo-Rechnungen. Sie werden für die elektronische Rechnung gebraucht.",
+  "lead": "Diese Angaben stehen auf deinen Klubo-Rechnungen. Sie werden für die elektronische Rechnung gebraucht.",
   "siren": "SIREN",
   "siret": "SIREN oder SIRET",
   "siretShort": "SIRET",
   "vat": "USt-IdNr.",
   "orgHelp": "Für ihre Rechnungen: SIREN oder SIRET und die USt-IdNr., falls vorhanden.",
   "payerHelp": "Bei Privatpersonen beide Nummern leer lassen.",
-  "saved": "Nummern gespeichert.",
+  "saved": "Gespeichert.",
+  "legalName": "Firmenname",
+  "legalHelp": "Der offizielle Name deines Unternehmens. Wenn leer, wird dein Markenname verwendet.",
   "onInvoiceSiren": "SIREN des Kunden",
   "onInvoiceVat": "USt-IdNr. des Kunden",
   "err": {

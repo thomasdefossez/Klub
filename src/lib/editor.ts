@@ -77,6 +77,7 @@ export const getEditorOptions = cache(async (): Promise<EditorOption[]> => {
 });
 
 export type ClientOptionsData = {
+  legal_name: string | null;
   siren: string | null;
   vat_number: string | null;
   method: string | null;

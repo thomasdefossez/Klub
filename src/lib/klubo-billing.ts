@@ -131,8 +131,10 @@ async function send(db: Db, row: InvoiceRow, customer: string): Promise<string> 
   const wanted = c.preferred_locales?.[0];
   const locale = isLocale(wanted) ? wanted : defaultLocale;
   const tax = process.env.KLUBO_TAX_RATE_ID;
-  // Numéros du média, imprimés en tête de sa facture
-  const ids = check(await db.from("tenants").select("siren, vat_number").eq("id", row.tenant_id).maybeSingle()) as { siren: string | null; vat_number: string | null } | null;
+  // Raison sociale (à défaut, le nom de marque) et numéros du média, imprimés sur sa facture
+  const ids = check(await db.from("tenants").select("name, legal_name, siren, vat_number").eq("id", row.tenant_id).maybeSingle()) as { name: string; legal_name: string | null; siren: string | null; vat_number: string | null } | null;
+  const buyer = ids?.legal_name ?? ids?.name;
+  if (buyer && c.name !== buyer) await stripe().customers.update(customer, { name: buyer });
   const t = await getTranslations({ locale, namespace: "company" });
   const fields = [{ name: t("onInvoiceSiren"), value: ids?.siren }, { name: t("onInvoiceVat"), value: ids?.vat_number }].filter((x): x is { name: string; value: string } => !!x.value);
   const inv = await stripe().invoices.create({

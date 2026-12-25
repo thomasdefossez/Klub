@@ -1,13 +1,14 @@
--- SIREN et numéro de TVA des médias, des organisations et des payeurs, pour les factures entre professionnels.
+-- Raison sociale des médias, SIREN et numéro de TVA des médias, des organisations et des payeurs, pour les factures entre professionnels.
 -- La clé de contrôle est vérifiée par l'application (src/lib/company-ids.ts) ; ici, la forme seulement.
 do $$ begin
   if exists (select 1 from public.payers where tax_id is not null) then raise exception 'numéros déjà saisis : à répartir à la main avant cette migration'; end if;
 end $$;
 
 alter table public.tenants
+  add column legal_name text check (char_length(legal_name) between 1 and 120), -- vide : le nom de marque
   add column siren text check (siren ~ '^[0-9]{9}$'),
   add column vat_number text check (vat_number ~ '^[A-Z]{2}[0-9A-Z+*]{2,13}$');
-grant update (siren, vat_number) on public.tenants to authenticated;
+grant update (legal_name, siren, vat_number) on public.tenants to authenticated;
 
 -- Une organisation qui paie pour elle-même. SIREN (9 chiffres) ou SIRET (14) : le secteur public demande le SIRET.
 alter table public.subscribers
@@ -48,6 +49,7 @@ returns jsonb language plpgsql stable security definer set search_path = '' as $
 begin
   perform public.assert_platform_admin();
   return jsonb_build_object(
+    'legal_name', (select t.legal_name from public.tenants t where t.id = p_tenant),
     'siren', (select t.siren from public.tenants t where t.id = p_tenant),
     'vat_number', (select t.vat_number from public.tenants t where t.id = p_tenant),
     'method', (select b.method_label from public.klubo_billing b where b.tenant_id = p_tenant),

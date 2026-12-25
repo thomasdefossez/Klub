@@ -16,13 +16,15 @@ export function CompanyFields({ v, siret = false }: { v?: CompanyIds; siret?: bo
 }
 
 /** Numéros du média (sans id) ou d'une organisation abonnée. */
-export function CompanyForm({ id, initial }: { id?: string; initial: CompanyIds }) {
+export function CompanyForm({ id, initial }: { id?: string; initial: CompanyIds & { legal_name?: string } }) {
   const t = useTranslations();
   const [state, action] = useActionState(saveCompany, undefined);
+  const v = state?.typed ?? initial;
   return (
     <form action={action} className="stack">
       {id && <input type="hidden" name="id" value={id} />}<input type="hidden" name="locale" value={useLocale()} />
-      <CompanyFields v={state?.typed ?? initial} siret={!!id} />
+      {!id && <label className="f">{t("company.legalName")}<input type="text" name="legal_name" maxLength={120} autoComplete="organization" defaultValue={v.legal_name} /><span className="hint" style={{ fontWeight: 400 }}>{t("company.legalHelp")}</span></label>}
+      <CompanyFields v={v} siret={!!id} />
       <div><Submit className="ghost">{t("common.save")}</Submit></div>
       {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{t(state.error === "failed" ? "common.genericError" : `company.err.${state.error}`)}</p>}
       {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("company.saved")}</p>}
