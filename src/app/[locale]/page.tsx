@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/i18n/routing";
+import { defaultLocale, isLocale, locales } from "@/i18n/routing";
+import { env } from "@/lib/env";
 import { tiers } from "@/lib/pricing";
 import { getPricing } from "@/lib/pricing-server";
 import { LaunchDemo } from "@/components/LaunchDemo";
@@ -10,6 +12,28 @@ import { Simulator } from "@/components/Simulator";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
+
+/**
+ * Seule page que Google peut afficher, et seulement quand KLUBO_INDEX=1. Le reste du site garde le « noindex » du layout.
+ * L'adresse officielle évite que l'ancienne adresse en vercel.app soit affichée à la place du vrai domaine.
+ */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale) || process.env.KLUBO_INDEX !== "1") return {};
+  const [t, f, pricing] = await Promise.all([getTranslations({ locale }), getFormatter({ locale }), getPricing()]);
+  const base = env().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  const title = t("meta.title");
+  const description = t("hook.lead", { free: f.number(pricing.free) });
+  return {
+    description,
+    robots: { index: true, follow: true },
+    alternates: {
+      canonical: `${base}/${locale}`,
+      languages: { ...Object.fromEntries(locales.map((l) => [l, `${base}/${l}`])), "x-default": `${base}/${defaultLocale}` },
+    },
+    openGraph: { type: "website", siteName: "Klubo", title, description, url: `${base}/${locale}`, locale },
+  };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
