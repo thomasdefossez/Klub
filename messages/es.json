@@ -1223,6 +1223,7 @@
    "insteadOf": "en lugar de {before}",
    "calculate": "Calcular la ruta",
    "calculating": "Calculando…",
+   "fresh": "{n, plural, one {# suscriptor nuevo al final de la ruta: vuelve a calcular para colocarlo bien.} other {# suscriptores nuevos al final de la ruta: vuelve a calcular para colocarlos bien.}}",
    "already": "El orden actual ya es el más corto encontrado.",
    "back": "Volver al orden anterior",
    "earlier": "Antes",
