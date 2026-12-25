@@ -1223,6 +1223,7 @@
    "insteadOf": "invece di {before}",
    "calculate": "Calcola il giro",
    "calculating": "Calcolo in corso…",
+   "fresh": "{n, plural, one {# nuovo abbonato a fine giro: ricalcola per dargli il posto giusto.} other {# nuovi abbonati a fine giro: ricalcola per dare loro il posto giusto.}}",
    "already": "L’ordine attuale è già il più breve trovato.",
    "back": "Torna all’ordine precedente",
    "earlier": "Prima",

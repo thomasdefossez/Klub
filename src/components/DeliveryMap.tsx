@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useActionState, useEffect, useEffectEvent, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { FeatureGroup, Map as LeafletMap } from "leaflet";
@@ -73,9 +73,11 @@ export function DeliveryMap({ carriers, stops, depot, first }: { carriers: Choic
     }
     setLeft(null);
   });
+  const [tried, setTried] = useState<string[]>([]);
   const calculate = (id: string) => start(async () => {
     setProblem(null);
     const r = await calculateTour(locale, id).catch(() => null);
+    setTried((all) => [...all, id]);
     if (!r) return setProblem("failed");
     setResults((all) => ({ ...all, [id]: r }));
   });
@@ -84,6 +86,12 @@ export function DeliveryMap({ carriers, stops, depot, first }: { carriers: Choic
     if (!(await restoreTour(locale, id, r.previous).catch(() => false))) return setProblem("failed");
     setResults((all) => { const rest = { ...all }; delete rest[id]; return rest; });
   });
+
+  // Une tournée jamais rangée suit l'alphabet des rues, avec des allers-retours : on la calcule sans attendre un clic
+  const raw = busy ? undefined : [...tours.values()].find((c) => (!view || c.id === view) && !tried.includes(c.id) && c.stops.length > 1 && c.stops.every((s) => !s.placed && s.geo !== null) && c.stops.filter((s) => s.lon !== null).length > 1)?.id;
+  const auto = useEffectEvent(calculate);
+  useEffect(() => { if (raw) auto(raw); }, [raw]);
+  const fresh = tour?.stops.some((s) => s.placed) ? tour.stops.filter((s) => !s.placed && s.lon !== null).length : 0;
 
   return (
     <>
@@ -109,6 +117,7 @@ export function DeliveryMap({ carriers, stops, depot, first }: { carriers: Choic
                   <b className="price" style={{ fontSize: 34 }}>{km(walk.metres)}</b>
                   <p className="s" style={{ margin: "4px 0 0" }}>{t(walk.street ? "map.walk" : "map.fly")}{isResult && result.before.street === walk.street && <>, {t("map.insteadOf", { before: km(result.before.metres) })}</>}</p>
                 </div>}
+                {fresh > 0 && <p className="hint">{t("map.fresh", { n: fresh })}</p>}
                 {known && !walk.street && <p className="hint">{t("map.noStreet")}</p>}
                 {seen.length > 1 && <div><button type="button" className="btn" disabled={busy} onClick={() => calculate(tour.id)}>{t(busy && left === null ? "map.calculating" : "map.calculate")}</button></div>}
                 {result && !result.changed && result.order.join() === seen.map((s) => s.subscriber_id).join() && <p className="hint" role="status">{t("map.already")}</p>}
@@ -138,6 +147,7 @@ export function DeliveryMap({ carriers, stops, depot, first }: { carriers: Choic
               </section>
             );
           })}
+          {!view && busy && left === null && <p className="hint" role="status">{t("map.calculating")}</p>}
           <DepotForm key={depot?.address ?? ""} depot={depot} />
         </div>
       </div>

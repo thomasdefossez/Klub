@@ -4,8 +4,8 @@ import { z } from "zod";
 import { isLocale } from "@/i18n/routing";
 import { getMembership } from "@/lib/dal";
 import { canDeliver, getDepot, getMapStops } from "@/lib/delivery";
-import { locate, locateDepot, walk, type Walk } from "@/lib/ign";
-import { shortTour, type Place } from "@/lib/tour";
+import { locate, locateDepot, streets, walk, type Walk } from "@/lib/ign";
+import { crow, shortTour, type Place } from "@/lib/tour";
 import { createClient } from "@/lib/supabase/server";
 import { uuidSchema } from "@/lib/validation";
 
@@ -54,19 +54,23 @@ export async function calculateTour(locale: string, carrier: string): Promise<Ca
   if (seen.length < 2) return null;
   const start: Place[] = depot ? [[depot.lon, depot.lat]] : [];
   const places = seen.map((s): Place => [s.lon!, s.lat!]);
-  const order = shortTour(places, start[0] ?? null);
+  // Par les rues quand l'IGN répond : deux abonnés voisins peuvent être séparés par une rivière ou une voie ferrée
+  const order = shortTour((await streets([...places, ...start])) ?? crow(places, start[0]), !!depot);
   const same = order.every((p, i) => p === i);
   const before = await walk([...start, ...places]);
   const after = same ? before : await walk([...start, ...order.map((i) => places[i])]);
   const now = seen.map((s) => s.subscriber_id);
-  const previous = stops.filter((s) => s.placed).map((s) => s.subscriber_id);
-  // Le calcul se fait à vol d'oiseau : par les rues, l'ordre actuel peut rester meilleur
-  if (same || (before.street && after.street && after.metres >= before.metres)) return { before, after: before, changed: false, previous, order: now };
-  const ids = order.map((i) => now[i]);
+  const placed = stops.filter((s) => s.placed).map((s) => s.subscriber_id);
+  // Jamais rangée : revenir en arrière la fixe par rue, sinon la carte la recalculerait aussitôt
+  const previous = placed.length ? placed : stops.map((s) => s.subscriber_id);
+  // Une partie des distances peut être estimée : l'ordre actuel peut rester meilleur
+  const keep = same || (before.street && after.street && after.metres >= before.metres);
+  if (keep && placed.length) return { before, after: before, changed: false, previous, order: now };
+  const ids = keep ? now : order.map((i) => now[i]);
   const { error } = await c.supabase.rpc("delivery_order", { p_carrier: carrier, p_ids: ids });
   if (error) return null;
   refresh(locale);
-  return { before, after, changed: true, previous, order: ids };
+  return keep ? { before, after: before, changed: false, previous, order: ids } : { before, after, changed: true, previous, order: ids };
 }
 
 export async function restoreTour(locale: string, carrier: string, ids: string[]): Promise<boolean> {
