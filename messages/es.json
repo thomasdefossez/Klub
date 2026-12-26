@@ -1477,5 +1477,45 @@
    "refused": "Super PDP ha rechazado la factura antes de enviarla. Su respuesta:",
    "link": "Se ha perdido el vínculo con Super PDP. El propietario debe volver a vincular la cuenta."
   }
+ },
+ "mcp": {
+  "title": "Tus datos en Claude o ChatGPT",
+  "on": "Activado",
+  "off": "Desactivado",
+  "lead": "Vincula tu asistente y haz tus preguntas: ¿cuántos suscriptores nuevos este mes, qué pagos han fallado? Solo lee, no puede modificar nada.",
+  "how": "En Claude: Personalizar, Conectores, Añadir conector personalizado, y pega esta dirección. En ChatGPT: Plugins, +, Añadir servidor MCP personalizado. Después eliges aquí qué puede leer.",
+  "turnOn": "Activar",
+  "turnOff": "Desactivar para todos",
+  "offConfirm": "Todos los asistentes vinculados perderán el acceso de inmediato. ¿Continuar?",
+  "ask": "El propietario o un administrador debe activar antes este acceso en Mi cuenta.",
+  "lastUsed": "última lectura el {date}",
+  "neverUsed": "aún no ha leído nada",
+  "remove": "Quitar",
+  "removeOne": "Quitar {name}",
+  "log": "Últimas lecturas",
+  "tool": {
+   "overview": "Cifras clave",
+   "search_subscribers": "Búsqueda de suscriptores",
+   "get_subscriber": "Ficha de un suscriptor",
+   "list_requests": "Solicitudes de suscriptores",
+   "list_invoices": "Facturas a organizaciones"
+  },
+  "askTitle": "{name} quiere leer los datos de {brand}",
+  "askLead": "Has iniciado sesión con {email}. Si aceptas, vuelves a {host}.",
+  "loginFirst": "Inicia sesión para elegir qué puede leer.",
+  "scopeStats": "Tus cifras",
+  "scopeStatsHelp": "Suscriptores, ingresos, bajas. Ningún nombre.",
+  "scopeStatsOnly": "Solo cifras",
+  "scopeBoth": "Cifras y suscriptores",
+  "scopePeople": "También tus suscriptores",
+  "scopePeopleHelp": "Nombres, correos, suscripciones, pagos, solicitudes y facturas a organizaciones. Estos datos van entonces a {name}: marca solo si lo necesitas.",
+  "scopePeopleViewer": "Nombres, correos, suscripciones, pagos y solicitudes. Estos datos van entonces a {name}: marca solo si lo necesitas.",
+  "never": "Nunca se comparten: direcciones postales, datos bancarios y tus notas internas. Puedes quitar este acceso en cualquier momento en Mi cuenta.",
+  "allow": "Autorizar",
+  "deny": "Rechazar",
+  "expired": "Esta solicitud es desconocida o ha caducado. Vuelve a empezar desde tu asistente.",
+  "noTenant": "Esta cuenta aún no está vinculada a ningún espacio Klubo.",
+  "offManager": "Este acceso está desactivado. Actívalo en Mi cuenta y vuelve a empezar desde tu asistente.",
+  "openAccount": "Abrir Mi cuenta"
  }
 }

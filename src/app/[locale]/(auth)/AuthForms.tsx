@@ -15,12 +15,14 @@ function Message({ state }: { state: AuthState }) {
   return text ? <p className="msg err" role="alert">{text}</p> : null;
 }
 
-function Google() {
+/** `next` : où aller une fois connecté, si ce n’est pas le tableau de bord. */
+function Google({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   return (
     <form action={google}>
       <input type="hidden" name="locale" value={locale} />
+      {next && <input type="hidden" name="next" value={next} />}
       <Submit className="sso">{t("google")}</Submit>
     </form>
   );
@@ -50,17 +52,18 @@ export function SignupForm() {
   );
 }
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const [state, action] = useActionState(login, undefined);
   const [mState, mAction] = useActionState(magicLink, undefined);
   return (
     <div className="form">
-      <Google />
+      <Google next={next} />
       <div className="or">{t("or")}</div>
       <form action={action} className="form">
         <input type="hidden" name="locale" value={locale} />
+        {next && <input type="hidden" name="next" value={next} />}
         <label className="f">{t("email")}<input type="email" name="email" maxLength={120} autoComplete="email" required /></label>
         <label className="f">{t("passwordLogin")}<input type="password" name="password" maxLength={128} autoComplete="current-password" required /></label>
         <Message state={state} />

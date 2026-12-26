@@ -199,6 +199,21 @@ Une licence pour une université, une bibliothèque ou une entreprise : c'est un
 - **Limite** : 500 codes par heure et par fin d'e-mail, pour que personne ne puisse faire écrire Klubo à toute une université.
 - La migration `20261225000032_institutions.sql` doit être appliquée **avant** de déployer le code. Elle rend l'option vendable ; elle reste cachée tant que son prix n'est pas fixé dans `/fr/admin/options`.
 
+## Assistants IA du média (serveur MCP)
+
+Un membre relie Claude ou ChatGPT à son média (« Mon compte », adresse `/api/mcp`) et l'interroge. **Lecture seule**, coupé par défaut ; le propriétaire ou un admin l'allume. À ne pas confondre avec l'assistant de l'espace abonné.
+
+- **Connexion** : OAuth 2.1 avec PKCE, selon la spécification MCP du 28/07/2026 ; les versions d'avant marchent aussi. Klubo est son propre serveur d'autorisation (`/api/oauth/*`, `/.well-known/*`). Seuls les assistants écrits dans `src/lib/mcp-rules.ts` peuvent demander un accès : en ajouter un se fait là, et dans la contrainte `client` de `mcp_connections`.
+- **Accord** (`/connect`) : les chiffres d'office ; les abonnés (nom, e-mail, abonnement, paiements, demandes, factures aux organisations) seulement si la personne coche la case.
+- **Cloisonnement** : `mcp_call` est la seule porte d'entrée. Le média vient du jeton, jamais d'un paramètre ; le rôle, l'accord et les options sont relus à chaque appel. La lecture seule n'a pas les factures.
+- **Jamais transmis** : adresses postales, payeurs, IBAN, notes internes, navigation, identifiants Stripe.
+- **Jetons** : gardés sous forme d'empreinte, une heure pour lire, trente jours pour se renouveler. Un jeton de renouvellement ou un code rejoué coupe la connexion.
+- **Couper** : un par un, tous d'un coup, en retirant le membre de l'équipe, ou en réinitialisant son mot de passe.
+- **Limites** : 30 lectures par minute et par connexion, 1 000 par jour et par média.
+- **Journal** (`mcp_calls`, 12 mois) : qui, quand, quel outil. Ni la question, ni ce qui a été lu.
+- Changer `NEXT_PUBLIC_SITE_URL` change l'adresse du serveur : chaque assistant est alors à relier de nouveau.
+- La migration `20261226000040_mcp.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
 ## Passer Stripe du test au réel
 
 1. Appliquer la migration `20261225000034_stripe_go_live.sql` **avant** de déployer le code.

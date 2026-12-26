@@ -11,6 +11,7 @@ import { AssistantCard } from "@/components/AssistantCard";
 import { CompanyForm } from "@/components/CompanyForm";
 import { EInvoicingCard } from "@/components/EInvoicingCard";
 import { AccountBilling } from "@/components/AccountBilling";
+import { McpCard } from "@/components/McpCard";
 import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
@@ -39,7 +40,7 @@ export default async function Account({ params, searchParams }: { params: Promis
   const manage = canManageTeam(role);
   const jumps: [string, string][] = [
     ["billing", t("acc.jumpBilling")], ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []),
-    ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []), ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["language", t("common.language")],
+    ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []), ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["language", t("common.language")],
   ];
   return (
     <>
@@ -87,6 +88,7 @@ export default async function Account({ params, searchParams }: { params: Promis
       )}
       {manage && <EInvoicingCard tenantId={tenant.id} owner={role === "owner"} locale={locale} result={pdp} />}
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
+      <McpCard tenantId={tenant.id} manage={manage} locale={locale} />
       <LanguageCard locale={locale} />
     </>
   );
