@@ -19,6 +19,8 @@ import { AnonymizeCard } from "@/components/AnonymizeCard";
 import { AddressCard } from "@/components/AddressCard";
 import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
 
+const NOTICES = ["stripe", "ended"] as const;
+
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
   return (
     <form action={setStatus}><input type="hidden" name="id" value={id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="status" value={to} /><button className={cls} type="submit">{label}</button></form>
@@ -29,12 +31,13 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const { locale, id } = await params;
   if (!isLocale(locale) || !uuidSchema.safeParse(id).success) notFound();
   const query = await searchParams;
-  const { confirm } = query;
+  const { confirm, n } = query;
+  const notice = NOTICES.find((x) => x === n);
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, cancel_at_period_end, current_period_end, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
@@ -47,6 +50,11 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const today = parisDay();
   const contact = org && [s.first_name, s.last_name].filter(Boolean).join(" ");
   const ended = !!licence && institutionState(licence, today) === "ended"; // se prolonge, au lieu de se réactiver
+  // Payé par Stripe : la période en cours va à son terme, et un abonnement fini ne se rouvre pas d'ici
+  const billed = !!s.stripe_subscription_id;
+  const planned = billed && s.cancel_at_period_end && s.status !== "cancelled";
+  const until = s.current_period_end ? f.dateTime(new Date(s.current_period_end), { dateStyle: "long", timeZone: "Europe/Paris" }) : null;
+  const later = billed && s.status === "active"; // résilier n'arrête l'accès qu'à la fin de la période
   return (
     <>
       <div><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("subs.all")}</Link></div>
@@ -63,11 +71,29 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
         </div>}
         {org && !open && <p className="msg" style={{ margin: 0 }}>{t("inst.off")}</p>}
         {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
-          <div className="row">
-            {s.status === "paused" && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
-            {s.status === "active" && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
-            {s.status === "cancelled" ? !ended && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /> : confirm === "1" ? <StatusBtn id={s.id} locale={locale} to="cancelled" label={t("subs.confirmCancel")} cls="ghost danger" /> : <Link className="ghost danger" href={`?confirm=1`}>{t("subs.cancel")}</Link>}
-          </div>
+          <>
+            {notice && <p className="msg err" role="alert">{t(`subs.n.${notice}`)}</p>}
+            {planned && <p className="msg" role="status">{until ? t("subs.endsOn", { date: until }) : t("subs.endsSoon")}</p>}
+            {s.status === "cancelled" ? (billed ? <p className="note">{t("subs.over")}</p> : !ended && <div><StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /></div>) : confirm === "1" && !planned ? (
+              <>
+                <p><b>{later ? (until ? t("subs.askUntil", { date: until }) : t("subs.askLater")) : t("subs.askNow")}</b></p>
+                <div className="row">
+                  <StatusBtn id={s.id} locale={locale} to="cancelled" label={t("subs.confirmCancel")} cls="ghost danger" />
+                  <Link className="ghost" href="?">{t("subs.dontCancel")}</Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="row">
+                  {s.status === "paused" && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
+                  {s.status === "active" && planned && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.undoCancel")} />}
+                  {s.status === "active" && !planned && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
+                  {!planned && <Link className="ghost danger" href="?confirm=1">{t("subs.cancel")}</Link>}
+                </div>
+                <p className="note">{t(s.status === "paused" ? "subs.pausedHelp" : planned ? "subs.undoHelp" : "subs.pauseHelp")}</p>
+              </>
+            )}
+          </>
         ) : <p className="note">{t("subs.readonly")}</p>}
       </section>
       {licence && <LicenceCards org={{ ...s, org_name: s.org_name! }} i={licence} today={today} tenantId={tenant.id} locale={locale} edit={edit} />}

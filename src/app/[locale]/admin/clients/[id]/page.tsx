@@ -46,7 +46,7 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
   return (
     <>
       <div className="row">
-        <Link className="ghost" href={`/${locale}/admin`}>Retour</Link>
+        <Link className="ghost" href={`/${locale}/admin`}>← Tous les clients</Link>
         <h1 style={{ fontSize: "clamp(24px,3vw,32px)" }}>{c.name}</h1>
         <span className={`tag ${s.tag}`}>{s.label}</span>
       </div>

@@ -28,7 +28,10 @@ export async function RemindersCard({ tenantId, role, locale }: { tenantId: stri
           <b>{t("title")}</b>
           <span className={`tag ${on ? "active" : ""}`}>{on ? t("on") : t("off")}</span>
         </span>
-        <span className="s">{t("stats", { n: openQ.count ?? 0, amount: f.number(won / 100, { style: "currency", currency: "EUR" }) })}</span>
+        <span className="row" style={{ gap: 14 }}>
+          <span className="s">{t("stats", { n: openQ.count ?? 0, amount: f.number(won / 100, { style: "currency", currency: "EUR" }) })}</span>
+          <span className="s domain-toggle">{t(canEditOffers(role) ? "manage" : "details")}</span>
+        </span>
       </summary>
       <div className="stack" style={{ gap: 12, marginTop: 12 }}>
         <p className="s" style={{ margin: 0 }}>{t("how")}</p>

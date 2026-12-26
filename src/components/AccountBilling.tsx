@@ -52,7 +52,7 @@ export async function AccountBilling({ tenantId, locale, active, pricing, suspen
 
   return (
     <>
-      <div className="acct">
+      <div className="acct" id="billing">
         {views.length > 0 && (
           <section className="box">
             <div><h2>{t("opt.title")}</h2><p className="hint" style={{ fontSize: 16 }}>{t("opt.lead")}</p></div>

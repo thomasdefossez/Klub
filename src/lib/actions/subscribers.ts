@@ -1,15 +1,22 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { canAnonymize, canEditSubscribers, getMembership, getUser } from "@/lib/dal";
 import { adminClient } from "@/lib/supabase/admin";
-import { deleteCustomer } from "@/lib/stripe";
+import { deleteCustomer, stripe } from "@/lib/stripe";
 import { isLocale } from "@/i18n/routing";
 import { statusSchema, uuidSchema } from "@/lib/validation";
 import { z } from "zod";
-import { stripeLive } from "@/lib/server-env";
+import { stripeAccountOf } from "@/lib/reader-account";
+import { applyToStripe } from "@/lib/subscription-status";
 
 // Actions sensibles : rôle vérifié ici ET par la RLS ; chaque action est journalisée (LOG-01).
+
+/**
+ * Suspendre, résilier ou réactiver. Un abonné qui paie par Stripe est d'abord modifié chez Stripe : si Stripe refuse,
+ * rien ne change dans Klubo, sinon la personne perdrait l'accès tout en restant prélevée.
+ */
 export async function setStatus(fd: FormData) {
   const id = uuidSchema.safeParse(fd.get("id"));
   const status = statusSchema.safeParse(fd.get("status"));
@@ -17,10 +24,39 @@ export async function setStatus(fd: FormData) {
   if (!id.success || !status.success || !isLocale(locale)) return;
   const m = await getMembership();
   if (!m || !canEditSubscribers(m.role)) return;
+  const path = `/${locale}/app/subscribers/${id.data}`;
   const supabase = await createClient();
-  const { data } = await supabase.from("subscribers").update({ status: status.data }).eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).select("id");
-  if (data?.length) await supabase.rpc("log_action", { tid: m.tenant.id, act: `subscriber.${status.data}`, tgt: id.data });
-  revalidatePath(`/${locale}/app/subscribers/${id.data}`);
+  const { data: s } = await supabase.from("subscribers").select("stripe_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
+  if (!s) return;
+
+  let saved: string = status.data;
+  let cancelAtEnd = false;
+  let notice = "";
+  const sub = s.stripe_subscription_id as string | null;
+  if (sub) {
+    try {
+      const account = await stripeAccountOf(m.tenant.id);
+      const r = account ? await applyToStripe(stripe(), account, sub, status.data) : null;
+      if (!r) notice = "stripe";
+      else if (r === "ended") {
+        saved = "cancelled";
+        if (status.data !== "cancelled") notice = "ended";
+      } else ({ status: saved, cancelAtEnd } = r);
+    } catch (e) {
+      console.error("subscriber status: stripe failed", e instanceof Error ? e.name : "unknown"); // jamais l'identité de la personne
+      notice = "stripe";
+    }
+  }
+  if (notice !== "stripe") {
+    const { data } = await supabase.from("subscribers").update({ status: saved }).eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).select("id");
+    if (data?.length) {
+      // Date de fin : écrite par le serveur seul. Le webhook Stripe confirmera.
+      if (sub) await adminClient().from("subscribers").update({ cancel_at_period_end: cancelAtEnd } as never).eq("id", id.data).eq("tenant_id", m.tenant.id);
+      if (!notice) await supabase.rpc("log_action", { tid: m.tenant.id, act: cancelAtEnd && status.data === "cancelled" ? "subscriber.cancel_planned" : `subscriber.${status.data}`, tgt: id.data });
+    }
+  }
+  revalidatePath(path);
+  redirect(notice ? `${path}?n=${notice}` : path);
 }
 
 export async function saveNote(fd: FormData) {
@@ -53,8 +89,7 @@ export async function anonymize(_: AnonymizeState, fd: FormData): Promise<Anonym
   if (!s) return { error: "generic" };
   if (s.stripe_customer_id) {
     try {
-      const { data: acc } = await db.from("stripe_accounts").select("account_id").eq("tenant_id", m.tenant.id).eq("livemode", stripeLive()).maybeSingle();
-      const account = (acc as { account_id: string } | null)?.account_id;
+      const account = await stripeAccountOf(m.tenant.id);
       if (!account) return { error: "stripe" };
       if ((await deleteCustomer(s.stripe_customer_id, s.stripe_subscription_id, account)) === "other_subscription") return { error: "other" };
     } catch (e) {

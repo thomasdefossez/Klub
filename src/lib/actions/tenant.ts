@@ -42,7 +42,7 @@ export async function saveOffers(_: FormState, fd: FormData): Promise<FormState>
     if (active && cents === null) return { error: "priceInvalid" };
     if (cents !== null || active) rows.push({ tenant_id: m.tenant.id, kind, price_cents: cents ?? 0, active, ...(paper && { print: fd.get(`print_${kind}`) === "on" }) });
   }
-  if (!rows.some((r) => r.active && r.kind !== "duo")) return { error: "needOne" };
+  if (!rows.some((r) => r.active && (r.kind === "month" || r.kind === "year"))) return { error: "needOne" };
   const vat = parseVat(fd.get("vat"));
   if (vat === undefined) return { error: "genericError" };
   const supabase = await createClient();
