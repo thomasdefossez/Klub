@@ -9,6 +9,11 @@
   "signOut": "Esci",
   "genericError": "Si è verificato un errore. Riprova.",
   "suspended": "Il tuo account è sospeso: la tua pagina non accetta nuovi abbonati. I lettori attuali mantengono l’accesso.",
+  "errorTitle": "Non è stato possibile caricare questa pagina.",
+  "errorLead": "Non hai perso nulla. Riprova tra un momento.",
+  "retry": "Riprova",
+  "notFound": "Questa pagina non esiste.",
+  "notFoundLead": "Il link potrebbe essere vecchio o l’elemento è stato eliminato.",
   "perMonth": "/ mese"
  },
  "hook": {
@@ -97,7 +102,7 @@
   "offersTitle": "Definisci i tuoi piani.",
   "offersLead": "Inserisci i tuoi prezzi. Disattiva un piano se non ti serve.",
   "priceInvalid": "Inserisci un prezzo tra 0 e 10.000 € per ogni piano attivo.",
-  "needOne": "Tieni almeno un piano.",
+  "needOne": "Tieni attivo almeno il piano mensile o annuale.",
   "payTitle": "Come pagheranno i tuoi abbonati?",
   "payLead": "Il collegamento al fornitore di pagamento (prima Stripe) arriva nella prossima versione. Puoi già esplorare la tua dashboard.",
   "toDashboard": "Vai alla mia dashboard →"
@@ -167,6 +172,7 @@
   "next": "Successivi →",
   "page": "{from}–{to} di {total}",
   "none": "Nessun abbonato trovato.",
+  "start": "Ancora nessun abbonato. Condividi la tua pagina di abbonamento: chi si abbona appare qui.",
   "status": {
    "active": "Attivo",
    "paused": "Sospeso",
@@ -180,6 +186,21 @@
   "reactivate": "Riattiva",
   "cancel": "Disdici",
   "confirmCancel": "Conferma la disdetta",
+  "dontCancel": "Non disdire",
+  "undoCancel": "Annulla la disdetta",
+  "undoHelp": "Solo se la persona te lo chiede: gli addebiti riprenderanno.",
+  "askUntil": "L’accesso resta aperto fino al {date}, senza altri addebiti.",
+  "askLater": "L’accesso resta aperto fino alla fine del periodo pagato, senza altri addebiti.",
+  "askNow": "L’accesso si interrompe subito.",
+  "endsOn": "Disdetta registrata: l’accesso termina il {date}, senza altri addebiti.",
+  "endsSoon": "Disdetta registrata: l’accesso termina con il periodo pagato.",
+  "pauseHelp": "La sospensione ferma accesso e addebiti finché non riattivi.",
+  "pausedHelp": "Accesso e addebiti sono fermi finché non riattivi.",
+  "over": "Questo abbonamento è terminato. Per tornare, la persona si abbona di nuovo dalla tua pagina.",
+  "n": {
+   "stripe": "Stripe non ha risposto come previsto, quindi non è cambiato nulla. Riprova tra qualche minuto.",
+   "ended": "Questo abbonamento era già fermo in Stripe: non può essere riaperto da qui."
+  },
   "payments": "Storico pagamenti",
   "noPayments": "Nessun pagamento per ora.",
   "notes": "Note interne",
@@ -298,14 +319,18 @@
  "offers": {
   "edit": "Modifica i miei piani",
   "count": "{n, plural, one {# abbonato} other {# abbonati}}",
-  "saved": "Piani salvati."
+  "saved": "Piani salvati.",
+  "notSold": "Non ancora in vendita sulla tua pagina."
  },
  "acc": {
   "lead": "Il tuo spazio: abbonamento, fatture e team.",
   "invoices": "Fatture",
   "noInvoices": "Ancora nessuna fattura.",
   "langLead": "La lingua del tuo spazio Klubo, su questo dispositivo. I tuoi lettori scelgono la loro sulla tua pagina.",
-  "team": "Utenti",
+  "team": "Team",
+  "jump": "Sezioni del mio account",
+  "jumpBilling": "Opzioni e fatture",
+  "jumpCompany": "Azienda",
   "you": "(tu)",
   "invite": "Invita qualcuno",
   "inviteBtn": "Invita",
@@ -362,7 +387,6 @@
   "print": "Edizione cartacea consegnata al tuo indirizzo"
  },
  "brand": {
-  "title": "La tua pagina di abbonamento, con i tuoi colori.",
   "lead": "I tuoi abbonati vedono solo il tuo marchio. Le modifiche sono online appena salvi.",
   "open": "Vedi la mia pagina ↗",
   "logo": "Logo",
@@ -545,6 +569,8 @@
   "notReady": "I solleciti non partono ancora: l’invio delle email è da configurare.",
   "turnOff": "Disattiva i solleciti",
   "turnOn": "Attiva i solleciti",
+  "manage": "Gestisci",
+  "details": "Dettagli",
   "readonly": "Solo il proprietario e gli admin possono modificare questa impostazione."
  },
  "pw": {
@@ -585,6 +611,8 @@
  "paywall": {
   "title": "Riserva i tuoi articoli agli abbonati.",
   "lead": "Due cose per lo sviluppatore del sito: uno script da incollare nelle pagine degli articoli e un controllo sul tuo server. Tutto è pronto da copiare qui sotto.",
+  "install": "Installalo sul tuo sito",
+  "installToggle": "Chiavi e guida",
   "siteKey": "Chiave pubblica (per lo script)",
   "secretKey": "Chiave segreta (solo per il tuo server)",
   "secretNone": "Ancora nessuna chiave segreta.",
@@ -711,7 +739,7 @@
    "ending": "Disdetto, senza altri pagamenti.",
    "ended": "Terminato.",
    "late": "L’ultimo pagamento non è andato a buon fine. Cambia carta per mantenere l’accesso: riproveremo subito il pagamento.",
-   "paused": "In pausa."
+   "paused": "Sospeso."
   },
   "card": "Carta {brand} che termina con {last4}, scadenza {exp}",
   "cardUnknown": "Metodo di pagamento gestito da Stripe.",
@@ -733,7 +761,7 @@
   "loadError": "Non è possibile mostrare il tuo abbonamento al momento. Riprova tra qualche minuto.",
   "manual": {
    "active": "Il tuo abbonamento è attivo.",
-   "paused": "Il tuo abbonamento è in pausa.",
+   "paused": "Il tuo abbonamento è sospeso.",
    "cancelled": "Il tuo abbonamento è terminato."
   },
   "manualHelp": "Non è pagato online con carta qui. Per modificarlo o disdirlo, contatta {brand}.",
@@ -867,7 +895,7 @@
    "delivery": "Consegna a domicilio"
   },
   "d": {
-   "institutions": "Vendi una licenza a un’università, una biblioteca o un’azienda.",
+   "institutions": "Abbona un’università, una biblioteca o un’azienda come organizzazione: leggono tutti i suoi membri.",
    "segments": "Crea le tue liste di abbonati.",
    "assistant": "Risponde alle domande dei tuoi abbonati.",
    "tickets": "Ritrova le richieste inviate dall’assistente IA, rispondi e segui quelle ancora da gestire.",

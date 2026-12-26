@@ -124,6 +124,7 @@ Ce que les lecteurs envoient depuis l’assistant arrive dans l’onglet **Deman
 - Si le lecteur répond à l’e-mail, son message arrive au service abonnés du média, pas dans Klubo.
 - Conservation : 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l’anonymisation.
 - Les migrations `20261224000024_support_requests.sql` et `20261224000025_tickets_option.sql` doivent être appliquées **avant** de déployer le code. L’ancien code continue de marcher avec elles.
+- La migration `20261226000038_dashboard_figures.sql` (chiffres du tableau de bord) doit être appliquée **avant** de déployer le code. L’ancien code continue de marcher avec elle.
 
 ## Envois papier
 

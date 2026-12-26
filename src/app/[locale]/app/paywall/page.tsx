@@ -58,8 +58,8 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   return (
     <>
       <div className="stack" style={{ gap: 6 }}>
-        <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("paywall.title")}</h1>
-        <p className="lead">{t("paywall.lead")}</p>
+        <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.paywall")}</h1>
+        <p className="lead">{t("paywall.title")}</p>
       </div>
       {issues.length > 0 && (
         <div className="msg">
@@ -77,7 +77,12 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
       />
       {canEditSubscribers(role) && (settings.mode === "newsletter" || signups > 0) && <NewsletterCard count={signups} />}
 
-      <section className="box">
+      {/* Pour le développeur du média : ouvert tant que la clé secrète n'existe pas, donc tant que rien n'est installé */}
+      <details className="box domain" id="install" open={!k.secret_hint}>
+        <summary className="row between"><h2>{t("paywall.install")}</h2><span className="s domain-toggle">{t("paywall.installToggle")}</span></summary>
+        <div className="install">
+        <p>{t("paywall.lead")}</p>
+        <section>
         <div className="stack" style={{ gap: 6 }}>
           <strong>{t("paywall.siteKey")}</strong>
           <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -90,34 +95,32 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
           <p className="hint">{k.secret_hint ? t("paywall.secretHint", { date, hint: k.secret_hint }) : t("paywall.secretNone")}</p>
           <PaywallSecret hasSecret={!!k.secret_hint} canEdit={canEditOffers(role)} />
         </div>
-      </section>
-
-      <section className="box">
-        <h2>{t("paywall.step1Title")}</h2>
+        </section>
+        <section>
+        <h3>{t("paywall.step1Title")}</h3>
         <p>{t("paywall.step1Lead")}</p>
         <Snippet code={script} />
         <Snippet code={markup} />
-      </section>
-
-      <section className="box">
-        <h2>{t("paywall.step2Title")}</h2>
+        </section>
+        <section>
+        <h3>{t("paywall.step2Title")}</h3>
         <p>{t("paywall.step2Lead")}</p>
         <Snippet code={curl} />
         <details><summary>PHP</summary><Snippet code={php} /></details>
         <details><summary>Node.js</summary><Snippet code={node} /></details>
         <p className="hint">{t("paywall.whyServer")}</p>
-      </section>
-
-      <section className="box">
-        <h2>{t("paywall.step3Title")}</h2>
+        </section>
+        <section>
+        <h3>{t("paywall.step3Title")}</h3>
         <p>{t("paywall.step3Lead")}</p>
-      </section>
-
-      <section className="box">
-        <h2>{t("paywall.step4Title")}</h2>
+        </section>
+        <section>
+        <h3>{t("paywall.step4Title")}</h3>
         <p>{t("paywall.step4Lead")}</p>
         <Snippet code={accountLink} />
-      </section>
+        </section>
+        </div>
+      </details>
     </>
   );
 }

@@ -41,19 +41,20 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER));
   const qs = (n: number, of: string = type) => `?${new URLSearchParams({ ...(term ? { q: String(q).slice(0, 60) } : {}), ...(of !== "all" ? { type: of } : {}), p: String(n) })}`;
+  const none = !total && !term && type === "all" && page === 1; // aucun abonné du tout : on montre par où commencer
   return (
     <>
       <div className="row between">
         <div><h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.subs")}</h1><span className="s">{t("subs.total", { n: total })}</span></div>
         {option && canEditSubscribers(role) && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
       </div>
-      <RemindersCard tenantId={tenant.id} role={role} locale={locale} />
-      <form role="search" style={{ maxWidth: 400 }}>
+      {!none && <RemindersCard tenantId={tenant.id} role={role} locale={locale} />}
+      {!none && <form role="search" style={{ maxWidth: 400 }}>
         <label className="sr" htmlFor="q">{t("subs.search")}</label>
         {type !== "all" && <input type="hidden" name="type" value={type} />}
         <input id="q" type="search" name="q" defaultValue={typeof q === "string" ? q.slice(0, 60) : ""} maxLength={60} placeholder={t("subs.search")} />
-      </form>
-      {(option || !!orgs) && (
+      </form>}
+      {!none && (option || !!orgs) && (
         <nav className="chips" aria-label={t("subs.type.label")}>
           {TYPES.map((k) => <Link key={k} className="chip" href={qs(1, k)} aria-current={k === type ? "true" : undefined}>{t(`subs.type.${k}`)}</Link>)}
         </nav>
@@ -79,6 +80,11 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
               );
             })}
           </div>
+        ) : none ? (
+          <>
+            <p>{t("subs.start")}</p>
+            <div className="row"><a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a></div>
+          </>
         ) : <p className="note">{t(type !== "all" && !term ? "subs.type.none" : "subs.none")}</p>}
       </section>
       {pages > 1 && (

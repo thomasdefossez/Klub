@@ -9,6 +9,11 @@
   "signOut": "Abmelden",
   "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
   "suspended": "Dein Konto ist gesperrt: Deine Seite nimmt keine neuen Abonnenten mehr an. Deine aktuellen Leser behalten ihren Zugang.",
+  "errorTitle": "Diese Seite konnte nicht geladen werden.",
+  "errorLead": "Es ist nichts verloren gegangen. Versuche es gleich noch einmal.",
+  "retry": "Erneut versuchen",
+  "notFound": "Diese Seite gibt es nicht.",
+  "notFoundLead": "Der Link ist vielleicht veraltet, oder der Eintrag wurde gelöscht.",
   "perMonth": "/ Monat"
  },
  "hook": {
@@ -97,7 +102,7 @@
   "offersTitle": "Lege deine Tarife fest.",
   "offersLead": "Gib deine eigenen Preise ein. Deaktiviere einen Tarif, wenn du ihn nicht brauchst.",
   "priceInvalid": "Gib für jeden aktiven Tarif einen Preis zwischen 0 und 10.000 € ein.",
-  "needOne": "Behalte mindestens einen Tarif.",
+  "needOne": "Lass mindestens den Monats- oder Jahrestarif aktiv.",
   "payTitle": "Wie bezahlen deine Abonnenten?",
   "payLead": "Die Anbindung des Zahlungsanbieters (zuerst Stripe) kommt in der nächsten Version. Dein Dashboard kannst du schon erkunden.",
   "toDashboard": "Zu meinem Dashboard →"
@@ -167,6 +172,7 @@
   "next": "Weiter →",
   "page": "{from}–{to} von {total}",
   "none": "Kein Abonnent gefunden.",
+  "start": "Noch keine Abonnenten. Teile deine Abo-Seite: Wer ein Abo abschließt, erscheint hier.",
   "status": {
    "active": "Aktiv",
    "paused": "Pausiert",
@@ -180,6 +186,21 @@
   "reactivate": "Reaktivieren",
   "cancel": "Kündigen",
   "confirmCancel": "Kündigung bestätigen",
+  "dontCancel": "Nicht kündigen",
+  "undoCancel": "Kündigung zurücknehmen",
+  "undoHelp": "Nur wenn die Person dich darum bittet: Die Abbuchungen laufen dann weiter.",
+  "askUntil": "Der Zugang bleibt bis zum {date} offen, ohne weitere Abbuchung.",
+  "askLater": "Der Zugang bleibt bis zum Ende des bezahlten Zeitraums offen, ohne weitere Abbuchung.",
+  "askNow": "Der Zugang endet sofort.",
+  "endsOn": "Gekündigt: Der Zugang endet am {date}, ohne weitere Abbuchung.",
+  "endsSoon": "Gekündigt: Der Zugang endet mit dem bezahlten Zeitraum.",
+  "pauseHelp": "Pausieren stoppt Zugang und Abbuchungen, bis du reaktivierst.",
+  "pausedHelp": "Zugang und Abbuchungen sind gestoppt, bis du reaktivierst.",
+  "over": "Dieses Abo ist beendet. Um zurückzukommen, schließt die Person auf deiner Seite ein neues ab.",
+  "n": {
+   "stripe": "Stripe hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut.",
+   "ended": "Dieses Abo war bei Stripe bereits beendet: Es lässt sich hier nicht wieder öffnen."
+  },
   "payments": "Zahlungsverlauf",
   "noPayments": "Noch keine Zahlungen.",
   "notes": "Interne Notizen",
@@ -298,14 +319,18 @@
  "offers": {
   "edit": "Meine Tarife bearbeiten",
   "count": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
-  "saved": "Tarife gespeichert."
+  "saved": "Tarife gespeichert.",
+  "notSold": "Noch nicht auf deiner Seite erhältlich."
  },
  "acc": {
   "lead": "Dein Bereich: dein Tarif, deine Rechnungen und dein Team.",
   "invoices": "Rechnungen",
   "noInvoices": "Noch keine Rechnungen.",
   "langLead": "Die Sprache deines Klubo-Bereichs auf diesem Gerät. Deine Leser wählen ihre auf deiner Seite.",
-  "team": "Nutzer",
+  "team": "Team",
+  "jump": "Bereiche meines Kontos",
+  "jumpBilling": "Optionen und Rechnungen",
+  "jumpCompany": "Firma",
   "you": "(du)",
   "invite": "Jemanden einladen",
   "inviteBtn": "Einladen",
@@ -362,7 +387,6 @@
   "print": "Printausgabe an Ihre Adresse geliefert"
  },
  "brand": {
-  "title": "Deine Abo-Seite in deinen Farben.",
   "lead": "Deine Abonnenten sehen nur deine Marke. Änderungen sind sofort nach dem Speichern online.",
   "open": "Meine Seite ansehen ↗",
   "logo": "Logo",
@@ -545,6 +569,8 @@
   "notReady": "Erinnerungen werden noch nicht verschickt: Der E-Mail-Versand muss noch eingerichtet werden.",
   "turnOff": "Erinnerungen ausschalten",
   "turnOn": "Erinnerungen einschalten",
+  "manage": "Verwalten",
+  "details": "Details",
   "readonly": "Nur Inhaber und Admins können diese Einstellung ändern."
  },
  "pw": {
@@ -585,6 +611,8 @@
  "paywall": {
   "title": "Behalte deine Artikel deinen Abonnenten vor.",
   "lead": "Zwei Dinge für deinen Website-Entwickler: ein Skript für die Artikelseiten und eine Prüfung auf deinem Server. Unten ist alles kopierfertig.",
+  "install": "Auf deiner Website einrichten",
+  "installToggle": "Schlüssel und Anleitung",
   "siteKey": "Öffentlicher Schlüssel (für das Skript)",
   "secretKey": "Geheimer Schlüssel (nur für deinen Server)",
   "secretNone": "Noch kein geheimer Schlüssel.",
@@ -867,7 +895,7 @@
    "delivery": "Zustellung"
   },
   "d": {
-   "institutions": "Verkaufe eine Lizenz an eine Universität, eine Bibliothek oder ein Unternehmen.",
+   "institutions": "Melde eine Universität, Bibliothek oder Firma als Organisation an: Alle Mitglieder lesen mit.",
    "segments": "Erstelle deine eigenen Abonnentenlisten.",
    "assistant": "Er beantwortet die Fragen deiner Abonnenten.",
    "tickets": "Finde die Anfragen aus dem KI-Assistenten, antworte und behalte offene im Blick.",

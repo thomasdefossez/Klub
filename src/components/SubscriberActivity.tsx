@@ -58,6 +58,8 @@ export async function SubscriberActivity({ subscriberId, locale, query }: { subs
   const when = (iso: string) => f.dateTime(new Date(iso), { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Paris" });
   const top = Math.max(1, ...FUNNEL.map(n));
 
+  // Jamais venu sur la période : le fil suffit, pas de tableau de zéros
+  const quiet = !type && !page && !pages.length && !CARDS.some((k) => n(k));
   return (
     <section className="box">
       <div className="row between">
@@ -66,6 +68,7 @@ export async function SubscriberActivity({ subscriberId, locale, query }: { subs
           {PERIODS.map((d) => <Link key={d} href={href({ days: d, type, page })} scroll={false} aria-current={d === days ? "true" : undefined}>{t("activity.days", { n: d })}</Link>)}
         </nav>
       </div>
+      {!quiet && <>
       <div className="act-cards">
         {CARDS.map((k) => (
           <Link key={k} className="act-card" href={toggleType(k)} scroll={false} aria-current={type === k ? "true" : undefined}>
@@ -99,6 +102,7 @@ export async function SubscriberActivity({ subscriberId, locale, query }: { subs
           ) : <p className="note">{t("activity.noPages")}</p>}
         </div>
       </div>
+      </>}
       <div className="row between">
         <h3>{t("activity.feed")}</h3>
         <span className="row">
@@ -121,7 +125,7 @@ export async function SubscriberActivity({ subscriberId, locale, query }: { subs
         </ul>
       ) : <p className="note">{t("activity.empty")}</p>}
       {total > items.length && shown < MAX && <div><Link className="ghost" href={href({ type, page, n: shown + STEP })} scroll={false}>{t("activity.more")}</Link></div>}
-      <p className="note">{t("activity.hint")}</p>
+      {!quiet && <p className="note">{t("activity.hint")}</p>}
     </section>
   );
 }

@@ -67,17 +67,12 @@ export function LoginForm({ next }: { next?: string }) {
         <label className="f">{t("email")}<input type="email" name="email" maxLength={120} autoComplete="email" required /></label>
         <label className="f">{t("passwordLogin")}<input type="password" name="password" maxLength={128} autoComplete="current-password" required /></label>
         <Message state={state} />
+        <Message state={mState} />
         <Submit>{t("login")}</Submit>
+        {/* Même adresse, sans mot de passe */}
+        <Submit className="ghost" formAction={mAction} formNoValidate style={{ justifyContent: "center" }}>{t("magic")}</Submit>
         <Link href={`/${locale}/forgot`}>{t("forgotLink")}</Link>
       </form>
-      <form action={mAction} className="row">
-        <input type="hidden" name="locale" value={locale} />
-        {next && <input type="hidden" name="next" value={next} />}
-        <label className="sr" htmlFor="m-email">{t("email")}</label>
-        <input id="m-email" type="email" name="email" maxLength={120} autoComplete="email" placeholder={t("email")} style={{ flex: "1 1 220px" }} />
-        <Submit className="ghost">{t("magic")}</Submit>
-      </form>
-      <Message state={mState} />
       <Link href={`/${locale}/signup`}>{t("toSignup")}</Link>
     </div>
   );

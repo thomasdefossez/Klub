@@ -9,6 +9,11 @@
   "signOut": "Sign out",
   "genericError": "Something went wrong. Please try again.",
   "suspended": "Your account is suspended: your page no longer takes new subscribers. Your current readers keep their access.",
+  "errorTitle": "We couldn’t load this page.",
+  "errorLead": "Nothing is lost. Try again in a moment.",
+  "retry": "Try again",
+  "notFound": "This page doesn’t exist.",
+  "notFoundLead": "The link may be old, or the item was deleted.",
   "perMonth": "/ month"
  },
  "hook": {
@@ -97,7 +102,7 @@
   "offersTitle": "Set your plans.",
   "offersLead": "Enter your own prices. Leave a plan off if you don’t need it.",
   "priceInvalid": "Enter a price between 0 and 10,000 € for each active plan.",
-  "needOne": "Keep at least one plan.",
+  "needOne": "Keep the monthly or the yearly plan active.",
   "payTitle": "How will your subscribers pay?",
   "payLead": "Payment provider connection (Stripe first) arrives in the next version. You can already explore your dashboard.",
   "toDashboard": "Go to my dashboard →"
@@ -167,6 +172,7 @@
   "next": "Next →",
   "page": "{from}–{to} of {total}",
   "none": "No subscriber found.",
+  "start": "No subscribers yet. Share your subscription page: everyone who subscribes shows up here.",
   "status": {
    "active": "Active",
    "paused": "Paused",
@@ -180,6 +186,21 @@
   "reactivate": "Reactivate",
   "cancel": "Cancel subscription",
   "confirmCancel": "Confirm cancellation",
+  "dontCancel": "Don’t cancel",
+  "undoCancel": "Undo the cancellation",
+  "undoHelp": "Only if this person asks you to: payments will start again.",
+  "askUntil": "Access stays open until {date}, with no further payment.",
+  "askLater": "Access stays open until the end of the paid period, with no further payment.",
+  "askNow": "Access stops right away.",
+  "endsOn": "Cancelled: access ends on {date}, with no further payment.",
+  "endsSoon": "Cancelled: access ends with the paid period.",
+  "pauseHelp": "Pausing stops access and payments until you reactivate.",
+  "pausedHelp": "Access and payments are stopped until you reactivate.",
+  "over": "This subscription has ended. To come back, this person subscribes again on your page.",
+  "n": {
+   "stripe": "Stripe didn’t respond as expected, so nothing has changed. Try again in a few minutes.",
+   "ended": "This subscription was already stopped in Stripe: it can’t be reopened from here."
+  },
   "payments": "Payment history",
   "noPayments": "No payments yet.",
   "notes": "Internal notes",
@@ -298,14 +319,18 @@
  "offers": {
   "edit": "Edit my plans",
   "count": "{n, plural, one {# subscriber} other {# subscribers}}",
-  "saved": "Plans saved."
+  "saved": "Plans saved.",
+  "notSold": "Not on sale on your page yet."
  },
  "acc": {
   "lead": "Your space: your plan, your invoices and your team.",
   "invoices": "Invoices",
   "noInvoices": "No invoices yet.",
   "langLead": "The language of your Klubo space, on this device. Your readers choose theirs on your page.",
-  "team": "Users",
+  "team": "Team",
+  "jump": "Sections of my account",
+  "jumpBilling": "Options and invoices",
+  "jumpCompany": "Company",
   "you": "(you)",
   "invite": "Invite someone",
   "inviteBtn": "Invite",
@@ -362,7 +387,6 @@
   "print": "Print edition delivered to your address"
  },
  "brand": {
-  "title": "Your subscription page, your colours.",
   "lead": "Your subscribers only see your brand. Changes go live as soon as you save.",
   "open": "See my page ↗",
   "logo": "Logo",
@@ -545,6 +569,8 @@
   "notReady": "Reminders aren’t being sent yet: email sending still has to be set up.",
   "turnOff": "Turn reminders off",
   "turnOn": "Turn reminders on",
+  "manage": "Manage",
+  "details": "Details",
   "readonly": "Only the owner and admins can change this setting."
  },
  "pw": {
@@ -585,6 +611,8 @@
  "paywall": {
   "title": "Keep your articles for your subscribers.",
   "lead": "Two things for your website developer: a script to paste on article pages, and a check on your server. Everything below is ready to copy.",
+  "install": "Install it on your site",
+  "installToggle": "Keys and guide",
   "siteKey": "Public key (for the script)",
   "secretKey": "Secret key (for your server only)",
   "secretNone": "No secret key yet.",
@@ -867,7 +895,7 @@
    "delivery": "Home delivery"
   },
   "d": {
-   "institutions": "Sell one licence to a university, a library or a company.",
+   "institutions": "Sign up a university, a library or a company as one organisation, and all its members read.",
    "segments": "Create your own subscriber lists.",
    "assistant": "It answers your subscribers’ questions.",
    "tickets": "Find the requests sent from the AI assistant, reply and track what’s left to handle.",
