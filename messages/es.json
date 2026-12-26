@@ -9,6 +9,11 @@
   "signOut": "Cerrar sesión",
   "genericError": "Algo ha fallado. Inténtalo de nuevo.",
   "suspended": "Tu cuenta está suspendida: tu página ya no admite nuevos suscriptores. Tus lectores actuales conservan su acceso.",
+  "errorTitle": "No se ha podido cargar esta página.",
+  "errorLead": "No se ha perdido nada. Inténtalo de nuevo en un momento.",
+  "retry": "Reintentar",
+  "notFound": "Esta página no existe.",
+  "notFoundLead": "Puede que el enlace sea antiguo o que el elemento se haya eliminado.",
   "perMonth": "/ mes"
  },
  "hook": {
@@ -97,7 +102,7 @@
   "offersTitle": "Define tus planes.",
   "offersLead": "Introduce tus precios. Desactiva un plan si no lo necesitas.",
   "priceInvalid": "Introduce un precio entre 0 y 10.000 € para cada plan activo.",
-  "needOne": "Mantén al menos un plan.",
+  "needOne": "Mantén activo al menos el plan mensual o anual.",
   "payTitle": "¿Cómo pagarán tus suscriptores?",
   "payLead": "La conexión con el proveedor de pagos (primero Stripe) llega en la próxima versión. Ya puedes explorar tu panel.",
   "toDashboard": "Ir a mi panel →"
@@ -167,6 +172,7 @@
   "next": "Siguientes →",
   "page": "{from}–{to} de {total}",
   "none": "Ningún suscriptor encontrado.",
+  "start": "Aún no hay suscriptores. Comparte tu página de suscripción: quien se suscriba aparecerá aquí.",
   "status": {
    "active": "Activo",
    "paused": "Pausado",
@@ -180,6 +186,21 @@
   "reactivate": "Reactivar",
   "cancel": "Cancelar suscripción",
   "confirmCancel": "Confirmar la cancelación",
+  "dontCancel": "No cancelar",
+  "undoCancel": "Anular la cancelación",
+  "undoHelp": "Solo si esta persona te lo pide: los cobros se reanudarán.",
+  "askUntil": "El acceso sigue abierto hasta el {date}, sin más cobros.",
+  "askLater": "El acceso sigue abierto hasta el final del periodo pagado, sin más cobros.",
+  "askNow": "El acceso se detiene de inmediato.",
+  "endsOn": "Cancelación registrada: el acceso termina el {date}, sin más cobros.",
+  "endsSoon": "Cancelación registrada: el acceso termina con el periodo pagado.",
+  "pauseHelp": "Pausar detiene el acceso y los cobros hasta que reactives.",
+  "pausedHelp": "El acceso y los cobros están detenidos hasta que reactives.",
+  "over": "Esta suscripción ha terminado. Para volver, esta persona se suscribe de nuevo en tu página.",
+  "n": {
+   "stripe": "Stripe no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos.",
+   "ended": "Esta suscripción ya estaba detenida en Stripe: no se puede reabrir desde aquí."
+  },
   "payments": "Historial de pagos",
   "noPayments": "Aún no hay pagos.",
   "notes": "Notas internas",
@@ -298,14 +319,18 @@
  "offers": {
   "edit": "Editar mis planes",
   "count": "{n, plural, one {# suscriptor} other {# suscriptores}}",
-  "saved": "Planes guardados."
+  "saved": "Planes guardados.",
+  "notSold": "Todavía no se vende en tu página."
  },
  "acc": {
   "lead": "Tu espacio: tu plan, tus facturas y tu equipo.",
   "invoices": "Facturas",
   "noInvoices": "Aún no hay facturas.",
   "langLead": "El idioma de tu espacio Klubo, en este dispositivo. Tus lectores eligen el suyo en tu página.",
-  "team": "Usuarios",
+  "team": "Equipo",
+  "jump": "Secciones de mi cuenta",
+  "jumpBilling": "Opciones y facturas",
+  "jumpCompany": "Empresa",
   "you": "(tú)",
   "invite": "Invitar a alguien",
   "inviteBtn": "Invitar",
@@ -362,7 +387,6 @@
   "print": "Edición en papel entregada en su dirección"
  },
  "brand": {
-  "title": "Tu página de suscripción, con tus colores.",
   "lead": "Tus suscriptores solo ven tu marca. Los cambios se publican en cuanto guardas.",
   "open": "Ver mi página ↗",
   "logo": "Logo",
@@ -545,6 +569,8 @@
   "notReady": "Los recordatorios aún no se envían: falta configurar el envío de emails.",
   "turnOff": "Desactivar los recordatorios",
   "turnOn": "Activar los recordatorios",
+  "manage": "Gestionar",
+  "details": "Detalles",
   "readonly": "Solo el propietario y los admins pueden cambiar este ajuste."
  },
  "pw": {
@@ -585,6 +611,8 @@
  "paywall": {
   "title": "Reserva tus artículos a tus suscriptores.",
   "lead": "Dos cosas para el desarrollador de tu web: un script para pegar en las páginas de artículos y una comprobación en tu servidor. Todo está listo para copiar abajo.",
+  "install": "Instalarlo en tu web",
+  "installToggle": "Claves y guía",
   "siteKey": "Clave pública (para el script)",
   "secretKey": "Clave secreta (solo para tu servidor)",
   "secretNone": "Aún no hay clave secreta.",
@@ -867,7 +895,7 @@
    "delivery": "Reparto a domicilio"
   },
   "d": {
-   "institutions": "Vende una licencia a una universidad, una biblioteca o una empresa.",
+   "institutions": "Suscribe una universidad, una biblioteca o una empresa como organización: leen todos sus miembros.",
    "segments": "Crea tus propias listas de suscriptores.",
    "assistant": "Responde a las preguntas de tus suscriptores.",
    "tickets": "Encuentra las solicitudes enviadas desde el asistente de IA, responde y sigue lo que queda pendiente.",

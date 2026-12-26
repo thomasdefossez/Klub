@@ -9,6 +9,11 @@
   "signOut": "Se déconnecter",
   "genericError": "Une erreur est survenue. Réessaie.",
   "suspended": "Ton compte est suspendu : ta page ne prend plus de nouveaux abonnés. Tes lecteurs actuels gardent leur accès.",
+  "errorTitle": "Cette page n’a pas pu se charger.",
+  "errorLead": "Rien n’est perdu. Réessaie dans un instant.",
+  "retry": "Réessayer",
+  "notFound": "Cette page n’existe pas.",
+  "notFoundLead": "Le lien est peut-être ancien, ou l’élément a été supprimé.",
   "perMonth": "/ mois"
  },
  "hook": {
@@ -49,9 +54,9 @@
   "signupLead": "30 secondes. Tu pourras inviter ton équipe plus tard.",
   "loginTitle": "Content de te revoir.",
   "google": "Continuer avec Google",
-  "or": "ou avec ton email",
+  "or": "ou avec ton e-mail",
   "firstName": "Prénom",
-  "email": "Email professionnel",
+  "email": "E-mail professionnel",
   "password": "Mot de passe (12 caractères minimum)",
   "passwordLogin": "Mot de passe",
   "terms": "J’accepte les conditions d’utilisation et l’accord de traitement des données.",
@@ -61,12 +66,12 @@
   "toLogin": "Déjà un compte ? Se connecter",
   "toSignup": "Nouveau ? Créer un compte",
   "checkEmail": "Regarde ta boîte mail : si cette adresse peut être utilisée, on t’a envoyé un lien pour continuer.",
-  "invalid": "Email ou mot de passe incorrect.",
+  "invalid": "E-mail ou mot de passe incorrect.",
   "fixFields": "Vérifie les champs indiqués.",
   "tooMany": "Trop de tentatives. Attends une minute et réessaie.",
   "forgotLink": "Mot de passe oublié ?",
   "forgotTitle": "Mot de passe oublié ? Pas de souci.",
-  "forgotLead": "Indique ton email, on t’envoie un lien pour en choisir un nouveau.",
+  "forgotLead": "Indique ton e-mail, on t’envoie un lien pour en choisir un nouveau.",
   "forgotSend": "Recevoir le lien →",
   "backToLogin": "Retour à la connexion",
   "expired": "Ce lien a expiré ou a été ouvert dans un autre navigateur. Demandes-en un nouveau.",
@@ -97,7 +102,7 @@
   "offersTitle": "Fixe tes formules.",
   "offersLead": "Saisis tes propres prix. Désactive une formule si tu n’en as pas besoin.",
   "priceInvalid": "Saisis un prix entre 0 et 10 000 € pour chaque formule active.",
-  "needOne": "Garde au moins une formule.",
+  "needOne": "Garde au moins la formule mensuelle ou annuelle active.",
   "payTitle": "Comment tes abonnés vont-ils payer ?",
   "payLead": "La connexion au prestataire de paiement (Stripe d’abord) arrive dans la prochaine version. Tu peux déjà découvrir ton tableau de bord.",
   "toDashboard": "Aller à mon tableau de bord →"
@@ -167,6 +172,7 @@
   "next": "Suivants →",
   "page": "{from}–{to} sur {total}",
   "none": "Aucun abonné trouvé.",
+  "start": "Pas encore d’abonnés. Partage ta page d’abonnement : chaque personne qui s’abonne apparaît ici.",
   "status": {
    "active": "Actif",
    "paused": "Suspendu",
@@ -180,6 +186,21 @@
   "reactivate": "Réactiver",
   "cancel": "Résilier",
   "confirmCancel": "Confirmer la résiliation",
+  "dontCancel": "Ne pas résilier",
+  "undoCancel": "Annuler la résiliation",
+  "undoHelp": "Seulement si cette personne te le demande : les prélèvements reprendront.",
+  "askUntil": "L’accès reste ouvert jusqu’au {date}, sans nouveau prélèvement.",
+  "askLater": "L’accès reste ouvert jusqu’à la fin de la période payée, sans nouveau prélèvement.",
+  "askNow": "L’accès s’arrête tout de suite.",
+  "endsOn": "Résiliation enregistrée : l’accès s’arrête le {date}, sans nouveau prélèvement.",
+  "endsSoon": "Résiliation enregistrée : l’accès s’arrête à la fin de la période payée.",
+  "pauseHelp": "Suspendre coupe l’accès et les prélèvements, jusqu’à ce que tu réactives.",
+  "pausedHelp": "L’accès et les prélèvements sont coupés jusqu’à ce que tu réactives.",
+  "over": "Cet abonnement est terminé. Pour revenir, cette personne se réabonne depuis ta page.",
+  "n": {
+   "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes.",
+   "ended": "Cet abonnement était déjà arrêté chez Stripe : il ne peut pas être rouvert d’ici."
+  },
   "payments": "Historique des paiements",
   "noPayments": "Aucun paiement pour l’instant.",
   "notes": "Notes internes",
@@ -298,18 +319,22 @@
  "offers": {
   "edit": "Modifier mes formules",
   "count": "{n, plural, one {# abonné} other {# abonnés}}",
-  "saved": "Formules enregistrées."
+  "saved": "Formules enregistrées.",
+  "notSold": "Pas encore en vente sur ta page."
  },
  "acc": {
   "lead": "Ton espace : ton abonnement, tes factures et ton équipe.",
   "invoices": "Factures",
   "noInvoices": "Pas encore de facture.",
   "langLead": "La langue de ton espace Klubo, sur cet appareil. Tes lecteurs choisissent la leur sur ta page.",
-  "team": "Utilisateurs",
+  "team": "Équipe",
+  "jump": "Rubriques de mon compte",
+  "jumpBilling": "Options et factures",
+  "jumpCompany": "Entreprise",
   "you": "(toi)",
   "invite": "Inviter quelqu’un",
   "inviteBtn": "Inviter",
-  "inviteEmail": "Email de la personne à inviter",
+  "inviteEmail": "E-mail de la personne à inviter",
   "role": "Rôle",
   "pending": "Invitation en attente",
   "inviteLink": "Envoie ce lien à {email}. Il marche une seule fois et expire dans 7 jours :",
@@ -342,7 +367,7 @@
   "yourPage": "Ta page d’abonnement :",
   "err": {
    "ownerOnly": "Seul le propriétaire du compte peut brancher les paiements.",
-   "verify": "Confirme d’abord ton adresse email.",
+   "verify": "Confirme d’abord ton adresse e-mail.",
    "notReady": "Les paiements ne sont pas encore disponibles sur la plateforme. Réessaie bientôt.",
    "genericError": "Une erreur est survenue. Réessaie."
   }
@@ -362,7 +387,6 @@
   "print": "Édition papier livrée à votre adresse"
  },
  "brand": {
-  "title": "Ta page d’abonnement, à tes couleurs.",
   "lead": "Tes abonnés ne voient que ta marque. Les changements sont en ligne dès que tu enregistres.",
   "open": "Voir ma page ↗",
   "logo": "Logo",
@@ -452,12 +476,12 @@
   }
  },
  "mail": {
-  "footer": "Vous recevez cet email au sujet de votre abonnement à {brand}.",
+  "footer": "Vous recevez cet e-mail au sujet de votre abonnement à {brand}.",
   "welcome": {
    "subject": "Bienvenue chez {brand} !",
    "title": "Merci pour votre abonnement",
    "body": "Votre abonnement {plan} à {brand} est actif.",
-   "login": "Pour lire les articles réservés aux abonnés, connectez-vous sur le site avec cette adresse email : {email}.",
+   "login": "Pour lire les articles réservés aux abonnés, connectez-vous sur le site avec cette adresse e-mail : {email}.",
    "bodyNoPlan": "Votre abonnement à {brand} est actif.",
    "cta": "Gérer mon abonnement"
   },
@@ -474,7 +498,7 @@
    "beneficiary": "Nous n’avons pas pu prélever {amount} pour l’abonnement de {name} à {brand}. Vous recevez cet e-mail parce que vous réglez cet abonnement."
   },
   "reminder": {
-   "paid": "Vous avez déjà réglé ? Ne tenez pas compte de cet email.",
+   "paid": "Vous avez déjà réglé ? Ne tenez pas compte de cet e-mail.",
    "1": {
     "subject": "Rappel : votre paiement pour {brand} est toujours en attente",
     "title": "Votre paiement est toujours en attente",
@@ -514,8 +538,8 @@
   "handover": {
    "subject": "Demande d’un abonné : {email}",
    "title": "Un abonné attend ta réponse",
-   "intro": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds depuis Klubo : ta réponse part par email et la demande est classée.",
-   "introMail": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds à cet email pour lui écrire directement.",
+   "intro": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds depuis Klubo : ta réponse part par e-mail et la demande est classée.",
+   "introMail": "{email} a demandé à l’assistant IA de te transmettre cette conversation. Réponds à cet e-mail pour lui écrire directement.",
    "cta": "Ouvrir la demande",
    "reader": "Abonné",
    "assistant": "Assistant",
@@ -525,7 +549,7 @@
    "subject": "{brand} a répondu à votre demande",
    "title": "Réponse à votre demande",
    "recap": "Votre question : « {question} »",
-   "more": "Pour compléter, répondez simplement à cet email."
+   "more": "Pour compléter, répondez simplement à cet e-mail."
   },
   "nlConfirm": {
    "subject": "Confirmez votre inscription à l’infolettre de {brand}",
@@ -541,10 +565,12 @@
   "on": "Activées",
   "off": "Coupées",
   "stats": "{n} en cours · {amount} récupérés en 30 jours",
-  "how": "Quand une carte est refusée, ton abonné reçoit un email tout de suite, puis un rappel après 3, 7 et 12 jours. Tout s’arrête dès qu’il a payé.",
-  "notReady": "Les relances ne partent pas encore : l’envoi d’emails reste à configurer.",
+  "how": "Quand une carte est refusée, ton abonné reçoit un e-mail tout de suite, puis un rappel après 3, 7 et 12 jours. Tout s’arrête dès qu’il a payé.",
+  "notReady": "Les relances ne partent pas encore : l’envoi d’e-mails reste à configurer.",
   "turnOff": "Couper les relances",
   "turnOn": "Activer les relances",
+  "manage": "Gérer",
+  "details": "Détails",
   "readonly": "Seuls le propriétaire et les admins peuvent changer ce réglage."
  },
  "pw": {
@@ -554,12 +580,12 @@
   "haveSubQ": "Déjà abonné ?",
   "login": "Connectez-vous",
   "subscribe": "Je m’abonne",
-  "email": "Votre email",
+  "email": "Votre e-mail",
   "sendCode": "Recevoir mon code",
   "codeSent": "Si {email} a un abonnement, un code à 6 chiffres vous a été envoyé. Il est valable 10 minutes.",
   "code": "Code à 6 chiffres",
   "verify": "Me connecter",
-  "otherEmail": "Utiliser un autre email",
+  "otherEmail": "Utiliser un autre e-mail",
   "badCode": "Ce code ne fonctionne pas. Vérifiez-le ou demandez-en un nouveau.",
   "tooMany": "Trop de tentatives. Réessayez dans une heure.",
   "noAccess": "Vous êtes connecté, mais votre abonnement n’est pas actif en ce moment.",
@@ -567,7 +593,7 @@
   "logout": "Se déconnecter",
   "mailSubject": "{code} est votre code de connexion {brand}",
   "mailIntro": "Voici votre code pour vous connecter à {brand} :",
-  "mailOutro": "Il est valable 10 minutes. Si vous ne l’avez pas demandé, vous pouvez ignorer cet email.",
+  "mailOutro": "Il est valable 10 minutes. Si vous ne l’avez pas demandé, vous pouvez ignorer cet e-mail.",
   "close": "Fermer",
   "nlHeadline": "Continuez à lire gratuitement",
   "nlSub": "{n, plural, one {Laissez votre e-mail : # article par mois vous est offert.} other {Laissez votre e-mail : # articles par mois vous sont offerts.}}",
@@ -585,6 +611,8 @@
  "paywall": {
   "title": "Réserve tes articles à tes abonnés.",
   "lead": "Deux choses pour le développeur de ton site : un script à coller sur les pages d’articles, et une vérification sur ton serveur. Tout est prêt à copier ci-dessous.",
+  "install": "Installer sur ton site",
+  "installToggle": "Clés et mode d’emploi",
   "siteKey": "Clé publique (pour le script)",
   "secretKey": "Clé secrète (pour ton serveur uniquement)",
   "secretNone": "Pas encore de clé secrète.",
@@ -598,15 +626,15 @@
   "step2Title": "2. Recommandé : vérifie l’accès sur ton serveur",
   "step2Lead": "Avant d’envoyer un article, ton serveur lit les cookies klubo_token et klubo_visitor et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
   "step3Title": "3. Teste",
-  "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’email d’un abonné actif : l’article complet s’affiche.",
+  "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’e-mail d’un abonné actif : l’article complet s’affiche.",
   "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
-  "emailMissing": "L’envoi d’emails n’est pas encore actif : la connexion des abonnés et les emails automatiques sont coupés. À corriger :",
+  "emailMissing": "L’envoi d’e-mails n’est pas encore actif : la connexion des abonnés et les e-mails automatiques sont coupés. À corriger :",
   "issue": {
    "brevo_missing": "BREVO_API_KEY est absente dans Vercel (Production), ou le site n’a pas été redéployé depuis.",
    "brevo_smtp_key": "BREVO_API_KEY est une clé SMTP (xsmtpsib-…). Il faut une clé API (xkeysib-…, Brevo › SMTP & API › Clés API).",
    "brevo_format": "BREVO_API_KEY ne ressemble pas à une clé API Brevo (elle doit commencer par xkeysib-).",
    "from_missing": "EMAIL_FROM est absente dans Vercel (Production).",
-   "from_format": "EMAIL_FROM n’est pas une adresse email valide."
+   "from_format": "EMAIL_FROM n’est pas une adresse e-mail valide."
   },
   "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
   "err": {
@@ -696,11 +724,11 @@
  "reader": {
   "link": "Gérer ou résilier mon abonnement",
   "title": "Mon abonnement",
-  "loginLead": "Indiquez l’adresse email de votre abonnement. Nous vous envoyons un code pour changer votre carte, retrouver vos factures ou résilier.",
-  "invalidEmail": "Vérifiez cette adresse email.",
+  "loginLead": "Indiquez l’adresse e-mail de votre abonnement. Nous vous envoyons un code pour changer votre carte, retrouver vos factures ou résilier.",
+  "invalidEmail": "Vérifiez cette adresse e-mail.",
   "loggedAs": "Connecté avec {email}",
   "subscription": "Abonnement",
-  "email": "Email",
+  "email": "E-mail",
   "state": {
    "active": "Actif. Prochain paiement le {date}.",
    "ending": "Résilié. Vous gardez votre accès jusqu’au {date}, sans nouveau paiement.",
@@ -711,7 +739,7 @@
    "ending": "Résilié, sans nouveau paiement.",
    "ended": "Terminé.",
    "late": "Votre dernier paiement n’est pas passé. Changez votre carte pour garder votre accès : nous relancerons le paiement aussitôt.",
-   "paused": "En pause."
+   "paused": "Suspendu."
   },
   "card": "Carte {brand} se terminant par {last4}, expire en {exp}",
   "cardUnknown": "Moyen de paiement géré par Stripe.",
@@ -733,13 +761,13 @@
   "loadError": "Votre abonnement ne peut pas s’afficher pour le moment. Réessayez dans quelques minutes.",
   "manual": {
    "active": "Votre abonnement est actif.",
-   "paused": "Votre abonnement est en pause.",
+   "paused": "Votre abonnement est suspendu.",
    "cancelled": "Votre abonnement est terminé."
   },
   "manualHelp": "Il n’est pas payé en ligne par carte ici. Pour le modifier ou le résilier, contactez {brand}.",
   "notice": {
    "cardSaved": "Votre nouvelle carte est enregistrée.",
-   "cancelled": "Votre résiliation est enregistrée. Une confirmation vous a été envoyée par email.",
+   "cancelled": "Votre résiliation est enregistrée. Une confirmation vous a été envoyée par e-mail.",
    "cancelledNoMail": "Votre résiliation est enregistrée.",
    "resumed": "Votre abonnement continue comme avant.",
    "error": "L’opération n’a pas abouti. Réessayez.",
@@ -825,8 +853,8 @@
   "invoice": "Ouvrir la facture du {date}",
   "payInvoice": "Régler la facture du {date}",
   "contact": "Envoyer ma demande à l’équipe",
-  "contactHelp": "Cette conversation et votre adresse email seront transmises, et vous recevrez une réponse par email.",
-  "handed": "Votre demande est transmise à l’équipe. Vous recevrez une réponse par email.",
+  "contactHelp": "Cette conversation et votre adresse e-mail seront transmises, et vous recevrez une réponse par e-mail.",
+  "handed": "Votre demande est transmise à l’équipe. Vous recevrez une réponse par e-mail.",
   "tooMany": "Vous avez posé beaucoup de questions aujourd’hui. Revenez demain.",
   "unavailable": "L’assistant ne peut pas répondre pour le moment. Réessayez dans un instant.",
   "notSent": "Votre demande n’a pas pu être envoyée. Réessayez."
@@ -840,7 +868,7 @@
   "full": "Les conversations du mois sont épuisées : l’assistant est masqué jusqu’au mois prochain.",
   "notReady": "L’assistant ne répond pas encore : il reste un réglage à faire côté Klubo.",
   "enable": "Montrer l’assistant à mes abonnés",
-  "email": "Email de ton service abonnés",
+  "email": "E-mail de ton service abonnés",
   "emailHelp": "Quand l’assistant ne sait pas répondre, ton abonné peut t’envoyer la conversation ici.",
   "knowledge": "Ce que l’assistant doit savoir",
   "knowledgeEx": "Exemple : la newsletter part chaque matin à 7 h. Les étudiants ont 50 % de réduction sur demande.",
@@ -850,7 +878,7 @@
   "readonly": "Seuls le propriétaire et les admins peuvent changer ces réglages.",
   "error": {
    "forbidden": "Seuls le propriétaire et les admins peuvent changer ces réglages.",
-   "email": "Indique une adresse email valide pour allumer l’assistant.",
+   "email": "Indique une adresse e-mail valide pour allumer l’assistant.",
    "genericError": "Les réglages n’ont pas été enregistrés. Réessaie."
   }
  },
@@ -867,7 +895,7 @@
    "delivery": "Portage"
   },
   "d": {
-   "institutions": "Vends une licence à une université, une bibliothèque ou une entreprise.",
+   "institutions": "Abonne une université, une bibliothèque ou une entreprise comme organisation : tous ses membres lisent.",
    "segments": "Crée tes propres listes d’abonnés.",
    "assistant": "Il répond aux questions de tes abonnés.",
    "tickets": "Retrouve les demandes envoyées depuis l’assistant IA, réponds et suis ce qu’il reste à traiter.",
@@ -960,13 +988,13 @@
   "reopen": "Remettre à traiter",
   "talk": "Conversation",
   "assistant": "Assistant IA",
-  "team": "Ton équipe, par email le {date}",
+  "team": "Ton équipe, par e-mail le {date}",
   "reply": "Ta réponse",
-  "replyHelp": "{email} la reçoit par email, à tes couleurs. S’il y a une suite, son message arrive sur {support}, pas dans Klubo.",
+  "replyHelp": "{email} la reçoit par e-mail, à tes couleurs. S’il y a une suite, son message arrive sur {support}, pas dans Klubo.",
   "send": "Envoyer et classer",
   "sent": "Ta réponse est partie.",
   "readonly": "Ton rôle permet de lire les demandes, pas d’y répondre.",
-  "noAddress": "Indique l’email de ton service abonnés dans Mon compte pour répondre d’ici.",
+  "noAddress": "Indique l’e-mail de ton service abonnés dans Mon compte pour répondre d’ici.",
   "err": {
    "empty": "Écris d’abord ta réponse (4 000 caractères au plus).",
    "notSent": "Ta réponse n’est pas partie. Réessaie."
