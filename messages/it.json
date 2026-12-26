@@ -1449,5 +1449,45 @@
    "refused": "Super PDP ha rifiutato la fattura prima dell’invio. La sua risposta:",
    "link": "Il collegamento con Super PDP è interrotto. Il proprietario deve ricollegare l’account."
   }
+ },
+ "mcp": {
+  "title": "I tuoi dati in Claude o ChatGPT",
+  "on": "Attivo",
+  "off": "Disattivato",
+  "lead": "Collega il tuo assistente e fai le tue domande: quanti nuovi abbonati questo mese, quali pagamenti sono stati rifiutati? Legge soltanto, non può modificare nulla.",
+  "how": "In Claude: Personalizza, Connettori, Aggiungi connettore personalizzato, poi incolla questo indirizzo. In ChatGPT: Plugin, +, Aggiungi server MCP personalizzato. Poi scegli qui cosa può leggere.",
+  "turnOn": "Attiva",
+  "turnOff": "Disattiva per tutti",
+  "offConfirm": "Tutti gli assistenti collegati perderanno subito l’accesso. Continuare?",
+  "ask": "Il proprietario o un admin deve prima attivare questo accesso in Il mio account.",
+  "lastUsed": "ultima lettura il {date}",
+  "neverUsed": "ancora nessuna lettura",
+  "remove": "Rimuovi",
+  "removeOne": "Rimuovi {name}",
+  "log": "Ultime letture",
+  "tool": {
+   "overview": "Cifre chiave",
+   "search_subscribers": "Ricerca di abbonati",
+   "get_subscriber": "Scheda di un abbonato",
+   "list_requests": "Richieste degli abbonati",
+   "list_invoices": "Fatture alle organizzazioni"
+  },
+  "askTitle": "{name} vuole leggere i dati di {brand}",
+  "askLead": "Hai effettuato l’accesso con {email}. Se accetti, torni su {host}.",
+  "loginFirst": "Accedi per scegliere cosa può leggere.",
+  "scopeStats": "Le tue cifre",
+  "scopeStatsHelp": "Abbonati, ricavi, disdette. Nessun nome.",
+  "scopeStatsOnly": "Solo cifre",
+  "scopeBoth": "Cifre e abbonati",
+  "scopePeople": "Anche i tuoi abbonati",
+  "scopePeopleHelp": "Nomi, email, abbonamenti, pagamenti, richieste e fatture alle organizzazioni. Questi dati arrivano a {name}: spunta solo se ti serve.",
+  "scopePeopleViewer": "Nomi, email, abbonamenti, pagamenti e richieste. Questi dati arrivano a {name}: spunta solo se ti serve.",
+  "never": "Mai condivisi: indirizzi postali, coordinate bancarie e le tue note interne. Puoi rimuovere questo accesso in qualsiasi momento in Il mio account.",
+  "allow": "Autorizza",
+  "deny": "Rifiuta",
+  "expired": "Questa richiesta è sconosciuta o scaduta. Ricomincia dal tuo assistente.",
+  "noTenant": "Questo account non è ancora collegato a nessuno spazio Klubo.",
+  "offManager": "Questo accesso è disattivato. Attivalo in Il mio account, poi ricomincia dal tuo assistente.",
+  "openAccount": "Apri Il mio account"
  }
 }

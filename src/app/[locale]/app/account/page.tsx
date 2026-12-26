@@ -9,6 +9,7 @@ import { AssistantCard } from "@/components/AssistantCard";
 import { CompanyForm } from "@/components/CompanyForm";
 import { EInvoicingCard } from "@/components/EInvoicingCard";
 import { AccountBilling } from "@/components/AccountBilling";
+import { McpCard } from "@/components/McpCard";
 import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
@@ -48,6 +49,7 @@ export default async function Account({ params, searchParams }: { params: Promis
       )}
       {manage && <EInvoicingCard tenantId={tenant.id} owner={role === "owner"} locale={locale} result={pdp} />}
       <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
+      <McpCard tenantId={tenant.id} manage={manage} locale={locale} />
       <section className="box">
         <h2>{t("acc.team")}</h2>
         <div className="list">

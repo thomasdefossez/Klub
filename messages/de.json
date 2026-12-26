@@ -1449,5 +1449,45 @@
    "refused": "Super PDP hat die Rechnung vor dem Versand abgelehnt. Die Antwort:",
    "link": "Die Verknüpfung mit Super PDP ist unterbrochen. Der Inhaber muss das Konto neu verknüpfen."
   }
+ },
+ "mcp": {
+  "title": "Deine Daten in Claude oder ChatGPT",
+  "on": "Aktiv",
+  "off": "Aus",
+  "lead": "Verbinde deinen Assistenten und stelle deine Fragen: Wie viele neue Abonnenten diesen Monat, welche Zahlungen sind fehlgeschlagen? Er liest nur und kann nichts ändern.",
+  "how": "In Claude: Anpassen, Konnektoren, Eigenen Konnektor hinzufügen, dann diese Adresse einfügen. In ChatGPT: Plugins, +, Eigenen MCP-Server hinzufügen. Danach wählst du hier, was er lesen darf.",
+  "turnOn": "Aktivieren",
+  "turnOff": "Für alle deaktivieren",
+  "offConfirm": "Alle verbundenen Assistenten verlieren sofort ihren Zugriff. Fortfahren?",
+  "ask": "Der Inhaber oder ein Admin muss diesen Zugriff zuerst in Mein Konto aktivieren.",
+  "lastUsed": "zuletzt gelesen am {date}",
+  "neverUsed": "noch nichts gelesen",
+  "remove": "Entfernen",
+  "removeOne": "{name} entfernen",
+  "log": "Letzte Lesezugriffe",
+  "tool": {
+   "overview": "Kennzahlen",
+   "search_subscribers": "Abonnentensuche",
+   "get_subscriber": "Details eines Abonnenten",
+   "list_requests": "Anfragen der Abonnenten",
+   "list_invoices": "Rechnungen an Organisationen"
+  },
+  "askTitle": "{name} möchte die Daten von {brand} lesen",
+  "askLead": "Du bist als {email} angemeldet. Wenn du zustimmst, geht es zurück zu {host}.",
+  "loginFirst": "Melde dich an, um zu wählen, was er lesen darf.",
+  "scopeStats": "Deine Zahlen",
+  "scopeStatsHelp": "Abonnenten, Umsatz, Kündigungen. Keine Namen.",
+  "scopeStatsOnly": "Nur Zahlen",
+  "scopeBoth": "Zahlen und Abonnenten",
+  "scopePeople": "Auch deine Abonnenten",
+  "scopePeopleHelp": "Namen, E-Mails, Abos, Zahlungen, Anfragen und Rechnungen an Organisationen. Diese Daten gehen dann an {name}: Nur ankreuzen, wenn nötig.",
+  "scopePeopleViewer": "Namen, E-Mails, Abos, Zahlungen und Anfragen. Diese Daten gehen dann an {name}: Nur ankreuzen, wenn nötig.",
+  "never": "Nie weitergegeben: Postanschriften, Bankdaten und deine internen Notizen. Du kannst diesen Zugriff jederzeit in Mein Konto entfernen.",
+  "allow": "Erlauben",
+  "deny": "Ablehnen",
+  "expired": "Diese Anfrage ist unbekannt oder abgelaufen. Beginne erneut in deinem Assistenten.",
+  "noTenant": "Dieses Konto ist noch mit keinem Klubo-Bereich verbunden.",
+  "offManager": "Dieser Zugriff ist aus. Aktiviere ihn in Mein Konto und beginne dann erneut in deinem Assistenten.",
+  "openAccount": "Mein Konto öffnen"
  }
 }
