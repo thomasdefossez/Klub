@@ -12,7 +12,7 @@ import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing
 // Inactifs tant que Brevo n'est pas configuré. Une clé unique (type + référence) empêche tout doublon.
 // Ne lève jamais d'erreur : un e-mail raté ne doit pas faire échouer le traitement du paiement.
 
-export type MailKind = "welcome" | "payment_failed" | "payment_reminder" | "ended";
+export type MailKind = "welcome" | "payment_failed" | "payment_reminder" | "ended" | "offered";
 // skipped : personne à qui écrire (ou e-mails non configurés) ; duplicate : déjà parti.
 export type MailOutcome = "sent" | "duplicate" | "skipped" | "failed";
 type Input = {
@@ -24,6 +24,7 @@ type Input = {
   amountCents?: number;
   currency?: string;
   payUrl?: string | null; // page de paiement de la facture
+  until?: string | null; // accès offert : dernier jour, ou null
   step?: number; // rappel de paiement : 1, 2 ou 3
 };
 
@@ -62,6 +63,12 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
       const plan = offer?.kind === "month" || offer?.kind === "year" ? t(`plan.${offer.kind}`) : null;
       paragraphs = [plan ? t("welcome.body", { plan, brand: name }) : t("welcome.bodyNoPlan", { brand: name }), t("welcome.login", { email: s.email })];
       cta = { label: t("welcome.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
+    } else if (i.kind === "offered") {
+      const date = i.until && new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long", timeZone: "Europe/Paris" }).format(new Date(`${i.until}T12:00:00Z`));
+      subject = t("offered.subject", { brand: name });
+      title = t("offered.title");
+      paragraphs = [date ? t("offered.until", { brand: name, date }) : t("offered.body", { brand: name }), t("welcome.login", { email: s.email })];
+      cta = { label: t("cancelled.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
     } else if (i.kind === "payment_failed" || i.kind === "payment_reminder") {
       const amount = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: (i.currency || "EUR").toUpperCase() }).format((i.amountCents ?? 0) / 100);
       if (i.kind === "payment_failed") {
@@ -89,7 +96,7 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
       paragraphs = [t("ended.body", { brand: name })];
       cta = { label: t("ended.cta"), url: await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale) };
     }
-    const footer = payer ? name : t("footer", { brand: name }); // « votre abonnement » serait faux pour un payeur
+    const footer = payer || i.kind === "offered" ? name : t("footer", { brand: name }); // « votre abonnement » serait faux pour un payeur
     try {
       await sendEmail({
         to,

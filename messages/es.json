@@ -199,7 +199,9 @@
   "over": "Esta suscripción ha terminado. Para volver, esta persona se suscribe de nuevo en tu página.",
   "n": {
    "stripe": "Stripe no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos.",
-   "ended": "Esta suscripción ya estaba detenida en Stripe: no se puede reabrir desde aquí."
+   "ended": "Esta suscripción ya estaba detenida en Stripe: no se puede reabrir desde aquí.",
+   "offered": "El acceso está abierto. Acaba de salir un correo a {email}.",
+   "offeredNoMail": "El acceso está abierto, pero el correo no ha salido. Avisa a esta persona: inicia sesión en tu sitio con {email}."
   },
   "payments": "Historial de pagos",
   "noPayments": "Aún no hay pagos.",
@@ -230,7 +232,8 @@
    "organization": "Organizaciones",
    "one": "Organización",
    "label": "Tipo de suscriptor",
-   "none": "Aún no hay suscriptores de este tipo."
+   "none": "Aún no hay suscriptores de este tipo.",
+   "free": "Accesos regalados"
   }
  },
  "addr": {
@@ -558,6 +561,12 @@
    "cta": "Confirmar mi suscripción",
    "ignore": "Si no has sido tú, ignora este email: no recibirás nada.",
    "footer": "Recibes este email porque esta dirección se introdujo en el sitio de {brand}."
+  },
+  "offered": {
+   "subject": "{brand} le regala un acceso",
+   "title": "Su acceso está abierto",
+   "body": "{brand} le regala el acceso a sus artículos para suscriptores. No tiene que pagar nada.",
+   "until": "{brand} le regala el acceso a sus artículos para suscriptores hasta el {date}. No tiene que pagar nada."
   }
  },
  "rem": {
@@ -832,7 +841,10 @@
     "resent": "Nuevo ejemplar enviado",
     "closed": "Aviso cerrado"
    }
-  }
+  },
+  "gift": "{brand} le regala el acceso.",
+  "giftUntil": "Está abierto hasta el {date}. No tiene que pagar nada.",
+  "giftHelp": "No tiene que pagar nada."
  },
  "assist": {
   "open": "¿Una pregunta?",
@@ -1521,5 +1533,31 @@
   "noTenant": "Esta cuenta aún no está vinculada a ningún espacio Klubo.",
   "offManager": "Este acceso está desactivado. Actívalo en Mi cuenta y vuelve a empezar desde tu asistente.",
   "openAccount": "Abrir Mi cuenta"
+ },
+ "free": {
+  "add": "Regalar un acceso",
+  "lead": "Un periodista, un socio, alguien del equipo: la persona lee tus artículos reservados sin pagar.",
+  "email": "Su correo",
+  "first": "Nombre (opcional)",
+  "last": "Apellido (opcional)",
+  "until": "Último día",
+  "untilHelp": "Déjalo vacío para un acceso sin fecha de fin.",
+  "give": "Regalar el acceso",
+  "how": "Cómo funciona",
+  "how1": "Un correo le explica enseguida cómo iniciar sesión en tu sitio.",
+  "how2": "El acceso se cierra solo después del último día. También puedes detenerlo en cualquier momento.",
+  "how3": "Esta persona cuenta entre tus suscriptores activos.",
+  "tag": "Regalado",
+  "name": "Acceso regalado",
+  "noEnd": "Sin fecha de fin",
+  "nobodyPays": "Nadie paga por este acceso.",
+  "over": "El último día ya pasó. Elige una nueva fecha para reabrir el acceso.",
+  "err": {
+   "email": "Revisa la dirección de correo.",
+   "taken": "Esta persona ya está entre tus suscriptores. Búscala en la lista.",
+   "date": "Elige una fecha entre hoy y dentro de diez años, o déjala vacía.",
+   "tooMany": "Has regalado 100 accesos en 24 horas, el máximo. Inténtalo mañana.",
+   "failed": "Algo ha fallado. Inténtalo de nuevo."
+  }
  }
 }

@@ -60,8 +60,9 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
   // Deux abonnements avec le même email : un événement sur l'ancien, ou sur un essai non payé, ne doit pas remplacer
   // celui qui est actif (sinon résilier le doublon couperait l'accès).
   if (!fromCheckout) {
-    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
-    const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string } | null;
+    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at, free").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
+    const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string; free: boolean } | null;
+    if (o?.free && status !== "active") return null; // accès offert : seul un abonnement qui marche le remplace
     if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
   }
   const offer = current ?? (await offerOf(db, tenantId, offerId ?? sub.metadata?.klubo_offer_id));

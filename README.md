@@ -104,6 +104,10 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 `/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
 
+## Accès offerts
+
+Onglet Abonnés, « Offrir un accès » : une personne lit sans payer, jusqu’à une date ou sans fin. C’est un abonné individuel (`subscribers.free`, `free_until`) sans formule : il compte dans les abonnés actifs, reçoit un e-mail qui explique comment se connecter et peut être suspendu ou résilié. Le passage quotidien ferme les accès arrivés à leur terme (dernier jour compris). Un ancien abonné résilié peut être repris ; s’il s’abonne sur Stripe, l’accès offert s’efface. Au plus 100 accès par média en 24 h. Migration `20261227000042_free_access.sql` à appliquer **avant** de déployer le code.
+
 ## Assistant IA de l’espace abonné
 
 Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une question, l’IA (Claude) répond et propose au plus **un bouton**, qui mène aux actions existantes de la page. L’éditeur règle le nombre de conversations comprises par mois dans la fiche client (200 par défaut) ; le média l’allume dans Mon compte, avec l’adresse de son service abonnés et ce que l’assistant doit savoir.

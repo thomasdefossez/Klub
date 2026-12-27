@@ -164,8 +164,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
         <p className="msg" role="alert">{t("reader.loadError")}</p>
       ) : loaded.subs.length === 0 ? (
         <div className="pub-card">
-          <strong>{t(`reader.manual.${reader.status}`)}</strong>
-          <p>{t("reader.manualHelp", { brand: site.name })}</p>
+          <strong>{reader.gift ? t("reader.gift", { brand: site.name }) : t(`reader.manual.${reader.status}`)}</strong>
+          <p>{!reader.gift ? t("reader.manualHelp", { brand: site.name }) : reader.gift.until ? t("reader.giftUntil", { date: day(Date.parse(`${reader.gift.until}T12:00:00Z`) / 1000) }) : t("reader.giftHelp")}</p>
         </div>
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} planned={s.plannedCents === null ? null : money(s.plannedCents, s.currency)} />)

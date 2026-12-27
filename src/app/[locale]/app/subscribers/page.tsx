@@ -14,7 +14,7 @@ import { hasOption } from "@/lib/options";
 import { parisDay } from "@/lib/options-rules";
 import { RemindersCard } from "@/components/RemindersCard";
 
-const TYPES = ["all", "individual", "organization"] as const;
+const TYPES = ["all", "individual", "organization", "free"] as const;
 
 export default async function Subscribers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string; p?: string; type?: string }> }) {
   const { locale } = await params;
@@ -27,15 +27,18 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  let query = supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, status, started_at, anonymized_at, offers(kind), payers(name)", { count: "exact" }).eq("tenant_id", tenant.id).order("started_at", { ascending: false }).order("id").range((page - 1) * PER, page * PER - 1);
+  let query = supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, free, status, started_at, anonymized_at, offers(kind), payers(name)", { count: "exact" }).eq("tenant_id", tenant.id).order("started_at", { ascending: false }).order("id").range((page - 1) * PER, page * PER - 1);
   const term = typeof q === "string" ? likeSafe(q) : "";
   if (term) query = query.or(`email.ilike.%${term.replace(/[,()]/g, "")}%,last_name.ilike.%${term.replace(/[,()]/g, "")}%,first_name.ilike.%${term.replace(/[,()]/g, "")}%,org_name.ilike.%${term.replace(/[,()]/g, "")}%`);
-  if (type !== "all") query = query.eq("kind", type);
-  const [{ data, count }, option, { count: orgs }] = await Promise.all([
+  if (type === "free") query = query.eq("free", true);
+  else if (type !== "all") query = query.eq("kind", type);
+  const [{ data, count }, option, { count: orgs }, { count: frees }] = await Promise.all([
     query,
     hasOption(tenant.id, "institutions"),
     supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("kind", "organization"),
+    supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("free", true),
   ]);
+  const types = TYPES.filter((k) => k === "all" || (k === "free" ? !!frees : option || !!orgs));
   const licences = new Map((option ? await getInstitutions(tenant.id, (data ?? []).filter((s) => s.kind === "organization").map((s) => s.id)) : []).map((i) => [i.subscriber_id, i]));
   const today = parisDay();
   const total = count ?? 0;
@@ -46,7 +49,10 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
     <>
       <div className="row between">
         <div><h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.subs")}</h1><span className="s">{t("subs.total", { n: total })}</span></div>
-        {option && canEditSubscribers(role) && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
+        {canEditSubscribers(role) && <div className="row">
+          <Link className="ghost" href={`/${locale}/app/subscribers/free`}>{t("free.add")}</Link>
+          {option && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
+        </div>}
       </div>
       {!none && <RemindersCard tenantId={tenant.id} role={role} locale={locale} />}
       {!none && <form role="search" style={{ maxWidth: 400 }}>
@@ -54,9 +60,9 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
         {type !== "all" && <input type="hidden" name="type" value={type} />}
         <input id="q" type="search" name="q" defaultValue={typeof q === "string" ? q.slice(0, 60) : ""} maxLength={60} placeholder={t("subs.search")} />
       </form>}
-      {!none && (option || !!orgs) && (
+      {!none && types.length > 1 && (
         <nav className="chips" aria-label={t("subs.type.label")}>
-          {TYPES.map((k) => <Link key={k} className="chip" href={qs(1, k)} aria-current={k === type ? "true" : undefined}>{t(`subs.type.${k}`)}</Link>)}
+          {types.map((k) => <Link key={k} className="chip" href={qs(1, k)} aria-current={k === type ? "true" : undefined}>{t(`subs.type.${k}`)}</Link>)}
         </nav>
       )}
       <section className="box">
@@ -74,6 +80,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
                   <span className="who"><b>{name}</b><br /><span className="s">{!s.anonymized_at && `${s.email} · `}{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}{payer && ` · ${t("payer.by", { name: payer })}`}</span></span>
                   {s.kind === "organization" && <span className="tag">{t("subs.type.one")}</span>}
                   {state && state !== "active" && <InstitutionTag state={state} />}
+                  {s.free && <span className="tag">{t("free.tag")}</span>}
                   {kind && <span className="tag">{t(`offer.${kind}`)}</span>}
                   <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
                 </Link>

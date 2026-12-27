@@ -199,7 +199,9 @@
   "over": "Questo abbonamento è terminato. Per tornare, la persona si abbona di nuovo dalla tua pagina.",
   "n": {
    "stripe": "Stripe non ha risposto come previsto, quindi non è cambiato nulla. Riprova tra qualche minuto.",
-   "ended": "Questo abbonamento era già fermo in Stripe: non può essere riaperto da qui."
+   "ended": "Questo abbonamento era già fermo in Stripe: non può essere riaperto da qui.",
+   "offered": "L’accesso è aperto. È appena partita un’email a {email}.",
+   "offeredNoMail": "L’accesso è aperto, ma l’email non è partita. Avvisa la persona: accede al tuo sito con {email}."
   },
   "payments": "Storico pagamenti",
   "noPayments": "Nessun pagamento per ora.",
@@ -230,7 +232,8 @@
    "organization": "Organizzazioni",
    "one": "Organizzazione",
    "label": "Tipo di abbonato",
-   "none": "Ancora nessun abbonato di questo tipo."
+   "none": "Ancora nessun abbonato di questo tipo.",
+   "free": "Accessi offerti"
   }
  },
  "addr": {
@@ -558,6 +561,12 @@
    "cta": "Conferma l’iscrizione",
    "ignore": "Se non sei stato tu, ignora questa email: non riceverai nulla.",
    "footer": "Ricevi questa email perché questo indirizzo è stato inserito sul sito di {brand}."
+  },
+  "offered": {
+   "subject": "{brand} ti offre un accesso",
+   "title": "Il tuo accesso è aperto",
+   "body": "{brand} ti offre l’accesso ai suoi articoli riservati agli abbonati. Non devi pagare nulla.",
+   "until": "{brand} ti offre l’accesso ai suoi articoli riservati agli abbonati fino al {date}. Non devi pagare nulla."
   }
  },
  "rem": {
@@ -832,7 +841,10 @@
     "resent": "Nuova copia spedita",
     "closed": "Segnalazione chiusa"
    }
-  }
+  },
+  "gift": "{brand} ti offre l’accesso.",
+  "giftUntil": "È aperto fino al {date}. Non devi pagare nulla.",
+  "giftHelp": "Non devi pagare nulla."
  },
  "assist": {
   "open": "Una domanda?",
@@ -1521,5 +1533,31 @@
   "noTenant": "Questo account non è ancora collegato a nessuno spazio Klubo.",
   "offManager": "Questo accesso è disattivato. Attivalo in Il mio account, poi ricomincia dal tuo assistente.",
   "openAccount": "Apri Il mio account"
+ },
+ "free": {
+  "add": "Offri un accesso",
+  "lead": "Un giornalista, un partner, un membro del team: la persona legge i tuoi articoli riservati senza pagare.",
+  "email": "La sua email",
+  "first": "Nome (facoltativo)",
+  "last": "Cognome (facoltativo)",
+  "until": "Ultimo giorno",
+  "untilHelp": "Lascia vuoto per un accesso senza scadenza.",
+  "give": "Offri l’accesso",
+  "how": "Come funziona",
+  "how1": "Un’email le spiega subito come accedere al tuo sito.",
+  "how2": "L’accesso si chiude da solo dopo l’ultimo giorno. Puoi anche interromperlo in qualsiasi momento.",
+  "how3": "Questa persona conta tra i tuoi abbonati attivi.",
+  "tag": "Offerto",
+  "name": "Accesso offerto",
+  "noEnd": "Senza scadenza",
+  "nobodyPays": "Nessuno paga per questo accesso.",
+  "over": "L’ultimo giorno è passato. Scegli una nuova data per riaprire l’accesso.",
+  "err": {
+   "email": "Controlla l’indirizzo email.",
+   "taken": "Questa persona è già tra i tuoi abbonati. Cercala nell’elenco.",
+   "date": "Scegli una data tra oggi e dieci anni, o lascia vuoto.",
+   "tooMany": "Hai offerto 100 accessi in 24 ore, il massimo. Riprova domani.",
+   "failed": "Si è verificato un errore. Riprova."
+  }
  }
 }

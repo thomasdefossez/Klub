@@ -1,0 +1,97 @@
+-- Accès offert : un média ouvre ses articles à une personne sans la faire payer (journaliste, partenaire, équipe).
+-- C'est un abonné comme les autres (même fiche, mêmes statuts, il compte dans les abonnés actifs), sans formule ni paiement.
+alter table public.subscribers
+  add column free boolean not null default false,
+  add column free_until date, -- dernier jour compris ; vide : sans date de fin
+  add constraint subscribers_free_until check (free or free_until is null),
+  add constraint subscribers_free_kind check (not free or kind = 'individual');
+create index subscribers_free on public.subscribers(tenant_id) where free;
+
+alter table public.subscriber_emails drop constraint subscriber_emails_kind_check;
+alter table public.subscriber_emails add constraint subscriber_emails_kind_check
+  check (kind in ('welcome', 'payment_failed', 'payment_reminder', 'ended', 'offered'));
+
+-- Une personne à qui l'accès était offert s'abonne pour de bon : elle devient un abonné payant ordinaire
+create function public.end_free_on_payment() returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.stripe_subscription_id is not null then new.free := false; new.free_until := null; end if;
+  return new;
+end;
+$$;
+create trigger subscribers_free_paid before update of stripe_subscription_id on public.subscribers
+  for each row when (new.free) execute function public.end_free_on_payment();
+
+create function public.check_free_until(p_until date) returns void language plpgsql stable set search_path = '' as $$
+begin
+  if p_until not between public.paris_today() and public.paris_today() + 3660 then raise exception 'date' using errcode = '22023'; end if;
+end;
+$$;
+
+-- Offre un accès. Un ancien abonné (résilié) est repris ; un abonné en cours ou suspendu est refusé.
+-- Les messages d'erreur sont lus par l'application.
+create function public.free_access_offer(p_tenant uuid, p_email text, p_first text, p_last text, p_until date)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  v_mail text := lower(btrim(p_email));
+  v_id uuid;
+  v_payer uuid;
+begin
+  if not coalesce(public.has_role(p_tenant, array['owner', 'admin', 'manager']::public.member_role[]), false) then raise exception 'forbidden' using errcode = '42501'; end if;
+  if v_mail is null or v_mail !~ '^[^\s@]{1,64}@[^\s@]+\.[a-z]{2,24}$' then raise exception 'email' using errcode = '22023'; end if;
+  perform public.check_free_until(p_until);
+  -- Chaque accès offert envoie un e-mail : 100 par jour et par média au plus, comptés l'un après l'autre
+  perform pg_advisory_xact_lock(hashtextextended(p_tenant::text, 42));
+  if (select count(*) from public.audit_log a where a.tenant_id = p_tenant and a.action = 'subscriber.offered' and a.at > now() - interval '1 day') >= 100 then
+    raise exception 'too many' using errcode = '22023';
+  end if;
+
+  select id, payer_id into v_id, v_payer from public.subscribers
+    where tenant_id = p_tenant and email = v_mail and kind = 'individual' and status = 'cancelled' for update;
+  if found then
+    -- L'ancien abonnement Stripe est détaché : un événement tardif ne doit pas refermer l'accès, ni une relance repartir
+    update public.subscribers set status = 'active', free = true, free_until = p_until, started_at = now(), offer_id = null, payer_id = null,
+        first_name = coalesce(nullif(btrim(p_first), ''), first_name), last_name = coalesce(nullif(btrim(p_last), ''), last_name),
+        stripe_subscription_id = null, cancel_at_period_end = false, current_period_end = null
+      where id = v_id;
+    update public.payment_reminders set status = 'stopped', next_on = null, closed_at = now() where subscriber_id = v_id and status = 'open';
+    perform public.payer_sweep(v_payer);
+  else
+    begin
+      insert into public.subscribers(tenant_id, email, first_name, last_name, free, free_until)
+        values (p_tenant, v_mail, nullif(btrim(p_first), ''), nullif(btrim(p_last), ''), true, p_until) returning id into v_id;
+    exception when unique_violation then raise exception 'taken' using errcode = '22023';
+    end;
+  end if;
+  perform public.log_action(p_tenant, 'subscriber.offered', v_id::text);
+  return v_id;
+end;
+$$;
+
+-- Change la date de fin. Un accès arrivé à son terme se rouvre ; un accès résilié à la main reste résilié.
+create function public.free_access_until(p_tenant uuid, p_subscriber uuid, p_until date)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not coalesce(public.has_role(p_tenant, array['owner', 'admin', 'manager']::public.member_role[]), false) then raise exception 'forbidden' using errcode = '42501'; end if;
+  perform public.check_free_until(p_until);
+  update public.subscribers set free_until = p_until,
+      status = case when status = 'cancelled' and free_until < public.paris_today() then 'active' else status end
+    where id = p_subscriber and tenant_id = p_tenant and free;
+  if not found then raise exception 'not found' using errcode = 'P0002'; end if;
+  perform public.log_action(p_tenant, 'subscriber.free_until', p_subscriber::text);
+end;
+$$;
+
+-- Chaque matin : un accès dont le dernier jour est passé se ferme
+create function public.end_free_access()
+returns void language sql security definer set search_path = '' as $$
+  update public.subscribers set status = 'cancelled' where free and status <> 'cancelled' and free_until < public.paris_today();
+$$;
+
+revoke all on function public.end_free_on_payment(), public.check_free_until(date), public.free_access_offer(uuid, text, text, text, date),
+  public.free_access_until(uuid, uuid, date), public.end_free_access() from public, anon, authenticated;
+grant execute on function public.free_access_offer(uuid, text, text, text, date), public.free_access_until(uuid, uuid, date) to authenticated;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant execute on function public.end_free_access() to service_role';
+  end if;
+end $$;
