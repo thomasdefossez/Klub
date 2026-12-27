@@ -49,7 +49,7 @@ begin
     where tenant_id = p_tenant and email = v_mail and kind = 'individual' and status = 'cancelled' for update;
   if found then
     -- L'ancien abonnement Stripe est détaché : un événement tardif ne doit pas refermer l'accès, ni une relance repartir
-    update public.subscribers set status = 'active', free = true, free_until = p_until, started_at = now(), offer_id = null, payer_id = null,
+    update public.subscribers set status = 'active', free = true, free_until = p_until, started_at = now(), offer_id = null, price_cents = null, payer_id = null,
         first_name = coalesce(nullif(btrim(p_first), ''), first_name), last_name = coalesce(nullif(btrim(p_last), ''), last_name),
         stripe_subscription_id = null, cancel_at_period_end = false, current_period_end = null
       where id = v_id;

@@ -10,8 +10,8 @@ import { createClient } from "@/lib/supabase/server";
 export async function paperOffers(tenantId: string, locale: Locale) {
   if (!(await hasOption(tenantId, "print"))) return [];
   const [t, supabase] = await Promise.all([getTranslations({ locale, namespace: "offer" }), createClient()]);
-  const { data } = await supabase.from("offers").select("id, kind").eq("tenant_id", tenantId).eq("active", true).eq("print", true);
-  return (data ?? []).map((o) => ({ id: o.id as string, label: t(o.kind) }));
+  const { data } = await supabase.from("offers").select("id, kind, name").eq("tenant_id", tenantId).eq("active", true).eq("print", true);
+  return (data ?? []).map((o) => ({ id: o.id as string, label: o.name ?? t(o.kind) }));
 }
 
 type Org = { id: string; org_name: string; email: string; first_name: string | null; last_name: string | null; offer_id: string | null };

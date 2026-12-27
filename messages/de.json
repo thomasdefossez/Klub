@@ -101,7 +101,7 @@
   "next": "Nächster Schritt →",
   "offersTitle": "Lege deine Tarife fest.",
   "offersLead": "Gib deine eigenen Preise ein. Deaktiviere einen Tarif, wenn du ihn nicht brauchst.",
-  "priceInvalid": "Gib für jeden aktiven Tarif einen Preis zwischen 0 und 10.000 € ein.",
+  "priceInvalid": "Gib für jeden aktiven Tarif einen Preis zwischen 0,50 und 10.000 € ein.",
   "needOne": "Lass mindestens den Monats- oder Jahrestarif aktiv.",
   "payTitle": "Wie bezahlen deine Abonnenten?",
   "payLead": "Die Anbindung des Zahlungsanbieters (zuerst Stripe) kommt in der nächsten Version. Dein Dashboard kannst du schon erkunden.",
@@ -114,13 +114,13 @@
   "duo": "Duo-Option",
   "price": "Preis inkl. MwSt. (€)",
   "active": "Aktiv",
-  "print": "Enthält die Printausgabe"
+  "print": "Enthält die Printausgabe",
+  "quarter": "Vierteljährlich"
  },
  "offerDesc": {
   "month": "Ohne Bindung, monatlich verlängert.",
   "year": "Einmalig für das Jahr bezahlt.",
-  "trial": "Erster Monat günstig, dann monatlich.",
-  "duo": "Eine Zusatzoption: Print, Lieferung, Termin…"
+  "quarter": "Alle 3 Monate verlängert."
  },
  "nav": {
   "dash": "Dashboard",
@@ -351,12 +351,6 @@
   "refunded": "Erstattet",
   "pending": "Ausstehend"
  },
- "offers": {
-  "edit": "Meine Tarife bearbeiten",
-  "count": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
-  "saved": "Tarife gespeichert.",
-  "notSold": "Noch nicht auf deiner Seite erhältlich."
- },
  "acc": {
   "lead": "Dein Bereich: dein Tarif, deine Rechnungen und dein Team.",
   "invoices": "Rechnungen",
@@ -419,7 +413,17 @@
   "thanksTitle": "Willkommen an Bord!",
   "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach.",
   "saveBadge": "−{n} %",
-  "print": "Printausgabe an Ihre Adresse geliefert"
+  "print": "Printausgabe an Ihre Adresse geliefert",
+  "perQuarter": "/ Quartal",
+  "welcomeBadge": "Willkommensangebot",
+  "introFor": {
+   "month": "{n, plural, one {im ersten Monat} other {/ Monat in den ersten # Monaten}}",
+   "quarter": "{n, plural, one {im ersten Quartal} other {/ Quartal in den ersten # Quartalen}}",
+   "year": "im ersten Jahr"
+  },
+  "then": "danach {price}",
+  "offerGone": "Dieses Angebot ist nicht mehr verfügbar.",
+  "allOffers": "Alle Tarife ansehen"
  },
  "brand": {
   "lead": "Deine Abonnenten sehen nur deine Marke. Änderungen sind sofort nach dem Speichern online.",
@@ -522,7 +526,8 @@
   },
   "plan": {
    "month": "monatlich",
-   "year": "jährlich"
+   "year": "jährlich",
+   "quarter": "vierteljährlich"
   },
   "failed": {
    "subject": "Ihre Zahlung an {brand} ist fehlgeschlagen",
@@ -1589,6 +1594,69 @@
    "date": "Wähle ein Datum zwischen heute und in zehn Jahren oder lass es leer.",
    "tooMany": "Du hast in 24 Stunden 100 Zugänge geschenkt, das ist das Maximum. Versuche es morgen erneut.",
    "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  }
+ },
+ "offers": {
+  "lead": "Was deine Leser kaufen können. Ein Angebot, ein Preis.",
+  "create": "Angebot erstellen",
+  "newTitle": "Neues Angebot",
+  "editTitle": "Angebot bearbeiten",
+  "back": "Zurück zu den Angeboten",
+  "models": "Starte mit einer Vorlage",
+  "model": {
+   "month": "Ohne Bindung",
+   "year": "Einmal bezahlt",
+   "intro": "Kleiner Preis am Anfang",
+   "link": "Über einen eigenen Link"
+  },
+  "discovery": "Kennenlernen",
+  "reduced": "Studierende",
+  "perkAll": "Unbegrenzter Zugang",
+  "perkFree": "Ohne Bindung",
+  "name": "Name des Angebots",
+  "paid": "Zahlung",
+  "every": {
+   "month": "jeden Monat",
+   "quarter": "alle 3 Monate",
+   "year": "jedes Jahr"
+  },
+  "keep": "Ein neuer Preis gilt für neue Abonnenten. Bestehende behalten ihren. Um den Zahlungsrhythmus zu ändern, dupliziere das Angebot.",
+  "intro": "Willkommenspreis",
+  "introHelp": "Am Anfang günstiger, danach automatisch der normale Preis.",
+  "introPrice": "Startpreis (€)",
+  "during": "Dauer",
+  "len": {
+   "month": "{n, plural, one {der erste Monat} other {die ersten # Monate}}",
+   "quarter": "{n, plural, one {das erste Quartal} other {die ersten # Quartale}}",
+   "year": "das erste Jahr"
+  },
+  "perks": "Was der Abonnent bekommt",
+  "perkN": "Vorteil {n}",
+  "optional": "Optional",
+  "link": "Nur für Personen mit dem Link",
+  "linkHelp": "Für Studierende, eine Messe, einen Partner. Es erscheint nicht auf deiner Seite.",
+  "preview": "Was dein Leser sieht",
+  "sell": "Verkauf starten",
+  "edit": "Bearbeiten",
+  "copy": "Duplizieren",
+  "copyOf": "{name} (Kopie)",
+  "copyLink": "Link kopieren",
+  "copied": "Link kopiert",
+  "withdraw": "Zurückziehen",
+  "restore": "Wieder verkaufen",
+  "tag": {
+   "on": "Im Verkauf",
+   "link": "Per Link",
+   "off": "Zurückgezogen"
+  },
+  "offHelp": "Nicht mehr im Verkauf. Bestehende Abonnenten laufen normal weiter.",
+  "none": "Auf deiner Seite ist kein Angebot im Verkauf: Noch kann sich dort niemand anmelden.",
+  "done": "Dein Angebot ist gespeichert.",
+  "vatSaved": "MwSt.-Satz gespeichert.",
+  "err": {
+   "name": "Gib deinem Angebot einen Namen.",
+   "price": "Gib einen Preis zwischen 0,50 und 10.000 € ein.",
+   "intro": "Der Startpreis ist 0 € (gratis) oder mindestens 0,50 € und niedriger als der normale Preis."
   }
  }
 }

@@ -24,7 +24,7 @@ insert into public.subscribers(tenant_id, email, offer_id, status, stripe_subscr
 insert into public.subscribers(tenant_id, email, first_name, offer_id, status, stripe_subscription_id, stripe_customer_id, cancel_at_period_end, current_period_end)
   values (:'ta', 'ancien@fa.fr', 'Léa', :'o', 'cancelled', 'sub_42old', 'cus_42old', true, now()) returning id as old \gset
 insert into public.payers(tenant_id, name, email) values (:'ta', 'Payeur', 'p@fa.fr') returning id as p \gset
-update public.subscribers set payer_id = :'p' where id = :'old';
+update public.subscribers set payer_id = :'p', price_cents = 700 where id = :'old';
 insert into public.payment_reminders(tenant_id, subscriber_id, invoice_id, amount_cents, failed_at) values (:'ta', :'old', 'in_42', 700, now());
 select set_config('t.ta', :'ta', false), set_config('t.old', :'old', false);
 
@@ -65,7 +65,7 @@ do $$ begin
 end $$;
 reset role;
 do $$ begin
-  assert (select status = 'active' and free and first_name = 'Léa' and offer_id is null and payer_id is null and stripe_subscription_id is null and stripe_customer_id = 'cus_42old'
+  assert (select status = 'active' and free and first_name = 'Léa' and offer_id is null and price_cents is null and payer_id is null and stripe_subscription_id is null and stripe_customer_id = 'cus_42old'
     and not cancel_at_period_end and current_period_end is null and cancelled_at is null from public.subscribers where id = current_setting('t.old')::uuid), 'repris';
   assert (select status from public.payment_reminders where invoice_id = 'in_42') = 'stopped', 'relance arrêtée';
   assert not exists (select 1 from public.payers where tenant_id = current_setting('t.ta')::uuid), 'payeur effacé';

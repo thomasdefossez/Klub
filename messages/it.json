@@ -101,7 +101,7 @@
   "next": "Passo successivo →",
   "offersTitle": "Definisci i tuoi piani.",
   "offersLead": "Inserisci i tuoi prezzi. Disattiva un piano se non ti serve.",
-  "priceInvalid": "Inserisci un prezzo tra 0 e 10.000 € per ogni piano attivo.",
+  "priceInvalid": "Inserisci un prezzo tra 0,50 e 10.000 € per ogni piano attivo.",
   "needOne": "Tieni attivo almeno il piano mensile o annuale.",
   "payTitle": "Come pagheranno i tuoi abbonati?",
   "payLead": "Il collegamento al fornitore di pagamento (prima Stripe) arriva nella prossima versione. Puoi già esplorare la tua dashboard.",
@@ -114,13 +114,13 @@
   "duo": "Opzione duo",
   "price": "Prezzo IVA inclusa (€)",
   "active": "Attivo",
-  "print": "Include la versione cartacea"
+  "print": "Include la versione cartacea",
+  "quarter": "Trimestrale"
  },
  "offerDesc": {
   "month": "Senza vincoli, si rinnova ogni mese.",
   "year": "Pagato in un’unica soluzione per l’anno.",
-  "trial": "Primo mese a prezzo ridotto, poi mensile.",
-  "duo": "Un’opzione in più: carta, consegna, sessione…"
+  "quarter": "Si rinnova ogni 3 mesi."
  },
  "nav": {
   "dash": "Dashboard",
@@ -351,12 +351,6 @@
   "refunded": "Rimborsato",
   "pending": "In attesa"
  },
- "offers": {
-  "edit": "Modifica i miei piani",
-  "count": "{n, plural, one {# abbonato} other {# abbonati}}",
-  "saved": "Piani salvati.",
-  "notSold": "Non ancora in vendita sulla tua pagina."
- },
  "acc": {
   "lead": "Il tuo spazio: abbonamento, fatture e team.",
   "invoices": "Fatture",
@@ -419,7 +413,17 @@
   "thanksTitle": "Benvenuto a bordo!",
   "thanksLead": "Il tuo abbonamento è attivo. Una ricevuta sta arrivando nella tua casella.",
   "saveBadge": "−{n}%",
-  "print": "Edizione cartacea consegnata al tuo indirizzo"
+  "print": "Edizione cartacea consegnata al tuo indirizzo",
+  "perQuarter": "/ trimestre",
+  "welcomeBadge": "Offerta di benvenuto",
+  "introFor": {
+   "month": "{n, plural, one {il primo mese} other {/ mese per i primi # mesi}}",
+   "quarter": "{n, plural, one {il primo trimestre} other {/ trimestre per i primi # trimestri}}",
+   "year": "il primo anno"
+  },
+  "then": "poi {price}",
+  "offerGone": "Questa offerta non è più disponibile.",
+  "allOffers": "Vedi tutti i piani"
  },
  "brand": {
   "lead": "I tuoi abbonati vedono solo il tuo marchio. Le modifiche sono online appena salvi.",
@@ -522,7 +526,8 @@
   },
   "plan": {
    "month": "mensile",
-   "year": "annuale"
+   "year": "annuale",
+   "quarter": "trimestrale"
   },
   "failed": {
    "subject": "Il pagamento per {brand} non è andato a buon fine",
@@ -1589,6 +1594,69 @@
    "date": "Scegli una data tra oggi e dieci anni, o lascia vuoto.",
    "tooMany": "Hai offerto 100 accessi in 24 ore, il massimo. Riprova domani.",
    "failed": "Si è verificato un errore. Riprova."
+  }
+ },
+ "offers": {
+  "lead": "Ciò che i tuoi lettori possono acquistare. Un’offerta, un prezzo.",
+  "create": "Crea un’offerta",
+  "newTitle": "Nuova offerta",
+  "editTitle": "Modifica l’offerta",
+  "back": "Torna alle offerte",
+  "models": "Parti da un modello",
+  "model": {
+   "month": "Senza vincoli",
+   "year": "Pagato in una volta",
+   "intro": "Prezzo ridotto all’inizio",
+   "link": "Con un link riservato"
+  },
+  "discovery": "Scoperta",
+  "reduced": "Studenti",
+  "perkAll": "Accesso illimitato",
+  "perkFree": "Senza vincoli",
+  "name": "Nome dell’offerta",
+  "paid": "Pagamento",
+  "every": {
+   "month": "ogni mese",
+   "quarter": "ogni 3 mesi",
+   "year": "ogni anno"
+  },
+  "keep": "Un nuovo prezzo vale per i nuovi abbonati. Quelli attuali mantengono il loro. Per cambiare la frequenza di pagamento, duplica l’offerta.",
+  "intro": "Prezzo di benvenuto",
+  "introHelp": "Più basso all’inizio, poi il prezzo normale, in automatico.",
+  "introPrice": "Prezzo iniziale (€)",
+  "during": "Per",
+  "len": {
+   "month": "{n, plural, one {il primo mese} other {i primi # mesi}}",
+   "quarter": "{n, plural, one {il primo trimestre} other {i primi # trimestri}}",
+   "year": "il primo anno"
+  },
+  "perks": "Cosa ottiene l’abbonato",
+  "perkN": "Vantaggio {n}",
+  "optional": "Facoltativo",
+  "link": "Solo per chi ha il link",
+  "linkHelp": "Per studenti, una fiera, un partner. Non appare sulla tua pagina.",
+  "preview": "Cosa vede il tuo lettore",
+  "sell": "Metti in vendita",
+  "edit": "Modifica",
+  "copy": "Duplica",
+  "copyOf": "{name} (copia)",
+  "copyLink": "Copia il link",
+  "copied": "Link copiato",
+  "withdraw": "Ritira",
+  "restore": "Rimetti in vendita",
+  "tag": {
+   "on": "In vendita",
+   "link": "Con link",
+   "off": "Ritirata"
+  },
+  "offHelp": "Non più in vendita. Gli abbonati attuali continuano normalmente.",
+  "none": "Nessuna offerta è in vendita sulla tua pagina: per ora nessuno può abbonarsi.",
+  "done": "La tua offerta è salvata.",
+  "vatSaved": "Aliquota IVA salvata.",
+  "err": {
+   "name": "Dai un nome alla tua offerta.",
+   "price": "Inserisci un prezzo tra 0,50 e 10.000 €.",
+   "intro": "Il prezzo iniziale è 0 € (gratis) o almeno 0,50 €, e più basso del prezzo normale."
   }
  }
 }

@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { stripe } from "@/lib/stripe";
 import { seal, unseal, type Site } from "@/lib/paywall";
 import type { Locale } from "@/i18n/routing";
+import type { Period } from "@/lib/offers";
 import { stripeLive } from "@/lib/server-env";
 
 // Espace abonné : session du lecteur, puis lecture en direct chez Stripe (abonnement, carte, factures).
@@ -75,7 +76,9 @@ export type ReaderSub = {
   state: "active" | "ending" | "late" | "paused" | "ended";
   unpaid: boolean;
   resumable: boolean;
-  interval: "month" | "year" | null;
+  interval: Period | null;
+  /** Offre Klubo du prix en cours */
+  offerId: string | null;
   amountCents: number | null;
   currency: string;
   until: number | null;
@@ -101,7 +104,8 @@ function toView(s: Stripe.Subscription): ReaderSub {
   const ending = s.cancel_at_period_end || !!s.cancel_at;
   const state: ReaderSub["state"] =
     s.status === "canceled" ? "ended" : ending ? "ending" : s.status === "past_due" || s.status === "unpaid" ? "late" : s.status === "paused" || s.pause_collection ? "paused" : "active";
-  const interval = item?.price.recurring?.interval as string | undefined;
+  const { interval: unit, interval_count: count } = item?.price.recurring ?? {};
+  const interval: Period | null = unit === "month" && count === 3 ? "quarter" : unit === "month" && count === 1 ? "month" : unit === "year" && count === 1 ? "year" : null;
   const schedule = s.schedule && typeof s.schedule === "object" && s.schedule.status === "active" ? s.schedule : null;
   const ours = !!schedule?.metadata?.klubo_next; // les programmations faites par le client dans Stripe ne sont pas touchées
   const planned = ours && interval === "year";
@@ -112,7 +116,8 @@ function toView(s: Stripe.Subscription): ReaderSub {
     state,
     unpaid: s.status === "unpaid",
     resumable: s.cancel_at_period_end && s.status !== "canceled",
-    interval: interval === "month" || interval === "year" ? interval : null,
+    interval,
+    offerId: item?.price.metadata?.klubo_offer_id ?? null,
     amountCents: item?.price.unit_amount ?? null,
     currency: item?.price.currency ?? "eur",
     until: s.status === "canceled" ? s.ended_at : (s.cancel_at ?? item?.current_period_end ?? null),

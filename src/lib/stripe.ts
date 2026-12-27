@@ -1,8 +1,12 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { getTranslations } from "next-intl/server";
 import Stripe from "stripe";
+import { defaultLocale, isLocale } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import { serverEnv } from "@/lib/server-env";
 import { adminClient } from "@/lib/supabase/admin";
+import { introCoupon, PERIOD_MONTHS, type Offer } from "@/lib/offers";
 import { taxRateParams, type VatBps } from "@/lib/vat-rules";
 
 let client: Stripe | undefined;
@@ -79,27 +83,54 @@ export async function deleteCustomer(customer: string, subscription: string | nu
   return "deleted";
 }
 
-const INTERVAL = { month: "month", year: "year" } as const;
-export type SellableKind = keyof typeof INTERVAL;
+type Priced = Pick<Offer, "id" | "kind" | "price_cents"> & { stripe_price_id: string | null; stripe_price_cents: number | null };
 
 /**
- * Prix Stripe de la formule, créé sur le compte du client. Un prix Stripe est immuable :
- * si le client a changé son tarif, on en crée un nouveau (clé d'idempotence liée au montant).
+ * Prix Stripe de l'offre, créé sur le compte du client. Un prix Stripe est immuable : si le client a changé son tarif
+ * ou le nom de l'offre, la base oublie l'ancien et on en crée un nouveau. Le nom, lu par l'abonné sur sa facture, est dans la langue du média.
  */
-export async function ensurePrice(o: { id: string; kind: SellableKind; price_cents: number; stripe_price_id: string | null; stripe_price_cents: number | null }, accountId: string, brand: string) {
+export async function ensurePrice(o: Priced, accountId: string) {
   if (o.stripe_price_id && o.stripe_price_cents === o.price_cents) return o.stripe_price_id;
+  const db = adminClient();
+  const { data, error } = await db.from("offers").select("name, tenants(name, locale)").eq("id", o.id).single();
+  if (error) throw new Error(error.message);
+  const { name, tenants: tenant } = data as unknown as { name: string | null; tenants: { name: string; locale: string } };
+  const t = await getTranslations({ locale: isLocale(tenant.locale) ? tenant.locale : defaultLocale, namespace: "offer" });
+  const label = `${tenant.name} · ${name ?? t(o.kind)}`;
   const price = await stripe().prices.create(
     {
       currency: "eur",
       unit_amount: o.price_cents,
-      recurring: { interval: INTERVAL[o.kind] },
-      product_data: { name: `${brand} · ${o.kind === "month" ? "Monthly" : "Yearly"}`, metadata: { klubo_offer_id: o.id } },
+      recurring: o.kind === "year" ? { interval: "year" } : { interval: "month", interval_count: PERIOD_MONTHS[o.kind] },
+      product_data: { name: label, metadata: { klubo_offer_id: o.id } },
       metadata: { klubo_offer_id: o.id },
     },
-    { stripeAccount: accountId, idempotencyKey: `price-${o.id}-${o.price_cents}` },
+    { stripeAccount: accountId, idempotencyKey: `price-${o.id}-${o.price_cents}-${createHash("sha256").update(label).digest("hex").slice(0, 16)}` },
   );
-  await adminClient().from("offers").update({ stripe_price_id: price.id, stripe_price_cents: o.price_cents } as never).eq("id", o.id);
+  // Retenu seulement si l'offre n'a pas changé entre-temps
+  const save = db.from("offers").update({ stripe_price_id: price.id, stripe_price_cents: o.price_cents } as never).eq("id", o.id).eq("price_cents", o.price_cents);
+  await (name === null ? save.is("name", null) : save.eq("name", name));
   return price.id;
+}
+
+/** Remise Stripe du prix de bienvenue, créée au premier achat puis réutilisée. `null` si l'offre n'en a pas. */
+export async function ensureIntroCoupon(o: Pick<Offer, "id" | "kind" | "price_cents" | "intro_price_cents" | "intro_periods">, accountId: string, locale: string): Promise<string | null> {
+  const coupon = introCoupon(o);
+  if (!coupon) return null;
+  const opts = { stripeAccount: accountId };
+  const code = (e: unknown) => (e instanceof Stripe.errors.StripeInvalidRequestError ? e.code : null);
+  try {
+    await stripe().coupons.retrieve(coupon.id, {}, opts);
+  } catch (e) {
+    if (code(e) !== "resource_missing") throw e;
+    const t = await getTranslations({ locale: isLocale(locale) ? locale : defaultLocale, namespace: "pub" });
+    try {
+      await stripe().coupons.create({ ...coupon, name: t("welcomeBadge") }, opts);
+    } catch (again) {
+      if (code(again) !== "resource_already_exists") throw again; // deux premiers acheteurs en même temps
+    }
+  }
+  return coupon.id;
 }
 
 /** Taux de TVA du média sur son propre compte Stripe, créé au premier paiement puis réutilisé. */

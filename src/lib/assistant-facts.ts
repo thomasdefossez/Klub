@@ -54,7 +54,7 @@ export function assistantFacts(i: FactsInput): { facts: string; actions: Map<str
     return {
       number: n,
       state: STATE[s.state],
-      plan: s.interval === "month" ? "monthly" : s.interval === "year" ? "yearly" : "other",
+      plan: s.interval === "month" ? "monthly" : s.interval === "year" ? "yearly" : s.interval === "quarter" ? "quarterly" : "other",
       price: s.amountCents === null ? null : money(s.amountCents, s.currency),
       ...dated,
       card_expires: s.card ? `${String(s.card.month).padStart(2, "0")}/${s.card.year}` : null,

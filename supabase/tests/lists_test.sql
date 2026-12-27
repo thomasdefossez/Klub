@@ -23,7 +23,7 @@ insert into public.subscribers(tenant_id, email, status, started_at) values
  (:'tl', 'nouveau@x.fr', 'active', now() - interval '2 days'),
  (:'tl', 'abandon@x.fr', 'cancelled', now() - interval '2 days');
 insert into public.subscribers(tenant_id, kind, org_name, email, started_at) values (:'tl', 'organization', 'Bibliothèque', 'biblio@x.fr', now() - interval '90 days');
-insert into public.offers(tenant_id, kind, price_cents, print) values (:'tl', 'month', 799, true) on conflict (tenant_id, kind) do update set print = true;
+insert into public.offers(tenant_id, kind, price_cents, print) values (:'tl', 'month', 799, true);
 insert into public.subscribers(tenant_id, email, started_at, offer_id) select :'tl', 'papier@x.fr', now() - interval '90 days', id from public.offers where tenant_id = :'tl' and kind = 'month';
 create function pg_temp.sid(m text) returns uuid language sql as $$ select id from public.subscribers where email = m and tenant_id = current_setting('l.tl')::uuid $$;
 create function pg_temp.members(flag text) returns text[] language plpgsql as $$

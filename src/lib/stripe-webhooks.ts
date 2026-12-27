@@ -43,6 +43,7 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     current_period_end: periodEnd,
     cancel_at_period_end: sub.cancel_at_period_end,
     stripe_customer_id: idOf(sub.customer),
+    price_cents: item?.price?.unit_amount ?? null,
   };
   const { data: existing } = await db.from("subscribers").select("id").eq("stripe_subscription_id", sub.id).maybeSingle();
   // Le prix en cours fait foi : il change avec la formule, la métadonnée de l'abonnement garde celle du départ.
