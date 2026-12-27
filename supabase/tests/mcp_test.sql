@@ -32,6 +32,7 @@ insert into public.payments(tenant_id, subscriber_id, amount_cents, status, prov
 insert into public.subscriber_addresses(subscriber_id, tenant_id, line1, postcode, city, country, status) values ('00000000-0000-0000-0000-0000000041a1', :'ta', '1 rue Cachée', '75001', 'Paris', 'FR', 'ok');
 insert into public.support_requests(tenant_id, subscriber_id, messages) values
  (:'ta', '00000000-0000-0000-0000-0000000041a1', '[{"q":"Où est ma facture ?","a":"Ici."}]'), (:'tb', '00000000-0000-0000-0000-0000000041b1', '[{"q":"secret de Max","a":"x"}]');
+update public.tenants set einvoice_iban = case when id = :'ta' then 'FR7630006000011234567890189' else 'FR7612345678901234567890123' end where id in (:'ta', :'tb');
 insert into public.einvoices(id, tenant_id, subscriber_id, sandbox, year, seq, buyer_name, total_cents, iban, issued_on, due_on, status, superpdp_id) values
  (gen_random_uuid(), :'ta', '00000000-0000-0000-0000-0000000041a1', false, 2026, 1, 'Univ A', 12000, 'FR7612345', '2026-01-01', '2026-02-01', 'sent', 4001),
  (gen_random_uuid(), :'tb', '00000000-0000-0000-0000-0000000041b1', false, 2026, 1, 'Client de Max', 5000, 'FR7699999', '2026-01-01', '2026-02-01', 'sent', 4002);

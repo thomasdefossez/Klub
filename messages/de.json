@@ -1470,13 +1470,17 @@
    "amount": "Prüfe den Betrag.",
    "due": "Das Zahlungsdatum darf nicht in der Vergangenheit liegen.",
    "iban": "Prüfe deine IBAN.",
+   "noIban": "Vor der ersten Rechnung gibt der Inhaber oder ein Admin die IBAN in Mein Konto ein.",
    "vat": "Wähle zuerst deinen MwSt.-Satz.",
    "busy": "Eine andere Rechnung wird gerade gesendet. Versuche es in zwei Minuten erneut.",
    "sent": "Diese Rechnung wurde bereits gesendet. Lade die Seite neu.",
    "uncertain": "Super PDP hat nicht rechtzeitig geantwortet. Sende die Rechnung nicht erneut: Lade die Seite in zwei Minuten neu und aktualisiere den Status.",
    "refused": "Super PDP hat die Rechnung vor dem Versand abgelehnt. Die Antwort:",
    "link": "Die Verknüpfung mit Super PDP ist unterbrochen. Der Inhaber muss das Konto neu verknüpfen."
-  }
+  },
+  "ibanHelp": "Steht auf allen E-Rechnungen. Nur der Inhaber und Admins können sie ändern.",
+  "ibanSaved": "IBAN gespeichert.",
+  "ibanFixed": "Vom Inhaber oder einem Admin in Mein Konto festgelegt."
  },
  "mcp": {
   "title": "Deine Daten in Claude oder ChatGPT",

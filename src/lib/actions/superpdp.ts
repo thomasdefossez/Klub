@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { isLocale } from "@/i18n/routing";
 import { parseCompanyIds } from "@/lib/company-ids";
-import { canEditSubscribers, getMembership, getUser } from "@/lib/dal";
+import { canEditSubscribers, canManageTeam, getMembership, getUser } from "@/lib/dal";
 import { buildInvoice, frenchVat, isDay, parseAmount, parseEAddress, parseIban, vatCents } from "@/lib/einvoice-rules";
 import { parisDay } from "@/lib/options-rules";
 import { createClient } from "@/lib/supabase/server";
@@ -46,7 +46,7 @@ export async function disconnectSuperPdp(_: LinkState, fd: FormData): Promise<Li
   revalidatePath(`/${locale}/app`, "layout");
 }
 
-const FIELDS = ["name", "siren", "address", "line1", "postcode", "city", "label", "from", "to", "amount", "due", "iban"] as const;
+const FIELDS = ["name", "siren", "address", "line1", "postcode", "city", "label", "from", "to", "amount", "due"] as const;
 export type InvoiceValues = Record<(typeof FIELDS)[number], string>;
 export type InvoiceError = "name" | "siren" | "address" | "place" | "label" | "period" | "amount" | "due" | "iban" | "vat" | "busy" | "sent" | "uncertain" | "refused" | "link" | "failed";
 export type InvoiceState = { ok?: string; error?: InvoiceError; detail?: string; typed?: InvoiceValues } | undefined;
@@ -65,7 +65,7 @@ export async function sendEInvoice(_: InvoiceState, fd: FormData): Promise<Invoi
   const supabase = await createClient();
   const [{ data: c }, { data: t }, { data: s }] = await Promise.all([
     supabase.from("superpdp_connections").select("sandbox, broken").eq("tenant_id", m.tenant.id).maybeSingle(),
-    supabase.from("tenants").select("vat_bps, vat_number").eq("id", m.tenant.id).maybeSingle(),
+    supabase.from("tenants").select("vat_bps, vat_number, einvoice_iban").eq("id", m.tenant.id).maybeSingle(),
     supabase.from("subscribers").select("vat_number, payer_id, payers(vat_number)").eq("id", sub.data).eq("tenant_id", m.tenant.id).maybeSingle(),
   ]);
   if (!c || c.broken) return fail("link");
@@ -78,7 +78,8 @@ export async function sendEInvoice(_: InvoiceState, fd: FormData): Promise<Invoi
   const siren = c.sandbox ? (/^\d{9}(\d{5})?$/.test(digits) ? digits : "") : "ok" in checked ? checked.ok.siren : "";
   const address = parseEAddress(typed.address || siren.slice(0, 9));
   const netCents = parseAmount(typed.amount);
-  const iban = parseIban(typed.iban);
+  // Fixé dans Mon compte par le propriétaire ou un admin : jamais pris dans le formulaire
+  const iban = parseIban((t.einvoice_iban as string | null) ?? "");
   if (!line(80).safeParse(typed.name).success) return fail("name");
   if (!siren) return fail("siren");
   if (!address || (!c.sandbox && !address.startsWith(siren.slice(0, 9)))) return fail("address");
@@ -133,4 +134,22 @@ export async function followEInvoices(_: FollowState, fd: FormData): Promise<Fol
     return { error: e instanceof NotConnected ? "link" : "failed" };
   }
   revalidatePath(`/${locale}/app/subscribers`, "layout");
+}
+
+export type IbanState = { ok?: true; error?: "iban" | "failed"; typed?: string } | undefined;
+
+/** IBAN inscrit sur toutes les factures électroniques du média. Propriétaire ou admin seulement, vérifié ici ET par la RLS. */
+export async function saveEInvoiceIban(_: IbanState, fd: FormData): Promise<IbanState> {
+  const locale = fd.get("locale");
+  const typed = String(fd.get("iban") ?? "").slice(0, 60);
+  const m = await getMembership();
+  if (!isLocale(locale) || !m || !canManageTeam(m.role)) return { error: "failed", typed };
+  const iban = parseIban(typed);
+  if (!iban) return { error: "iban", typed };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("tenants").update({ einvoice_iban: iban } as never).eq("id", m.tenant.id).select("id");
+  if (error || !data?.length) return { error: "failed", typed };
+  await supabase.rpc("log_action", { tid: m.tenant.id, act: "einvoice.iban", tgt: `…${iban.slice(-4)}` });
+  revalidatePath(`/${locale}/app`, "layout");
+  return { ok: true };
 }
