@@ -8,8 +8,10 @@ import { seal, unseal, type Site } from "@/lib/paywall";
 import type { Locale } from "@/i18n/routing";
 import type { Period } from "@/lib/offers";
 import { stripeLive } from "@/lib/server-env";
+import { mollieConfigured, mollieLive } from "@/lib/mollie";
 
 // Espace abonné : session du lecteur, puis lecture en direct chez Stripe (abonnement, carte, factures).
+// Un abonnement payé par Mollie est tenu par Klubo : il se lit dans la base.
 // Session courte, dans un cookie HttpOnly propre à la marque, distincte du jeton de lecture du paywall.
 
 const PURPOSE = "klubo-reader-account-v1";
@@ -72,6 +74,7 @@ export async function readerUrls(site: Site, locale: Locale) {
 
 export type ReaderSub = {
   id: string;
+  provider: "stripe" | "mollie";
   customerId: string;
   state: "active" | "ending" | "late" | "paused" | "ended";
   unpaid: boolean;
@@ -83,10 +86,13 @@ export type ReaderSub = {
   currency: string;
   until: number | null;
   card: { brand: string; last4: string; month: number; year: number } | null;
+  /** Autre moyen de paiement (Mollie) */
+  method: { kind: "sepa" | "paypal" | "other"; last4: string | null } | null;
   itemId: string;
   scheduleId: string | null;
-  /** Passage au mensuel déjà programmé, au prix indiqué */
+  /** Changement de formule déjà programmé, au prix indiqué. Chez Stripe : seulement vers le mensuel. */
   plannedCents: number | null;
+  plannedTo: "month" | "year" | null;
   /** Passage à l'annuel en attente de paiement */
   awaiting: boolean;
   switchable: boolean;
@@ -112,6 +118,7 @@ function toView(s: Stripe.Subscription): ReaderSub {
   const simple = s.items.data.length === 1 && (item?.quantity ?? 1) === 1 && (item?.price.recurring?.interval_count ?? 1) === 1;
   return {
     id: s.id,
+    provider: "stripe",
     customerId: idOf(s.customer)!,
     state,
     unpaid: s.status === "unpaid",
@@ -122,9 +129,11 @@ function toView(s: Stripe.Subscription): ReaderSub {
     currency: item?.price.currency ?? "eur",
     until: s.status === "canceled" ? s.ended_at : (s.cancel_at ?? item?.current_period_end ?? null),
     card: card ? { brand: card.brand, last4: card.last4, month: card.exp_month, year: card.exp_year } : null,
+    method: null,
     itemId: item?.id ?? "",
     scheduleId: schedule?.id ?? null,
     plannedCents: planned ? Number(schedule?.metadata?.klubo_next_cents) || null : null,
+    plannedTo: planned ? "month" : null,
     awaiting: !!s.pending_update,
     switchable: state === "active" && s.status === "active" && simple && !s.pending_update && !planned && (!schedule || ours),
   };
@@ -135,9 +144,58 @@ function toView(s: Stripe.Subscription): ReaderSub {
  * doublon (deux achats avec le même email), pour qu'une résiliation ne laisse pas un prélèvement oublié.
  * Seuls les abonnements vendus par Klubo sont montrés : le compte Stripe du client peut servir à d'autres ventes.
  */
-export async function loadAccount(site: Site, reader: Reader): Promise<{ account: string | null; subs: ReaderSub[]; invoices: ReaderInvoice[] }> {
+export async function loadAccount(site: Site, reader: Reader): Promise<LoadedAccount> {
+  const [s, m] = await Promise.all([loadStripe(site, reader), loadMollie(site, reader)]);
+  // Un abonnement fini n'est montré que s'il n'y en a pas d'autre
+  const all = [...m.subs, ...s.subs];
+  const live = all.filter((x) => x.state !== "ended");
+  return { account: s.account, subs: live.length ? live : all.slice(0, 1), invoices: [...m.invoices, ...s.invoices].sort((a, b) => b.date - a.date) };
+}
+
+type LoadedAccount = { account: string | null; subs: ReaderSub[]; invoices: ReaderInvoice[] };
+
+type MollieRow = {
+  id: string; customer_id: string | null; status: "active" | "late" | "paused" | "ended"; method: string | null; card_label: string | null; last4: string | null; card_expires: string | null;
+  period: Period; price_cents: number; intro_cents: number | null; intro_left: number; offer_id: string | null; next_cents: number | null; next_period: Period | null; paid_until: string; cancel_at_end: boolean; ended_at: string | null;
+  mollie_charges: { id: string; kind: string; status: string; amount_cents: number; created_at: string; settled_at: string | null }[];
+};
+const seconds = (d: string) => Math.floor(Date.parse(d) / 1000);
+
+async function loadMollie(site: Site, reader: Reader): Promise<Pick<LoadedAccount, "subs" | "invoices">> {
+  if (!mollieConfigured()) return { subs: [], invoices: [] };
+  const { data, error } = await adminClient()
+    .from("mollie_subscriptions")
+    .select("id, customer_id, status, method, card_label, last4, card_expires, period, price_cents, offer_id, next_cents, next_period, paid_until, cancel_at_end, ended_at, mollie_charges(id, kind, status, amount_cents, created_at, settled_at)")
+    .eq("tenant_id", site.tenantId).eq("subscriber_id", reader.id).eq("live", mollieLive()).neq("status", "pending").order("created_at", { ascending: false }).limit(20);
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as unknown as MollieRow[];
+  const subs = rows.map((r): ReaderSub => {
+    const due = r.mollie_charges.some((c) => c.kind === "renewal" && (c.status === "open" || c.status === "failed"));
+    const state = r.status === "ended" ? "ended" : r.status === "late" ? "late" : r.status === "paused" ? "paused" : r.cancel_at_end ? "ending" : "active";
+    const [month, year] = (r.card_expires ?? "").split("/").map(Number);
+    const card = r.method === "creditcard" && r.last4 && month && year ? { brand: r.card_label ?? "", last4: r.last4, month, year } : null;
+    const to = r.next_period === "month" || r.next_period === "year" ? r.next_period : null;
+    const planned = state === "active" && !due && to !== null; // échéance déjà demandée : trop tard pour revenir en arrière
+    return {
+      id: r.id, provider: "mollie", customerId: r.customer_id ?? "", state,
+      unpaid: state === "late" || state === "paused", // résilier arrête tout de suite : rien n'est payé
+      resumable: state === "ending", interval: r.period, offerId: r.offer_id, amountCents: r.price_cents, currency: "eur",
+      until: state === "ended" && r.ended_at ? seconds(r.ended_at) : seconds(`${r.paid_until}T12:00:00Z`),
+      card, method: card ? null : { kind: r.method === "paypal" ? "paypal" : r.method && r.method !== "creditcard" ? "sepa" : "other", last4: r.method === "paypal" ? null : r.last4 },
+      itemId: "", scheduleId: null, plannedCents: planned ? r.next_cents : null, plannedTo: planned ? to : null, awaiting: false,
+      switchable: state === "active" && !due && r.next_cents === null,
+    };
+  });
+  const invoices = rows.flatMap((r) => r.mollie_charges
+    .filter((c) => c.amount_cents > 0 && (c.status === "paid" || (c.status === "failed" && r.status === "late")))
+    .map((c): ReaderInvoice => ({ id: c.id, date: seconds(c.settled_at ?? c.created_at), amountCents: c.amount_cents, currency: "eur", paid: c.status === "paid", pdf: null, payUrl: null })));
+  return { subs, invoices };
+}
+
+async function loadStripe(site: Site, reader: Reader): Promise<LoadedAccount> {
+  if (!reader.customerId) return { account: null, subs: [], invoices: [] };
   const account = await stripeAccountOf(site.tenantId);
-  if (!account || !reader.customerId) return { account, subs: [], invoices: [] };
+  if (!account) return { account, subs: [], invoices: [] };
   const opt = { stripeAccount: account };
   const found = await stripe().customers.list({ email: reader.email, limit: 10 }, opt);
   const customers = [...new Set([reader.customerId, ...found.data.map((c) => c.id)])];

@@ -9,6 +9,7 @@ import { isLocale } from "@/i18n/routing";
 import { statusSchema, uuidSchema } from "@/lib/validation";
 import { z } from "zod";
 import { stripeAccountOf } from "@/lib/reader-account";
+import { mollieFor } from "@/lib/mollie";
 import { applyToStripe } from "@/lib/subscription-status";
 
 // Actions sensibles : rôle vérifié ici ET par la RLS ; chaque action est journalisée (LOG-01).
@@ -26,7 +27,7 @@ export async function setStatus(fd: FormData) {
   if (!m || !canEditSubscribers(m.role)) return;
   const path = `/${locale}/app/subscribers/${id.data}`;
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("stripe_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("stripe_subscription_id, mollie_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
   if (!s) return;
 
   let saved: string = status.data;
@@ -47,11 +48,29 @@ export async function setStatus(fd: FormData) {
       notice = "stripe";
     }
   }
+  // Payé par Mollie : c'est Klubo qui tient l'abonnement, la base décide seule et tout de suite
+  const mollieSub = s.mollie_subscription_id as string | null;
+  if (mollieSub && notice !== "stripe") {
+    const { data, error } = await adminClient().rpc("mollie_set", { p_tenant: m.tenant.id, p_sub: mollieSub, p_wanted: status.data } as never);
+    const r = data as "active" | "paused" | "cancelled" | null;
+    if (error) {
+      console.error("subscriber status: mollie failed", error.code);
+      redirect(`${path}?n=mollie`);
+    }
+    if (r) {
+      saved = r;
+      cancelAtEnd = status.data === "cancelled" && r === "active";
+      notice = "";
+    } else if (!sub) {
+      saved = "cancelled";
+      if (status.data !== "cancelled") notice = "ended";
+    }
+  }
   if (notice !== "stripe") {
     const { data } = await supabase.from("subscribers").update({ status: saved }).eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).select("id");
     if (data?.length) {
       // Date de fin : écrite par le serveur seul. Le webhook Stripe confirmera.
-      if (sub) await adminClient().from("subscribers").update({ cancel_at_period_end: cancelAtEnd } as never).eq("id", id.data).eq("tenant_id", m.tenant.id);
+      if (sub || mollieSub) await adminClient().from("subscribers").update({ cancel_at_period_end: cancelAtEnd } as never).eq("id", id.data).eq("tenant_id", m.tenant.id);
       if (!notice) await supabase.rpc("log_action", { tid: m.tenant.id, act: cancelAtEnd && status.data === "cancelled" ? "subscriber.cancel_planned" : `subscriber.${status.data}`, tgt: id.data });
     }
   }
@@ -71,7 +90,7 @@ export async function saveNote(fd: FormData) {
   revalidatePath(`/${locale}/app/subscribers/${id.data}`);
 }
 
-export type AnonymizeState = { error?: "generic" | "stripe" | "other" } | undefined;
+export type AnonymizeState = { error?: "generic" | "stripe" | "mollie" | "other" } | undefined;
 
 /**
  * Droit à l'effacement (RGPD), définitif. Stripe d'abord : si Stripe ne répond pas, rien n'est effacé et on peut réessayer,
@@ -84,8 +103,8 @@ export async function anonymize(_: AnonymizeState, fd: FormData): Promise<Anonym
   const [m, user] = await Promise.all([getMembership(), getUser()]);
   if (!m || !user || !canAnonymize(m.role)) return { error: "generic" };
   const db = adminClient();
-  const { data } = await db.from("subscribers").select("stripe_customer_id, stripe_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
-  const s = data as { stripe_customer_id: string | null; stripe_subscription_id: string | null } | null;
+  const { data } = await db.from("subscribers").select("email, stripe_customer_id, stripe_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
+  const s = data as { email: string; stripe_customer_id: string | null; stripe_subscription_id: string | null } | null;
   if (!s) return { error: "generic" };
   if (s.stripe_customer_id) {
     try {
@@ -95,6 +114,22 @@ export async function anonymize(_: AnonymizeState, fd: FormData): Promise<Anonym
     } catch (e) {
       console.error("anonymize: stripe failed", e instanceof Error ? e.name : "unknown"); // jamais l'identité de la personne
       return { error: "stripe" };
+    }
+  }
+  // Fiches clients chez Mollie, essais jamais payés compris. Les supprimer annule aussi leurs mandats.
+  const [own, unpaid] = await Promise.all([
+    db.from("mollie_subscriptions").select("customer_id").eq("tenant_id", m.tenant.id).eq("subscriber_id", id.data).not("customer_id", "is", null),
+    db.from("mollie_subscriptions").select("customer_id").eq("tenant_id", m.tenant.id).eq("status", "pending").eq("email", s.email.toLowerCase()).not("customer_id", "is", null),
+  ]);
+  if (own.error || unpaid.error) return { error: "generic" };
+  const customers = new Set(([...own.data, ...unpaid.data] as { customer_id: string }[]).map((x) => x.customer_id));
+  if (customers.size) {
+    try {
+      const mollie = await mollieFor(m.tenant.id);
+      for (const c of customers) await mollie.deleteCustomer(c);
+    } catch (e) {
+      console.error("anonymize: mollie failed", e instanceof Error ? e.message : "unknown");
+      return { error: "mollie" };
     }
   }
   const { data: done, error } = await db.rpc("anonymize_subscriber", { p_tenant: m.tenant.id, p_subscriber: id.data, p_actor: user.id } as never);

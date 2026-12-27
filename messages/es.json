@@ -153,7 +153,9 @@
    "failed": "{n, plural, one {# pago fallido que reclamar} other {# pagos fallidos que reclamar}}",
    "page": "Personaliza tu página de suscripción",
    "logo": "Añade tu logo a tu página",
-   "none": "Nada que hacer, todo en orden ✓"
+   "none": "Nada que hacer, todo en orden ✓",
+   "mollieBroken": "Vuelve a conectar Mollie: las renovaciones están en espera",
+   "molliePending": "Mollie aún está verificando tu empresa"
   },
   "latest": "Últimos suscriptores",
   "seeAll": "Ver todos",
@@ -231,7 +233,8 @@
   "over": "Esta suscripción ha terminado. Para volver, esta persona se suscribe de nuevo en tu página.",
   "n": {
    "stripe": "Stripe no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos.",
-   "ended": "Esta suscripción ya estaba detenida en Stripe: no se puede reabrir desde aquí."
+   "ended": "Esta suscripción ya estaba detenida: no se puede reabrir desde aquí.",
+   "mollie": "No se pudo guardar el cambio, así que nada ha cambiado en sus pagos por Mollie. Inténtalo de nuevo en unos minutos."
   },
   "payments": "Historial de pagos",
   "noPayments": "Aún no hay pagos.",
@@ -253,8 +256,10 @@
    "err": {
     "generic": "No se ha borrado nada en Klubo. Recarga la página e inténtalo de nuevo.",
     "stripe": "Stripe no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Inténtalo de nuevo en unos minutos.",
-    "other": "Esta persona tiene otra suscripción en curso en tu cuenta de Stripe. Detenla primero en Stripe y vuelve a intentarlo."
-   }
+    "other": "Esta persona tiene otra suscripción en curso en tu cuenta de Stripe. Detenla primero en Stripe y vuelve a intentarlo.",
+    "mollie": "Mollie no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Comprueba que tu cuenta de Mollie sigue conectada e inténtalo de nuevo."
+   },
+   "mollie": "Si tiene una suscripción en curso, se detiene de inmediato, sin reembolso, y su ficha de cliente se elimina de tu cuenta de Mollie. Los pagos ya realizados permanecen en Mollie, para tu contabilidad."
   },
   "type": {
    "all": "Todos",
@@ -420,7 +425,32 @@
   },
   "then": "luego {price}",
   "offerGone": "Esta oferta ya no está disponible.",
-  "allOffers": "Ver todos los planes"
+  "allOffers": "Ver todos los planes",
+  "secureMollie": "Pago seguro con Mollie.",
+  "buy": {
+   "title": "Tus datos",
+   "first": "Nombre",
+   "last": "Apellidos",
+   "email": "Dirección de email",
+   "emailHelp": "La usarás para iniciar sesión y leer.",
+   "address": "Dirección de entrega",
+   "pay": "Suscribirme y pagar {amount} →",
+   "free": "Suscribirme y guardar mi tarjeta →",
+   "renew": "Después, la suscripción se renueva automáticamente a {price} {per}, con el mismo medio de pago, hasta que la canceles. Puedes cancelar en cualquier momento desde tu cuenta.",
+   "back": "← Volver a los planes",
+   "err": {
+    "name": "Indica tu nombre y apellidos.",
+    "email": "Esta dirección de email no es válida.",
+    "address": "Revisa la dirección: hacen falta calle y número, código postal y ciudad.",
+    "tooMany": "Demasiados intentos con esta dirección. Inténtalo de nuevo en una hora."
+   }
+  },
+  "paid": {
+   "lead": "Tu suscripción está activa. Recibirás un email de confirmación.",
+   "waitingTitle": "Pago en curso",
+   "waiting": "Esperamos la confirmación de tu pago. Recibirás un email en cuanto tu suscripción esté activa.",
+   "failed": "El pago no se ha realizado y no se ha cobrado nada. Puedes intentarlo de nuevo."
+  }
  },
  "brand": {
   "lead": "Tus suscriptores solo ven tu marca. Los cambios se publican en cuanto guardas.",
@@ -570,7 +600,8 @@
    "subject": "Su fórmula de {brand} cambia",
    "title": "Su cambio de fórmula está confirmado",
    "year": "Su suscripción a {brand} pasó a la anual el {date}. Hoy ha pagado {amount}; después se renueva cada año por {price}.",
-   "month": "Su suscripción a {brand} pasará a la mensual el {date}, a {price} al mes. Hasta entonces no cambia nada, y puede dar marcha atrás en su área de suscriptor."
+   "month": "Su suscripción a {brand} pasará a la mensual el {date}, a {price} al mes. Hasta entonces no cambia nada, y puede dar marcha atrás en su área de suscriptor.",
+   "yearLater": "Su suscripción a {brand} pasará al plan anual el {date}, a {price} al año. Hasta entonces no cambia nada y puede deshacer esta elección en su cuenta."
   },
   "handover": {
    "subject": "Solicitud de un suscriptor: {email}",
@@ -814,7 +845,9 @@
    "addressSaved": "Su dirección está guardada. Se usará en el próximo envío.",
    "pauseSaved": "Sus envíos están suspendidos en esas fechas.",
    "pauseEnded": "Sus envíos se reanudan.",
-   "reported": "Gracias, su aviso ha sido enviado."
+   "reported": "Gracias, su aviso ha sido enviado.",
+   "cardWaiting": "Se está procesando un pago. Vuelva en unos minutos para ver el resultado.",
+   "switchPlanned": "Su cambio de plan está programado."
   },
   "switch": {
    "year": "Pasar a la anual",
@@ -831,7 +864,11 @@
    "back": "Conservar mi fórmula actual",
    "planned": "Pasará a la mensual el {date}, a {price} al mes.",
    "awaiting": "Su paso a la anual está pendiente de pago: pague la factura de abajo para completarlo. Si no, se anula en 24 horas y su fórmula actual continúa.",
-   "undo": "Seguir con la anual"
+   "undo": "Seguir con la anual",
+   "yearLaterHelp": "Nada que pagar hoy. Conserva su plan actual hasta esta fecha y después se cobra el plan anual.",
+   "yearLaterConfirm": "Confirmar el cambio al anual",
+   "plannedYear": "Pasará al plan anual el {date}, a {price} al año.",
+   "undoYear": "Seguir con el mensual"
   },
   "print": {
    "title": "Edición en papel",
@@ -869,7 +906,14 @@
     "resent": "Nuevo ejemplar enviado",
     "closed": "Aviso cerrado"
    }
-  }
+  },
+  "payments": "Mis pagos",
+  "sepa": "Adeudo SEPA, cuenta terminada en {last4}",
+  "sepaPlain": "Adeudo SEPA",
+  "methodUnknown": "Medio de pago guardado.",
+  "changeMethod": "Cambiar mi medio de pago",
+  "payLate": "Pagar ahora",
+  "lateMollie": "Su último pago no se ha realizado. Pague ahora para conservar su acceso: el medio elegido servirá también para los próximos pagos."
  },
  "assist": {
   "open": "¿Una pregunta?",
@@ -1620,6 +1664,39 @@
    "name": "Pon un nombre a tu oferta.",
    "price": "Introduce un precio entre 0,50 y 10.000 €.",
    "intro": "El precio inicial es 0 € (gratis) o al menos 0,50 €, y más bajo que el precio normal."
+  }
+ },
+ "payset": {
+  "title": "Pagos",
+  "lead": "Elige quién cobra los pagos de tus nuevos suscriptores. El dinero te llega directamente y Klubo no cobra comisión.",
+  "stripeLine": "Tarjeta, adeudo SEPA. Facturas en PDF para tus suscriptores.",
+  "mollieLine": "Tarjeta, PayPal, adeudo SEPA, según lo que actives en Mollie. Sin factura PDF por ahora.",
+  "explain": "Inicias sesión en Mollie, o creas una cuenta, y autorizas a Klubo a solicitar los pagos de tus suscripciones.",
+  "connectMollie": "Conectar Mollie →",
+  "connect": "Conectar",
+  "again": "Conectar de nuevo",
+  "on": "Conectado",
+  "off": "Sin conectar",
+  "pending": "En verificación",
+  "broken": "Por conectar de nuevo",
+  "test": "Prueba",
+  "chosen": "Recibe a tus nuevos suscriptores",
+  "choose": "Usar {name} para los nuevos suscriptores",
+  "brokenHelp": "Klubo ya no tiene acceso a tu cuenta de Mollie. Las renovaciones esperan a que la conectes de nuevo; tus suscriptores conservan su acceso.",
+  "pendingHelp": "Mollie está verificando tu empresa. Tu página aceptará pagos en cuanto termine.",
+  "stay": "Los suscriptores actuales siguen con el proveedor de su primer pago.",
+  "ownerOnly": "Solo el propietario puede cambiar este ajuste.",
+  "result": {
+   "ok": "Mollie está conectado. Tus nuevos suscriptores pagarán con Mollie.",
+   "noProfile": "Tu cuenta de Mollie aún no tiene un perfil de sitio web. Créalo en Mollie y vuelve a conectar.",
+   "other": "Ya hay suscriptores que pagan a través de otra empresa de Mollie. Conecta esa misma empresa: no ha cambiado nada.",
+   "cancelled": "No diste acceso. No ha cambiado nada.",
+   "error": "No se pudo conectar Mollie. Inténtalo de nuevo."
+  },
+  "err": {
+   "ownerOnly": "Solo el propietario puede cambiar este ajuste.",
+   "verify": "Confirma primero tu dirección de email.",
+   "failed": "No ha funcionado. Inténtalo de nuevo."
   }
  }
 }

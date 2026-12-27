@@ -153,7 +153,9 @@
    "failed": "{n, plural, one {# failed payment to follow up} other {# failed payments to follow up}}",
    "page": "Design your subscription page",
    "logo": "Add your logo to your page",
-   "none": "Nothing to do, all good ✓"
+   "none": "Nothing to do, all good ✓",
+   "mollieBroken": "Reconnect Mollie: renewals are on hold",
+   "molliePending": "Mollie is still checking your company"
   },
   "latest": "Latest subscribers",
   "seeAll": "See all",
@@ -231,7 +233,8 @@
   "over": "This subscription has ended. To come back, this person subscribes again on your page.",
   "n": {
    "stripe": "Stripe didn’t respond as expected, so nothing has changed. Try again in a few minutes.",
-   "ended": "This subscription was already stopped in Stripe: it can’t be reopened from here."
+   "ended": "This subscription was already stopped: it can’t be reopened from here.",
+   "mollie": "The change couldn’t be saved, so nothing has changed at Mollie. Try again in a few minutes."
   },
   "payments": "Payment history",
   "noPayments": "No payments yet.",
@@ -253,8 +256,10 @@
    "err": {
     "generic": "Nothing was erased in Klubo. Reload the page and try again.",
     "stripe": "Stripe didn’t respond as expected, so nothing was erased in Klubo. Try again in a few minutes.",
-    "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again."
-   }
+    "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again.",
+    "mollie": "Mollie didn’t respond as expected, so nothing was erased in Klubo. Check that your Mollie account is still connected, then try again."
+   },
+   "mollie": "Any running subscription stops right away, with no refund, and the customer is deleted from your Mollie account. Payments already made stay in Mollie, for your accounting."
   },
   "type": {
    "all": "All",
@@ -420,7 +425,32 @@
   },
   "then": "then {price}",
   "offerGone": "This offer is no longer available.",
-  "allOffers": "See all plans"
+  "allOffers": "See all plans",
+  "secureMollie": "Secure payment by Mollie.",
+  "buy": {
+   "title": "Your details",
+   "first": "First name",
+   "last": "Last name",
+   "email": "Email address",
+   "emailHelp": "You will use it to log in and read.",
+   "address": "Delivery address",
+   "pay": "Subscribe and pay {amount} →",
+   "free": "Subscribe and save my card →",
+   "renew": "Your subscription then renews automatically at {price} {per}, with the same payment method, until you cancel. You can cancel anytime in your account.",
+   "back": "← Back to the plans",
+   "err": {
+    "name": "Enter your first and last name.",
+    "email": "This email address isn’t valid.",
+    "address": "Check the address: number and street, postcode and town are required.",
+    "tooMany": "Too many attempts with this address. Try again in an hour."
+   }
+  },
+  "paid": {
+   "lead": "Your subscription is active. An email confirms it to you.",
+   "waitingTitle": "Payment in progress",
+   "waiting": "We are waiting for your payment to be confirmed. You will get an email as soon as your subscription is active.",
+   "failed": "The payment didn’t go through and nothing was charged. You can try again."
+  }
  },
  "brand": {
   "lead": "Your subscribers only see your brand. Changes go live as soon as you save.",
@@ -570,7 +600,8 @@
    "subject": "Your {brand} plan is changing",
    "title": "Your change of plan is confirmed",
    "year": "Your {brand} subscription switched to yearly on {date}. You paid {amount} today; it then renews every year at {price}.",
-   "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then, and you can go back on this choice in your account."
+   "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then, and you can go back on this choice in your account.",
+   "yearLater": "Your {brand} subscription will switch to yearly on {date}, at {price} per year. Nothing changes until then, and you can go back on this choice in your account."
   },
   "handover": {
    "subject": "Subscriber request: {email}",
@@ -814,7 +845,9 @@
    "addressSaved": "Your address is saved. It will be used for the next mailing.",
    "pauseSaved": "Your mailings are paused on these dates.",
    "pauseEnded": "Your mailings start again.",
-   "reported": "Thank you, your report has been sent."
+   "reported": "Thank you, your report has been sent.",
+   "cardWaiting": "A payment is being processed. Come back in a few minutes to see the result.",
+   "switchPlanned": "Your change of plan is scheduled."
   },
   "switch": {
    "year": "Switch to yearly",
@@ -831,7 +864,11 @@
    "back": "Keep my current plan",
    "planned": "You will switch to monthly on {date}, at {price} per month.",
    "awaiting": "Your switch to yearly is waiting for payment: pay the invoice below to complete it. Otherwise it is dropped within 24 hours and your current plan continues.",
-   "undo": "Stay on yearly"
+   "undo": "Stay on yearly",
+   "yearLaterHelp": "Nothing to pay today. You keep your current plan until this date, then the yearly plan is charged.",
+   "yearLaterConfirm": "Confirm the switch to yearly",
+   "plannedYear": "You will switch to yearly on {date}, at {price} per year.",
+   "undoYear": "Stay on monthly"
   },
   "print": {
    "title": "Print edition",
@@ -869,7 +906,14 @@
     "resent": "New copy sent",
     "closed": "Report closed"
    }
-  }
+  },
+  "payments": "My payments",
+  "sepa": "SEPA Direct Debit, account ending in {last4}",
+  "sepaPlain": "SEPA Direct Debit",
+  "methodUnknown": "Payment method saved.",
+  "changeMethod": "Change my payment method",
+  "payLate": "Pay now",
+  "lateMollie": "Your last payment didn’t go through. Pay now to keep your access: the payment method you choose will also be used for the next payments."
  },
  "assist": {
   "open": "Any questions?",
@@ -1620,6 +1664,39 @@
    "name": "Give your offer a name.",
    "price": "Enter a price between 0.50 and 10,000 €.",
    "intro": "The starting price is 0 € (free) or at least 0.50 €, and lower than the normal price."
+  }
+ },
+ "payset": {
+  "title": "Payments",
+  "lead": "Choose who collects your new subscribers’ payments. The money goes straight to you, and Klubo takes no commission.",
+  "stripeLine": "Card, SEPA Direct Debit. Invoices in PDF for your subscribers.",
+  "mollieLine": "Card, PayPal, SEPA Direct Debit, depending on what you turn on at Mollie. No PDF invoice for now.",
+  "explain": "You sign in to Mollie, or create an account there, and allow Klubo to request your subscriptions’ payments.",
+  "connectMollie": "Connect Mollie →",
+  "connect": "Connect",
+  "again": "Connect again",
+  "on": "Connected",
+  "off": "Not connected",
+  "pending": "Being checked",
+  "broken": "To connect again",
+  "test": "Test",
+  "chosen": "Receives your new subscribers",
+  "choose": "Use {name} for new subscribers",
+  "brokenHelp": "Klubo no longer has access to your Mollie account. Renewals wait until you connect it again; your subscribers keep their access.",
+  "pendingHelp": "Mollie is checking your company. Your page will open to payments as soon as it’s done.",
+  "stay": "Current subscribers stay with the provider of their first payment.",
+  "ownerOnly": "Only the owner can change this setting.",
+  "result": {
+   "ok": "Mollie is connected. Your new subscribers will pay through Mollie.",
+   "noProfile": "Your Mollie account has no website profile yet. Create one at Mollie, then connect again.",
+   "other": "Subscribers already pay through another Mollie company. Connect that same company: nothing has changed.",
+   "cancelled": "You did not give access. Nothing has changed.",
+   "error": "Mollie could not be connected. Try again."
+  },
+  "err": {
+   "ownerOnly": "Only the owner can change this setting.",
+   "verify": "Confirm your email address first.",
+   "failed": "That didn’t work. Try again."
   }
  }
 }

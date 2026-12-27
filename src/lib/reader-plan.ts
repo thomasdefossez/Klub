@@ -5,9 +5,11 @@ import { ensurePrice, stripe } from "@/lib/stripe";
 import { uuidSchema } from "@/lib/validation";
 import type { Site } from "@/lib/paywall";
 import type { ReaderSub } from "@/lib/reader-account";
+import { mollieState } from "@/lib/mollie";
 import { stripeLive } from "@/lib/server-env";
 
 // Changement de formule par le lecteur.
+// Payé par Mollie : toujours à la prochaine échéance, dans les deux sens (src/lib/actions/reader.ts). Payé par Stripe :
 // Mensuel vers annuel : tout de suite, une fois le paiement accepté. Annuel vers mensuel : à la fin de l'année déjà payée.
 
 export type NextOffer = { id: string; kind: "month" | "year"; name: string | null; price_cents: number; stripe_price_id: string | null; stripe_price_cents: number | null };
@@ -24,12 +26,14 @@ export async function nextOffer(site: Site, sub: ReaderSub): Promise<NextOffer |
   const mine = uuidSchema.safeParse(sub.offerId);
   const { data: current } = mine.success ? await db.from("offers").select("print").eq("id", mine.data).eq("tenant_id", site.tenantId).maybeSingle() : { data: null };
   const paper = !!(current as { print: boolean } | null)?.print;
-  const [{ data: t }, { data: acc }, { data: off }] = await Promise.all([
+  const [{ data: t }, open, { data: off }] = await Promise.all([
     db.from("tenants").select("suspended_at").eq("id", site.tenantId).maybeSingle(),
-    db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle(),
+    sub.provider === "mollie"
+      ? mollieState(site.tenantId).then((m) => !!m?.ready)
+      : db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle().then(({ data }) => !!(data as { charges_enabled: boolean } | null)?.charges_enabled),
     db.from("offers").select("id, kind, name, price_cents, stripe_price_id, stripe_price_cents").eq("tenant_id", site.tenantId).eq("kind", sub.interval === "month" ? "year" : "month").eq("active", true).eq("link_only", false).eq("print", paper).gt("price_cents", 0).order("created_at").order("id").limit(1).maybeSingle(),
   ]);
-  if (!t || (t as { suspended_at: string | null }).suspended_at || !(acc as { charges_enabled: boolean } | null)?.charges_enabled) return null;
+  if (!t || (t as { suspended_at: string | null }).suspended_at || !open) return null;
   return off as NextOffer | null;
 }
 
