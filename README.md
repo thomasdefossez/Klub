@@ -39,13 +39,42 @@ Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J
 
 La fiche abonné enregistre une adresse, la compare à la Base Adresse Nationale (service de géocodage de l'IGN, `data.geopf.fr`, ouvert et sans clé) et la marque distribuable, à confirmer, introuvable ou non vérifiée (étranger, service indisponible). Seule l'adresse est envoyée, sans nom ni e-mail. « Distribuable » veut dire que le numéro existe dans la base, pas que l'abonné y habite. La migration `20261223000019_subscriber_addresses.sql` doit être appliquée **avant** de déployer le code.
 
+## Réglages du paywall
+
+Onglet Paywall, table `paywall_settings` : titre, texte, bouton, nombre de paragraphes visibles, bloc dans l'article ou fenêtre. Champ vide = texte de Klubo, traduit. `data-klubo-keep` sur une page l'emporte sur le nombre réglé. La fenêtre se ferme, mais l'article reste coupé. Migration `20261224000026_paywall_settings.sql` à appliquer pour pouvoir enregistrer ; sans elle, le paywall garde ses réglages d'origine.
+
+### Qui est bloqué
+
+Trois modes : tout le monde (par défaut), après des articles offerts, ou infolettre (l'e-mail d'abord, puis les articles offerts). En plus, le média peut laisser lire les visiteurs venus des réseaux sociaux ou d'un moteur de recherche.
+
+- Une seule règle (`src/lib/meter.ts`), appliquée par `/api/paywall/visit` (script) et `/api/paywall/access` (serveur du média). Le serveur doit envoyer `visitor` (cookie `klubo_visitor`), `page` et `referrer`, et remettre le cookie `visitor` reçu : sinon, seuls les abonnés passent.
+- Le compteur est dans un cookie signé, sans identité, remis à zéro chaque mois ; Klubo ne garde rien. Comme tout compteur, il repart à zéro si le lecteur efface ses cookies, et la provenance annoncée par un navigateur peut être imitée. Pour un article vraiment réservé, choisir « Tout le monde ».
+- Infolettre : `newsletter_signups` garde l'adresse, la phrase acceptée, la date et la page. Adresses non vérifiées, export CSV, effacement à la demande, à l'anonymisation de l'abonné et après 3 ans. Klubo n'envoie pas l'infolettre.
+- Migration `20261224000027_paywall_rules.sql`, à appliquer après la 26. Sans elles, tout le monde est bloqué, comme avant.
+
+## Goodies & Tools
+
+Page publique `/fr/tools`, liée au pied de page de l'accueil. Les calculs (`src/lib/tools.ts`) se font dans le navigateur, rien n'est enregistré. Deux listes datées sont à relire de temps en temps : les tarifs de Stripe et les noms des robots d'IA.
+
+## CGU et RGPD
+
+`/fr/terms` et `/fr/privacy`, texte dans `src/content/legal.ts`, en français seulement. Ce sont des **brouillons** à faire valider par un juriste : les `[[…]]` sont à compléter. Tout nouveau prestataire, cookie ou délai d'effacement doit y être reporté.
+
+## Aperçu du paywall
+
+Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article (liens de l'accueil, sinon flux RSS) et y pose le vrai `paywall.js`, avec les réglages de « Ma page ». Rien n'est installé ni enregistré, sauf le nom du site dans le journal d'audit (limite : 30 aperçus par heure et par compte).
+
+- **Lecture de l'adresse** (`src/lib/safe-fetch.ts`) : ports web et IPv4 publiques seulement ; l'IP contrôlée est celle utilisée pour la connexion, et chaque redirection est revérifiée. 12 secondes et 3 Mo au plus.
+- **Affichage** (`/api/paywall/preview`) : cadre isolé sans accès aux cookies de Klubo, scripts du site retirés et interdits par la CSP, aucun formulaire. La réponse ne s'ouvre pas en dehors de Klubo.
+- Limites : un site qui bloque les robots, ou dont le texte n'apparaît qu'avec du JavaScript, ne peut pas être montré. Le paywall s'affiche alors sur une page d'exemple.
+
 ## Activité d'un abonné
 
 La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.
 
 ## Listes d'abonnés
 
-L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscriber_lists` : **à risque** (actif, aucune visite depuis plus de 30 jours, compté au plus tôt depuis la première visite enregistrée chez ce média), **paiement refusé** (relance ouverte) et **nouveaux** (arrivés depuis le 1er du mois, hors résiliés). La migration `20261223000021_subscriber_lists.sql` doit être appliquée **avant** de déployer le code.
+L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscriber_lists` : **à risque** (actif, aucune visite depuis plus de 30 jours, compté au plus tôt depuis la première visite enregistrée chez ce média ; ni organisations, ni formules papier, qu’on ne peut pas juger à leurs visites), **paiement refusé** (relance ouverte) et **nouveaux** (arrivés depuis le 1er du mois, hors résiliés). La migration `20261227000042_subscriber_lists.sql` doit être appliquée **avant** de déployer le code.
 
 ## Espace éditeur (`/fr/admin`)
 
@@ -74,6 +103,141 @@ Bouton en bas de la fiche abonné, réservé au propriétaire et aux admins. Dé
 - Invitations : jeton aléatoire stocké haché, usage unique, expiration 7 jours, e-mail vérifié.
 
 Voir le cahier des charges sécurité pour la liste complète des exigences.
+
+## Espace abonné
+
+`/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
+
+## Assistant IA de l’espace abonné
+
+Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une question, l’IA (Claude) répond et propose au plus **un bouton**, qui mène aux actions existantes de la page. L’éditeur règle le nombre de conversations comprises par mois dans la fiche client (200 par défaut) ; le média l’allume dans Mon compte, avec l’adresse de son service abonnés et ce que l’assistant doit savoir.
+
+- L’IA n’a aucun outil et ne modifie rien. Le serveur calcule la liste des boutons permis (`src/lib/assistant-facts.ts`) ; tout autre choix est ignoré.
+- Envoyé à Anthropic : la question, l’état de l’abonnement, les montants, les dates, l’expiration de la carte et les notes du média. Jamais envoyés par Klubo : l’email, le nom, les chiffres de la carte. Le traitement n’est pas garanti dans l’UE, et Anthropic conserve les données 30 jours : à inscrire dans la liste des sous-traitants (RGPD).
+- Limites : 20 questions par lecteur en 24 h, 500 caractères par question, forfait mensuel. Une conversation est comptée à sa première réponse.
+- Échanges lisibles par le serveur seulement, effacés après 30 jours et à l’anonymisation.
+- Le lecteur peut envoyer la conversation à l’équipe du média (une fois par conversation) : voir « Demandes ».
+
+Nécessite `ANTHROPIC_API_KEY`, `BREVO_API_KEY` et `EMAIL_FROM`. La migration `20261223000023_assistant.sql` doit être appliquée après celle des options et **avant** de déployer le code.
+
+## Demandes des abonnés
+
+Ce que les lecteurs envoient depuis l’assistant arrive dans l’onglet **Demandes** du média (`/app/requests`) et déclenche un e-mail d’alerte. L’équipe lit la conversation, répond (e-mail aux couleurs du média, dans la langue du lecteur) et la demande passe à « Traitée ». Le rôle lecture seule consulte sans répondre.
+
+- Option payante `tickets`. Sans elle, rien ne s’affiche et rien n’est enregistré : la conversation part seulement par e-mail au service abonnés, qui répond depuis sa boîte. Elle n’a d’intérêt qu’avec l’option `assistant`.
+- Si le lecteur répond à l’e-mail, son message arrive au service abonnés du média, pas dans Klubo.
+- Conservation : 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l’anonymisation.
+- Les migrations `20261224000024_support_requests.sql` et `20261224000025_tickets_option.sql` doivent être appliquées **avant** de déployer le code. L’ancien code continue de marcher avec elles.
+- La migration `20261226000038_dashboard_figures.sql` (chiffres du tableau de bord) doit être appliquée **avant** de déployer le code. L’ancien code continue de marcher avec elle.
+
+## Envois papier
+
+Option payante `print`, pour les médias qui postent un magazine ou un journal. Sans elle, rien ne s'affiche et aucune adresse n'est demandée.
+
+- **Formule** : dans Offres, « Comprend le papier ». Stripe Checkout demande alors le nom et l'adresse, repris par le webhook et vérifiés.
+- **Envoi** (`/app/mailings`) : un numéro et une date. `mailing_candidates` prend les abonnés actifs dont la formule comprend le papier et met de côté les adresses à corriger, sans adresse, impayés, en vacances, ou résiliés avant l'envoi. La validation (`mailing_lock`) fige la liste ; le fichier CSV est trié par pays puis code postal.
+- **Adresses à l'étranger ou non vérifiées** : servies quand même, telles que saisies.
+- **Retour** : « Marquer revenu » passe l'adresse « à confirmer », l'abonné n'est plus servi avant correction.
+- **Espace abonné** : adresse, suspension (six mois au plus, sans effet sur le prix), et « Je ne l'ai pas reçu » de 7 à 60 jours après l'envoi. L'équipe renvoie un exemplaire elle-même, puis le note.
+- Conservation : noms et adresses de chaque envoi 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l'anonymisation. Les compteurs restent.
+- La migration `20261224000029_mailings.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+- Pas couvert : vente au numéro, invendus.
+
+## Portage
+
+Option payante `delivery`, pour les journaux livrés à domicile. Elle s'ajoute à `print` : la base refuse de l'activer seule et l'arrête avec elle (déclencheur `delivery_needs_print`). Tout se passe dans l'onglet Envois, et rien n'est visible pour le rôle lecture seule.
+
+- **Porteurs** (`/app/mailings/carriers`) : un nom, un secteur (des codes postaux, chacun chez un seul porteur) et un tarif par exemplaire livré. Un abonné se confie à un autre porteur, ou à la poste, depuis sa fiche.
+- **Ordre de passage** : par rue puis par numéro au départ, puis à la main. Un abonné qui déménage repasse au porteur de son code postal, en fin de tournée.
+- **Carte** (`/app/mailings/carriers/map`) : les secteurs et les tournées sur le Plan IGN (Leaflet, `data.geopf.fr`, sans clé). « Calculer la tournée » demande à l'IGN les distances à pied par les rues, puis cherche l'ordre le plus court depuis le dépôt (`src/lib/tour.ts`, dans Klubo) ; si le trajet n'est pas raccourci, l'ordre actuel est gardé. Une tournée jamais rangée est calculée dès l'ouverture de la carte. Au-delà de 25 adresses, seules les distances entre voisins sont demandées, les autres sont estimées. L'ordre d'avant se reprend en un clic, et chaque abonné se déplace à la main.
+- **Ce que reçoit l'IGN** : les adresses, puis les positions d'une même tournée, sans nom, e-mail ni identifiant. Le navigateur de l'équipe charge le fond de carte directement chez l'IGN, d'où `https://data.geopf.fr` dans la CSP. Klubo garde la position des abonnés portés (`delivery_stops`), effacée au déménagement et à l'anonymisation ; le trajet n'est pas gardé.
+- **Si l'IGN ne répond pas** : les distances sont à vol d'oiseau, les listes et feuilles de route marchent toujours. Au-delà de 400 arrêts, le trajet par les rues n'est pas demandé.
+- **À la validation d'un envoi** : chaque exemplaire part chez son porteur ou dans le fichier de l'imprimeur. Chaque tournée a sa feuille de route à imprimer ; l'équipe y note les exemplaires non livrés et les remplacements.
+- **Relevé** : (confiés − non livrés) × tarif du jour de l'envoi, arrondi au centime par tournée. Un mois terminé se valide : plus rien n'y bouge, sauf réouverture. Klubo ne fait ni la paie ni le paiement, et ne retient aucune pénalité.
+- **Non reçu** : signalé dès le jour même pour un exemplaire porté. « Exemplaire renvoyé » le compte comme non livré.
+- Conservation : adresses 12 mois comme les envois ; les tournées et relevés, sans donnée d'abonné, restent.
+- La migration `20261224000030_delivery.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
+## Options payantes
+
+Le propriétaire d'un média active ses options dans « Mon compte ». Le catalogue et les prix HT se règlent dans `/fr/admin/options` (comprise, payante ou cachée), et l'option d'un client précis dans sa fiche. Tout est caché au départ.
+
+- **Avant de déployer** : appliquer la migration `20261223000022_klubo_options`.
+- **Facturation** : le passage quotidien `/api/cron/klubo-billing` (6 h UTC, exige `CRON_SECRET`) prépare du 1er au 10 une seule facture par média et par mois, avec les abonnés actifs et les options, puis Stripe prélève. Le mois d'activation est compté au prorata et facturé le mois suivant. Sans moyen de paiement, la facture attend.
+- **Rien de réel par défaut** : avec une clé Stripe réelle, tout reste fermé tant que `KLUBO_BILLING_LIVE=1` n'est pas posé. La TVA est ajoutée si `KLUBO_TAX_RATE_ID` contient un taux Stripe.
+- **Développer une option** : vérifier le droit avec `hasOption(tenantId, key)` (`src/lib/options.ts`) côté serveur, ou `has_option` en base, puis passer `available` à vrai dans la migration de l'option. Avant cela, les médias voient « Bientôt » et ne peuvent pas payer.
+
+## TVA et adresse de facturation des abonnés
+
+Le média choisit son taux dans Offres (`tenants.vat_bps`, en centièmes de point). Klubo crée le taux sur son compte Stripe au premier paiement (`stripe_tax_rates`) et l'attache à l'abonnement : factures, renouvellements et changements de formule le reprennent.
+
+- **Prix TTC** : la TVA est comprise dans le prix, l'abonné ne paie rien de plus. Sans taux choisi, la vente continue et la facture n'affiche pas de TVA.
+- **Changer de taux** ne touche que les nouveaux abonnements.
+- **Adresse de facturation** : demandée à tous par Stripe Checkout et gardée sur la fiche client Stripe, pas dans Klubo.
+- **Dans le Stripe du média** : numéro de TVA, mentions légales, numérotation et envoi des factures par e-mail se règlent là-bas.
+- La migration `20261225000035_vat.sql` doit être appliquée **avant** de déployer le code.
+
+## Qui lit, qui paie
+
+Un abonné est celui qui lit ou reçoit le média : une personne, ou une organisation (`subscribers.kind`). Par défaut il paie pour lui-même. Sinon, la fiche « Qui paie ? » le rattache à un payeur (`payers` : nom, e-mail, adresse de facturation, SIREN ou SIRET, numéro de TVA), qui peut payer pour plusieurs abonnés.
+
+- **Au bénéficiaire** : l'accès aux articles, l'espace abonné, les envois papier, les e-mails de bienvenue et de fin.
+- **Au payeur** : les e-mails de paiement refusé et de relance, avec un bouton vers la facture Stripe (il n'a pas d'espace abonné).
+- **Facturation de Klubo** : chaque bénéficiaire actif compte pour un abonné, une organisation aussi, quel que soit son nombre de lecteurs.
+- Un payeur qui ne paie plus pour personne est effacé. Seuls ceux qui gèrent les abonnés voient les payeurs.
+- Le contact d'une organisation peut aussi être abonné à titre individuel avec le même e-mail : les connexions et paiements Stripe cherchent toujours l'abonné individuel.
+- La migration `20261225000033_organizations.sql` doit être appliquée juste **avant** de déployer le code. Entre les deux, un premier paiement Stripe peut échouer à s'enregistrer ; Stripe le renvoie tout seul.
+
+## Raison sociale, SIREN et numéro de TVA
+
+Saisis dans « Mon compte » (média), « Qui paie ? » (organisation ou payeur), vérifiés sans appel extérieur (`src/lib/company-ids.ts`). La raison sociale du média (à défaut, sa marque) et ses numéros sont imprimés sur ses factures Klubo et visibles dans sa fiche client. Ceux des organisations et payeurs restent dans Klubo : le média les facture lui-même. La migration `20261225000036_company_ids.sql` doit être appliquée juste **avant** de déployer le code.
+
+## Accès institutions (option « institutions »)
+
+Une licence pour une université, une bibliothèque ou une entreprise : c'est un abonné de type « organisation », ajouté depuis l'onglet « Abonnés » (bouton visible seulement avec l'option). Le média facture l'organisation lui-même, hors de Klubo. L'option coûte au média un forfait par mois, quel que soit le nombre d'organisations.
+
+- **Reconnaissance** : la fin exacte de l'e-mail (`univ.fr` n'ouvre pas `etu.univ.fr` : ajouter les deux), puis un code reçu par e-mail. Les messageries ouvertes à tous (gmail.com…) sont refusées. La reconnaissance par réseau (adresse IP) n'est pas faite.
+- **Paywall** : « Lire avec mon établissement » apparaît dès qu'une licence est ouverte. `/api/paywall/access` répond `plan: "institution"`. Le jeton de lecture n'ouvre jamais l'espace abonné ; un abonnement actif passe avant la licence.
+- **Fermeture immédiate** : le droit est relu en base à chaque article. Suspendre ou résilier l'organisation, la date de fin de sa licence ou l'arrêt de l'option ferment l'accès tout de suite.
+- **Vie privée** : le média voit des nombres (places prises, articles lus sur 30 jours), jamais les lecteurs. L'e-mail n'est gardé que sous forme d'empreinte. Une place est libérée après 90 jours sans connexion ; les chiffres sont effacés après 13 mois.
+- **Limite** : 500 codes par heure et par fin d'e-mail, pour que personne ne puisse faire écrire Klubo à toute une université.
+- La migration `20261225000032_institutions.sql` doit être appliquée **avant** de déployer le code. Elle rend l'option vendable ; elle reste cachée tant que son prix n'est pas fixé dans `/fr/admin/options`.
+
+## Assistants IA du média (serveur MCP)
+
+Un membre relie Claude ou ChatGPT à son média (« Mon compte », adresse `/api/mcp`) et l'interroge. **Lecture seule**, coupé par défaut ; le propriétaire ou un admin l'allume. À ne pas confondre avec l'assistant de l'espace abonné.
+
+- **Connexion** : OAuth 2.1 avec PKCE, selon la spécification MCP du 28/07/2026 ; les versions d'avant marchent aussi. Klubo est son propre serveur d'autorisation (`/api/oauth/*`, `/.well-known/*`). Seuls les assistants écrits dans `src/lib/mcp-rules.ts` peuvent demander un accès : en ajouter un se fait là, et dans la contrainte `client` de `mcp_connections`.
+- **Accord** (`/connect`) : les chiffres d'office ; les abonnés (nom, e-mail, abonnement, paiements, demandes, factures aux organisations) seulement si la personne coche la case.
+- **Cloisonnement** : `mcp_call` est la seule porte d'entrée. Le média vient du jeton, jamais d'un paramètre ; le rôle, l'accord et les options sont relus à chaque appel. La lecture seule n'a pas les factures.
+- **Jamais transmis** : adresses postales, payeurs, IBAN, notes internes, navigation, identifiants Stripe.
+- **Jetons** : gardés sous forme d'empreinte, une heure pour lire, trente jours pour se renouveler. Un jeton de renouvellement ou un code rejoué coupe la connexion.
+- **Couper** : un par un, tous d'un coup, en retirant le membre de l'équipe, ou en réinitialisant son mot de passe.
+- **Limites** : 30 lectures par minute et par connexion, 1 000 par jour et par média.
+- **Journal** (`mcp_calls`, 12 mois) : qui, quand, quel outil. Ni la question, ni ce qui a été lu.
+- Changer `NEXT_PUBLIC_SITE_URL` change l'adresse du serveur : chaque assistant est alors à relier de nouveau.
+- La migration `20261226000040_mcp.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
+## Passer Stripe du test au réel
+
+1. Appliquer la migration `20261225000034_stripe_go_live.sql` **avant** de déployer le code.
+2. Dans Stripe en mode réel : activer Connect, puis créer le webhook `/api/webhooks/stripe` pour les événements des **comptes connectés**.
+3. Dans Vercel : remplacer `STRIPE_SECRET_KEY` et `STRIPE_WEBHOOK_SECRET` ensemble, puis redéployer.
+
+Un compte connecté en test est alors ignoré : la page d'abonnement se ferme et l'app redemande au média de connecter Stripe. Quand son propriétaire le fait, `stripe_go_live` enregistre le vrai compte et retire ce que le test a laissé : paiements, relances et prix de test, et les abonnements payés avec une carte de test sont résiliés. Les abonnés ajoutés à la main ou importés ne changent pas. Si une clé de test revient par erreur, les comptes réels sont ignorés mais jamais modifiés.
+
+## Ouvrir l'accueil à Google
+
+Tout le site demande aux moteurs de recherche de ne pas l'afficher. Le jour du lancement, poser `KLUBO_INDEX=1` dans Vercel (Production) puis redéployer : seul l'accueil s'ouvre, dans ses 5 langues, avec `NEXT_PUBLIC_SITE_URL` comme adresse officielle. Cette variable doit donc déjà contenir le vrai domaine. Connexion, espace média, pages des médias et textes légaux restent cachés.
+
+## Facturation électronique (Super PDP)
+
+Un média relie son compte Super PDP dans Mon compte (OAuth, `src/lib/superpdp.ts`), puis envoie des factures aux organisations et payeurs professionnels depuis la fiche abonné. Il facture sous son nom : Klubo n'est qu'un logiciel, aucun mandat de facturation n'est nécessaire. Jetons chiffrés avec une clé tirée de `SUPERPDP_CLIENT_SECRET` : changer ce secret oblige chaque média à relier son compte.
+
+- Chaque facture est convertie en Factur-X et contrôlée par le validateur de Super PDP avant de partir. Refusée avant son départ, elle rend son numéro. Une facture partie ne s'efface plus.
+- `/api/cron/superpdp` (5 h UTC) relit l'état des factures et exige `CRON_SECRET`.
+- Passer au réel : créer une application de production dans Super PDP (contrat API), remplacer les deux clés, redéployer, puis `SUPERPDP_OPEN=1`. Les comptes reliés en bac à sable sont à relier de nouveau.
+- Pas encore fait : avoirs, factures de Klubo aux médias, déclaration des ventes aux particuliers.
 
 ## Prochaines étapes
 

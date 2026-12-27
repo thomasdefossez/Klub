@@ -30,7 +30,7 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
     <>
       <div className="row between">
         <div className="stack" style={{ gap: 6 }}>
-          <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("brand.title")}</h1>
+          <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.brand")}</h1>
           <p className="lead">{t("brand.lead")}</p>
         </div>
         <a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a>

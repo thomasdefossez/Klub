@@ -16,7 +16,7 @@ export function CheckoutButton({ slug, kind, label, journey }: { slug: string; k
       <input type="hidden" name="kind" value={kind} />
       {Object.entries(journey).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <Submit className="pub-btn">{label}</Submit>
-      {state?.error && <p className="msg err" role="alert">{t(state.error === "unavailable" ? "pub.unavailable" : "common.genericError")}</p>}
+      {state?.error && <p className="msg err" role="alert">{t(state.error === "unavailable" ? "pub.unavailable" : "reader.notice.error")}</p>}
     </form>
   );
 }

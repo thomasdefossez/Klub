@@ -31,20 +31,21 @@ export function ConfirmAddress({ id, proposal }: { id: string; proposal: boolean
   );
 }
 
-export function AddressForm({ id, address }: { id: string; address: AddressRow | null }) {
+export function AddressForm({ id, address, print, name }: { id: string; address: AddressRow | null; print: boolean; name: string }) {
   const t = useTranslations("addr");
   const locale = useLocale();
   const [state, action] = useActionState(saveAddress, undefined);
   const [delState, delAction] = useActionState(deleteAddress, undefined);
   const names = new Intl.DisplayNames([locale], { type: "region" });
   // Champs contrôlés : une erreur ne fait pas perdre la saisie
-  const [v, setV] = useState({ line1: address?.line1 ?? "", line2: address?.line2 ?? "", postcode: address?.postcode ?? "", city: address?.city ?? "", country: address?.country ?? "FR" });
+  const [v, setV] = useState({ recipient: address?.recipient ?? "", line1: address?.line1 ?? "", line2: address?.line2 ?? "", postcode: address?.postcode ?? "", city: address?.city ?? "", country: address?.country ?? "FR" });
   const on = (k: keyof typeof v) => (e: { target: { value: string } }) => setV({ ...v, [k]: e.target.value });
   return (
     <details>
       <summary>{address ? t("edit") : t("add")}</summary>
       <form action={action} className="form" style={{ marginTop: 14 }} autoComplete="off">
         <Ids id={id} />
+        {print && <label className="f">{t("recipient")}<input type="text" name="recipient" maxLength={80} placeholder={name} value={v.recipient} onChange={on("recipient")} /></label>}
         <label className="f">{t("line1")}<input type="text" name="line1" required minLength={3} maxLength={100} value={v.line1} onChange={on("line1")} /></label>
         <label className="f">{t("line2")}<input type="text" name="line2" maxLength={100} value={v.line2} onChange={on("line2")} /></label>
         <div className="addr-city">

@@ -16,13 +16,14 @@ function pickLocale(req: NextRequest): Locale {
   return defaultLocale;
 }
 
-function csp(nonce: string, supabaseUrl: string) {
+// tiles : le fond de carte des tournées (IGN). Sur tout Klubo, car la politique de la première page vaut pour la navigation qui suit.
+function csp(nonce: string, supabaseUrl: string, tiles = "") {
   const dev = process.env.NODE_ENV === "development";
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' blob: data: ${supabaseUrl}`,
+    `img-src 'self' blob: data: ${supabaseUrl}${tiles}`,
     "font-src 'self'",
     `connect-src 'self' ${supabaseUrl}`,
     "object-src 'none'",
@@ -77,7 +78,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Domaine d'un client : on sert uniquement sa page d'abonnement, à la racine.
+  // Domaine d'un client : on sert uniquement sa page d'abonnement, à la racine, et l'espace abonné.
   const host = (request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
   if (host && !isPlatformHost(host)) {
     const slug = await slugForHost(host);
@@ -86,7 +87,10 @@ export async function proxy(request: NextRequest) {
     const loc = isLocale(parts[0]) ? parts[0] : pickLocale(request);
     const isRoot = parts.length === 0 || (parts.length === 1 && isLocale(parts[0]));
     const isPage = parts.length === 3 && isLocale(parts[0]) && parts[1] === "s" && parts[2] === slug;
-    if (!isRoot && !isPage) {
+    // Espace abonné : /account, /fr/account (ou l'adresse interne complète)
+    const last = parts[parts.length - 1] === "account";
+    const isAccount = last && (parts.length === 1 || (parts.length === 2 && isLocale(parts[0])) || (parts.length === 4 && isLocale(parts[0]) && parts[1] === "s" && parts[2] === slug));
+    if (!isRoot && !isPage && !isAccount) {
       const url = request.nextUrl.clone();
       url.pathname = "/";
       url.search = "";
@@ -99,14 +103,14 @@ export async function proxy(request: NextRequest) {
     h.set("Content-Security-Policy", policy);
     h.set("X-NEXT-INTL-LOCALE", loc);
     const url = request.nextUrl.clone();
-    url.pathname = `/${loc}/s/${slug}`;
+    url.pathname = `/${loc}/s/${slug}${isAccount ? "/account" : ""}`;
     const res = NextResponse.rewrite(url, { request: { headers: h } });
     res.headers.set("Content-Security-Policy", policy);
     return res;
   }
 
-  // API (webhooks signés, retours Stripe) : pas de langue, pas de CSP HTML, pas de session.
-  if (pathname.startsWith("/api/")) return NextResponse.next();
+  // API (webhooks signés, retours Stripe) et adresses normalisées des assistants : pas de langue, pas de CSP HTML, pas de session.
+  if (pathname.startsWith("/api/") || pathname.startsWith("/.well-known/")) return NextResponse.next();
 
   if (!isLocale(first) && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
@@ -117,7 +121,7 @@ export async function proxy(request: NextRequest) {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const policy = csp(nonce, supabaseUrl);
+  const policy = csp(nonce, supabaseUrl, " https://data.geopf.fr");
   const buildHeaders = () => {
     const h = new Headers(request.headers);
     h.set("x-nonce", nonce);

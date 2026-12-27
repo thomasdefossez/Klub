@@ -44,10 +44,10 @@ do $$ declare n int; begin
 end $$;
 reset role;
 
--- A3. Lecture seule : Vera voit l'adresse sans pouvoir l'écrire
+-- A3. Lecture seule : Vera ne voit pas l'adresse et ne peut pas l'écrire
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000c7');
 do $$ declare n int; begin
-  assert (select count(*) from public.subscriber_addresses) = 1, 'Vera voit l''adresse';
+  assert (select count(*) from public.subscriber_addresses) = 0, 'lecture seule : adresse cachée';
   update public.subscriber_addresses set city = 'x'; get diagnostics n = row_count; assert n = 0, 'lecture seule : update';
   delete from public.subscriber_addresses; get diagnostics n = row_count; assert n = 0, 'lecture seule : delete';
 end $$;

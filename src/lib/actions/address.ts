@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { canEditSubscribers, getMembership } from "@/lib/dal";
 import { isLocale } from "@/i18n/routing";
 import { checkAddress } from "@/lib/address";
-import { addressSchema, uuidSchema } from "@/lib/validation";
+import { addressSchema, recipientSchema, uuidSchema } from "@/lib/validation";
 
 export type AddressState = { ok?: true; error?: "fields" | "failed" } | undefined;
 
@@ -23,10 +23,12 @@ export async function saveAddress(_: AddressState, fd: FormData): Promise<Addres
   const c = await context(fd);
   if (!c) return { error: "failed" };
   const input = addressSchema.safeParse(Object.fromEntries(["line1", "line2", "postcode", "city", "country"].map((k) => [k, fd.get(k) ?? ""])));
-  if (!input.success) return { error: "fields" };
+  // Champ présent avec l'option « Envois papier » seulement ; vide : on reprend le nom de l'abonné
+  const name = fd.has("recipient") ? recipientSchema.safeParse(fd.get("recipient")) : null;
+  if (!input.success || name?.success === false) return { error: "fields" };
   const check = await checkAddress(input.data);
   const { error } = await c.supabase.from("subscriber_addresses").upsert({
-    subscriber_id: c.id, tenant_id: c.tid, ...input.data, ...check, checked_at: new Date().toISOString(),
+    subscriber_id: c.id, tenant_id: c.tid, ...input.data, ...check, ...(name && { recipient: name.data || null }), checked_at: new Date().toISOString(),
   });
   if (error) return { error: "failed" };
   await c.supabase.rpc("log_action", { tid: c.tid, act: "address.save", tgt: c.id });

@@ -2,9 +2,12 @@ import "server-only";
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
+import { applyNewCard } from "@/lib/reader-card";
 import { journeyEvents, recordEvents } from "@/lib/activity";
 import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
+import { saveShipping } from "@/lib/mailings";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
+import { stripeLive } from "@/lib/server-env";
 
 type Db = ReturnType<typeof adminClient>;
 type Status = "active" | "paused" | "cancelled";
@@ -18,11 +21,18 @@ function mapStatus(s: Stripe.Subscription.Status, paused: boolean): Status {
 
 async function tenantFor(db: Db, account: string | undefined) {
   if (!account) return null;
-  const { data } = await db.from("stripe_accounts").select("tenant_id").eq("account_id", account).maybeSingle();
+  const { data } = await db.from("stripe_accounts").select("tenant_id").eq("account_id", account).eq("livemode", stripeLive()).maybeSingle();
   return (data as { tenant_id: string } | null)?.tenant_id ?? null;
 }
 
 const idOf = (x: string | { id: string } | null | undefined) => (typeof x === "string" ? x : x?.id ?? null);
+
+/** Formule Klubo d'un abonnement. La métadonnée est modifiable dans le tableau de bord Stripe : la formule doit appartenir au client. */
+async function offerOf(db: Db, tenantId: string, wanted: string | null | undefined): Promise<string | null> {
+  if (!wanted || !/^[0-9a-f-]{36}$/i.test(wanted)) return null;
+  const { data } = await db.from("offers").select("id").eq("id", wanted).eq("tenant_id", tenantId).maybeSingle();
+  return (data as { id: string } | null)?.id ?? null;
+}
 
 async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subscription, account: string, email?: string | null, offerId?: string | null): Promise<string | null> {
   const item = sub.items.data[0];
@@ -35,34 +45,39 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     stripe_customer_id: idOf(sub.customer),
   };
   const { data: existing } = await db.from("subscribers").select("id").eq("stripe_subscription_id", sub.id).maybeSingle();
+  // Le prix en cours fait foi : il change avec la formule, la métadonnée de l'abonnement garde celle du départ.
+  const current = await offerOf(db, tenantId, item?.price?.metadata?.klubo_offer_id);
   if (existing) {
-    await db.from("subscribers").update(fields as never).eq("id", (existing as { id: string }).id);
+    await db.from("subscribers").update({ ...fields, ...(current && { offer_id: current }) } as never).eq("id", (existing as { id: string }).id);
     return (existing as { id: string }).id;
   }
+  const fromCheckout = !!email;
   if (!email) {
     const c = await stripe().customers.retrieve(idOf(sub.customer)!, {}, { stripeAccount: account });
     email = "deleted" in c && c.deleted ? null : (c as Stripe.Customer).email;
   }
   if (!email) return null;
-  // La métadonnée peut être modifiée par le client dans son tableau de bord Stripe : la formule doit appartenir à son compte.
-  const wanted = offerId ?? (sub.metadata?.klubo_offer_id || null);
-  let offer: string | null = null;
-  if (wanted && /^[0-9a-f-]{36}$/i.test(wanted)) {
-    const { data: o } = await db.from("offers").select("id").eq("id", wanted).eq("tenant_id", tenantId).maybeSingle();
-    offer = (o as { id: string } | null)?.id ?? null;
+  // Deux abonnements avec le même email : un événement sur l'ancien, ou sur un essai non payé, ne doit pas remplacer
+  // celui qui est actif (sinon résilier le doublon couperait l'accès).
+  if (!fromCheckout) {
+    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
+    const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string } | null;
+    if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
   }
+  const offer = current ?? (await offerOf(db, tenantId, offerId ?? sub.metadata?.klubo_offer_id));
   // Un abonné existant (même email dans le même compte) est rattaché plutôt que dupliqué.
   const { data: row } = await db.from("subscribers").upsert(
     {
       tenant_id: tenantId,
       email: email.toLowerCase().slice(0, 120),
+      kind: "individual", // le contact d'une organisation peut aussi s'abonner pour lui-même
       offer_id: offer,
       stripe_subscription_id: sub.id,
       started_at: new Date(sub.start_date * 1000).toISOString(),
       source: "checkout",
       ...fields,
     } as never,
-    { onConflict: "tenant_id,email" },
+    { onConflict: "tenant_id,email,kind" },
   ).select("id").maybeSingle();
   return (row as { id: string } | null)?.id ?? null;
 }
@@ -88,8 +103,18 @@ async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, stat
   return (s as { id: string }).id;
 }
 
+/** Passage à l'annuel refusé par la banque : l'ancienne formule continue et reste payée, il n'y a rien à relancer. */
+async function unpaidPlanChange(inv: Stripe.Invoice, account: string): Promise<boolean> {
+  const subId = idOf(inv.parent?.subscription_details?.subscription);
+  if (inv.billing_reason !== "subscription_update" || !subId) return false;
+  const sub = await stripe().subscriptions.retrieve(subId, {}, { stripeAccount: account });
+  return sub.status === "active";
+}
+
 /** Traite un événement Stripe déjà vérifié, une seule fois (SEC-05 : idempotence par identifiant d'événement). */
 export async function handleStripeEvent(event: Stripe.Event): Promise<"processed" | "duplicate" | "ignored"> {
+  // Une adresse de webhook réelle reçoit aussi les événements de test des comptes connectés : ils ne comptent pas.
+  if (event.livemode !== stripeLive()) return "ignored";
   const db = adminClient();
   const { error: dup } = await db.from("webhook_events").insert({ provider: "stripe", event_id: event.id, type: event.type } as never);
   if (dup) {
@@ -110,9 +135,13 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
           if (s.mode === "subscription" && s.subscription) {
             const sub = await stripe().subscriptions.retrieve(idOf(s.subscription)!, {}, { stripeAccount: account });
             const subscriberId = await upsertFromSubscription(db, tenantId, sub, account, s.customer_details?.email ?? s.customer_email, s.metadata?.klubo_offer_id);
+            if (subscriberId) await saveShipping(tenantId, subscriberId, s.collected_information?.shipping_details);
             if (subscriberId) await recordEvents(tenantId, subscriberId, journeyEvents(s.metadata));
             if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "welcome", ref: sub.id, locale: sub.metadata?.klubo_locale ?? s.locale });
             outcome = "processed";
+          } else if (s.mode === "setup") {
+            // Nouvelle carte saisie depuis l'espace abonné (même si le lecteur a fermé la page avant le retour)
+            if (await applyNewCard(account, tenantId, s)) outcome = "processed";
           }
           break;
         }
@@ -142,6 +171,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
         }
         case "invoice.payment_failed": {
           const inv = event.data.object;
+          if (await unpaidPlanChange(inv, account)) break;
           const subscriberId = await recordInvoice(db, tenantId, inv, "failed");
           if (subscriberId && inv.id) {
             await openReminders(db, { tenantId, subscriberId, invoiceId: inv.id, amountCents: inv.amount_due, failedAt: event.created * 1000 });
@@ -153,7 +183,7 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
               locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
               amountCents: inv.amount_due,
               currency: inv.currency,
-              invoiceUrl: inv.hosted_invoice_url,
+              payUrl: inv.hosted_invoice_url,
             });
           }
           outcome = "processed";

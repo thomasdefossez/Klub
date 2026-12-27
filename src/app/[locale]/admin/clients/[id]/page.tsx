@@ -5,6 +5,8 @@ import { clientDue, clientStatus, eur, getClientDetail, getClients, isOnline, nu
 import type { ApiEndpoint } from "@/lib/api-usage";
 import { costLines } from "@/lib/pricing";
 import { getPricing } from "@/lib/pricing-server";
+import { ClientAssistantCard } from "@/components/ClientAssistantCard";
+import { ClientOptions } from "@/components/ClientOptions";
 import { SuspendClient } from "@/components/SuspendClient";
 
 const API_LABELS: [ApiEndpoint, string][] = [
@@ -44,7 +46,7 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
   return (
     <>
       <div className="row">
-        <Link className="ghost" href={`/${locale}/admin`}>Retour</Link>
+        <Link className="ghost" href={`/${locale}/admin`}>← Tous les clients</Link>
         <h1 style={{ fontSize: "clamp(24px,3vw,32px)" }}>{c.name}</h1>
         <span className={`tag ${s.tag}`}>{s.label}</span>
       </div>
@@ -68,9 +70,10 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
               </>
             )}
           </div>
-          <span className="note">Montant calculé sur les abonnés actifs aujourd&apos;hui.</span>
+          <span className="note">Montant calculé sur les abonnés actifs aujourd&apos;hui, hors options.</span>
         </section>
       </div>
+      <ClientOptions id={c.id} locale={locale} />
       <section className="box">
         <h2>Avant de devenir payant</h2>
         <div className="row between">
@@ -82,7 +85,7 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
       </section>
       <div className="duo">
         <section className="box">
-          <h2>Ses options</h2>
+          <h2>Ses réglages</h2>
           {options.map(([name, on]) => (
             <div className="row between" key={name}><span>{name}</span><span className={`tag ${on === "pending" ? "pending" : on ? "active" : ""}`}>{on === "pending" ? "En attente du DNS" : on ? "Oui" : "Non"}</span></div>
           ))}
@@ -95,6 +98,7 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
           <span className="note">{d.api_last ? `Dernier appel le ${new Date(d.api_last).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })}.` : "Aucun appel compté pour l'instant."}</span>
         </section>
       </div>
+      <ClientAssistantCard id={c.id} locale={locale} />
       <section className="box">
         <h2>Son équipe</h2>
         {d.team.map((m) => (

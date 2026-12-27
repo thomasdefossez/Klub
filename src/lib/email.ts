@@ -26,7 +26,7 @@ export const emailConfigured = () => emailIssues().length === 0;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export async function sendEmail(opts: { to: string; fromName: string; subject: string; text: string; html: string }) {
+export async function sendEmail(opts: { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string }) {
   if (!emailConfigured()) throw new Error("email not configured");
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -35,13 +35,18 @@ export async function sendEmail(opts: { to: string; fromName: string; subject: s
       // Le nom affiché est celui de la marque (marque blanche) ; l'adresse technique reste celle validée chez Brevo.
       sender: { name: opts.fromName.slice(0, 70), email: fromAddress() },
       to: [{ email: opts.to }],
+      ...(opts.replyTo ? { replyTo: { email: opts.replyTo } } : {}),
       subject: opts.subject,
       textContent: opts.text,
       htmlContent: opts.html,
     }),
     signal: AbortSignal.timeout(8000),
   });
-  if (!res.ok) throw new Error(`brevo ${res.status}`);
+  if (!res.ok) {
+    // Brevo répond 401 pour une clé refusée comme pour une adresse IP bloquée : on note seulement lequel des deux
+    const why = res.status === 401 ? (/\bip\b/i.test(await res.text().catch(() => "")) ? " ip_blocked" : " key_refused") : "";
+    throw new Error(`brevo ${res.status}${why}`);
+  }
 }
 
 export function codeEmailHtml(brand: string, intro: string, code: string, outro: string, color: string) {

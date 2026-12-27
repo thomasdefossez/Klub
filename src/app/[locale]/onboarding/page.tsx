@@ -10,7 +10,7 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
 import { StripeConnect } from "@/components/StripeConnect";
 import { stripe, syncAccount } from "@/lib/stripe";
-import { stripeConfigured } from "@/lib/server-env";
+import { stripeConfigured, stripeLive } from "@/lib/server-env";
 
 const TOTAL = 4;
 
@@ -27,16 +27,19 @@ export default async function Onboarding({ params, searchParams }: { params: Pro
     body = (<><h1>{t("onb.brandTitle")}</h1><BrandForm /></>);
   } else if (step === 2) {
     const supabase = await createClient();
-    const { data } = await supabase.from("offers").select("kind, price_cents, active").eq("tenant_id", m!.tenant.id);
-    body = (<><h1>{t("onb.offersTitle")}</h1><p className="lead">{t("onb.offersLead")}</p><OffersForm offers={data ?? []} submitLabel={t("onb.next")} /></>);
+    const [{ data }, { data: tax }] = await Promise.all([
+      supabase.from("offers").select("kind, price_cents, active").eq("tenant_id", m!.tenant.id),
+      supabase.from("tenants").select("vat_bps").eq("id", m!.tenant.id).maybeSingle(),
+    ]);
+    body = (<><h1>{t("onb.offersTitle")}</h1><p className="lead">{t("onb.offersLead")}</p><OffersForm offers={data ?? []} vat={tax?.vat_bps ?? null} submitLabel={t("onb.next")} /></>);
   } else {
     const supabase = await createClient();
-    let { data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).maybeSingle();
+    let { data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).eq("livemode", stripeLive()).maybeSingle();
     // Retour de Stripe : l'état est relu chez Stripe, jamais déduit de l'URL.
     if (back === "return" && acc && stripeConfigured()) {
       try {
         await syncAccount(await stripe().accounts.retrieve(acc.account_id));
-        ({ data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).maybeSingle());
+        ({ data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).eq("livemode", stripeLive()).maybeSingle());
       } catch { /* le webhook account.updated prendra le relais */ }
     }
     const page = `/${locale}/s/${m!.tenant.slug}`;

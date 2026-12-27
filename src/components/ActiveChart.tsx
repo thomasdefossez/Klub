@@ -1,7 +1,7 @@
 // Une seule courbe : abonnés actifs sur 6 mois. SVG rendu côté serveur, infobulle native au survol de chaque point,
 // et un tableau masqué pour les lecteurs d'écran.
 export function ActiveChart({ points, label, monthFmt, numFmt }: { points: { at: Date; value: number }[]; label: string; monthFmt: (d: Date) => string; numFmt: (n: number) => string }) {
-  const W = 640, H = 220, L = 44, R = 56, T = 16, B = 30;
+  const W = 640, H = 220, L = 64, R = 74, T = 16, B = 30;
   const max = Math.max(1, ...points.map((p) => p.value));
   const top = Math.ceil(max / 5) * 5 || 5;
   const x = (i: number) => L + (i * (W - L - R)) / (points.length - 1);

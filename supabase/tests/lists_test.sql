@@ -1,14 +1,14 @@
 -- Listes d'abonnés : contenu des trois listes, démarrage sans fausse alerte, isolation entre marques.
 \set ON_ERROR_STOP on
 insert into auth.users(id,email) values
- ('00000000-0000-0000-0000-0000000000a9','lea9@l.fr'),
- ('00000000-0000-0000-0000-0000000000b9','marc9@m.fr');
+ ('00000000-0000-0000-0000-000000000ea9','lea-listes@l.fr'),
+ ('00000000-0000-0000-0000-000000000eb9','marc-listes@m.fr');
 create or replace function pg_temp.as_user(u text) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', u, false); execute 'set role authenticated'; end $$;
-select pg_temp.as_user('00000000-0000-0000-0000-0000000000a9');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000ea9');
 select public.create_tenant('Lea Listes', 'media') as tl \gset
 reset role;
-select pg_temp.as_user('00000000-0000-0000-0000-0000000000b9');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000eb9');
 select public.create_tenant('Marc Listes', 'media') as tm \gset
 reset role;
 select set_config('l.tl', :'tl', false), set_config('l.tm', :'tm', false);
@@ -22,6 +22,9 @@ insert into public.subscribers(tenant_id, email, status, started_at) values
  (:'tl', 'repris@x.fr', 'active', now() - interval '90 days'),
  (:'tl', 'nouveau@x.fr', 'active', now() - interval '2 days'),
  (:'tl', 'abandon@x.fr', 'cancelled', now() - interval '2 days');
+insert into public.subscribers(tenant_id, kind, org_name, email, started_at) values (:'tl', 'organization', 'Bibliothèque', 'biblio@x.fr', now() - interval '90 days');
+insert into public.offers(tenant_id, kind, price_cents, print) values (:'tl', 'month', 799, true) on conflict (tenant_id, kind) do update set print = true;
+insert into public.subscribers(tenant_id, email, started_at, offer_id) select :'tl', 'papier@x.fr', now() - interval '90 days', id from public.offers where tenant_id = :'tl' and kind = 'month';
 create function pg_temp.sid(m text) returns uuid language sql as $$ select id from public.subscribers where email = m and tenant_id = current_setting('l.tl')::uuid $$;
 create function pg_temp.members(flag text) returns text[] language plpgsql as $$
 declare r text[];
@@ -32,13 +35,13 @@ begin
 end $$;
 
 -- L1. Aucune visite enregistrée chez ce média : personne à risque
-select pg_temp.as_user('00000000-0000-0000-0000-0000000000a9');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000ea9');
 do $$ begin assert pg_temp.members('at_risk') = '{}', 'pas de fausse alerte sans paywall'; end $$;
 reset role;
 
 -- L2. Suivi commencé il y a 10 jours : toujours personne
 insert into public.subscriber_events(tenant_id, subscriber_id, type, at) values (:'tl', pg_temp.sid('assidu@x.fr'), 'article_view', now() - interval '10 days');
-select pg_temp.as_user('00000000-0000-0000-0000-0000000000a9');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000ea9');
 do $$ begin assert pg_temp.members('at_risk') = '{}', 'pas de fausse alerte au démarrage'; end $$;
 reset role;
 
@@ -54,21 +57,21 @@ insert into public.payment_reminders(tenant_id, subscriber_id, invoice_id, amoun
  (:'tl', pg_temp.sid('assidu@x.fr'), 'in_l2', 799, 'open', now() - interval '1 day', current_date + 2),
  (:'tl', pg_temp.sid('nouveau@x.fr'), 'in_l3', 799, 'recovered', now() - interval '1 day', null),
  (:'tl', pg_temp.sid('parti@x.fr'), 'in_l4', 799, 'open', now() - interval '9 days', null);
-select pg_temp.as_user('00000000-0000-0000-0000-0000000000a9');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000ea9');
 do $$
 declare tl uuid := current_setting('l.tl')::uuid;
 begin
-  assert pg_temp.members('at_risk') = array['absent@x.fr', 'jamais@x.fr'], 'à risque';
+  assert pg_temp.members('at_risk') = array['absent@x.fr', 'jamais@x.fr'], 'à risque, sans organisation ni formule papier';
   assert (select last_visit is null and quiet_since < now() - interval '79 days' from public.subscriber_lists(tl, now()) where email = 'jamais@x.fr'), 'jamais venu';
   assert pg_temp.members('failed') = array['assidu@x.fr'], 'paiement refusé';
   assert (select count(*) = 1 and min(next_on) = current_date + 2 and min(failed_at) < now() - interval '3 days' from public.subscriber_lists(tl, now()) where failed), 'une ligne par abonné';
   assert pg_temp.members('fresh') = array['nouveau@x.fr'], 'nouveaux, sans les paiements abandonnés';
-  assert public.subscriber_list_counts(tl, now() - interval '5 days') = '{"all": 8, "risk": 2, "failed": 1, "new": 1}'::jsonb, 'compteurs';
+  assert public.subscriber_list_counts(tl, now() - interval '5 days') = '{"all": 10, "risk": 2, "failed": 1, "new": 1}'::jsonb, 'compteurs';
 end $$;
 reset role;
 
 -- L4. Marc et les anonymes ne voient rien de Léa
-select pg_temp.as_user('00000000-0000-0000-0000-0000000000b9');
+select pg_temp.as_user('00000000-0000-0000-0000-000000000eb9');
 do $$ begin
   assert (select count(*) from public.subscriber_lists(current_setting('l.tl')::uuid, now())) = 0, 'Marc lit les listes de Léa';
   assert public.subscriber_list_counts(current_setting('l.tl')::uuid, now())->>'all' = '0', 'Marc lit les compteurs de Léa';

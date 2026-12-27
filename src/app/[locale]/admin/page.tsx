@@ -16,7 +16,7 @@ export default async function Clients({ params }: { params: Promise<{ locale: st
     <>
       <InviteClient locale={locale} />
       <div className="kpis">
-        <div className="kpi y"><span className="s" style={{ color: "var(--ink)" }}>À facturer ce mois-ci</span><b>{eur(sum((c) => clientDue(c, pricing)))}</b></div>
+        <div className="kpi y"><span className="s" style={{ color: "var(--ink)" }}>À facturer ce mois-ci, hors options</span><b>{eur(sum((c) => clientDue(c, pricing)))}</b></div>
         <div className="kpi"><span className="s">Clients en ligne</span><b>{clients.filter(isOnline).length} sur {clients.length}</b></div>
         <div className="kpi"><span className="s">Abonnés actifs, tous clients</span><b>{num(sum((c) => c.active_count))}</b></div>
       </div>
