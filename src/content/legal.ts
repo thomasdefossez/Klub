@@ -228,6 +228,7 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         "L’assistant de l’espace abonné répond grâce à Claude, le modèle d’Anthropic. Il reçoit votre question, l’état de votre abonnement, les montants, les dates et l’expiration de votre carte. Klubo ne lui transmet ni votre nom, ni votre e-mail, ni les chiffres de votre carte : évitez de les écrire dans votre question.",
         "L’assistant ne modifie rien et ne prend aucune décision à votre place. Il peut se tromper.",
+        "Une organisation peut aussi relier son propre assistant (Claude ou ChatGPT) à son espace Klubo, en lecture seule. Selon son choix, il lit ses chiffres seuls, ou aussi le nom, l’e-mail, l’abonnement, les paiements et les demandes de ses abonnés. Jamais les adresses postales. L’organisation choisit cet assistant et répond de son usage.",
       ],
     },
     {
@@ -262,6 +263,7 @@ export const PRIVACY: LegalDoc = {
             ["Échanges avec l’assistant", "30 jours chez Klubo"],
             ["Données reçues par Anthropic", "30 jours"],
             ["Demandes envoyées à l’équipe d’un client", "12 mois"],
+            ["Journal des lectures faites par l’assistant d’une organisation (qui, quand, quel type de donnée)", "12 mois"],
             ["Nom et adresse de chaque exemplaire papier envoyé", "12 mois"],
             ["Nom des porteurs et leurs relevés", "Durée du contrat, puis [[durée à fixer]]"],
             ["Adresses de l’infolettre", "3 ans ; 7 jours sans confirmation"],

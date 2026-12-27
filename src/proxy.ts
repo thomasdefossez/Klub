@@ -109,8 +109,8 @@ export async function proxy(request: NextRequest) {
     return res;
   }
 
-  // API (webhooks signés, retours Stripe) : pas de langue, pas de CSP HTML, pas de session.
-  if (pathname.startsWith("/api/")) return NextResponse.next();
+  // API (webhooks signés, retours Stripe) et adresses normalisées des assistants : pas de langue, pas de CSP HTML, pas de session.
+  if (pathname.startsWith("/api/") || pathname.startsWith("/.well-known/")) return NextResponse.next();
 
   if (!isLocale(first) && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();

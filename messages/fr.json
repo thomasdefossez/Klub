@@ -1477,5 +1477,45 @@
    "refused": "Super PDP a refusé la facture avant son envoi. Sa réponse :",
    "link": "Le lien avec Super PDP est coupé. Le propriétaire doit relier le compte de nouveau."
   }
+ },
+ "mcp": {
+  "title": "Tes données dans Claude ou ChatGPT",
+  "on": "Activé",
+  "off": "Désactivé",
+  "lead": "Relie ton assistant et pose tes questions : combien de nouveaux abonnés ce mois-ci, quels paiements ont été refusés ? Il lit seulement, il ne peut rien modifier.",
+  "how": "Dans Claude : Personnaliser, Connecteurs, Ajouter un connecteur personnalisé, puis colle cette adresse. Dans ChatGPT : Plugins, +, Ajouter un serveur MCP personnalisé. Tu choisis ensuite ici ce qu’il peut lire.",
+  "turnOn": "Activer",
+  "turnOff": "Désactiver pour tous",
+  "offConfirm": "Tous les assistants reliés perdront leur accès tout de suite. Continuer ?",
+  "ask": "Le propriétaire ou un admin doit d’abord activer cet accès dans Mon compte.",
+  "lastUsed": "dernière lecture le {date}",
+  "neverUsed": "rien lu pour l’instant",
+  "remove": "Retirer",
+  "removeOne": "Retirer {name}",
+  "log": "Dernières lectures",
+  "tool": {
+   "overview": "Chiffres clés",
+   "search_subscribers": "Recherche d’abonnés",
+   "get_subscriber": "Fiche d’un abonné",
+   "list_requests": "Demandes des abonnés",
+   "list_invoices": "Factures aux organisations"
+  },
+  "askTitle": "{name} veut lire les données de {brand}",
+  "askLead": "Tu es connecté avec {email}. Si tu acceptes, tu retournes sur {host}.",
+  "loginFirst": "Connecte-toi pour choisir ce qu’il peut lire.",
+  "scopeStats": "Tes chiffres",
+  "scopeStatsHelp": "Abonnés, revenu, résiliations. Aucun nom.",
+  "scopeStatsOnly": "Chiffres seulement",
+  "scopeBoth": "Chiffres et abonnés",
+  "scopePeople": "Tes abonnés aussi",
+  "scopePeopleHelp": "Noms, e-mails, abonnements, paiements, demandes et factures aux organisations. Ces données partent alors chez {name} : coche seulement si tu en as besoin.",
+  "scopePeopleViewer": "Noms, e-mails, abonnements, paiements et demandes. Ces données partent alors chez {name} : coche seulement si tu en as besoin.",
+  "never": "Jamais transmis : les adresses postales, les coordonnées bancaires et tes notes internes. Tu peux retirer cet accès à tout moment dans Mon compte.",
+  "allow": "Autoriser",
+  "deny": "Refuser",
+  "expired": "Cette demande est inconnue ou a expiré. Recommence depuis ton assistant.",
+  "noTenant": "Ce compte n’est encore rattaché à aucun espace Klubo.",
+  "offManager": "Cet accès est désactivé. Active-le dans Mon compte, puis recommence depuis ton assistant.",
+  "openAccount": "Ouvrir Mon compte"
  }
 }

@@ -1477,5 +1477,45 @@
    "refused": "Super PDP refused the invoice before it was sent. Its answer:",
    "link": "The link with Super PDP is lost. The owner must link the account again."
   }
+ },
+ "mcp": {
+  "title": "Your data in Claude or ChatGPT",
+  "on": "On",
+  "off": "Off",
+  "lead": "Link your assistant and ask your questions: how many new subscribers this month, which payments failed? It only reads, it can never change anything.",
+  "how": "In Claude: Customize, Connectors, Add custom connector, then paste this address. In ChatGPT: Plugins, +, Add custom MCP server. You then choose here what it can read.",
+  "turnOn": "Turn on",
+  "turnOff": "Turn off for everyone",
+  "offConfirm": "All linked assistants will lose their access at once. Continue?",
+  "ask": "The owner or an admin must first turn on this access in My account.",
+  "lastUsed": "last read on {date}",
+  "neverUsed": "nothing read yet",
+  "remove": "Remove",
+  "removeOne": "Remove {name}",
+  "log": "Latest reads",
+  "tool": {
+   "overview": "Key figures",
+   "search_subscribers": "Subscriber search",
+   "get_subscriber": "A subscriber’s details",
+   "list_requests": "Subscriber requests",
+   "list_invoices": "Invoices to organisations"
+  },
+  "askTitle": "{name} wants to read the data of {brand}",
+  "askLead": "You are signed in as {email}. If you accept, you go back to {host}.",
+  "loginFirst": "Sign in to choose what it can read.",
+  "scopeStats": "Your figures",
+  "scopeStatsHelp": "Subscribers, revenue, cancellations. No names.",
+  "scopeStatsOnly": "Figures only",
+  "scopeBoth": "Figures and subscribers",
+  "scopePeople": "Your subscribers too",
+  "scopePeopleHelp": "Names, emails, subscriptions, payments, requests and invoices to organisations. This data then goes to {name}: tick only if you need it.",
+  "scopePeopleViewer": "Names, emails, subscriptions, payments and requests. This data then goes to {name}: tick only if you need it.",
+  "never": "Never shared: postal addresses, bank details and your internal notes. You can remove this access at any time in My account.",
+  "allow": "Allow",
+  "deny": "Refuse",
+  "expired": "This request is unknown or has expired. Start again from your assistant.",
+  "noTenant": "This account is not linked to any Klubo space yet.",
+  "offManager": "This access is off. Turn it on in My account, then start again from your assistant.",
+  "openAccount": "Open My account"
  }
 }
