@@ -8,12 +8,15 @@ import { stripeLive } from "@/lib/server-env";
 
 // Relances de paiement. Le premier e-mail part dès le refus (webhook) ; ensuite 3 rappels, à J+3, J+7 et J+12,
 // donc avant la fin des nouvelles tentatives de Stripe (2 semaines par défaut).
-// Avant chaque envoi, la facture est relue chez Stripe : on ne relance jamais quelqu'un qui a déjà payé.
+// Avant chaque envoi, la facture est relue chez Stripe (ou l'échéance Mollie dans Klubo) : on ne relance jamais quelqu'un qui a déjà payé.
 const GAPS = [3, 4, 5]; // jours d'attente avant les rappels 1, 2 et 3
 const GIVE_UP_DAYS = 30;
 const DAY = 864e5;
 
 type Db = ReturnType<typeof adminClient>;
+/** Une échéance Mollie est désignée par son numéro dans Klubo, une facture Stripe par « in_… ». */
+const isMollie = (invoiceId: string) => /^[0-9a-f-]{36}$/.test(invoiceId);
+
 type Row = { id: string; tenant_id: string; subscriber_id: string; invoice_id: string; step: number; failed_at: string };
 
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -52,22 +55,38 @@ export async function stopReminders(db: Db, tenantId: string, subscriberId: stri
   check(await db.from("payment_reminders").update(closed("stopped")).eq("tenant_id", tenantId).eq("subscriber_id", subscriberId).eq("status", "open"));
 }
 
-async function remind(db: Db, r: Row, account: string, now: number): Promise<"sent" | "closed" | "retry"> {
+type Due = { state: "due"; locale?: string | null; amountCents: number; currency: string; payUrl?: string | null } | { state: "paid" | "gone" | "waiting" };
+
+/** L'état réel de ce qui est dû. `waiting` : un nouvel essai est en route, on n'écrit pas aujourd'hui. */
+async function dueNow(db: Db, r: Row, account: string | undefined): Promise<Due> {
+  if (isMollie(r.invoice_id)) {
+    const { data, error } = await db.from("mollie_charges").select("status, amount_cents, mollie_subscriptions(locale)").eq("id", r.invoice_id).eq("tenant_id", r.tenant_id).maybeSingle();
+    if (error) throw new Error(error.message);
+    const c = data as unknown as { status: string; amount_cents: number; mollie_subscriptions: { locale: string } | null } | null;
+    if (c?.status === "failed") return { state: "due", locale: c.mollie_subscriptions?.locale, amountCents: c.amount_cents, currency: "eur" };
+    return { state: c?.status === "paid" ? "paid" : c?.status === "open" ? "waiting" : "gone" };
+  }
+  let inv: Stripe.Invoice;
+  try {
+    inv = await stripe().invoices.retrieve(r.invoice_id, {}, { stripeAccount: account });
+  } catch (e) {
+    if (e instanceof Stripe.errors.StripeInvalidRequestError) return { state: "gone" }; // facture supprimée
+    throw e;
+  }
+  if (inv.status !== "open") return { state: inv.status === "paid" ? "paid" : "gone" };
+  return { state: "due", locale: inv.parent?.subscription_details?.metadata?.klubo_locale, amountCents: inv.amount_remaining, currency: inv.currency, payUrl: inv.hosted_invoice_url };
+}
+
+async function remind(db: Db, r: Row, account: string | undefined, now: number): Promise<"sent" | "closed" | "retry"> {
   const close = async (status: "recovered" | "stopped") => {
     check(await db.from("payment_reminders").update(closed(status)).eq("id", r.id).eq("status", "open"));
     return "closed" as const;
   };
   if (now - Date.parse(r.failed_at) > GIVE_UP_DAYS * DAY) return close("stopped");
 
-  let inv: Stripe.Invoice;
-  try {
-    inv = await stripe().invoices.retrieve(r.invoice_id, {}, { stripeAccount: account });
-  } catch (e) {
-    if (e instanceof Stripe.errors.StripeInvalidRequestError) return close("stopped"); // facture supprimée
-    throw e;
-  }
-  if (inv.status === "paid") return close("recovered");
-  if (inv.status !== "open") return close("stopped");
+  const due = await dueNow(db, r, account);
+  if (due.state === "waiting") return "retry";
+  if (due.state !== "due") return close(due.state === "paid" ? "recovered" : "stopped");
 
   const step = r.step + 1;
   const outcome = await sendSubscriberEmail({
@@ -76,10 +95,10 @@ async function remind(db: Db, r: Row, account: string, now: number): Promise<"se
     kind: "payment_reminder",
     step,
     ref: `${r.invoice_id}:${step}`,
-    locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
-    amountCents: inv.amount_remaining,
-    currency: inv.currency,
-    payUrl: inv.hosted_invoice_url,
+    locale: due.locale,
+    amountCents: due.amountCents,
+    currency: due.currency,
+    payUrl: due.payUrl,
   });
   if (outcome === "failed") return "retry"; // nouvel essai demain
   if (outcome === "skipped") return close("stopped"); // aucune adresse à qui écrire
@@ -115,7 +134,7 @@ export async function runReminders(now = Date.now(), budgetMs = 240_000) {
   for (const r of rows) {
     if (Date.now() - start > budgetMs) break;
     const account = accounts.get(r.tenant_id);
-    if (!account) continue;
+    if (!account && !isMollie(r.invoice_id)) continue;
     try {
       stats[await remind(db, r, account, now)]++;
     } catch (e) {

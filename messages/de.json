@@ -153,7 +153,9 @@
    "failed": "{n, plural, one {# fehlgeschlagene Zahlung nachfassen} other {# fehlgeschlagene Zahlungen nachfassen}}",
    "page": "Gestalte deine Abo-Seite",
    "logo": "Füge dein Logo hinzu",
-   "none": "Nichts zu tun, alles läuft ✓"
+   "none": "Nichts zu tun, alles läuft ✓",
+   "mollieBroken": "Verbinde Mollie erneut: Verlängerungen sind angehalten",
+   "molliePending": "Mollie prüft dein Unternehmen noch"
   },
   "latest": "Neueste Abonnenten",
   "seeAll": "Alle ansehen",
@@ -231,7 +233,8 @@
   "over": "Dieses Abo ist beendet. Um zurückzukommen, schließt die Person auf deiner Seite ein neues ab.",
   "n": {
    "stripe": "Stripe hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut.",
-   "ended": "Dieses Abo war bei Stripe bereits beendet: Es lässt sich hier nicht wieder öffnen."
+   "ended": "Dieses Abo war bereits beendet: Es kann hier nicht wieder geöffnet werden.",
+   "mollie": "Die Änderung konnte nicht gespeichert werden, bei den Mollie-Zahlungen bleibt alles gleich. Versuche es in einigen Minuten erneut."
   },
   "payments": "Zahlungsverlauf",
   "noPayments": "Noch keine Zahlungen.",
@@ -253,8 +256,10 @@
    "err": {
     "generic": "In Klubo wurde nichts gelöscht. Lade die Seite neu und versuche es erneut.",
     "stripe": "Stripe hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Versuche es in ein paar Minuten erneut.",
-    "other": "Diese Person hat ein weiteres laufendes Abo in deinem Stripe-Konto. Beende es zuerst in Stripe und versuche es dann erneut."
-   }
+    "other": "Diese Person hat ein weiteres laufendes Abo in deinem Stripe-Konto. Beende es zuerst in Stripe und versuche es dann erneut.",
+    "mollie": "Mollie hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Prüfe, ob dein Mollie-Konto noch verbunden ist, und versuche es erneut."
+   },
+   "mollie": "Ein laufendes Abo endet sofort, ohne Erstattung, und der Kunde wird aus deinem Mollie-Konto gelöscht. Bereits erfolgte Zahlungen bleiben für deine Buchhaltung bei Mollie."
   },
   "type": {
    "all": "Alle",
@@ -420,7 +425,32 @@
   },
   "then": "danach {price}",
   "offerGone": "Dieses Angebot ist nicht mehr verfügbar.",
-  "allOffers": "Alle Tarife ansehen"
+  "allOffers": "Alle Tarife ansehen",
+  "secureMollie": "Sichere Zahlung über Mollie.",
+  "buy": {
+   "title": "Deine Angaben",
+   "first": "Vorname",
+   "last": "Nachname",
+   "email": "E-Mail-Adresse",
+   "emailHelp": "Damit meldest du dich zum Lesen an.",
+   "address": "Lieferadresse",
+   "pay": "Abonnieren und {amount} zahlen →",
+   "free": "Abonnieren und Karte speichern →",
+   "renew": "Dein Abo verlängert sich danach automatisch zu {price} {per} mit derselben Zahlungsart, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen.",
+   "back": "← Zurück zu den Tarifen",
+   "err": {
+    "name": "Gib deinen Vor- und Nachnamen ein.",
+    "email": "Diese E-Mail-Adresse ist ungültig.",
+    "address": "Prüfe die Adresse: Straße und Hausnummer, Postleitzahl und Ort sind erforderlich.",
+    "tooMany": "Zu viele Versuche mit dieser Adresse. Versuche es in einer Stunde erneut."
+   }
+  },
+  "paid": {
+   "lead": "Dein Abo ist aktiv. Eine E-Mail bestätigt es dir.",
+   "waitingTitle": "Zahlung läuft",
+   "waiting": "Wir warten auf die Bestätigung deiner Zahlung. Du erhältst eine E-Mail, sobald dein Abo aktiv ist.",
+   "failed": "Die Zahlung ist fehlgeschlagen, es wurde nichts abgebucht. Du kannst es erneut versuchen."
+  }
  },
  "brand": {
   "lead": "Deine Abonnenten sehen nur deine Marke. Änderungen sind sofort nach dem Speichern online.",
@@ -570,7 +600,8 @@
    "subject": "Ihr {brand}-Abo ändert sich",
    "title": "Ihr Abo-Wechsel ist bestätigt",
    "year": "Ihr Abonnement bei {brand} wurde am {date} auf jährlich umgestellt. Sie haben heute {amount} bezahlt; danach verlängert es sich jedes Jahr für {price}.",
-   "month": "Ihr Abonnement bei {brand} wechselt am {date} auf monatlich, für {price} pro Monat. Bis dahin ändert sich nichts, und Sie können diese Wahl in Ihrem Abo-Bereich rückgängig machen."
+   "month": "Ihr Abonnement bei {brand} wechselt am {date} auf monatlich, für {price} pro Monat. Bis dahin ändert sich nichts, und Sie können diese Wahl in Ihrem Abo-Bereich rückgängig machen.",
+   "yearLater": "Ihr Abonnement bei {brand} wechselt am {date} zum Jahrestarif, für {price} pro Jahr. Bis dahin ändert sich nichts, und Sie können diese Entscheidung in Ihrem Konto rückgängig machen."
   },
   "handover": {
    "subject": "Anfrage eines Abonnenten: {email}",
@@ -814,7 +845,10 @@
    "addressSaved": "Ihre Adresse ist gespeichert. Sie gilt ab dem nächsten Versand.",
    "pauseSaved": "Der Versand ist für diesen Zeitraum ausgesetzt.",
    "pauseEnded": "Der Versand läuft wieder.",
-   "reported": "Danke, Ihre Meldung wurde übermittelt."
+   "reported": "Danke, Ihre Meldung wurde übermittelt.",
+   "methodSaved": "Ihre Zahlungsart ist aktuell.",
+   "cardWaiting": "Eine Zahlung wird bearbeitet. Schauen Sie in einigen Minuten wieder vorbei.",
+   "switchPlanned": "Ihr Tarifwechsel ist geplant."
   },
   "switch": {
    "year": "Zum Jahresabo wechseln",
@@ -831,7 +865,11 @@
    "back": "Aktuelles Abo behalten",
    "planned": "Sie wechseln am {date} zum Monatsabo für {price} pro Monat.",
    "awaiting": "Ihr Wechsel zum Jahresabo wartet auf die Zahlung: Bezahlen Sie die Rechnung unten, um ihn abzuschließen. Andernfalls verfällt er innerhalb von 24 Stunden und Ihr aktuelles Abo läuft weiter.",
-   "undo": "Beim Jahresabo bleiben"
+   "undo": "Beim Jahresabo bleiben",
+   "yearLaterHelp": "Heute ist nichts zu zahlen. Sie behalten Ihren aktuellen Tarif bis zu diesem Datum, dann wird der Jahrestarif abgebucht.",
+   "yearLaterConfirm": "Wechsel zum Jahrestarif bestätigen",
+   "plannedYear": "Sie wechseln am {date} zum Jahrestarif, für {price} pro Jahr.",
+   "undoYear": "Beim Monatstarif bleiben"
   },
   "print": {
    "title": "Printausgabe",
@@ -869,7 +907,14 @@
     "resent": "Neues Exemplar versandt",
     "closed": "Meldung bearbeitet"
    }
-  }
+  },
+  "payments": "Meine Zahlungen",
+  "sepa": "SEPA-Lastschrift, Konto mit Endung {last4}",
+  "sepaPlain": "SEPA-Lastschrift",
+  "methodUnknown": "Zahlungsart gespeichert.",
+  "changeMethod": "Zahlungsart ändern",
+  "payLate": "Jetzt bezahlen",
+  "lateMollie": "Ihre letzte Zahlung ist fehlgeschlagen. Zahlen Sie jetzt, um Ihren Zugang zu behalten: Die gewählte Zahlungsart gilt auch für die nächsten Zahlungen."
  },
  "assist": {
   "open": "Eine Frage?",
@@ -1620,6 +1665,39 @@
    "name": "Gib deinem Angebot einen Namen.",
    "price": "Gib einen Preis zwischen 0,50 und 10.000 € ein.",
    "intro": "Der Startpreis ist 0 € (gratis) oder mindestens 0,50 € und niedriger als der normale Preis."
+  }
+ },
+ "payset": {
+  "title": "Zahlungen",
+  "lead": "Wähle, wer die Zahlungen deiner neuen Abonnenten einzieht. Das Geld geht direkt an dich, Klubo nimmt keine Provision.",
+  "stripeLine": "Karte, SEPA-Lastschrift. PDF-Rechnungen für deine Abonnenten.",
+  "mollieLine": "Karte, PayPal, SEPA-Lastschrift, je nachdem, was du bei Mollie aktivierst. Vorerst keine PDF-Rechnung.",
+  "explain": "Du meldest dich bei Mollie an oder erstellst dort ein Konto und erlaubst Klubo, die Zahlungen deiner Abos anzufordern.",
+  "connectMollie": "Mollie verbinden →",
+  "connect": "Verbinden",
+  "again": "Erneut verbinden",
+  "on": "Verbunden",
+  "off": "Nicht verbunden",
+  "pending": "In Prüfung",
+  "broken": "Erneut zu verbinden",
+  "test": "Test",
+  "chosen": "Erhält deine neuen Abonnenten",
+  "choose": "{name} für neue Abonnenten nutzen",
+  "brokenHelp": "Klubo hat keinen Zugriff mehr auf dein Mollie-Konto. Verlängerungen warten, bis du es erneut verbindest; deine Abonnenten behalten ihren Zugang.",
+  "pendingHelp": "Mollie prüft dein Unternehmen. Danach nimmt deine Seite Zahlungen an.",
+  "stay": "Bestehende Abonnenten bleiben beim Anbieter ihrer ersten Zahlung.",
+  "ownerOnly": "Nur der Inhaber kann diese Einstellung ändern.",
+  "result": {
+   "ok": "Mollie ist verbunden. Deine neuen Abonnenten zahlen über Mollie.",
+   "noProfile": "Dein Mollie-Konto hat noch kein Website-Profil. Lege es bei Mollie an und verbinde dann erneut.",
+   "other": "Abonnenten zahlen bereits über ein anderes Mollie-Unternehmen. Verbinde dasselbe Unternehmen: Es wurde nichts geändert.",
+   "cancelled": "Du hast keinen Zugriff erteilt. Es wurde nichts geändert.",
+   "error": "Mollie konnte nicht verbunden werden. Versuche es erneut."
+  },
+  "err": {
+   "ownerOnly": "Nur der Inhaber kann diese Einstellung ändern.",
+   "verify": "Bestätige zuerst deine E-Mail-Adresse.",
+   "failed": "Das hat nicht geklappt. Versuche es erneut."
   }
  }
 }

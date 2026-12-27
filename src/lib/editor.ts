@@ -111,7 +111,7 @@ export const isOnline = (c: Client) => c.stripe_ok && c.offers_ok && !c.suspende
 
 export function clientStatus(c: Client): { label: string; tag: string } {
   if (c.suspended_at) return { label: "Suspendu", tag: "cancelled" };
-  if (!c.stripe_ok) return { label: "Stripe à connecter", tag: "pending" };
+  if (!c.stripe_ok) return { label: "Paiements à connecter", tag: "pending" };
   if (!c.offers_ok) return { label: "Offres à choisir", tag: "pending" };
   return { label: "En ligne", tag: "active" };
 }

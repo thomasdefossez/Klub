@@ -46,7 +46,7 @@ export function assistantFacts(i: FactsInput): { facts: string; actions: Map<str
     const button = (id: string, does: string, a: AssistantAction) => buttons.push({ id: add(id, a), does });
     if (running) button(`card_${n}`, "change the card", { kind: "card", sub: s.id });
     if (running && offer) button(`switch_${n}`, `switch to ${offer.kind === "year" ? "yearly" : "monthly"} at ${money(offer.price_cents, "eur")}`, { kind: "switch", sub: s.id, to: offer.kind });
-    if (running && s.plannedCents !== null) button(`keep_${n}`, "stay on yearly: drops the planned switch to monthly, as soon as it is clicked", { kind: "keep", sub: s.id });
+    if (running && s.plannedCents !== null) button(`keep_${n}`, `stay on ${s.plannedTo === "year" ? "monthly: drops the planned switch to yearly" : "yearly: drops the planned switch to monthly"}, as soon as it is clicked`, { kind: "keep", sub: s.id });
     if (live && s.resumable) button(`resume_${n}`, "undo the cancellation, as soon as it is clicked", { kind: "resume", sub: s.id });
     if (running) button(`cancel_${n}`, s.unpaid ? "cancel, effective immediately" : "cancel at the end of the period already paid", { kind: "cancel", sub: s.id });
     // Paiement en retard ou pause : la date de fin de période ne veut rien dire pour le lecteur
@@ -58,7 +58,7 @@ export function assistantFacts(i: FactsInput): { facts: string; actions: Map<str
       price: s.amountCents === null ? null : money(s.amountCents, s.currency),
       ...dated,
       card_expires: s.card ? `${String(s.card.month).padStart(2, "0")}/${s.card.year}` : null,
-      planned_switch_to_monthly_at: s.plannedCents === null ? undefined : money(s.plannedCents, s.currency),
+      [s.plannedTo === "year" ? "planned_switch_to_yearly_at" : "planned_switch_to_monthly_at"]: s.plannedCents === null ? undefined : money(s.plannedCents, s.currency),
       yearly_switch_waiting_for_payment: s.awaiting || undefined,
       buttons,
     };

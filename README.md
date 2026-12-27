@@ -237,6 +237,18 @@ Un membre relie Claude ou ChatGPT à son média (« Mon compte », adresse `/api
 
 Un compte connecté en test est alors ignoré : la page d'abonnement se ferme et l'app redemande au média de connecter Stripe. Quand son propriétaire le fait, `stripe_go_live` enregistre le vrai compte et retire ce que le test a laissé : paiements, relances et prix de test, et les abonnements payés avec une carte de test sont résiliés. Les abonnés ajoutés à la main ou importés ne changent pas. Si une clé de test revient par erreur, les comptes réels sont ignorés mais jamais modifiés.
 
+## Mollie, à côté de Stripe
+
+Chaque média relie son propre compte Mollie dans « Mon compte », Paiements (ou pendant l'inscription) et encaisse directement. `tenants.pay_provider` dit chez qui arrivent les **nouveaux** abonnés ; les autres restent chez le prestataire de leur premier paiement.
+
+- **Klubo tient le calendrier.** Les abonnements de Mollie ne savent ni changer de formule, ni relancer à nos dates : le premier paiement donne un mandat, puis `/api/cron/mollie` (4 h UTC, `CRON_SECRET`) demande chaque échéance le jour venu. Si ce passage ne tourne pas, rien n'est prélevé ; il rattrape au passage suivant.
+- **Jamais deux fois.** Une échéance est une ligne de `mollie_charges`, réservée avant l'appel (une seule en attente par abonnement) ; une réponse perdue est recherchée chez Mollie avant tout nouvel essai.
+- **Refus** : nouveaux essais à J+3, J+7 et J+12, avec les mêmes e-mails que Stripe, puis l'abonnement s'arrête. Un paiement contesté à la banque l'arrête aussi.
+- **Webhook** `/api/webhooks/mollie` : rien à créer chez Mollie, l'adresse signée est donnée à chaque paiement, et l'état est toujours relu chez Mollie.
+- **Différences avec Stripe** : pas de facture PDF pour l'abonné, et un changement de formule prend effet à la prochaine échéance.
+
+Mise en service : appliquer la migration `20261227000047_mollie.sql` **avant** le code ; créer une application OAuth dans Mollie, URL de redirection `<app>/api/mollie/callback` ; poser `MOLLIE_CLIENT_ID` et `MOLLIE_CLIENT_SECRET` dans Vercel, puis redéployer. Sans `MOLLIE_LIVE=1`, tout est en mode test et visible par l'éditeur seul. Le jour du passage au réel, un compte relié en test est à relier de nouveau, et ses abonnements fictifs disparaissent.
+
 ## Ouvrir l'accueil à Google
 
 Tout le site demande aux moteurs de recherche de ne pas l'afficher. Le jour du lancement, poser `KLUBO_INDEX=1` dans Vercel (Production) puis redéployer : seul l'accueil s'ouvre, dans ses 5 langues, avec `NEXT_PUBLIC_SITE_URL` comme adresse officielle. Cette variable doit donc déjà contenir le vrai domaine. Connexion, espace média, pages des médias et textes légaux restent cachés.

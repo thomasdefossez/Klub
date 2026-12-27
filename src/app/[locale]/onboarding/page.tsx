@@ -9,14 +9,16 @@ import { FirstOffers } from "@/components/FirstOffers";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
 import { StripeConnect } from "@/components/StripeConnect";
+import { LinkMollie } from "@/components/MollieForms";
+import { mollieOpen, mollieState, sellerOf } from "@/lib/mollie";
 import { stripe, syncAccount } from "@/lib/stripe";
 import { stripeConfigured, stripeLive } from "@/lib/server-env";
 
 const TOTAL = 4;
 
-export default async function Onboarding({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ stripe?: string }> }) {
+export default async function Onboarding({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ stripe?: string; mollie?: string; pay?: string }> }) {
   const { locale } = await params;
-  const { stripe: back } = await searchParams;
+  const { stripe: back, mollie: molBack, pay } = await searchParams;
   if (!isLocale(locale)) notFound();
   await requireUser(locale);
   const t = await getTranslations({ locale });
@@ -40,14 +42,29 @@ export default async function Onboarding({ params, searchParams }: { params: Pro
       } catch { /* le webhook account.updated prendra le relais */ }
     }
     const page = `/${locale}/s/${m!.tenant.slug}`;
-    if (acc?.details_submitted) {
+    const [seller, mollie, choice] = await Promise.all([sellerOf(m!.tenant.id), mollieState(m!.tenant.id), mollieOpen()]);
+    const viaMollie = seller.provider === "mollie" && pay !== "stripe"; // ?pay=stripe : depuis « Mon compte », pour brancher aussi Stripe
+    if (viaMollie && mollie && !mollie.broken) {
+      body = (<><h1>{t("stripe.doneTitle")}</h1>
+        <p className="lead">{t(mollie.ready ? "stripe.doneLead" : "payset.pendingHelp")}</p>
+        <p className="msg">{t("stripe.yourPage")} <Link href={page}>{page}</Link></p>
+        <div><Link className="btn" href={`/${locale}/app`}>{t("onb.toDashboard")}</Link></div></>);
+    } else if (acc?.details_submitted) {
       body = (<><h1>{t("stripe.doneTitle")}</h1>
         <p className="lead">{acc.charges_enabled ? t("stripe.doneLead") : t("stripe.pendingLead")}</p>
         <p className="msg">{t("stripe.yourPage")} <Link href={page}>{page}</Link></p>
         <div><Link className="btn" href={`/${locale}/app`}>{t("onb.toDashboard")}</Link></div></>);
     } else {
-      body = (<><h1>{t("onb.payTitle")}</h1><p className="lead">{t("stripe.lead")}</p>
+      body = (<><h1>{t("onb.payTitle")}</h1><p className="lead">{t(choice ? "payset.lead" : "stripe.lead")}</p>
         {m!.role === "owner" ? <StripeConnect started={!!acc} /> : <p className="msg">{t("stripe.err.ownerOnly")}</p>}
+        {molBack && molBack !== "ok" && <p className="msg err" role="alert">{t(`payset.result.${molBack === "noProfile" || molBack === "other" || molBack === "cancelled" ? molBack : "error"}`)}</p>}
+        {choice && m!.role === "owner" && (
+          <section className="box" style={{ maxWidth: 640 }}>
+            <div><b>Mollie</b><div className="s">{t("payset.mollieLine")}</div></div>
+            <p>{t("payset.explain")}</p>
+            <LinkMollie from="onboarding" label={t("payset.connectMollie")} main />
+          </section>
+        )}
         <div><Link className="ghost" href={`/${locale}/app`}>{t("stripe.later")}</Link></div></>);
     }
   }

@@ -79,8 +79,8 @@ export const TERMS: LegalDoc = {
       id: "paiements",
       title: "Les paiements des Abonnés",
       blocks: [
-        "Les paiements passent par Stripe, sur le compte Stripe du Client. L’argent des Abonnés va directement sur ce compte : Klubo ne l’encaisse pas et ne prélève pas de commission dessus.",
-        "Le Client accepte les conditions de Stripe et paie ses frais. Les remboursements, les litiges et les paiements refusés relèvent de sa relation avec Stripe et avec ses Abonnés.",
+        "Les paiements passent par Stripe ou par Mollie, au choix du Client, sur le compte que le Client y a ouvert. L’argent des Abonnés va directement sur ce compte : Klubo ne l’encaisse pas et ne prélève pas de commission dessus.",
+        "Le Client accepte les conditions de ce prestataire et paie ses frais. Avec Mollie, Klubo demande chaque échéance pour le compte du Client. Les remboursements, les litiges et les paiements refusés relèvent de la relation du Client avec ce prestataire et avec ses Abonnés.",
       ],
     },
     {
@@ -124,7 +124,7 @@ export const TERMS: LegalDoc = {
       id: "responsabilite",
       title: "La responsabilité",
       blocks: [
-        "Chaque partie répond des dommages directs causés par ses manquements. Klubo ne répond pas d’une panne d’un prestataire que le Client a choisi ou accepté, comme Stripe, ni d’un usage du service contraire à ces conditions.",
+        "Chaque partie répond des dommages directs causés par ses manquements. Klubo ne répond pas d’une panne d’un prestataire que le Client a choisi ou accepté, comme Stripe ou Mollie, ni d’un usage du service contraire à ces conditions.",
         "La responsabilité totale de Klubo est limitée à [[plafond, par exemple les sommes payées sur les 12 derniers mois]]. Cette limite ne s’applique pas dans les cas où la loi l’interdit, notamment en cas de faute lourde ou intentionnelle ou de dommage corporel.",
         "Aucune partie n’est responsable d’un retard dû à un cas de force majeure.",
       ],
@@ -213,7 +213,7 @@ export const PRIVACY: LegalDoc = {
         {
           list: [
             "votre prénom, votre nom, votre e-mail et, si elle est renseignée, votre adresse postale. Si votre abonnement comprend le papier : les numéros envoyés, vos dates d’absence, votre porteur s’il y en a un, et les numéros non reçus ou non livrés ;",
-            "votre formule, ses dates, son état et vos paiements. Le numéro de votre carte est saisi chez Stripe et n’arrive jamais chez Klubo ;",
+            "votre formule, ses dates, son état et vos paiements. Le numéro de votre carte est saisi chez Stripe ou chez Mollie et n’arrive jamais chez Klubo ;",
             "quand vous êtes reconnu comme abonné : les articles lus, les paywalls affichés, vos connexions et le site d’où vous venez (son nom de domaine seulement) ;",
             "vos questions à l’assistant et à l’équipe, si l’organisation propose ces services ;",
             "votre e-mail d’inscription à l’infolettre, avec la phrase acceptée, la date et la page. Il n’entre dans la liste qu’après votre confirmation.",
@@ -242,6 +242,7 @@ export const PRIVACY: LegalDoc = {
             ["Supabase", "Base de données, comptes et connexion", "Base de données à Paris"],
             ["Vercel", "Hébergement de l’application", "Application exécutée à Paris, société américaine"],
             ["Stripe", "Paiements et factures", "[[à vérifier]]"],
+            ["Mollie", "Paiements, si l’organisation l’a choisi à la place de Stripe", "[[à vérifier]]"],
             ["Brevo", "Envoi des e-mails", "[[à vérifier]]"],
             ["Anthropic", "Assistant et création de page par IA", "Traitement non garanti dans l’Union européenne"],
             ["Google", "Connexion avec un compte Google, si vous la choisissez", "[[à vérifier]]"],

@@ -9,6 +9,7 @@ import { hasOption } from "@/lib/options";
 import { isPeriod, type Offer } from "@/lib/offers";
 import { addressCountries } from "@/lib/validation";
 import { journeyMetadata } from "@/lib/activity";
+import { sellerOf } from "@/lib/mollie";
 import { stripeLive } from "@/lib/server-env";
 import type { VatBps } from "@/lib/vat-rules";
 
@@ -30,6 +31,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
     const { data: t } = await db.from("tenants").select("id, name, slug, locale, suspended_at, vat_bps").eq("slug", parsed.data.slug).maybeSingle();
     const tenant = t as { id: string; name: string; slug: string; locale: string; suspended_at: string | null; vat_bps: VatBps | null } | null;
     if (!tenant || tenant.suspended_at) return { error: "unavailable" };
+    if ((await sellerOf(tenant.id)).provider !== "stripe") return { error: "unavailable" }; // page ouverte avant le changement de prestataire
     const [{ data: acc }, { data: off }, { data: dom }] = await Promise.all([
       db.from("stripe_accounts").select("account_id, charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
       db.from("offers").select("id, kind, price_cents, intro_price_cents, intro_periods, link_only, active, print, stripe_price_id, stripe_price_cents").eq("tenant_id", tenant.id).eq("id", parsed.data.offer).maybeSingle(),
