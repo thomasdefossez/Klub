@@ -101,7 +101,7 @@
   "next": "Siguiente paso →",
   "offersTitle": "Define tus planes.",
   "offersLead": "Introduce tus precios. Desactiva un plan si no lo necesitas.",
-  "priceInvalid": "Introduce un precio entre 0 y 10.000 € para cada plan activo.",
+  "priceInvalid": "Introduce un precio entre 0,50 y 10.000 € para cada plan activo.",
   "needOne": "Mantén activo al menos el plan mensual o anual.",
   "payTitle": "¿Cómo pagarán tus suscriptores?",
   "payLead": "La conexión con el proveedor de pagos (primero Stripe) llega en la próxima versión. Ya puedes explorar tu panel.",
@@ -114,13 +114,13 @@
   "duo": "Opción dúo",
   "price": "Precio con IVA (€)",
   "active": "Activo",
-  "print": "Incluye la edición en papel"
+  "print": "Incluye la edición en papel",
+  "quarter": "Trimestral"
  },
  "offerDesc": {
   "month": "Sin compromiso, se renueva cada mes.",
   "year": "Pago único para el año.",
-  "trial": "Primer mes a precio reducido, luego mensual.",
-  "duo": "Una opción extra: papel, envío, sesión…"
+  "quarter": "Se renueva cada 3 meses."
  },
  "nav": {
   "dash": "Panel",
@@ -348,12 +348,6 @@
   "refunded": "Reembolsado",
   "pending": "Pendiente"
  },
- "offers": {
-  "edit": "Editar mis planes",
-  "count": "{n, plural, one {# suscriptor} other {# suscriptores}}",
-  "saved": "Planes guardados.",
-  "notSold": "Todavía no se vende en tu página."
- },
  "acc": {
   "lead": "Tu espacio: tu plan, tus facturas y tu equipo.",
   "invoices": "Facturas",
@@ -416,7 +410,17 @@
   "thanksTitle": "¡Bienvenido a bordo!",
   "thanksLead": "Tu suscripción está activa. Un recibo llega a tu bandeja.",
   "saveBadge": "−{n} %",
-  "print": "Edición en papel entregada en su dirección"
+  "print": "Edición en papel entregada en su dirección",
+  "perQuarter": "/ trimestre",
+  "welcomeBadge": "Oferta de bienvenida",
+  "introFor": {
+   "month": "{n, plural, one {el primer mes} other {/ mes los # primeros meses}}",
+   "quarter": "{n, plural, one {el primer trimestre} other {/ trimestre los # primeros trimestres}}",
+   "year": "el primer año"
+  },
+  "then": "luego {price}",
+  "offerGone": "Esta oferta ya no está disponible.",
+  "allOffers": "Ver todos los planes"
  },
  "brand": {
   "lead": "Tus suscriptores solo ven tu marca. Los cambios se publican en cuanto guardas.",
@@ -519,7 +523,8 @@
   },
   "plan": {
    "month": "mensual",
-   "year": "anual"
+   "year": "anual",
+   "quarter": "trimestral"
   },
   "failed": {
    "subject": "Su pago a {brand} no se ha podido realizar",
@@ -1553,5 +1558,68 @@
   "noTenant": "Esta cuenta aún no está vinculada a ningún espacio Klubo.",
   "offManager": "Este acceso está desactivado. Actívalo en Mi cuenta y vuelve a empezar desde tu asistente.",
   "openAccount": "Abrir Mi cuenta"
+ },
+ "offers": {
+  "lead": "Lo que tus lectores pueden comprar. Una oferta, un precio.",
+  "create": "Crear una oferta",
+  "newTitle": "Nueva oferta",
+  "editTitle": "Editar la oferta",
+  "back": "Volver a las ofertas",
+  "models": "Parte de un modelo",
+  "model": {
+   "month": "Sin compromiso",
+   "year": "Pago único",
+   "intro": "Precio bajo al principio",
+   "link": "Con un enlace reservado"
+  },
+  "discovery": "Descubrimiento",
+  "reduced": "Estudiante",
+  "perkAll": "Acceso ilimitado",
+  "perkFree": "Sin compromiso",
+  "name": "Nombre de la oferta",
+  "paid": "Pago",
+  "every": {
+   "month": "cada mes",
+   "quarter": "cada 3 meses",
+   "year": "cada año"
+  },
+  "keep": "Un precio nuevo se aplica a los nuevos suscriptores. Los actuales conservan el suyo. Para cambiar la frecuencia de pago, duplica la oferta.",
+  "intro": "Precio de bienvenida",
+  "introHelp": "Más barato al principio y luego el precio normal, automáticamente.",
+  "introPrice": "Precio inicial (€)",
+  "during": "Durante",
+  "len": {
+   "month": "{n, plural, one {el primer mes} other {los # primeros meses}}",
+   "quarter": "{n, plural, one {el primer trimestre} other {los # primeros trimestres}}",
+   "year": "el primer año"
+  },
+  "perks": "Lo que recibe el suscriptor",
+  "perkN": "Ventaja {n}",
+  "optional": "Opcional",
+  "link": "Solo para quien tenga el enlace",
+  "linkHelp": "Para estudiantes, una feria, un socio. No aparece en tu página.",
+  "preview": "Lo que ve tu lector",
+  "sell": "Poner a la venta",
+  "edit": "Editar",
+  "copy": "Duplicar",
+  "copyOf": "{name} (copia)",
+  "copyLink": "Copiar el enlace",
+  "copied": "Enlace copiado",
+  "withdraw": "Retirar",
+  "restore": "Volver a vender",
+  "tag": {
+   "on": "En venta",
+   "link": "Por enlace",
+   "off": "Retirada"
+  },
+  "offHelp": "Ya no está a la venta. Los suscriptores actuales continúan con normalidad.",
+  "none": "No hay ninguna oferta a la venta en tu página: por ahora nadie puede suscribirse.",
+  "done": "Tu oferta está guardada.",
+  "vatSaved": "Tipo de IVA guardado.",
+  "err": {
+   "name": "Pon un nombre a tu oferta.",
+   "price": "Introduce un precio entre 0,50 y 10.000 €.",
+   "intro": "El precio inicial es 0 € (gratis) o al menos 0,50 €, y más bajo que el precio normal."
+  }
  }
 }

@@ -14,8 +14,6 @@ export const newPasswordSchema = z
 export const loginSchema = z.object({ email: emailSchema, password: z.string().min(1).max(128) });
 export const kinds = ["media", "soft", "sport", "box", "learn", "asso"] as const;
 export const brandSchema = z.object({ name: z.string().trim().min(2).max(60), kind: z.enum(kinds) });
-export const offerKinds = ["month", "year", "trial", "duo"] as const;
-export type OfferKind = (typeof offerKinds)[number];
 
 // "7,99" ou "7.99" -> 799 centimes ; refuse au-delà de 2 décimales ou de 10 000 €
 export function parsePriceCents(raw: unknown): number | null {

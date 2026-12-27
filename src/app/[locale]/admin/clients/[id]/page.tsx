@@ -33,8 +33,6 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
     ["Adresse web personnalisée", d.domain === "pending" ? "pending" : d.domain === "on"],
     ["Paywall (clé secrète créée)", d.paywall],
     ["Relances de paiement", d.reminders],
-    ["Offre d'essai", d.offers.includes("trial")],
-    ["Option duo", d.offers.includes("duo")],
   ];
   const steps: [string, boolean][] = [
     ["Compte créé", true],

@@ -14,7 +14,7 @@ import { nextOffer, previewYearly, type NextOffer } from "@/lib/reader-plan";
 import { cancelSubscription, changeCard, keepPlan, readerLogout, resumeSubscription, switchPlan } from "@/lib/actions/reader";
 import { assistantConfig, currentConversation } from "@/lib/assistant";
 import { hasOption } from "@/lib/options";
-import type { Site } from "@/lib/paywall";
+import { PER } from "@/lib/offers";
 import { LangSwitch } from "@/components/LangSwitch";
 import { ReaderAssistant } from "@/components/ReaderAssistant";
 import { PubShell } from "@/components/PubShell";
@@ -88,7 +88,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       {sub && <input type="hidden" name="sub" value={sub} />}
     </>
   );
-  const plan = (s: ReaderSub) => [s.interval ? t(`offer.${s.interval}`) : null, s.amountCents !== null ? `${money(s.amountCents, s.currency)}${s.interval ? ` ${t(s.interval === "month" ? "pub.perMonth" : "pub.perYear")}` : ""}` : null].filter(Boolean).join(" · ");
+  const names = await offerNames(site.tenantId);
+  const plan = (s: ReaderSub) => [names.get(s.offerId ?? "") ?? (s.interval ? t(`offer.${s.interval}`) : null), s.amountCents !== null ? `${money(s.amountCents, s.currency)}${s.interval ? ` ${t(PER[s.interval])}` : ""}` : null].filter(Boolean).join(" · ");
 
   // Étape 2 de la résiliation : récapitulatif, puis un seul bouton
   const leaving = loaded?.subs.find((s) => s.id === q.cancel && (s.state === "active" || s.state === "late" || s.state === "paused"));
@@ -118,9 +119,9 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   const moving = loaded?.subs.find((s) => s.id === q.switch);
   const offer = moving && offers.get(moving.id);
   if (loaded?.account && moving && offer) {
-    const recap = await switchRecap(loaded.account, site, moving, offer);
+    const recap = await switchRecap(loaded.account, moving, offer);
     if (recap) {
-      const price = `${money(offer.price_cents, "eur")} ${t(offer.kind === "month" ? "pub.perMonth" : "pub.perYear")}`;
+      const price = `${money(offer.price_cents, "eur")} ${t(PER[offer.kind])}`;
       const amount = money(recap.amountCents, "eur");
       return shell(
         <>
@@ -129,14 +130,14 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
           <div className="pub-card pub-narrow">
             <dl className="pub-dl">
               <dt>{t("reader.switch.from")}</dt><dd>{plan(moving)}</dd>
-              <dt>{t("reader.switch.to")}</dt><dd>{t(`offer.${offer.kind}`)} · {price}</dd>
+              <dt>{t("reader.switch.to")}</dt><dd>{offer.name ?? t(`offer.${offer.kind}`)} · {price}</dd>
               <dt>{t(offer.kind === "year" ? "reader.switch.today" : "reader.switch.date")}</dt><dd>{offer.kind === "year" ? amount : day(moving.until!)}</dd>
               <dt>{t("reader.switch.next")}</dt><dd>{money(offer.price_cents, "eur")} · {day(recap.next)}</dd>
             </dl>
             <p>{t(`reader.switch.${offer.kind}Help`)}</p>
             <form action={switchPlan}>
               {hidden(moving.id)}
-              <input type="hidden" name="kind" value={offer.kind} />
+              <input type="hidden" name="offer" value={offer.id} />
               <input type="hidden" name="at" value={recap.at} />
               <input type="hidden" name="amount" value={recap.amountCents} />
               <Submit className="pub-btn">{offer.kind === "year" ? t("reader.switch.yearConfirm", { amount }) : t("reader.switch.monthConfirm")}</Submit>
@@ -198,13 +199,19 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   );
 }
 
+/** Noms choisis par le média, retirés de la vente compris. Sans nom : « Mensuel », « Annuel »… */
+async function offerNames(tenantId: string) {
+  const { data } = await adminClient().from("offers").select("id, name").eq("tenant_id", tenantId).not("name", "is", null);
+  return new Map(((data ?? []) as { id: string; name: string }[]).map((o) => [o.id, o.name]));
+}
+
 /** Montant dû et prochain paiement. `null` si Stripe ne répond pas. */
-async function switchRecap(account: string, site: Site, sub: ReaderSub, offer: NextOffer) {
+async function switchRecap(account: string, sub: ReaderSub, offer: NextOffer) {
   const now = new Date();
   const at = Math.floor(now.getTime() / 1000);
   if (offer.kind === "month") return sub.until ? { at, amountCents: offer.price_cents, next: sub.until } : null;
   try {
-    const { amountCents } = await previewYearly(site, account, sub, offer, at);
+    const { amountCents } = await previewYearly(account, sub, offer, at);
     return { at, amountCents, next: Math.floor(now.setUTCFullYear(now.getUTCFullYear() + 1) / 1000) };
   } catch (e) {
     console.error("reader switch: preview failed", e instanceof Error ? e.name : "unknown");

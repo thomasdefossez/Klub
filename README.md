@@ -31,6 +31,17 @@ SaaS d'abonnements clé en main : un client (média, salle de sport, association
 - `npm run test:db` : tests d'isolation entre clients sur un Postgres local (voir `supabase/tests/`).
 - La CI GitHub lance tout cela, plus `npm audit` et gitleaks (secrets dans l'historique git).
 
+## Offres
+
+Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à partir d'un modèle ou d'une copie. Règles partagées dans `src/lib/offers.ts`.
+
+- **Une offre** : un nom, un prix, un rythme de paiement (mois, trimestre, année ; figé après la création), jusqu'à trois avantages, et le papier si l'option est ouverte. Sans nom, elle s'appelle « Mensuel », « Annuel »… dans la langue du lecteur.
+- **Prix de bienvenue** : un prix plus bas pour les premiers paiements, puis le prix normal. C'est une remise Stripe (`ensureIntroCoupon`). Klubo n'empêche pas un ancien abonné d'en profiter à nouveau.
+- **Réservée au lien** : absente de la page d'abonnement et du changement de formule ; elle s'ouvre avec `?offer=<id>`. Le lien se partage : ce n'est pas un contrôle d'identité.
+- **Changer un prix ou retirer une offre** ne touche pas les abonnés en cours. Le prix que chacun paie est dans `subscribers.price_cents`, écrit par le webhook.
+- **Changement de formule par le lecteur** : entre mensuel et annuel seulement, vers la première offre publique de l'autre rythme qui a, comme la sienne, le papier ou non.
+- La migration `20261227000045_free_offers.sql` doit être appliquée **juste avant** de déployer le code : entre les deux, l'ancien écran Offres ne peut plus enregistrer. Le reste continue de marcher.
+
 ## Relances de paiement
 
 Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J+3, J+7 et J+12 tant que la facture Stripe reste ouverte. Le passage quotidien (`/api/cron/payment-reminders`, 8 h UTC, déclaré dans `vercel.json`) exige `CRON_SECRET`. Chaque client peut couper les relances dans l'onglet Abonnés.
@@ -134,7 +145,7 @@ Ce que les lecteurs envoient depuis l’assistant arrive dans l’onglet **Deman
 
 Option payante `print`, pour les médias qui postent un magazine ou un journal. Sans elle, rien ne s'affiche et aucune adresse n'est demandée.
 
-- **Formule** : dans Offres, « Comprend le papier ». Stripe Checkout demande alors le nom et l'adresse, repris par le webhook et vérifiés.
+- **Offre** : dans Offres, « Comprend le papier ». Stripe Checkout demande alors le nom et l'adresse, repris par le webhook et vérifiés.
 - **Envoi** (`/app/mailings`) : un numéro et une date. `mailing_candidates` prend les abonnés actifs dont la formule comprend le papier et met de côté les adresses à corriger, sans adresse, impayés, en vacances, ou résiliés avant l'envoi. La validation (`mailing_lock`) fige la liste ; le fichier CSV est trié par pays puis code postal.
 - **Adresses à l'étranger ou non vérifiées** : servies quand même, telles que saisies.
 - **Retour** : « Marquer revenu » passe l'adresse « à confirmer », l'abonné n'est plus servi avant correction.

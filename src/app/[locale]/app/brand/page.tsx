@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { isLocale, intlLocale } from "@/i18n/routing";
+import { isLocale } from "@/i18n/routing";
 import { canEditOffers, requireTenant } from "@/lib/dal";
+import { OFFER_COLUMNS, PERIODS, type Offer } from "@/lib/offers";
 import { createClient } from "@/lib/supabase/server";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
@@ -18,14 +19,10 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
   const supabase = await createClient();
   const [{ data: brand }, { data: offers }, { data: domain }] = await Promise.all([
     supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
-    supabase.from("offers").select("kind, price_cents").eq("tenant_id", tenant.id).eq("active", true).in("kind", ["month", "year"]).gt("price_cents", 0),
+    supabase.from("offers").select(OFFER_COLUMNS).eq("tenant_id", tenant.id).eq("active", true).eq("link_only", false).in("kind", PERIODS).gt("price_cents", 0).order("created_at").order("kind"),
     supabase.from("custom_domains").select("hostname, verified, dns_ok, records, checked_at").eq("tenant_id", tenant.id).maybeSingle(),
   ]);
   const b = { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand;
-  const fmt = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: "EUR" });
-  const list = ((offers ?? []) as { kind: "month" | "year"; price_cents: number }[])
-    .sort((a) => (a.kind === "month" ? -1 : 1))
-    .map((o) => ({ kind: o.kind, price: fmt.format(o.price_cents / 100) }));
   return (
     <>
       <div className="row between">
@@ -39,7 +36,7 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
         initial={b}
         name={tenant.name}
         logo={logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b.logo_path)}
-        offers={list}
+        offers={(offers ?? []) as Offer[]}
         canEdit={canEditOffers(role)}
         aiReady={aiConfigured()}
       />

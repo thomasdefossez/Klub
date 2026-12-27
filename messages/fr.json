@@ -101,7 +101,7 @@
   "next": "Étape suivante →",
   "offersTitle": "Fixe tes formules.",
   "offersLead": "Saisis tes propres prix. Désactive une formule si tu n’en as pas besoin.",
-  "priceInvalid": "Saisis un prix entre 0 et 10 000 € pour chaque formule active.",
+  "priceInvalid": "Saisis un prix entre 0,50 et 10 000 € pour chaque formule active.",
   "needOne": "Garde au moins la formule mensuelle ou annuelle active.",
   "payTitle": "Comment tes abonnés vont-ils payer ?",
   "payLead": "La connexion au prestataire de paiement (Stripe d’abord) arrive dans la prochaine version. Tu peux déjà découvrir ton tableau de bord.",
@@ -114,13 +114,13 @@
   "duo": "Option duo",
   "price": "Prix TTC (€)",
   "active": "Active",
-  "print": "Comprend le papier"
+  "print": "Comprend le papier",
+  "quarter": "Trimestriel"
  },
  "offerDesc": {
   "month": "Sans engagement, renouvelé chaque mois.",
   "year": "Payé en une fois pour l’année.",
-  "trial": "Premier mois à petit prix, puis mensuel.",
-  "duo": "Une option en plus : papier, livraison, séance…"
+  "quarter": "Renouvelé tous les 3 mois."
  },
  "nav": {
   "dash": "Tableau de bord",
@@ -348,12 +348,6 @@
   "refunded": "Remboursé",
   "pending": "En attente"
  },
- "offers": {
-  "edit": "Modifier mes formules",
-  "count": "{n, plural, one {# abonné} other {# abonnés}}",
-  "saved": "Formules enregistrées.",
-  "notSold": "Pas encore en vente sur ta page."
- },
  "acc": {
   "lead": "Ton espace : ton abonnement, tes factures et ton équipe.",
   "invoices": "Factures",
@@ -416,7 +410,17 @@
   "thanksTitle": "Bienvenue à bord !",
   "thanksLead": "Votre abonnement est actif. Un reçu arrive dans votre boîte mail.",
   "saveBadge": "−{n} %",
-  "print": "Édition papier livrée à votre adresse"
+  "print": "Édition papier livrée à votre adresse",
+  "perQuarter": "/ trimestre",
+  "welcomeBadge": "Offre de bienvenue",
+  "introFor": {
+   "month": "{n, plural, one {le premier mois} other {/ mois les # premiers mois}}",
+   "quarter": "{n, plural, one {le premier trimestre} other {/ trimestre les # premiers trimestres}}",
+   "year": "la première année"
+  },
+  "then": "puis {price}",
+  "offerGone": "Cette offre n’est plus disponible.",
+  "allOffers": "Voir toutes les formules"
  },
  "brand": {
   "lead": "Tes abonnés ne voient que ta marque. Les changements sont en ligne dès que tu enregistres.",
@@ -519,7 +523,8 @@
   },
   "plan": {
    "month": "mensuel",
-   "year": "annuel"
+   "year": "annuel",
+   "quarter": "trimestriel"
   },
   "failed": {
    "subject": "Votre paiement pour {brand} n’est pas passé",
@@ -1553,5 +1558,68 @@
   "noTenant": "Ce compte n’est encore rattaché à aucun espace Klubo.",
   "offManager": "Cet accès est désactivé. Active-le dans Mon compte, puis recommence depuis ton assistant.",
   "openAccount": "Ouvrir Mon compte"
+ },
+ "offers": {
+  "lead": "Ce que tes lecteurs peuvent acheter. Une offre, un prix.",
+  "create": "Créer une offre",
+  "newTitle": "Nouvelle offre",
+  "editTitle": "Modifier l’offre",
+  "back": "Retour aux offres",
+  "models": "Pars d’un modèle",
+  "model": {
+   "month": "Sans engagement",
+   "year": "Payé en une fois",
+   "intro": "Petit prix au début",
+   "link": "Par un lien réservé"
+  },
+  "discovery": "Découverte",
+  "reduced": "Étudiant",
+  "perkAll": "Accès illimité",
+  "perkFree": "Sans engagement",
+  "name": "Nom de l’offre",
+  "paid": "Payé",
+  "every": {
+   "month": "chaque mois",
+   "quarter": "tous les 3 mois",
+   "year": "chaque année"
+  },
+  "keep": "Un nouveau prix vaut pour les nouveaux abonnés. Les abonnés actuels gardent le leur. Pour changer le rythme de paiement, duplique l’offre.",
+  "intro": "Prix de bienvenue",
+  "introHelp": "Moins cher au début, puis le prix normal, tout seul.",
+  "introPrice": "Prix de départ (€)",
+  "during": "Pendant",
+  "len": {
+   "month": "{n, plural, one {le premier mois} other {les # premiers mois}}",
+   "quarter": "{n, plural, one {le premier trimestre} other {les # premiers trimestres}}",
+   "year": "la première année"
+  },
+  "perks": "Ce que l’abonné obtient",
+  "perkN": "Avantage {n}",
+  "optional": "Facultatif",
+  "link": "Réservée à ceux qui ont le lien",
+  "linkHelp": "Pour des étudiants, un salon, un partenaire. Elle n’apparaît pas sur ta page.",
+  "preview": "Ce que voit ton lecteur",
+  "sell": "Mettre en vente",
+  "edit": "Modifier",
+  "copy": "Dupliquer",
+  "copyOf": "{name} (copie)",
+  "copyLink": "Copier le lien",
+  "copied": "Lien copié",
+  "withdraw": "Retirer",
+  "restore": "Remettre en vente",
+  "tag": {
+   "on": "En vente",
+   "link": "Par lien",
+   "off": "Retirée"
+  },
+  "offHelp": "Plus en vente. Les abonnés actuels continuent normalement.",
+  "none": "Aucune offre n’est en vente sur ta page : personne ne peut s’y abonner pour l’instant.",
+  "done": "Ton offre est enregistrée.",
+  "vatSaved": "Taux de TVA enregistré.",
+  "err": {
+   "name": "Donne un nom à ton offre.",
+   "price": "Écris un prix entre 0,50 et 10 000 €.",
+   "intro": "Le prix de départ est de 0 € (gratuit) ou d’au moins 0,50 €, et plus bas que le prix normal."
+  }
  }
 }

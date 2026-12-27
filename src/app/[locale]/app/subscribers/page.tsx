@@ -70,13 +70,14 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const remindersOn = (tenantQ.data as { reminders_enabled: boolean } | null)?.reminders_enabled ?? true;
 
   const ids = rows.map((s) => s.id);
-  const [licenceRows, payersQ] = await Promise.all([
+  const [licenceRows, extraQ] = await Promise.all([
     option ? getInstitutions(tenant.id, rows.filter((s) => s.kind === "organization").map((s) => s.id)) : [],
-    // Lu à part : la RLS réserve le nom du payeur à ceux qui gèrent les abonnés
-    ids.length ? supabase.from("subscribers").select("id, payers(name)").eq("tenant_id", tenant.id).in("id", ids).not("payer_id", "is", null) : null,
+    // Nom choisi pour l'offre, et nom du payeur, lu à part : la RLS réserve le nom du payeur à ceux qui gèrent les abonnés
+    ids.length ? supabase.from("subscribers").select("id, payers(name), offers(name)").eq("tenant_id", tenant.id).in("id", ids) : null,
   ]);
   const licences = new Map(licenceRows.map((i) => [i.subscriber_id, i]));
-  const payers = new Map((payersQ?.data ?? []).map((s) => [s.id as string, (Array.isArray(s.payers) ? s.payers[0] : s.payers)?.name as string | undefined]));
+  const nameIn = (x: unknown) => (Array.isArray(x) ? x[0] : x)?.name as string | null | undefined;
+  const extra = new Map((extraQ?.data ?? []).map((s) => [s.id as string, { payer: nameIn(s.payers), offer: nameIn(s.offers) }]));
   const today = parisDay();
   const none = counts?.all === 0; // aucun abonné du tout : on montre par où commencer
 
@@ -151,10 +152,10 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
             {rows.map((s) => {
               const name = subscriberName(s, t("subs.anon.name"));
               const d = detail(s);
-              const payer = payers.get(s.id);
+              const { payer, offer } = extra.get(s.id) ?? {};
               const licence = s.status === "active" ? licences.get(s.id) : undefined;
               const state = licence && institutionState(licence, today);
-              const sub = [s.anonymized_at ? "" : s.email, s.offer_kind ? t(`offer.${s.offer_kind}`) : "", payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
+              const sub = [s.anonymized_at ? "" : s.email, offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
               return (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
                   <span className="av">{initials(name)}</span>

@@ -49,7 +49,6 @@ export async function getClients(): Promise<Client[]> {
 
 export type ClientDetail = {
   domain: "on" | "pending" | null; paywall: boolean; reminders: boolean; logo: boolean;
-  offers: string[];
   team: { id: string; name: string | null; email: string; role: "owner" | "admin" | "manager" | "viewer" }[];
   api: Partial<Record<ApiEndpoint, number>>; api_last: string | null;
 };
