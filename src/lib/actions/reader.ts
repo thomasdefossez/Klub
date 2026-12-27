@@ -145,18 +145,18 @@ export async function switchPlan(fd: FormData) {
   let to: string;
   try {
     const offer = await nextOffer(c.site, c.sub);
-    if (!offer || offer.kind !== fd.get("kind")) to = c.urls.account; // déjà changé, ou formule retirée
+    if (!offer || offer.id !== fd.get("offer")) to = c.urls.account; // déjà changé, ou formule retirée
     else if (offer.kind === "month") {
       if (offer.price_cents !== shown) to = recap;
       else {
-        await planMonthly(c.site, c.account, c.sub, offer);
+        await planMonthly(c.account, c.sub, offer);
         await log(c, "subscriber.self_switch");
         await sendSwitchEmail(c, offer.price_cents, null);
         to = `${c.urls.account}?n=switchedMonth`;
       }
     } else if (!Number.isInteger(at) || at > now || at < now - 1800) to = recap;
     else {
-      const { price, amountCents } = await previewYearly(c.site, c.account, c.sub, offer, at);
+      const { price, amountCents } = await previewYearly(c.account, c.sub, offer, at);
       if (amountCents !== shown) to = recap;
       else {
         const { payUrl } = await switchToYearly(c.account, c.sub, price, at);

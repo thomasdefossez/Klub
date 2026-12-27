@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
 import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
+import { isPeriod } from "@/lib/offers";
 import { subscriberName } from "@/lib/subscriber-name";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
@@ -31,8 +32,8 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
   if (!emailConfigured()) return "skipped";
   const db = adminClient();
   try {
-    const { data: sub } = await db.from("subscribers").select("email, first_name, last_name, org_name, anonymized_at, offers(kind), payers(email)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
-    const s = sub as { email: string; first_name: string | null; last_name: string | null; org_name: string | null; anonymized_at: string | null; offers: { kind: string } | { kind: string }[] | null; payers: { email: string } | null } | null;
+    const { data: sub } = await db.from("subscribers").select("email, first_name, last_name, org_name, anonymized_at, offers(name, kind), payers(email)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
+    const s = sub as { email: string; first_name: string | null; last_name: string | null; org_name: string | null; anonymized_at: string | null; offers: { name: string | null; kind: string } | { name: string | null; kind: string }[] | null; payers: { email: string } | null } | null;
     // Ce qui touche au paiement va au payeur, le reste à celui qui lit
     const payer = i.kind === "payment_failed" || i.kind === "payment_reminder" ? s?.payers?.email : null;
     const to = payer ?? s?.email;
@@ -59,7 +60,7 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
     if (i.kind === "welcome") {
       subject = t("welcome.subject", { brand: name });
       title = t("welcome.title");
-      const plan = offer?.kind === "month" || offer?.kind === "year" ? t(`plan.${offer.kind}`) : null;
+      const plan = offer?.name ?? (isPeriod(offer?.kind) ? t(`plan.${offer.kind}`) : null);
       paragraphs = [plan ? t("welcome.body", { plan, brand: name }) : t("welcome.bodyNoPlan", { brand: name }), t("welcome.login", { email: s.email })];
       cta = { label: t("welcome.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
     } else if (i.kind === "payment_failed" || i.kind === "payment_reminder") {

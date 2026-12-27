@@ -27,7 +27,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  let query = supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, status, started_at, anonymized_at, offers(kind), payers(name)", { count: "exact" }).eq("tenant_id", tenant.id).order("started_at", { ascending: false }).order("id").range((page - 1) * PER, page * PER - 1);
+  let query = supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, status, started_at, anonymized_at, offers(kind, name), payers(name)", { count: "exact" }).eq("tenant_id", tenant.id).order("started_at", { ascending: false }).order("id").range((page - 1) * PER, page * PER - 1);
   const term = typeof q === "string" ? likeSafe(q) : "";
   if (term) query = query.or(`email.ilike.%${term.replace(/[,()]/g, "")}%,last_name.ilike.%${term.replace(/[,()]/g, "")}%,first_name.ilike.%${term.replace(/[,()]/g, "")}%,org_name.ilike.%${term.replace(/[,()]/g, "")}%`);
   if (type !== "all") query = query.eq("kind", type);
@@ -64,7 +64,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
           <div className="list">
             {data.map((s) => {
               const name = subscriberName(s, t("subs.anon.name"));
-              const kind = (Array.isArray(s.offers) ? s.offers[0] : s.offers)?.kind as string | undefined;
+              const offer = (Array.isArray(s.offers) ? s.offers[0] : s.offers) as { kind: string; name: string | null } | null | undefined;
               const payer = (Array.isArray(s.payers) ? s.payers[0] : s.payers)?.name as string | undefined;
               const licence = s.status === "active" ? licences.get(s.id) : undefined;
               const state = licence && institutionState(licence, today);
@@ -74,7 +74,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
                   <span className="who"><b>{name}</b><br /><span className="s">{!s.anonymized_at && `${s.email} · `}{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}{payer && ` · ${t("payer.by", { name: payer })}`}</span></span>
                   {s.kind === "organization" && <span className="tag">{t("subs.type.one")}</span>}
                   {state && state !== "active" && <InstitutionTag state={state} />}
-                  {kind && <span className="tag">{t(`offer.${kind}`)}</span>}
+                  {offer && <span className="tag">{offer.name ?? t(`offer.${offer.kind}`)}</span>}
                   <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
                 </Link>
               );

@@ -101,7 +101,7 @@
   "next": "Next step →",
   "offersTitle": "Set your plans.",
   "offersLead": "Enter your own prices. Leave a plan off if you don’t need it.",
-  "priceInvalid": "Enter a price between 0 and 10,000 € for each active plan.",
+  "priceInvalid": "Enter a price between 0.50 and 10,000 € for each active plan.",
   "needOne": "Keep the monthly or the yearly plan active.",
   "payTitle": "How will your subscribers pay?",
   "payLead": "Payment provider connection (Stripe first) arrives in the next version. You can already explore your dashboard.",
@@ -114,13 +114,13 @@
   "duo": "Duo option",
   "price": "Price, VAT included (€)",
   "active": "Active",
-  "print": "Includes the print edition"
+  "print": "Includes the print edition",
+  "quarter": "Quarterly"
  },
  "offerDesc": {
   "month": "No commitment, renews every month.",
   "year": "Paid upfront for the year.",
-  "trial": "Low-price first month, then monthly.",
-  "duo": "An extra option: print, delivery, session…"
+  "quarter": "Renewed every 3 months."
  },
  "nav": {
   "dash": "Dashboard",
@@ -316,12 +316,6 @@
   "refunded": "Refunded",
   "pending": "Pending"
  },
- "offers": {
-  "edit": "Edit my plans",
-  "count": "{n, plural, one {# subscriber} other {# subscribers}}",
-  "saved": "Plans saved.",
-  "notSold": "Not on sale on your page yet."
- },
  "acc": {
   "lead": "Your space: your plan, your invoices and your team.",
   "invoices": "Invoices",
@@ -384,7 +378,17 @@
   "thanksTitle": "Welcome aboard!",
   "thanksLead": "Your subscription is active. A receipt is on its way to your inbox.",
   "saveBadge": "Save {n}%",
-  "print": "Print edition delivered to your address"
+  "print": "Print edition delivered to your address",
+  "perQuarter": "/ quarter",
+  "welcomeBadge": "Welcome offer",
+  "introFor": {
+   "month": "{n, plural, one {for the first month} other {/ month for the first # months}}",
+   "quarter": "{n, plural, one {for the first quarter} other {/ quarter for the first # quarters}}",
+   "year": "for the first year"
+  },
+  "then": "then {price}",
+  "offerGone": "This offer is no longer available.",
+  "allOffers": "See all plans"
  },
  "brand": {
   "lead": "Your subscribers only see your brand. Changes go live as soon as you save.",
@@ -487,7 +491,8 @@
   },
   "plan": {
    "month": "monthly",
-   "year": "yearly"
+   "year": "yearly",
+   "quarter": "quarterly"
   },
   "failed": {
    "subject": "Your {brand} payment didn’t go through",
@@ -1521,5 +1526,68 @@
   "noTenant": "This account is not linked to any Klubo space yet.",
   "offManager": "This access is off. Turn it on in My account, then start again from your assistant.",
   "openAccount": "Open My account"
+ },
+ "offers": {
+  "lead": "What your readers can buy. One offer, one price.",
+  "create": "Create an offer",
+  "newTitle": "New offer",
+  "editTitle": "Edit the offer",
+  "back": "Back to offers",
+  "models": "Start from a template",
+  "model": {
+   "month": "No commitment",
+   "year": "Paid once",
+   "intro": "Low price at first",
+   "link": "Through a private link"
+  },
+  "discovery": "Discovery",
+  "reduced": "Student",
+  "perkAll": "Unlimited access",
+  "perkFree": "No commitment",
+  "name": "Offer name",
+  "paid": "Paid",
+  "every": {
+   "month": "every month",
+   "quarter": "every 3 months",
+   "year": "every year"
+  },
+  "keep": "A new price applies to new subscribers. Current ones keep theirs. To change how often people pay, duplicate the offer.",
+  "intro": "Welcome price",
+  "introHelp": "Cheaper at first, then the normal price, automatically.",
+  "introPrice": "Starting price (€)",
+  "during": "During",
+  "len": {
+   "month": "{n, plural, one {the first month} other {the first # months}}",
+   "quarter": "{n, plural, one {the first quarter} other {the first # quarters}}",
+   "year": "the first year"
+  },
+  "perks": "What the subscriber gets",
+  "perkN": "Benefit {n}",
+  "optional": "Optional",
+  "link": "Only for people with the link",
+  "linkHelp": "For students, a fair, a partner. It doesn’t appear on your page.",
+  "preview": "What your reader sees",
+  "sell": "Put on sale",
+  "edit": "Edit",
+  "copy": "Duplicate",
+  "copyOf": "{name} (copy)",
+  "copyLink": "Copy the link",
+  "copied": "Link copied",
+  "withdraw": "Withdraw",
+  "restore": "Put back on sale",
+  "tag": {
+   "on": "On sale",
+   "link": "By link",
+   "off": "Withdrawn"
+  },
+  "offHelp": "No longer on sale. Current subscribers continue as normal.",
+  "none": "No offer is on sale on your page: nobody can subscribe there yet.",
+  "done": "Your offer is saved.",
+  "vatSaved": "VAT rate saved.",
+  "err": {
+   "name": "Give your offer a name.",
+   "price": "Enter a price between 0.50 and 10,000 €.",
+   "intro": "The starting price is 0 € (free) or at least 0.50 €, and lower than the normal price."
+  }
  }
 }

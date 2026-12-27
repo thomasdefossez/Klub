@@ -22,7 +22,7 @@ const TOOLS = {
       query: z.string().trim().min(1).max(60).optional().describe("Part of a name, organisation name or email"),
       status: z.enum(["active", "paused", "cancelled"]).optional(),
       type: z.enum(["individual", "organization"]).optional(),
-      plan: z.enum(["month", "year", "trial", "duo"]).optional(),
+      plan: z.enum(["month", "quarter", "year"]).optional().describe("How often the subscriber pays"),
       last_payment: z.enum(["paid", "failed", "refunded", "pending"]).optional().describe("Status of the most recent payment"),
       started_from: day.optional().describe("Subscribed on or after this date (YYYY-MM-DD)"),
       started_to: day.optional().describe("Subscribed on or before this date (YYYY-MM-DD)"),

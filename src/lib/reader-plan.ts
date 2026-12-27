@@ -1,7 +1,8 @@
 import "server-only";
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
-import { ensurePrice, stripe, type SellableKind } from "@/lib/stripe";
+import { ensurePrice, stripe } from "@/lib/stripe";
+import { uuidSchema } from "@/lib/validation";
 import type { Site } from "@/lib/paywall";
 import type { ReaderSub } from "@/lib/reader-account";
 import { stripeLive } from "@/lib/server-env";
@@ -9,26 +10,32 @@ import { stripeLive } from "@/lib/server-env";
 // Changement de formule par le lecteur.
 // Mensuel vers annuel : tout de suite, une fois le paiement accepté. Annuel vers mensuel : à la fin de l'année déjà payée.
 
-export type NextOffer = { id: string; kind: SellableKind; price_cents: number; stripe_price_id: string | null; stripe_price_cents: number | null };
+export type NextOffer = { id: string; kind: "month" | "year"; name: string | null; price_cents: number; stripe_price_id: string | null; stripe_price_cents: number | null };
 
 const idOf = (x: string | { id: string } | null | undefined) => (typeof x === "string" ? x : x?.id ?? undefined);
 
-/** L'autre formule du client, si elle est en vente. Mêmes conditions que la page d'abonnement. */
+/**
+ * L'offre à l'autre rythme (mensuel ou annuel), si elle est en vente. Mêmes conditions que la page d'abonnement : jamais une offre réservée à un lien.
+ * S'il y en a plusieurs, la première créée ; et avec le papier seulement si le lecteur le reçoit déjà, pour ne rien lui retirer ni ajouter sans le dire.
+ */
 export async function nextOffer(site: Site, sub: ReaderSub): Promise<NextOffer | null> {
-  if (!sub.switchable || !sub.interval || sub.currency !== "eur") return null;
+  if (!sub.switchable || (sub.interval !== "month" && sub.interval !== "year") || sub.currency !== "eur") return null;
   const db = adminClient();
+  const mine = uuidSchema.safeParse(sub.offerId);
+  const { data: current } = mine.success ? await db.from("offers").select("print").eq("id", mine.data).eq("tenant_id", site.tenantId).maybeSingle() : { data: null };
+  const paper = !!(current as { print: boolean } | null)?.print;
   const [{ data: t }, { data: acc }, { data: off }] = await Promise.all([
     db.from("tenants").select("suspended_at").eq("id", site.tenantId).maybeSingle(),
     db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle(),
-    db.from("offers").select("id, kind, price_cents, stripe_price_id, stripe_price_cents").eq("tenant_id", site.tenantId).eq("kind", sub.interval === "month" ? "year" : "month").eq("active", true).gt("price_cents", 0).maybeSingle(),
+    db.from("offers").select("id, kind, name, price_cents, stripe_price_id, stripe_price_cents").eq("tenant_id", site.tenantId).eq("kind", sub.interval === "month" ? "year" : "month").eq("active", true).eq("link_only", false).eq("print", paper).gt("price_cents", 0).order("created_at").order("id").limit(1).maybeSingle(),
   ]);
   if (!t || (t as { suspended_at: string | null }).suspended_at || !(acc as { charges_enabled: boolean } | null)?.charges_enabled) return null;
   return off as NextOffer | null;
 }
 
 /** Montant à payer aujourd'hui pour passer à l'annuel, temps restant du mois déduit. `at` fige la date du calcul. */
-export async function previewYearly(site: Site, account: string, sub: ReaderSub, offer: NextOffer, at: number) {
-  const price = await ensurePrice(offer, account, site.name);
+export async function previewYearly(account: string, sub: ReaderSub, offer: NextOffer, at: number) {
+  const price = await ensurePrice(offer, account);
   const inv = await stripe().invoices.createPreview(
     { customer: sub.customerId, subscription: sub.id, subscription_details: { items: [{ id: sub.itemId, price }], proration_behavior: "always_invoice", proration_date: at } },
     { stripeAccount: account },
@@ -51,9 +58,9 @@ export async function switchToYearly(account: string, sub: ReaderSub, price: str
 }
 
 /** Programme le passage au mensuel à la fin de l'année payée. */
-export async function planMonthly(site: Site, account: string, sub: ReaderSub, offer: NextOffer) {
+export async function planMonthly(account: string, sub: ReaderSub, offer: NextOffer) {
   const opt = { stripeAccount: account };
-  const price = await ensurePrice(offer, account, site.name);
+  const price = await ensurePrice(offer, account);
   await releaseSchedule(account, sub);
   const schedule = await stripe().subscriptionSchedules.create({ from_subscription: sub.id }, opt);
   try {

@@ -12,8 +12,7 @@ reset role;
 select set_config('t.ga', :'ta', false), set_config('t.gb', :'tb', false);
 
 insert into public.stripe_accounts(tenant_id, account_id, charges_enabled, details_submitted) values (:'ta', 'acct_testA', true, true), (:'tb', 'acct_testB', true, true);
-insert into public.offers(tenant_id, kind, price_cents, active) values (:'ta', 'month', 500, true), (:'tb', 'month', 500, true)
-  on conflict (tenant_id, kind) do update set price_cents = 500, active = true;
+insert into public.offers(tenant_id, kind, price_cents, active) values (:'ta', 'month', 500, true), (:'tb', 'month', 500, true);
 update public.offers set stripe_price_id = 'price_test', stripe_price_cents = 500 where tenant_id in (:'ta', :'tb') and kind = 'month';
 insert into public.subscribers(tenant_id, email, source, stripe_customer_id, stripe_subscription_id, current_period_end)
   values (:'ta', 'carte@g.fr', 'checkout', 'cus_a', 'sub_a', now()), (:'tb', 'carte@u.fr', 'checkout', 'cus_b', 'sub_b', now());
