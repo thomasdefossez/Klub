@@ -166,13 +166,13 @@ export async function changeMethod(tenantId: string, subscriptionId: string, loc
 }
 
 /** Retour du lecteur après avoir changé de moyen de paiement. L'échéance doit être l'une des siennes. */
-export async function methodResult(tenantId: string, subscriberId: string, chargeId: string): Promise<"cardSaved" | "cardWaiting" | "error"> {
+export async function methodResult(tenantId: string, subscriberId: string, chargeId: string): Promise<"methodSaved" | "cardWaiting" | "error"> {
   const row = check(await adminClient().from("mollie_charges").select("status, payment_id, mollie_subscriptions!inner(subscriber_id)").eq("id", chargeId).eq("tenant_id", tenantId).eq("mollie_subscriptions.subscriber_id", subscriberId).maybeSingle()) as unknown as { status: string; payment_id: string | null } | null;
   if (!row) return "error";
-  if (row.status === "paid") return "cardSaved";
+  if (row.status === "paid") return "methodSaved";
   if (row.status !== "open" || !row.payment_id) return "error";
   const r = await checkPayment(tenantId, chargeId, row.payment_id);
-  return r === "paid" ? "cardSaved" : r === "waiting" ? "cardWaiting" : "error";
+  return r === "paid" ? "methodSaved" : r === "waiting" ? "cardWaiting" : "error";
 }
 
 // ===== Échéances =====

@@ -846,6 +846,7 @@
    "pauseSaved": "Vos envois sont suspendus à ces dates.",
    "pauseEnded": "Vos envois reprennent.",
    "reported": "Merci, votre signalement est transmis.",
+   "methodSaved": "Votre moyen de paiement est à jour.",
    "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat.",
    "switchPlanned": "Votre changement de formule est programmé."
   },

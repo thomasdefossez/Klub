@@ -846,6 +846,7 @@
    "pauseSaved": "Der Versand ist für diesen Zeitraum ausgesetzt.",
    "pauseEnded": "Der Versand läuft wieder.",
    "reported": "Danke, Ihre Meldung wurde übermittelt.",
+   "methodSaved": "Ihre Zahlungsart ist aktuell.",
    "cardWaiting": "Eine Zahlung wird bearbeitet. Schauen Sie in einigen Minuten wieder vorbei.",
    "switchPlanned": "Ihr Tarifwechsel ist geplant."
   },

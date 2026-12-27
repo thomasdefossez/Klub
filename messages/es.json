@@ -846,6 +846,7 @@
    "pauseSaved": "Sus envíos están suspendidos en esas fechas.",
    "pauseEnded": "Sus envíos se reanudan.",
    "reported": "Gracias, su aviso ha sido enviado.",
+   "methodSaved": "Su medio de pago está actualizado.",
    "cardWaiting": "Se está procesando un pago. Vuelva en unos minutos para ver el resultado.",
    "switchPlanned": "Su cambio de plan está programado."
   },

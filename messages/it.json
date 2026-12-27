@@ -846,6 +846,7 @@
    "pauseSaved": "Le spedizioni sono sospese in queste date.",
    "pauseEnded": "Le spedizioni riprendono.",
    "reported": "Grazie, la segnalazione è stata inviata.",
+   "methodSaved": "Il tuo metodo di pagamento è aggiornato.",
    "cardWaiting": "Un pagamento è in elaborazione. Torna tra qualche minuto per vedere il risultato.",
    "switchPlanned": "Il cambio di piano è programmato."
   },

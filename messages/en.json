@@ -846,6 +846,7 @@
    "pauseSaved": "Your mailings are paused on these dates.",
    "pauseEnded": "Your mailings start again.",
    "reported": "Thank you, your report has been sent.",
+   "methodSaved": "Your payment method is up to date.",
    "cardWaiting": "A payment is being processed. Come back in a few minutes to see the result.",
    "switchPlanned": "Your change of plan is scheduled."
   },

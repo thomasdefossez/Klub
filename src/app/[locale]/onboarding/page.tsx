@@ -55,7 +55,7 @@ export default async function Onboarding({ params, searchParams }: { params: Pro
         <p className="msg">{t("stripe.yourPage")} <Link href={page}>{page}</Link></p>
         <div><Link className="btn" href={`/${locale}/app`}>{t("onb.toDashboard")}</Link></div></>);
     } else {
-      body = (<><h1>{t("onb.payTitle")}</h1><p className="lead">{t("stripe.lead")}</p>
+      body = (<><h1>{t("onb.payTitle")}</h1><p className="lead">{t(choice ? "payset.lead" : "stripe.lead")}</p>
         {m!.role === "owner" ? <StripeConnect started={!!acc} /> : <p className="msg">{t("stripe.err.ownerOnly")}</p>}
         {molBack && molBack !== "ok" && <p className="msg err" role="alert">{t(`payset.result.${molBack === "noProfile" || molBack === "other" || molBack === "cancelled" ? molBack : "error"}`)}</p>}
         {choice && m!.role === "owner" && (
