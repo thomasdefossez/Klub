@@ -72,6 +72,10 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 
 La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.
 
+## Listes d'abonnés
+
+L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscriber_lists` : **à risque** (actif, aucune visite depuis plus de 30 jours, compté au plus tôt depuis la première visite enregistrée chez ce média ; ni organisations, ni formules papier, qu’on ne peut pas juger à leurs visites), **paiement refusé** (relance ouverte) et **nouveaux** (arrivés depuis le 1er du mois, hors résiliés). La migration `20261227000042_subscriber_lists.sql` doit être appliquée **avant** de déployer le code.
+
 ## Espace éditeur (`/fr/admin`)
 
 Réservé à l'éditeur de Klubo : clients, montants dus, suspension, invitations et grille tarifaire. Toute autre personne reçoit une page 404, et chaque fonction SQL `admin_*` revérifie le droit. La double authentification (application d'authentification) est obligatoire : l'activer dès l'attribution du droit. Téléphone perdu : supprimer le facteur dans Supabase, Authentication › Users. L'espace montre les chiffres et l'équipe de chaque client, jamais ses abonnés. Le droit se donne uniquement en SQL, à un compte existant :
@@ -106,7 +110,7 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 ## Accès offerts
 
-Onglet Abonnés, « Offrir un accès » : une personne lit sans payer, jusqu’à une date ou sans fin. C’est un abonné individuel (`subscribers.free`, `free_until`) sans formule : il compte dans les abonnés actifs, reçoit un e-mail qui explique comment se connecter et peut être suspendu ou résilié. Le passage quotidien ferme les accès arrivés à leur terme (dernier jour compris). Un ancien abonné résilié peut être repris ; s’il s’abonne sur Stripe, l’accès offert s’efface. Au plus 100 accès par média en 24 h. Migration `20261227000042_free_access.sql` à appliquer **avant** de déployer le code.
+Onglet Abonnés, « Offrir un accès » : une personne lit sans payer, jusqu’à une date ou sans fin. C’est un abonné individuel (`subscribers.free`, `free_until`) sans formule : il compte dans les abonnés actifs, reçoit un e-mail qui explique comment se connecter et peut être suspendu ou résilié. Le passage quotidien ferme les accès arrivés à leur terme (dernier jour compris). Un ancien abonné résilié peut être repris ; s’il s’abonne sur Stripe, l’accès offert s’efface. Au plus 100 accès par média en 24 h. Migration `20261227000043_free_access.sql` à appliquer **avant** de déployer le code.
 
 ## Assistant IA de l’espace abonné
 

@@ -88,6 +88,16 @@ do $$ begin
   assert (select status = 'cancelled' from public.subscribers where id = current_setting('t.e')::uuid), 'résilié à la main : reste résilié';
 end $$;
 reset role;
+-- F4 bis. Dans les listes : reconnu, et jamais « à risque » même sans visite depuis longtemps
+insert into public.subscriber_events(tenant_id, subscriber_id, type, at) select :'ta', id, 'login', now() - interval '90 days' from public.subscribers where tenant_id = :'ta';
+update public.subscribers set started_at = now() - interval '100 days' where tenant_id = :'ta';
+update public.subscriber_events set at = now() - interval '100 days' where tenant_id = :'ta' and type <> 'login';
+select pg_temp.as_user('00000000-0000-0000-0000-0000000042a1');
+do $$ begin
+  assert (select free and not at_risk from public.subscriber_lists(current_setting('t.ta')::uuid, now()) where email = 'presse@fa.fr'), 'offert, pas à risque';
+  assert (select not free and at_risk from public.subscriber_lists(current_setting('t.ta')::uuid, now()) where email = 'paie@fa.fr'), 'payant, à risque';
+end $$;
+reset role;
 -- F5. Il s'abonne pour de bon : l'accès offert s'efface. Anonymiser aussi l'efface.
 update public.subscribers set stripe_subscription_id = 'sub_42new', offer_id = :'o' where id = :'n';
 select public.anonymize_subscriber(:'ta', :'old', '00000000-0000-0000-0000-0000000042a1');
