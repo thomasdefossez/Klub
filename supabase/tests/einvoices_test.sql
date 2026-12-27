@@ -1,7 +1,7 @@
 -- Factures électroniques : jetons cachés, isolation, numéros sans trou, anonymisation.
 \set ON_ERROR_STOP on
 insert into auth.users(id,email) values
- ('00000000-0000-0000-0000-0000000037a1','eva@f.fr'), ('00000000-0000-0000-0000-0000000037b1','tom@f.fr'), ('00000000-0000-0000-0000-0000000037c1','lit@f.fr');
+ ('00000000-0000-0000-0000-0000000037a1','eva@f.fr'), ('00000000-0000-0000-0000-0000000037b1','tom@f.fr'), ('00000000-0000-0000-0000-0000000037c1','lit@f.fr'), ('00000000-0000-0000-0000-0000000037d1','ges@f.fr');
 create or replace function pg_temp.as_user(u text) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', u, false); execute 'set role authenticated'; end $$;
 create or replace function pg_temp.refused(q text, why text) returns void language plpgsql as $$
@@ -18,7 +18,8 @@ reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000037b1');
 select public.create_tenant('Tom Fact', 'media') as tb \gset
 reset role;
-insert into public.memberships(tenant_id, user_id, role) values (:'ta', '00000000-0000-0000-0000-0000000037c1', 'viewer');
+insert into public.memberships(tenant_id, user_id, role) values (:'ta', '00000000-0000-0000-0000-0000000037c1', 'viewer'), (:'ta', '00000000-0000-0000-0000-0000000037d1', 'manager');
+select set_config('t.ta', :'ta', false);
 insert into public.subscribers(tenant_id, email) values (:'ta', 'a@f.fr') returning id as a \gset
 insert into public.subscribers(tenant_id, email) values (:'tb', 'x@f.fr') returning id as x \gset
 select format('select public.einvoice_reserve(gen_random_uuid(), %L, %L, ''Tricatel'', 102100, ''FR76'', current_date + 30)', :'ta', :'a') as reserve \gset
@@ -28,6 +29,22 @@ select pg_temp.refused(:'reserve', 'not connected');
 insert into public.superpdp_connections(tenant_id, sandbox, company_name, company_number, address, postcode, city, country, secrets)
   values (:'ta', true, 'Burger Queen', '000000002', '809 avenue du Languedoc', '12100', 'Millau', 'FR', 'chiffré');
 select pg_temp.refused(format('select public.einvoice_reserve(gen_random_uuid(), %L, %L, ''Tricatel'', 100, ''FR76'', current_date + 30)', :'ta', :'x'), 'not found');
+-- Sans IBAN fixé par le média, aucune facture
+select pg_temp.refused(:'reserve', 'no iban');
+-- L'IBAN : propriétaire ou admin seulement. Un gestionnaire, un lecteur seul ou le voisin ne changent rien (RLS)
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037d1');
+update public.tenants set einvoice_iban = 'FR7612345678901234567890123' where id = :'ta';
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037c1');
+update public.tenants set einvoice_iban = 'FR7612345678901234567890123' where id = :'ta';
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037b1');
+update public.tenants set einvoice_iban = 'FR7612345678901234567890123' where id = :'ta';
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037a1');
+update public.tenants set einvoice_iban = 'FR7630006000011234567890189' where id = :'ta';
+reset role;
+do $$ begin assert (select einvoice_iban from public.tenants where id = current_setting('t.ta')::uuid) = 'FR7630006000011234567890189', 'IBAN fixé par la propriétaire seule'; end $$;
 :reserve;
 select pg_temp.refused(:'reserve', 'einvoices_one_sending');
 delete from public.einvoices where status = 'sending';
@@ -36,6 +53,7 @@ update public.einvoices set status = 'sent', superpdp_id = 41;
 :reserve;
 update public.einvoices set status = 'sent', superpdp_id = 42 where status = 'sending';
 do $$ begin
+  assert (select bool_and(iban = 'FR7630006000011234567890189') from public.einvoices), 'IBAN du média, pas celui passé à la facture';
   assert (select array_agg(number order by seq) from public.einvoices) = array['TEST-' || to_char(public.paris_today(), 'YYYY') || '-0001', 'TEST-' || to_char(public.paris_today(), 'YYYY') || '-0002'], 'numéros à la suite, sans trou';
 end $$;
 -- Passage au réel : sa propre suite

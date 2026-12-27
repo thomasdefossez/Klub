@@ -1470,13 +1470,17 @@
    "amount": "Revisa el importe.",
    "due": "La fecha de pago no puede ser pasada.",
    "iban": "Revisa tu IBAN.",
+   "noIban": "Antes de la primera factura, el propietario o un admin indica el IBAN en Mi cuenta.",
    "vat": "Elige primero tu tipo de IVA.",
    "busy": "Se está enviando otra factura. Inténtalo dentro de dos minutos.",
    "sent": "Esta factura ya se ha enviado. Recarga la página para verla.",
    "uncertain": "Super PDP no ha respondido a tiempo. No envíes la factura otra vez: dentro de dos minutos, recarga la página y actualiza los estados.",
    "refused": "Super PDP ha rechazado la factura antes de enviarla. Su respuesta:",
    "link": "Se ha perdido el vínculo con Super PDP. El propietario debe volver a vincular la cuenta."
-  }
+  },
+  "ibanHelp": "Figura en todas las facturas electrónicas. Solo el propietario y los admins pueden cambiarlo.",
+  "ibanSaved": "IBAN guardado.",
+  "ibanFixed": "Fijado en Mi cuenta por el propietario o un admin."
  },
  "mcp": {
   "title": "Tus datos en Claude o ChatGPT",

@@ -1470,13 +1470,17 @@
    "amount": "Vérifie le montant.",
    "due": "La date de paiement ne peut pas être passée.",
    "iban": "Vérifie ton IBAN.",
+   "noIban": "Avant la première facture, le propriétaire ou un admin indique l’IBAN dans Mon compte.",
    "vat": "Choisis d’abord ton taux de TVA.",
    "busy": "Une autre facture est en cours d’envoi. Réessaie dans deux minutes.",
    "sent": "Cette facture est déjà partie. Recharge la page pour la voir.",
    "uncertain": "Super PDP n’a pas répondu à temps. Ne renvoie pas la facture : dans deux minutes, recharge la page et actualise les états.",
    "refused": "Super PDP a refusé la facture avant son envoi. Sa réponse :",
    "link": "Le lien avec Super PDP est coupé. Le propriétaire doit relier le compte de nouveau."
-  }
+  },
+  "ibanHelp": "Inscrit sur toutes les factures électroniques. Seuls le propriétaire et les admins peuvent le changer.",
+  "ibanSaved": "IBAN enregistré.",
+  "ibanFixed": "Fixé dans Mon compte par le propriétaire ou un admin."
  },
  "mcp": {
   "title": "Tes données dans Claude ou ChatGPT",

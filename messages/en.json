@@ -1470,13 +1470,17 @@
    "amount": "Check the amount.",
    "due": "The payment date cannot be in the past.",
    "iban": "Check your IBAN.",
+   "noIban": "Before the first invoice, the owner or an admin enters the IBAN in My account.",
    "vat": "Choose your VAT rate first.",
    "busy": "Another invoice is being sent. Try again in two minutes.",
    "sent": "This invoice has already been sent. Reload the page to see it.",
    "uncertain": "Super PDP did not answer in time. Do not send the invoice again: in two minutes, reload the page and update the statuses.",
    "refused": "Super PDP refused the invoice before it was sent. Its answer:",
    "link": "The link with Super PDP is lost. The owner must link the account again."
-  }
+  },
+  "ibanHelp": "Printed on every e-invoice. Only the owner and admins can change it.",
+  "ibanSaved": "IBAN saved.",
+  "ibanFixed": "Set in My account by the owner or an admin."
  },
  "mcp": {
   "title": "Your data in Claude or ChatGPT",
