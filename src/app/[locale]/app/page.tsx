@@ -21,12 +21,12 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const supabase = await createClient();
   const { prevStart, prevSame, monthStart, now } = bounds();
   const dates = curveDates(now);
-  const [figQ, failedQ, latestQ, brandQ, stripeQ] = await Promise.all([
+  const [figQ, listsQ, latestQ, brandQ, stripeQ] = await Promise.all([
     supabase.rpc("dashboard_figures", {
       p_tenant: tenant.id, p_now: now.toISOString(), p_month: monthStart.toISOString(), p_prev: prevStart.toISOString(),
       p_prev_same: prevSame.toISOString(), p_points: dates.map((d) => d.toISOString()),
     }),
-    supabase.from("payments").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "failed").gte("paid_at", new Date(now.getTime() - 30 * 864e5).toISOString()),
+    supabase.rpc("subscriber_list_counts", { p_tenant: tenant.id, p_month: monthStart.toISOString() }),
     supabase.from("subscribers").select("id, email, first_name, last_name, org_name, status, started_at, anonymized_at").eq("tenant_id", tenant.id).order("started_at", { ascending: false }).limit(5),
     supabase.from("brand_settings").select("logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
@@ -41,7 +41,8 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   // « À faire » : 3 alertes maximum, par ordre d'importance
   const todo: { text: string; href: string }[] = [];
   if (!(stripeQ.data as { charges_enabled: boolean } | null)?.charges_enabled) todo.push({ text: t("dash.todo.stripe"), href: `/${locale}/onboarding` });
-  if ((failedQ.count ?? 0) > 0) todo.push({ text: t("dash.todo.failed", { n: failedQ.count ?? 0 }), href: `/${locale}/app/subscribers` });
+  const failed = (listsQ.data as { failed: number } | null)?.failed ?? 0; // le même nombre que la liste ouverte par le lien
+  if (failed > 0) todo.push({ text: t("dash.todo.failed", { n: failed }), href: `/${locale}/app/subscribers?list=failed` });
   if (!brandQ.data) todo.push({ text: t("dash.todo.page"), href: `/${locale}/app/brand` });
   else if (!(brandQ.data as { logo_path: string | null }).logo_path) todo.push({ text: t("dash.todo.logo"), href: `/${locale}/app/brand` });
 
