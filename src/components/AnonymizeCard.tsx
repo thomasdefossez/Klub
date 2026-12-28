@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { anonymize, type AnonymizeState } from "@/lib/actions/subscribers";
 import { Submit } from "@/components/Submit";
 
-export function AnonymizeCard({ id, name, locale, stripe, active }: { id: string; name: string; locale: string; stripe: boolean; active: boolean }) {
+export function AnonymizeCard({ id, name, locale, provider, active }: { id: string; name: string; locale: string; provider: "stripe" | "paypal" | null; active: boolean }) {
   const t = useTranslations("subs.anon");
   const [asking, setAsking] = useState(false);
   const [state, action] = useActionState<AnonymizeState, FormData>(anonymize, undefined);
@@ -20,7 +20,7 @@ export function AnonymizeCard({ id, name, locale, stripe, active }: { id: string
       {asking && (
         <form action={action} className="stack">
           <input type="hidden" name="id" value={id} /><input type="hidden" name="locale" value={locale} />
-          {stripe ? <p className="hint">{t("stripe")}</p> : active && <p className="hint">{t("access")}</p>}
+          {provider ? <p className="hint">{t(provider)}</p> : active && <p className="hint">{t("access")}</p>}
           <label className="row" style={{ fontWeight: 700 }}><input type="checkbox" name="sure" required style={{ width: 20, height: 20 }} />{t("sure")}</label>
           {state?.error && <p className="msg err" role="alert">{t(`err.${state.error}`)}</p>}
           <div className="row">

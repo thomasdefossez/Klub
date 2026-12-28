@@ -36,7 +36,7 @@ export default async function ClientPage({ params }: { params: Promise<{ locale:
   ];
   const steps: [string, boolean][] = [
     ["Compte créé", true],
-    ["Paiements Stripe connectés", c.stripe_ok],
+    ["Paiements connectés", c.stripe_ok],
     ["Offres et prix choisis", c.offers_ok],
     ["Page à ses couleurs", c.brand_ok],
     ["Page ouverte aux abonnements", isOnline(c)],

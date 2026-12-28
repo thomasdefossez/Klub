@@ -79,8 +79,8 @@ export const TERMS: LegalDoc = {
       id: "paiements",
       title: "Les paiements des Abonnés",
       blocks: [
-        "Les paiements passent par Stripe, sur le compte Stripe du Client. L’argent des Abonnés va directement sur ce compte : Klubo ne l’encaisse pas et ne prélève pas de commission dessus.",
-        "Le Client accepte les conditions de Stripe et paie ses frais. Les remboursements, les litiges et les paiements refusés relèvent de sa relation avec Stripe et avec ses Abonnés.",
+        "Les paiements passent par Stripe et, si le Client l’ajoute, par PayPal, sur les comptes que le Client y a ouverts. L’argent des Abonnés va directement sur ces comptes : Klubo ne l’encaisse pas et ne prélève pas de commission dessus.",
+        "Le Client accepte les conditions de ces prestataires et paie leurs frais. Pour PayPal, il confie à Klubo les clés de son application PayPal, que Klubo n’utilise que pour ses abonnements ; il peut les retirer. Les remboursements, les litiges et les paiements refusés relèvent de sa relation avec ces prestataires et avec ses Abonnés.",
       ],
     },
     {
@@ -108,7 +108,7 @@ export const TERMS: LegalDoc = {
       blocks: [
         `Le contrat commence à la création du compte, sans durée minimale. Le Client peut y mettre fin en écrivant à ${CONTACT}, avec effet [[à la fin du mois en cours, ou autre préavis]]. Klubo peut y mettre fin avec un préavis de [[délai]].`,
         "Si l’une des parties manque gravement à ses obligations et ne corrige pas la situation dans les [[délai]] suivant un avertissement écrit, l’autre peut mettre fin au contrat.",
-        "Avant la fermeture, le Client peut demander une copie de ses données. Le format, le délai et la date d’effacement sont les suivants : [[à décider]]. Les abonnements en cours se trouvent sur le compte Stripe du Client : il lui revient de les poursuivre ou de les arrêter.",
+        "Avant la fermeture, le Client peut demander une copie de ses données. Le format, le délai et la date d’effacement sont les suivants : [[à décider]]. Les abonnements en cours se trouvent sur les comptes Stripe et PayPal du Client : il lui revient de les poursuivre ou de les arrêter.",
       ],
     },
     {
@@ -124,7 +124,7 @@ export const TERMS: LegalDoc = {
       id: "responsabilite",
       title: "La responsabilité",
       blocks: [
-        "Chaque partie répond des dommages directs causés par ses manquements. Klubo ne répond pas d’une panne d’un prestataire que le Client a choisi ou accepté, comme Stripe, ni d’un usage du service contraire à ces conditions.",
+        "Chaque partie répond des dommages directs causés par ses manquements. Klubo ne répond pas d’une panne d’un prestataire que le Client a choisi ou accepté, comme Stripe ou PayPal, ni d’un usage du service contraire à ces conditions.",
         "La responsabilité totale de Klubo est limitée à [[plafond, par exemple les sommes payées sur les 12 derniers mois]]. Cette limite ne s’applique pas dans les cas où la loi l’interdit, notamment en cas de faute lourde ou intentionnelle ou de dommage corporel.",
         "Aucune partie n’est responsable d’un retard dû à un cas de force majeure.",
       ],
@@ -213,7 +213,7 @@ export const PRIVACY: LegalDoc = {
         {
           list: [
             "votre prénom, votre nom, votre e-mail et, si elle est renseignée, votre adresse postale. Si votre abonnement comprend le papier : les numéros envoyés, vos dates d’absence, votre porteur s’il y en a un, et les numéros non reçus ou non livrés ;",
-            "votre formule, ses dates, son état et vos paiements. Le numéro de votre carte est saisi chez Stripe et n’arrive jamais chez Klubo ;",
+            "votre formule, ses dates, son état et vos paiements. Le numéro de votre carte est saisi chez Stripe ou chez PayPal et n’arrive jamais chez Klubo ;",
             "quand vous êtes reconnu comme abonné : les articles lus, les paywalls affichés, vos connexions et le site d’où vous venez (son nom de domaine seulement) ;",
             "vos questions à l’assistant et à l’équipe, si l’organisation propose ces services ;",
             "votre e-mail d’inscription à l’infolettre, avec la phrase acceptée, la date et la page. Il n’entre dans la liste qu’après votre confirmation.",
@@ -242,6 +242,7 @@ export const PRIVACY: LegalDoc = {
             ["Supabase", "Base de données, comptes et connexion", "Base de données à Paris"],
             ["Vercel", "Hébergement de l’application", "Application exécutée à Paris, société américaine"],
             ["Stripe", "Paiements et factures", "[[à vérifier]]"],
+            ["PayPal", "Paiements, si l’organisation le propose et que vous le choisissez", "[[à vérifier]]"],
             ["Brevo", "Envoi des e-mails", "[[à vérifier]]"],
             ["Anthropic", "Assistant et création de page par IA", "Traitement non garanti dans l’Union européenne"],
             ["Google", "Connexion avec un compte Google, si vous la choisissez", "[[à vérifier]]"],

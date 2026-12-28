@@ -9,7 +9,7 @@ import { subscriberName } from "@/lib/subscriber-name";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
 
-// E-mails automatiques aux abonnés, déclenchés par les webhooks Stripe.
+// E-mails automatiques aux abonnés, déclenchés par les webhooks Stripe et PayPal.
 // Inactifs tant que Brevo n'est pas configuré. Une clé unique (type + référence) empêche tout doublon.
 // Ne lève jamais d'erreur : un e-mail raté ne doit pas faire échouer le traitement du paiement.
 
@@ -26,6 +26,7 @@ type Input = {
   currency?: string;
   payUrl?: string | null; // page de paiement de la facture
   step?: number; // rappel de paiement : 1, 2 ou 3
+  paypal?: "late" | "cut"; // PayPal réessaie, ou a cessé d'essayer et l'accès est coupé
 };
 
 export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
@@ -74,6 +75,12 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
         subject = t(`reminder.${n}.subject`, { brand: name });
         title = t(`reminder.${n}.title`);
         paragraphs = [t(`reminder.${n}.body`, { amount, brand: name }), t("reminder.paid")];
+      }
+      if (i.paypal === "late") paragraphs = [t("paypal.late", { amount, brand: name }), ...(i.kind === "payment_reminder" ? [t("reminder.paid")] : [])];
+      if (i.paypal === "cut") {
+        subject = t("paypal.cutSubject", { brand: name });
+        title = t("paypal.cutTitle");
+        paragraphs = [t("paypal.cut", { amount, brand: name })];
       }
       // Espace abonné : la nouvelle carte sert aussi aux prochaines échéances et relance la facture impayée.
       // Le payeur, lui, n'a pas cet espace : il règle la facture directement.

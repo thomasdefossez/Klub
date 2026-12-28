@@ -250,6 +250,17 @@ Un média relie son compte Super PDP dans Mon compte (OAuth, `src/lib/superpdp.t
 - Passer au réel : créer une application de production dans Super PDP (contrat API), remplacer les deux clés, redéployer, puis `SUPERPDP_OPEN=1`. Les comptes reliés en bac à sable sont à relier de nouveau.
 - Pas encore fait : avoirs, factures de Klubo aux médias, déclaration des ventes aux particuliers.
 
+## PayPal, en plus de Stripe
+
+Un média ajoute PayPal dans « Mon compte » en collant les deux clés d'une application créée dans son compte PayPal professionnel. Le bouton apparaît à côté du paiement par carte ; Stripe ne change pas. Klubo n'a aucun contrat à signer avec PayPal : l'offre pour plateformes, qui éviterait ce copier-coller, demande leur accord.
+
+- **PayPal tient l'abonnement** (échéances, nouveaux essais). Klubo garde son état dans `paypal_subscriptions`, relu chez PayPal après chaque appel reçu sur `/api/webhooks/paypal/<média>` (adresse créée toute seule) et chaque nuit par `/api/cron/paypal` (3 h UTC, `CRON_SECRET`). Ce passage finit aussi les abonnements résiliés : sans lui, l'accès ne se coupe pas au bout de la période.
+- **Refus** : PayPal réessaie pendant une dizaine de jours, l'accès reste ouvert ; puis il suspend, l'accès se coupe, et le lecteur peut régler depuis son espace. Sans règlement au bout de 30 jours, l'abonnement est résilié.
+- **Différences avec Stripe** : l'accès est lié à l'e-mail du compte PayPal ; pas de facture PDF ; une résiliation ne s'annule pas ; un changement de formule s'accepte chez PayPal et commence à la prochaine échéance.
+- **Clés** : le secret est chiffré avec une clé tirée de `SUPABASE_SECRET_KEY`. Changer cette clé oblige chaque média à recoller les siennes.
+
+Mise en service : appliquer la migration `20261228000048_paypal.sql` **avant** le code. Sans `PAYPAL_LIVE=1`, PayPal est en bac à sable et seul l'éditeur de Klubo le voit, dans son propre espace média. Le jour du passage au réel, un média relié en test colle ses vraies clés, et ses abonnements fictifs disparaissent.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.

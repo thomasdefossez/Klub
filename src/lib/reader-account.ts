@@ -8,8 +8,10 @@ import { seal, unseal, type Site } from "@/lib/paywall";
 import type { Locale } from "@/i18n/routing";
 import type { Period } from "@/lib/offers";
 import { stripeLive } from "@/lib/server-env";
+import { paypalLive } from "@/lib/paypal";
 
 // Espace abonné : session du lecteur, puis lecture en direct chez Stripe (abonnement, carte, factures).
+// Un abonnement payé par PayPal se lit dans la base, tenue à jour par les appels de PayPal (src/lib/paypal-billing.ts).
 // Session courte, dans un cookie HttpOnly propre à la marque, distincte du jeton de lecture du paywall.
 
 const PURPOSE = "klubo-reader-account-v1";
@@ -72,9 +74,13 @@ export async function readerUrls(site: Site, locale: Locale) {
 
 export type ReaderSub = {
   id: string;
+  provider: "stripe" | "paypal";
   customerId: string;
   state: "active" | "ending" | "late" | "paused" | "ended";
+  /** Résilier arrête l'accès tout de suite : la période en cours n'est pas payée */
   unpaid: boolean;
+  /** PayPal a cessé d'essayer : le lecteur peut régler lui-même */
+  settle: boolean;
   resumable: boolean;
   interval: Period | null;
   /** Offre Klubo du prix en cours */
@@ -85,8 +91,9 @@ export type ReaderSub = {
   card: { brand: string; last4: string; month: number; year: number } | null;
   itemId: string;
   scheduleId: string | null;
-  /** Passage au mensuel déjà programmé, au prix indiqué */
+  /** Changement de formule déjà programmé, au prix indiqué. Chez Stripe : seulement vers le mensuel. */
   plannedCents: number | null;
+  plannedTo: Period | null;
   /** Passage à l'annuel en attente de paiement */
   awaiting: boolean;
   switchable: boolean;
@@ -112,9 +119,11 @@ function toView(s: Stripe.Subscription): ReaderSub {
   const simple = s.items.data.length === 1 && (item?.quantity ?? 1) === 1 && (item?.price.recurring?.interval_count ?? 1) === 1;
   return {
     id: s.id,
+    provider: "stripe",
     customerId: idOf(s.customer)!,
     state,
     unpaid: s.status === "unpaid",
+    settle: false,
     resumable: s.cancel_at_period_end && s.status !== "canceled",
     interval,
     offerId: item?.price.metadata?.klubo_offer_id ?? null,
@@ -125,6 +134,7 @@ function toView(s: Stripe.Subscription): ReaderSub {
     itemId: item?.id ?? "",
     scheduleId: schedule?.id ?? null,
     plannedCents: planned ? Number(schedule?.metadata?.klubo_next_cents) || null : null,
+    plannedTo: planned ? "month" : null,
     awaiting: !!s.pending_update,
     switchable: state === "active" && s.status === "active" && simple && !s.pending_update && !planned && (!schedule || ours),
   };
@@ -135,9 +145,49 @@ function toView(s: Stripe.Subscription): ReaderSub {
  * doublon (deux achats avec le même email), pour qu'une résiliation ne laisse pas un prélèvement oublié.
  * Seuls les abonnements vendus par Klubo sont montrés : le compte Stripe du client peut servir à d'autres ventes.
  */
-export async function loadAccount(site: Site, reader: Reader): Promise<{ account: string | null; subs: ReaderSub[]; invoices: ReaderInvoice[] }> {
+export async function loadAccount(site: Site, reader: Reader): Promise<Loaded> {
+  const [s, p] = await Promise.all([loadStripe(site, reader), loadPayPal(site, reader)]);
+  // Un abonnement fini n'est montré que s'il n'y en a pas d'autre
+  const all = [...p.subs, ...s.subs];
+  const live = all.filter((x) => x.state !== "ended");
+  return { account: s.account, subs: live.length ? live : all.slice(0, 1), invoices: [...p.invoices, ...s.invoices].sort((a, b) => b.date - a.date) };
+}
+
+type Loaded = { account: string | null; subs: ReaderSub[]; invoices: ReaderInvoice[] };
+type PayPalRow = {
+  id: string; status: "active" | "late" | "unpaid" | "paused" | "ending" | "ended"; period: Period; price_cents: number; offer_id: string | null;
+  paid_until: string | null; ended_at: string | null; next_ok: boolean; next_cents: number | null; next_period: Period | null;
+};
+const seconds = (d: string | null) => (d ? Math.floor(Date.parse(d) / 1000) : null);
+
+async function loadPayPal(site: Site, reader: Reader): Promise<Pick<Loaded, "subs" | "invoices">> {
+  const db = adminClient();
+  const { data, error } = await db.from("paypal_subscriptions").select("id, status, period, price_cents, offer_id, paid_until, ended_at, next_ok, next_cents, next_period")
+    .eq("tenant_id", site.tenantId).eq("subscriber_id", reader.id).eq("live", paypalLive()).order("created_at", { ascending: false }).limit(20);
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as unknown as PayPalRow[];
+  if (!rows.length) return { subs: [], invoices: [] };
+  const paid = await db.from("payments").select("id, paid_at, amount_cents, currency").eq("tenant_id", site.tenantId).eq("subscriber_id", reader.id).eq("provider", "paypal").eq("status", "paid").order("paid_at", { ascending: false }).limit(36);
+  if (paid.error) throw new Error(paid.error.message);
+  return {
+    subs: rows.map((r): ReaderSub => ({
+      id: r.id, provider: "paypal", customerId: "", state: r.status === "unpaid" ? "late" : r.status,
+      unpaid: r.status === "late" || r.status === "unpaid" || r.status === "paused", settle: r.status === "unpaid",
+      resumable: false, // PayPal ne sait pas annuler une résiliation
+      interval: r.period, offerId: r.offer_id, amountCents: r.price_cents, currency: "eur",
+      until: seconds(r.status === "ended" ? r.ended_at : r.paid_until), card: null, itemId: "", scheduleId: null,
+      plannedCents: r.next_ok ? r.next_cents : null, plannedTo: r.next_ok ? r.next_period : null, awaiting: false,
+      switchable: r.status === "active" && !r.next_ok && !!r.paid_until,
+    })),
+    invoices: ((paid.data ?? []) as unknown as { id: string; paid_at: string; amount_cents: number; currency: string }[])
+      .map((x): ReaderInvoice => ({ id: x.id, date: seconds(x.paid_at)!, amountCents: x.amount_cents, currency: x.currency, paid: true, pdf: null, payUrl: null })),
+  };
+}
+
+async function loadStripe(site: Site, reader: Reader): Promise<Loaded> {
+  if (!reader.customerId) return { account: null, subs: [], invoices: [] };
   const account = await stripeAccountOf(site.tenantId);
-  if (!account || !reader.customerId) return { account, subs: [], invoices: [] };
+  if (!account) return { account, subs: [], invoices: [] };
   const opt = { stripeAccount: account };
   const found = await stripe().customers.list({ email: reader.email, limit: 10 }, opt);
   const customers = [...new Set([reader.customerId, ...found.data.map((c) => c.id)])];

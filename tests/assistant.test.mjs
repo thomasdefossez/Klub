@@ -5,8 +5,8 @@ import { assistantFacts, cleanAnswer, pickAction } from "../src/lib/assistant-fa
 
 const at = (d) => Date.parse(d) / 1000;
 const sub = (o = {}) => ({
-  id: "sub_secret1", customerId: "cus_secret", state: "active", unpaid: false, resumable: false, interval: "month", amountCents: 990, currency: "eur",
-  until: at("2027-01-05T12:00:00Z"), card: { brand: "visa", last4: "4242", month: 3, year: 2027 }, itemId: "si_1", scheduleId: null, plannedCents: null, awaiting: false, switchable: true, ...o,
+  id: "sub_secret1", provider: "stripe", settle: false, customerId: "cus_secret", state: "active", unpaid: false, resumable: false, interval: "month", amountCents: 990, currency: "eur",
+  until: at("2027-01-05T12:00:00Z"), card: { brand: "visa", last4: "4242", month: 3, year: 2027 }, itemId: "si_1", scheduleId: null, plannedCents: null, plannedTo: null, awaiting: false, switchable: true, ...o,
 });
 const invoice = (o = {}) => ({ id: "in_1", date: at("2026-12-05T12:00:00Z"), amountCents: 990, currency: "eur", paid: true, pdf: "https://pay.stripe.com/a.pdf", payUrl: null, ...o });
 const run = (o = {}) => assistantFacts({ subs: [sub()], invoices: [invoice()], offers: new Map([["sub_secret1", { kind: "year", price_cents: 9900 }]]), manualStatus: "active", canContact: true, now: new Date("2026-12-23T23:30:00Z"), ...o });
@@ -50,4 +50,14 @@ test("l'IA ne peut choisir qu'un bouton de la liste", () => {
 test("réponse en texte brut, bornée", () => {
   assert.equal(cleanAnswer("  **Bonjour**\n\n\n\nà \u202evous\u0007 "), "Bonjour\n\nà vous");
   assert.equal(cleanAnswer("a".repeat(5000)).length, 1500);
+});
+
+test("payé par PayPal : ni changement de carte ni retour en arrière, l'échec est expliqué", () => {
+  const paypal = (o) => run({ subs: [sub({ provider: "paypal", card: null, ...o })] });
+  assert.deepEqual(ids(paypal({})), ["cancel_1", "contact", "invoice_1", "switch_1"]);
+  assert.match(paypal({ state: "late", unpaid: true }).facts, /PayPal tries again/);
+  assert.match(paypal({ state: "late", unpaid: true, settle: true }).facts, /access is stopped/);
+  const planned = run({ subs: [sub({ provider: "paypal", plannedCents: 9900, plannedTo: "year", switchable: false })], offers: new Map() });
+  assert.match(planned.facts, /planned_switch_to_yearly_at/);
+  assert.ok(!ids(planned).includes("keep_1"));
 });

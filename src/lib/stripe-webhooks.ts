@@ -45,10 +45,20 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     stripe_customer_id: idOf(sub.customer),
     price_cents: item?.price?.unit_amount ?? null,
   };
-  const { data: existing } = await db.from("subscribers").select("id").eq("stripe_subscription_id", sub.id).maybeSingle();
+  const { data: existing } = await db.from("subscribers").select("id, paypal_subscription_id").eq("stripe_subscription_id", sub.id).maybeSingle();
   // Le prix en cours fait foi : il change avec la formule, la métadonnée de l'abonnement garde celle du départ.
   const current = await offerOf(db, tenantId, item?.price?.metadata?.klubo_offer_id);
   if (existing) {
+    // La personne paie maintenant par PayPal : la fin de son ancien abonnement Stripe ne lui coupe pas l'accès
+    const paypal = (existing as { paypal_subscription_id: string | null }).paypal_subscription_id;
+    if (paypal && status === "cancelled") {
+      const { data: live, error } = await db.from("paypal_subscriptions").select("id").eq("id", paypal).in("status", ["active", "late"]).maybeSingle();
+      if (error) throw new Error(error.message);
+      if (live) {
+        await db.from("subscribers").update({ stripe_subscription_id: null } as never).eq("id", (existing as { id: string }).id);
+        return null;
+      }
+    }
     await db.from("subscribers").update({ ...fields, ...(current && { offer_id: current }) } as never).eq("id", (existing as { id: string }).id);
     return (existing as { id: string }).id;
   }
@@ -61,9 +71,9 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
   // Deux abonnements avec le même email : un événement sur l'ancien, ou sur un essai non payé, ne doit pas remplacer
   // celui qui est actif (sinon résilier le doublon couperait l'accès).
   if (!fromCheckout) {
-    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
-    const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string } | null;
-    if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
+    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, paypal_subscription_id, status, started_at").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
+    const o = other as { stripe_subscription_id: string | null; paypal_subscription_id: string | null; status: Status; started_at: string } | null;
+    if (o && (o.stripe_subscription_id || o.paypal_subscription_id) && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
   }
   const offer = current ?? (await offerOf(db, tenantId, offerId ?? sub.metadata?.klubo_offer_id));
   // Un abonné existant (même email dans le même compte) est rattaché plutôt que dupliqué.
