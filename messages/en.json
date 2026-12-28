@@ -153,7 +153,8 @@
    "failed": "{n, plural, one {# failed payment to follow up} other {# failed payments to follow up}}",
    "page": "Design your subscription page",
    "logo": "Add your logo to your page",
-   "none": "Nothing to do, all good ✓"
+   "none": "Nothing to do, all good ✓",
+   "paypal": "PayPal no longer accepts your keys: paste them again"
   },
   "latest": "Latest subscribers",
   "seeAll": "See all",
@@ -231,7 +232,8 @@
   "over": "This subscription has ended. To come back, this person subscribes again on your page.",
   "n": {
    "stripe": "Stripe didn’t respond as expected, so nothing has changed. Try again in a few minutes.",
-   "ended": "This subscription was already stopped in Stripe: it can’t be reopened from here."
+   "ended": "This subscription was already stopped: it can’t be reopened from here.",
+   "paypal": "PayPal didn’t confirm the change. Reload the page in a few minutes to check the status, then try again if needed."
   },
   "payments": "Payment history",
   "noPayments": "No payments yet.",
@@ -253,8 +255,10 @@
    "err": {
     "generic": "Nothing was erased in Klubo. Reload the page and try again.",
     "stripe": "Stripe didn’t respond as expected, so nothing was erased in Klubo. Try again in a few minutes.",
-    "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again."
-   }
+    "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again.",
+    "paypal": "PayPal didn’t respond as expected, so nothing was erased in Klubo. Check your PayPal keys in My account, then try again."
+   },
+   "paypal": "Any running PayPal subscription stops right away, with no refund. Payments already made stay in your PayPal account with their name, for your accounting."
   },
   "type": {
    "all": "All",
@@ -263,7 +267,8 @@
    "one": "Organisation",
    "label": "Type of subscriber",
    "none": "No subscriber of this type yet."
-  }
+  },
+  "paypalEnding": "This person pays with PayPal: a cancellation can’t be undone. To come back, they subscribe again on your page."
  },
  "addr": {
   "title": "Postal address",
@@ -420,7 +425,17 @@
   },
   "then": "then {price}",
   "offerGone": "This offer is no longer available.",
-  "allOffers": "See all plans"
+  "allOffers": "See all plans",
+  "paypal": {
+   "button": "Pay with PayPal",
+   "card": "Pay by card →",
+   "secure": "Secure payment by PayPal.",
+   "secureBoth": "Secure payment by Stripe or PayPal.",
+   "paid": "Your subscription is active. To read, log in with the email address of your PayPal account.",
+   "waitingTitle": "Payment in progress",
+   "waiting": "PayPal hasn’t confirmed your payment yet. You will get an email at your PayPal account’s address as soon as your subscription is active.",
+   "failed": "The PayPal subscription wasn’t set up. You can try again."
+  }
  },
  "brand": {
   "lead": "Your subscribers only see your brand. Changes go live as soon as you save.",
@@ -570,7 +585,11 @@
    "subject": "Your {brand} plan is changing",
    "title": "Your change of plan is confirmed",
    "year": "Your {brand} subscription switched to yearly on {date}. You paid {amount} today; it then renews every year at {price}.",
-   "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then, and you can go back on this choice in your account."
+   "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then, and you can go back on this choice in your account.",
+   "paypal": {
+    "year": "Your {brand} subscription will switch to yearly on {date}, at {price} per year. Nothing changes until then.",
+    "month": "Your {brand} subscription will switch to monthly on {date}, at {price} per month. Nothing changes until then."
+   }
   },
   "handover": {
    "subject": "Subscriber request: {email}",
@@ -595,6 +614,12 @@
    "cta": "Confirm my subscription",
    "ignore": "If this wasn’t you, ignore this email: you won’t receive anything.",
    "footer": "You are receiving this email because this address was entered on the {brand} website."
+  },
+  "paypal": {
+   "late": "PayPal couldn’t collect {amount} for your {brand} subscription. It will try again within a few days. To keep your access, check that your PayPal account has a valid payment method.",
+   "cutSubject": "Your access to {brand} has stopped",
+   "cutTitle": "Your payment didn’t go through",
+   "cut": "PayPal couldn’t collect {amount} for your {brand} subscription after several attempts, so your access has stopped. You can pay from your account to get it back right away."
   }
  },
  "rem": {
@@ -814,7 +839,11 @@
    "addressSaved": "Your address is saved. It will be used for the next mailing.",
    "pauseSaved": "Your mailings are paused on these dates.",
    "pauseEnded": "Your mailings start again.",
-   "reported": "Thank you, your report has been sent."
+   "reported": "Thank you, your report has been sent.",
+   "settled": "Thank you, your payment went through and your access is back.",
+   "refused": "PayPal refused the payment again. Check your payment method at PayPal, then try again.",
+   "switchPlanned": "Your change of plan is scheduled.",
+   "switchWaiting": "PayPal hasn’t confirmed your change of plan yet. Your current plan continues until then."
   },
   "switch": {
    "year": "Switch to yearly",
@@ -831,7 +860,10 @@
    "back": "Keep my current plan",
    "planned": "You will switch to monthly on {date}, at {price} per month.",
    "awaiting": "Your switch to yearly is waiting for payment: pay the invoice below to complete it. Otherwise it is dropped within 24 hours and your current plan continues.",
-   "undo": "Stay on yearly"
+   "undo": "Stay on yearly",
+   "paypalHelp": "Nothing to pay today. PayPal asks you to accept the new plan; it starts on this date and your current plan continues until then. It then renews automatically until you cancel.",
+   "paypalConfirm": "Continue to PayPal",
+   "plannedYear": "You will switch to yearly on {date}, at {price} per year."
   },
   "print": {
    "title": "Print edition",
@@ -869,6 +901,15 @@
     "resent": "New copy sent",
     "closed": "Report closed"
    }
+  },
+  "payments": "My payments",
+  "paypal": {
+   "method": "Paid with PayPal. Your receipts are in your PayPal account.",
+   "manage": "Change my payment method at PayPal",
+   "late": "Your last payment didn’t go through. PayPal will try again within a few days: check that your PayPal account has a valid payment method to keep your access.",
+   "cut": "PayPal couldn’t collect your payment after several attempts, so your access has stopped. Check your payment method at PayPal, then pay to get your access back.",
+   "settle": "Pay now with PayPal",
+   "final": "With PayPal, a cancellation can’t be undone: to come back, you would subscribe again."
   }
  },
  "assist": {
@@ -1620,6 +1661,39 @@
    "name": "Give your offer a name.",
    "price": "Enter a price between 0.50 and 10,000 €.",
    "intro": "The starting price is 0 € (free) or at least 0.50 €, and lower than the normal price."
+  }
+ },
+ "paypal": {
+  "lead": "Adds a PayPal button next to card payment on your page. The money goes straight to your PayPal account, and Klubo takes no commission.",
+  "test": "Test",
+  "testHelp": "Test mode: no real payment. Only you can see the button, when you are logged in to Klubo.",
+  "step1": "You need a PayPal Business account. Creating one is free.",
+  "step2": "With this account, open PayPal’s “Apps & Credentials” page and create an app named Klubo.",
+  "open": "Open PayPal",
+  "step3": "Copy the two keys of this app here: “Client ID” and “Secret”.",
+  "client": "Client ID",
+  "secret": "Secret",
+  "secretHelp": "The secret is stored encrypted and is never shown again.",
+  "connect": "Connect PayPal",
+  "replace": "Replace the keys",
+  "ok": "PayPal is connected.",
+  "on": "On your page",
+  "hidden": "Hidden",
+  "broken": "Keys refused",
+  "brokenHelp": "PayPal no longer accepts these keys. Your subscribers keep paying at PayPal, but Klubo no longer sees their payments or cancellations until you paste valid keys.",
+  "hide": "Hide the button",
+  "show": "Show the button",
+  "remove": "Remove the keys",
+  "stay": "Hiding the button changes nothing for subscribers who already pay with PayPal.",
+  "err": {
+   "ownerOnly": "Only the owner can change this setting.",
+   "verify": "Confirm your email address first.",
+   "format": "These don’t look like PayPal keys. Copy each one in full.",
+   "refused": "PayPal refused these keys. Check that they come from the page opened above, then copy them again.",
+   "noSubscriptions": "This PayPal account can’t sell subscriptions yet. Check that it is a Business account and that “Subscriptions” is ticked in the app’s features.",
+   "other": "Subscribers already pay through another PayPal account. Use keys from that same account: nothing has changed.",
+   "running": "Subscribers still pay with PayPal: without the keys, Klubo could no longer follow or stop their subscriptions. Hide the button instead.",
+   "failed": "PayPal didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
  }
 }

@@ -153,7 +153,8 @@
    "failed": "{n, plural, one {# fehlgeschlagene Zahlung nachfassen} other {# fehlgeschlagene Zahlungen nachfassen}}",
    "page": "Gestalte deine Abo-Seite",
    "logo": "Füge dein Logo hinzu",
-   "none": "Nichts zu tun, alles läuft ✓"
+   "none": "Nichts zu tun, alles läuft ✓",
+   "paypal": "PayPal akzeptiert deine Schlüssel nicht mehr: Füge sie erneut ein"
   },
   "latest": "Neueste Abonnenten",
   "seeAll": "Alle ansehen",
@@ -231,7 +232,8 @@
   "over": "Dieses Abo ist beendet. Um zurückzukommen, schließt die Person auf deiner Seite ein neues ab.",
   "n": {
    "stripe": "Stripe hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut.",
-   "ended": "Dieses Abo war bei Stripe bereits beendet: Es lässt sich hier nicht wieder öffnen."
+   "ended": "Dieses Abo war bereits beendet: Es lässt sich hier nicht wieder öffnen.",
+   "paypal": "PayPal hat die Änderung nicht bestätigt. Lade die Seite in einigen Minuten neu, prüfe den Status und versuche es bei Bedarf erneut."
   },
   "payments": "Zahlungsverlauf",
   "noPayments": "Noch keine Zahlungen.",
@@ -253,8 +255,10 @@
    "err": {
     "generic": "In Klubo wurde nichts gelöscht. Lade die Seite neu und versuche es erneut.",
     "stripe": "Stripe hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Versuche es in ein paar Minuten erneut.",
-    "other": "Diese Person hat ein weiteres laufendes Abo in deinem Stripe-Konto. Beende es zuerst in Stripe und versuche es dann erneut."
-   }
+    "other": "Diese Person hat ein weiteres laufendes Abo in deinem Stripe-Konto. Beende es zuerst in Stripe und versuche es dann erneut.",
+    "paypal": "PayPal hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Prüfe deine PayPal-Schlüssel in deinem Konto und versuche es erneut."
+   },
+   "paypal": "Ein laufendes PayPal-Abo endet sofort, ohne Erstattung. Bereits erfolgte Zahlungen bleiben mit dem Namen in deinem PayPal-Konto, für deine Buchhaltung."
   },
   "type": {
    "all": "Alle",
@@ -263,7 +267,8 @@
    "one": "Organisation",
    "label": "Art des Abonnenten",
    "none": "Noch kein Abonnent dieser Art."
-  }
+  },
+  "paypalEnding": "Diese Person zahlt mit PayPal: Eine Kündigung lässt sich nicht zurücknehmen. Um zurückzukehren, abonniert sie auf deiner Seite neu."
  },
  "addr": {
   "title": "Postanschrift",
@@ -420,7 +425,17 @@
   },
   "then": "danach {price}",
   "offerGone": "Dieses Angebot ist nicht mehr verfügbar.",
-  "allOffers": "Alle Tarife ansehen"
+  "allOffers": "Alle Tarife ansehen",
+  "paypal": {
+   "button": "Mit PayPal zahlen",
+   "card": "Mit Karte zahlen →",
+   "secure": "Sichere Zahlung über PayPal.",
+   "secureBoth": "Sichere Zahlung über Stripe oder PayPal.",
+   "paid": "Dein Abo ist aktiv. Melde dich zum Lesen mit der E-Mail-Adresse deines PayPal-Kontos an.",
+   "waitingTitle": "Zahlung läuft",
+   "waiting": "PayPal hat deine Zahlung noch nicht bestätigt. Du erhältst eine E-Mail an die Adresse deines PayPal-Kontos, sobald dein Abo aktiv ist.",
+   "failed": "Das PayPal-Abo wurde nicht eingerichtet. Du kannst es erneut versuchen."
+  }
  },
  "brand": {
   "lead": "Deine Abonnenten sehen nur deine Marke. Änderungen sind sofort nach dem Speichern online.",
@@ -570,7 +585,11 @@
    "subject": "Ihr {brand}-Abo ändert sich",
    "title": "Ihr Abo-Wechsel ist bestätigt",
    "year": "Ihr Abonnement bei {brand} wurde am {date} auf jährlich umgestellt. Sie haben heute {amount} bezahlt; danach verlängert es sich jedes Jahr für {price}.",
-   "month": "Ihr Abonnement bei {brand} wechselt am {date} auf monatlich, für {price} pro Monat. Bis dahin ändert sich nichts, und Sie können diese Wahl in Ihrem Abo-Bereich rückgängig machen."
+   "month": "Ihr Abonnement bei {brand} wechselt am {date} auf monatlich, für {price} pro Monat. Bis dahin ändert sich nichts, und Sie können diese Wahl in Ihrem Abo-Bereich rückgängig machen.",
+   "paypal": {
+    "year": "Ihr Abonnement bei {brand} wechselt am {date} zum Jahrestarif, für {price} pro Jahr. Bis dahin ändert sich nichts.",
+    "month": "Ihr Abonnement bei {brand} wechselt am {date} zum Monatstarif, für {price} pro Monat. Bis dahin ändert sich nichts."
+   }
   },
   "handover": {
    "subject": "Anfrage eines Abonnenten: {email}",
@@ -595,6 +614,12 @@
    "cta": "Abonnement bestätigen",
    "ignore": "Wenn du das nicht warst, ignoriere diese E-Mail: Du erhältst nichts.",
    "footer": "Du erhältst diese E-Mail, weil diese Adresse auf der Website von {brand} eingegeben wurde."
+  },
+  "paypal": {
+   "late": "PayPal konnte {amount} für Ihr Abonnement bei {brand} nicht einziehen. In einigen Tagen folgt ein neuer Versuch. Prüfen Sie, ob Ihr PayPal-Konto eine gültige Zahlungsart hat, um Ihren Zugang zu behalten.",
+   "cutSubject": "Ihr Zugang zu {brand} ist gesperrt",
+   "cutTitle": "Ihre Zahlung ist fehlgeschlagen",
+   "cut": "PayPal konnte {amount} für Ihr Abonnement bei {brand} nach mehreren Versuchen nicht einziehen: Ihr Zugang ist gesperrt. Sie können in Ihrem Konto zahlen und erhalten ihn sofort zurück."
   }
  },
  "rem": {
@@ -814,7 +839,11 @@
    "addressSaved": "Ihre Adresse ist gespeichert. Sie gilt ab dem nächsten Versand.",
    "pauseSaved": "Der Versand ist für diesen Zeitraum ausgesetzt.",
    "pauseEnded": "Der Versand läuft wieder.",
-   "reported": "Danke, Ihre Meldung wurde übermittelt."
+   "reported": "Danke, Ihre Meldung wurde übermittelt.",
+   "settled": "Danke, Ihre Zahlung ist eingegangen und Ihr Zugang ist wieder aktiv.",
+   "refused": "PayPal hat die Zahlung erneut abgelehnt. Prüfen Sie Ihre Zahlungsart bei PayPal und versuchen Sie es noch einmal.",
+   "switchPlanned": "Ihr Tarifwechsel ist geplant.",
+   "switchWaiting": "PayPal hat Ihren Tarifwechsel noch nicht bestätigt. Bis dahin läuft Ihr aktueller Tarif weiter."
   },
   "switch": {
    "year": "Zum Jahresabo wechseln",
@@ -831,7 +860,10 @@
    "back": "Aktuelles Abo behalten",
    "planned": "Sie wechseln am {date} zum Monatsabo für {price} pro Monat.",
    "awaiting": "Ihr Wechsel zum Jahresabo wartet auf die Zahlung: Bezahlen Sie die Rechnung unten, um ihn abzuschließen. Andernfalls verfällt er innerhalb von 24 Stunden und Ihr aktuelles Abo läuft weiter.",
-   "undo": "Beim Jahresabo bleiben"
+   "undo": "Beim Jahresabo bleiben",
+   "paypalHelp": "Heute ist nichts zu zahlen. PayPal bittet Sie, den neuen Tarif zu bestätigen; er beginnt an diesem Datum, bis dahin läuft Ihr aktueller Tarif weiter. Danach verlängert er sich automatisch bis zu Ihrer Kündigung.",
+   "paypalConfirm": "Weiter zu PayPal",
+   "plannedYear": "Sie wechseln am {date} zum Jahrestarif, für {price} pro Jahr."
   },
   "print": {
    "title": "Printausgabe",
@@ -869,6 +901,15 @@
     "resent": "Neues Exemplar versandt",
     "closed": "Meldung bearbeitet"
    }
+  },
+  "payments": "Meine Zahlungen",
+  "paypal": {
+   "method": "Zahlung über PayPal. Ihre Belege finden Sie in Ihrem PayPal-Konto.",
+   "manage": "Zahlungsart bei PayPal ändern",
+   "late": "Ihre letzte Zahlung ist fehlgeschlagen. PayPal versucht es in einigen Tagen erneut: Prüfen Sie, ob Ihr PayPal-Konto eine gültige Zahlungsart hat, um Ihren Zugang zu behalten.",
+   "cut": "PayPal konnte Ihre Zahlung nach mehreren Versuchen nicht einziehen: Ihr Zugang ist gesperrt. Prüfen Sie Ihre Zahlungsart bei PayPal und zahlen Sie dann, um wieder Zugang zu erhalten.",
+   "settle": "Jetzt mit PayPal zahlen",
+   "final": "Bei PayPal lässt sich eine Kündigung nicht zurücknehmen: Um zurückzukehren, müssten Sie neu abonnieren."
   }
  },
  "assist": {
@@ -1620,6 +1661,39 @@
    "name": "Gib deinem Angebot einen Namen.",
    "price": "Gib einen Preis zwischen 0,50 und 10.000 € ein.",
    "intro": "Der Startpreis ist 0 € (gratis) oder mindestens 0,50 € und niedriger als der normale Preis."
+  }
+ },
+ "paypal": {
+  "lead": "Fügt auf deiner Seite neben der Kartenzahlung einen PayPal-Button hinzu. Das Geld geht direkt auf dein PayPal-Konto, Klubo nimmt keine Provision.",
+  "test": "Test",
+  "testHelp": "Testmodus: keine echten Zahlungen. Nur du siehst den Button, wenn du bei Klubo angemeldet bist.",
+  "step1": "Du brauchst ein PayPal-Geschäftskonto. Es ist kostenlos.",
+  "step2": "Öffne mit diesem Konto die PayPal-Seite „Apps & Credentials“ und erstelle eine App namens Klubo.",
+  "open": "PayPal öffnen",
+  "step3": "Kopiere die beiden Schlüssel dieser App hierher: „Client ID“ und „Secret“.",
+  "client": "Client ID",
+  "secret": "Secret",
+  "secretHelp": "Das Secret wird verschlüsselt gespeichert und nie wieder angezeigt.",
+  "connect": "PayPal verbinden",
+  "replace": "Schlüssel ersetzen",
+  "ok": "PayPal ist verbunden.",
+  "on": "Auf deiner Seite",
+  "hidden": "Ausgeblendet",
+  "broken": "Schlüssel abgelehnt",
+  "brokenHelp": "PayPal akzeptiert diese Schlüssel nicht mehr. Deine Abonnenten zahlen weiter bei PayPal, aber Klubo sieht Zahlungen und Kündigungen erst wieder, wenn du gültige Schlüssel einfügst.",
+  "hide": "Button ausblenden",
+  "show": "Button anzeigen",
+  "remove": "Schlüssel entfernen",
+  "stay": "Das Ausblenden ändert nichts für Abonnenten, die bereits mit PayPal zahlen.",
+  "err": {
+   "ownerOnly": "Nur der Inhaber kann diese Einstellung ändern.",
+   "verify": "Bestätige zuerst deine E-Mail-Adresse.",
+   "format": "Das sieht nicht nach PayPal-Schlüsseln aus. Kopiere beide vollständig.",
+   "refused": "PayPal hat diese Schlüssel abgelehnt. Prüfe, ob sie von der oben geöffneten Seite stammen, und kopiere sie erneut.",
+   "noSubscriptions": "Dieses PayPal-Konto kann noch keine Abos verkaufen. Prüfe, ob es ein Geschäftskonto ist und „Subscriptions“ in den App-Funktionen aktiviert ist.",
+   "other": "Abonnenten zahlen bereits über ein anderes PayPal-Konto. Nutze Schlüssel dieses Kontos: Es wurde nichts geändert.",
+   "running": "Es zahlen noch Abonnenten mit PayPal: Ohne die Schlüssel könnte Klubo ihre Abos weder verfolgen noch beenden. Blende stattdessen den Button aus.",
+   "failed": "PayPal hat nicht wie erwartet geantwortet, daher wurde nichts geändert. Versuche es in einigen Minuten erneut."
   }
  }
 }

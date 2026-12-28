@@ -153,7 +153,8 @@
    "failed": "{n, plural, one {# paiement échoué à relancer} other {# paiements échoués à relancer}}",
    "page": "Personnalise ta page d’abonnement",
    "logo": "Ajoute ton logo sur ta page",
-   "none": "Rien à faire, tout roule ✓"
+   "none": "Rien à faire, tout roule ✓",
+   "paypal": "PayPal n’accepte plus tes clés : colle-les de nouveau"
   },
   "latest": "Derniers abonnés",
   "seeAll": "Tout voir",
@@ -231,7 +232,8 @@
   "over": "Cet abonnement est terminé. Pour revenir, cette personne se réabonne depuis ta page.",
   "n": {
    "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes.",
-   "ended": "Cet abonnement était déjà arrêté chez Stripe : il ne peut pas être rouvert d’ici."
+   "ended": "Cet abonnement était déjà arrêté : il ne peut pas être rouvert d’ici.",
+   "paypal": "PayPal n’a pas confirmé le changement. Recharge la page dans quelques minutes pour vérifier le statut, puis réessaie si besoin."
   },
   "payments": "Historique des paiements",
   "noPayments": "Aucun paiement pour l’instant.",
@@ -253,8 +255,10 @@
    "err": {
     "generic": "Rien n’a été effacé dans Klubo. Recharge la page et réessaie.",
     "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Réessaie dans quelques minutes.",
-    "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie."
-   }
+    "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie.",
+    "paypal": "PayPal n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Vérifie tes clés PayPal dans Mon compte, puis réessaie."
+   },
+   "paypal": "Si son abonnement PayPal est en cours, il s’arrête tout de suite, sans remboursement. Les paiements déjà faits restent dans ton compte PayPal avec son nom, pour ta comptabilité."
   },
   "type": {
    "all": "Tous",
@@ -263,7 +267,8 @@
    "one": "Organisation",
    "label": "Type d’abonné",
    "none": "Aucun abonné de ce type pour l’instant."
-  }
+  },
+  "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page."
  },
  "addr": {
   "title": "Adresse postale",
@@ -420,7 +425,17 @@
   },
   "then": "puis {price}",
   "offerGone": "Cette offre n’est plus disponible.",
-  "allOffers": "Voir toutes les formules"
+  "allOffers": "Voir toutes les formules",
+  "paypal": {
+   "button": "Payer avec PayPal",
+   "card": "Payer par carte →",
+   "secure": "Paiement sécurisé par PayPal.",
+   "secureBoth": "Paiement sécurisé par Stripe ou PayPal.",
+   "paid": "Votre abonnement est actif. Pour lire, connectez-vous avec l’adresse e-mail de votre compte PayPal.",
+   "waitingTitle": "Paiement en cours",
+   "waiting": "PayPal n’a pas encore confirmé votre paiement. Vous recevrez un e-mail à l’adresse de votre compte PayPal dès que votre abonnement sera actif.",
+   "failed": "L’abonnement par PayPal n’a pas été mis en place. Vous pouvez réessayer."
+  }
  },
  "brand": {
   "lead": "Tes abonnés ne voient que ta marque. Les changements sont en ligne dès que tu enregistres.",
@@ -570,7 +585,11 @@
    "subject": "Votre formule {brand} change",
    "title": "Votre changement de formule est confirmé",
    "year": "Votre abonnement à {brand} est passé à l’annuel le {date}. Vous avez payé {amount} aujourd’hui ; il se renouvelle ensuite chaque année à {price}.",
-   "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là rien ne change, et vous pouvez revenir sur ce choix dans votre espace abonné."
+   "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là rien ne change, et vous pouvez revenir sur ce choix dans votre espace abonné.",
+   "paypal": {
+    "year": "Votre abonnement à {brand} passera à l’annuel le {date}, à {price} par an. D’ici là, rien ne change.",
+    "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là, rien ne change."
+   }
   },
   "handover": {
    "subject": "Demande d’un abonné : {email}",
@@ -595,6 +614,12 @@
    "cta": "Confirmer mon inscription",
    "ignore": "Si ce n’est pas vous, ignorez cet e-mail : vous ne recevrez rien.",
    "footer": "Vous recevez cet e-mail parce que cette adresse a été saisie sur le site de {brand}."
+  },
+  "paypal": {
+   "late": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand}. Un nouvel essai aura lieu dans quelques jours. Pour garder votre accès, vérifiez que votre compte PayPal a un moyen de paiement valide.",
+   "cutSubject": "Votre accès à {brand} est arrêté",
+   "cutTitle": "Votre paiement n’est pas passé",
+   "cut": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand} après plusieurs essais : votre accès est arrêté. Vous pouvez régler depuis votre espace abonné pour le retrouver aussitôt."
   }
  },
  "rem": {
@@ -814,7 +839,11 @@
    "addressSaved": "Votre adresse est enregistrée. Elle servira au prochain envoi.",
    "pauseSaved": "Vos envois sont suspendus à ces dates.",
    "pauseEnded": "Vos envois reprennent.",
-   "reported": "Merci, votre signalement est transmis."
+   "reported": "Merci, votre signalement est transmis.",
+   "settled": "Merci, votre paiement est passé et votre accès est rétabli.",
+   "refused": "PayPal a encore refusé le paiement. Vérifiez votre moyen de paiement chez PayPal, puis réessayez.",
+   "switchPlanned": "Votre changement de formule est programmé.",
+   "switchWaiting": "PayPal n’a pas encore confirmé votre changement de formule. D’ici là, votre formule actuelle continue."
   },
   "switch": {
    "year": "Passer à l’annuel",
@@ -831,7 +860,10 @@
    "back": "Garder ma formule actuelle",
    "planned": "Vous passerez au mensuel le {date}, à {price} par mois.",
    "awaiting": "Votre passage à l’annuel attend votre paiement : réglez la facture ci-dessous pour le terminer. Sinon, il est abandonné sous 24 heures et votre formule actuelle continue.",
-   "undo": "Rester à l’annuel"
+   "undo": "Rester à l’annuel",
+   "paypalHelp": "Rien à payer aujourd’hui. PayPal vous demande d’accepter la nouvelle formule ; elle commence à cette date, et votre formule actuelle continue jusque-là. Elle se renouvelle ensuite automatiquement jusqu’à votre résiliation.",
+   "paypalConfirm": "Continuer vers PayPal",
+   "plannedYear": "Vous passerez à l’annuel le {date}, à {price} par an."
   },
   "print": {
    "title": "Édition papier",
@@ -869,6 +901,15 @@
     "resent": "Nouvel exemplaire envoyé",
     "closed": "Signalement traité"
    }
+  },
+  "payments": "Mes paiements",
+  "paypal": {
+   "method": "Payé par PayPal. Vos reçus sont dans votre compte PayPal.",
+   "manage": "Changer mon moyen de paiement chez PayPal",
+   "late": "Votre dernier paiement n’est pas passé. PayPal réessaiera dans quelques jours : vérifiez que votre compte PayPal a un moyen de paiement valide pour garder votre accès.",
+   "cut": "PayPal n’a pas pu prélever votre paiement après plusieurs essais : votre accès est arrêté. Vérifiez votre moyen de paiement chez PayPal, puis réglez pour retrouver votre accès.",
+   "settle": "Régler maintenant par PayPal",
+   "final": "Avec PayPal, une résiliation ne s’annule pas : pour revenir, il faudra vous réabonner."
   }
  },
  "assist": {
@@ -1620,6 +1661,39 @@
    "name": "Donne un nom à ton offre.",
    "price": "Écris un prix entre 0,50 et 10 000 €.",
    "intro": "Le prix de départ est de 0 € (gratuit) ou d’au moins 0,50 €, et plus bas que le prix normal."
+  }
+ },
+ "paypal": {
+  "lead": "Ajoute un bouton PayPal à côté du paiement par carte sur ta page. L’argent arrive directement sur ton compte PayPal, et Klubo ne prend pas de commission.",
+  "test": "Test",
+  "testHelp": "Mode test : aucun vrai paiement. Toi seul vois le bouton, quand tu es connecté à Klubo.",
+  "step1": "Il te faut un compte PayPal professionnel. Le créer est gratuit.",
+  "step2": "Avec ce compte, ouvre la page « Apps & Credentials » de PayPal et crée une application nommée Klubo.",
+  "open": "Ouvrir PayPal",
+  "step3": "Copie ici les deux clés de cette application : « Client ID » et « Secret ».",
+  "client": "Client ID",
+  "secret": "Secret",
+  "secretHelp": "Le secret est gardé chiffré et n’est plus jamais affiché.",
+  "connect": "Connecter PayPal",
+  "replace": "Remplacer les clés",
+  "ok": "PayPal est connecté.",
+  "on": "Sur ta page",
+  "hidden": "Caché",
+  "broken": "Clés refusées",
+  "brokenHelp": "PayPal n’accepte plus ces clés. Tes abonnés continuent de payer chez PayPal, mais Klubo ne voit plus leurs paiements ni leurs résiliations tant que tu n’as pas collé des clés valides.",
+  "hide": "Cacher le bouton",
+  "show": "Afficher le bouton",
+  "remove": "Retirer les clés",
+  "stay": "Cacher le bouton ne change rien pour les abonnés qui paient déjà par PayPal.",
+  "err": {
+   "ownerOnly": "Seul le propriétaire peut changer ce réglage.",
+   "verify": "Confirme d’abord ton adresse e-mail.",
+   "format": "Ça ne ressemble pas à des clés PayPal. Copie chacune en entier.",
+   "refused": "PayPal a refusé ces clés. Vérifie qu’elles viennent bien de la page ouverte ci-dessus, puis copie-les de nouveau.",
+   "noSubscriptions": "Ce compte PayPal ne peut pas encore vendre d’abonnements. Vérifie qu’il est professionnel et que « Subscriptions » est coché dans les fonctions de l’application.",
+   "other": "Des abonnés paient déjà par un autre compte PayPal. Utilise des clés de ce même compte : rien n’a changé.",
+   "running": "Des abonnés paient encore par PayPal : sans les clés, Klubo ne pourrait plus suivre ni arrêter leurs abonnements. Cache plutôt le bouton.",
+   "failed": "PayPal n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
   }
  }
 }

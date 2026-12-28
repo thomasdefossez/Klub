@@ -12,6 +12,8 @@ import { CompanyForm } from "@/components/CompanyForm";
 import { EInvoicingCard } from "@/components/EInvoicingCard";
 import { AccountBilling } from "@/components/AccountBilling";
 import { McpCard } from "@/components/McpCard";
+import { PayPalCard } from "@/components/PayPalCard";
+import { paypalOpen } from "@/lib/paypal";
 import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
@@ -26,7 +28,7 @@ export default async function Account({ params, searchParams }: { params: Promis
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const [active, members, invites, pricing, tenantQ, einvoicing, assistant] = await Promise.all([
+  const [active, members, invites, pricing, tenantQ, einvoicing, assistant, paypal] = await Promise.all([
     supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "active"),
     supabase.from("memberships").select("user_id, role, profiles(email, first_name)").eq("tenant_id", tenant.id).order("created_at"),
     canManageTeam(role) ? supabase.from("invitations").select("id, email, role, expires_at").eq("tenant_id", tenant.id).is("accepted_at", null) : Promise.resolve({ data: [] as Array<{ id: string; email: string; role: string; expires_at: string }> }),
@@ -34,12 +36,13 @@ export default async function Account({ params, searchParams }: { params: Promis
     supabase.from("tenants").select("suspended_at, legal_name, siren, vat_number").eq("id", tenant.id).maybeSingle(),
     canManageTeam(role) && superpdpOpen(),
     hasOption(tenant.id, "assistant"),
+    canManageTeam(role) && paypalOpen(),
   ]);
   const { n, pdp } = await searchParams;
   const notice = NOTICES.find((x) => x === n);
   const manage = canManageTeam(role);
   const jumps: [string, string][] = [
-    ["billing", t("acc.jumpBilling")], ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []),
+    ["billing", t("acc.jumpBilling")], ...(paypal ? [["paypal", "PayPal"] as [string, string]] : []), ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []),
     ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []), ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["language", t("common.language")],
   ];
   return (
@@ -51,6 +54,7 @@ export default async function Account({ params, searchParams }: { params: Promis
         {jumps.map(([id, label]) => <a key={id} className="chip" href={`#${id}`}>{label}</a>)}
       </nav>
       <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage} />
+      {paypal && <PayPalCard tenantId={tenant.id} owner={role === "owner"} locale={locale} />}
       <section className="box" id="team">
         <h2>{t("acc.team")}</h2>
         <div className="list">

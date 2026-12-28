@@ -9,6 +9,7 @@ import { isLocale } from "@/i18n/routing";
 import { statusSchema, uuidSchema } from "@/lib/validation";
 import { z } from "zod";
 import { stripeAccountOf } from "@/lib/reader-account";
+import { cancelAll, decide } from "@/lib/paypal-billing";
 import { applyToStripe } from "@/lib/subscription-status";
 
 // Actions sensibles : rôle vérifié ici ET par la RLS ; chaque action est journalisée (LOG-01).
@@ -26,7 +27,7 @@ export async function setStatus(fd: FormData) {
   if (!m || !canEditSubscribers(m.role)) return;
   const path = `/${locale}/app/subscribers/${id.data}`;
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("stripe_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("stripe_subscription_id, paypal_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
   if (!s) return;
 
   let saved: string = status.data;
@@ -47,11 +48,28 @@ export async function setStatus(fd: FormData) {
       notice = "stripe";
     }
   }
-  if (notice !== "stripe") {
+  // Payé par PayPal : même règle, PayPal d'abord
+  const paypal = s.paypal_subscription_id as string | null;
+  if (paypal && notice !== "stripe") {
+    try {
+      const r = await decide(m.tenant.id, paypal, status.data);
+      if (r !== "ended") {
+        ({ status: saved, cancelAtEnd } = r);
+        notice = "";
+      } else if (!sub) {
+        saved = "cancelled";
+        if (status.data !== "cancelled") notice = "ended";
+      }
+    } catch (e) {
+      console.error("subscriber status: paypal failed", e instanceof Error ? e.message : "unknown");
+      notice = "paypal";
+    }
+  }
+  if (notice !== "stripe" && notice !== "paypal") {
     const { data } = await supabase.from("subscribers").update({ status: saved }).eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).select("id");
     if (data?.length) {
-      // Date de fin : écrite par le serveur seul. Le webhook Stripe confirmera.
-      if (sub) await adminClient().from("subscribers").update({ cancel_at_period_end: cancelAtEnd } as never).eq("id", id.data).eq("tenant_id", m.tenant.id);
+      // Date de fin : écrite par le serveur seul. Le webhook confirmera.
+      if (sub || paypal) await adminClient().from("subscribers").update({ cancel_at_period_end: cancelAtEnd } as never).eq("id", id.data).eq("tenant_id", m.tenant.id);
       if (!notice) await supabase.rpc("log_action", { tid: m.tenant.id, act: cancelAtEnd && status.data === "cancelled" ? "subscriber.cancel_planned" : `subscriber.${status.data}`, tgt: id.data });
     }
   }
@@ -71,7 +89,7 @@ export async function saveNote(fd: FormData) {
   revalidatePath(`/${locale}/app/subscribers/${id.data}`);
 }
 
-export type AnonymizeState = { error?: "generic" | "stripe" | "other" } | undefined;
+export type AnonymizeState = { error?: "generic" | "stripe" | "paypal" | "other" } | undefined;
 
 /**
  * Droit à l'effacement (RGPD), définitif. Stripe d'abord : si Stripe ne répond pas, rien n'est effacé et on peut réessayer,
@@ -96,6 +114,12 @@ export async function anonymize(_: AnonymizeState, fd: FormData): Promise<Anonym
       console.error("anonymize: stripe failed", e instanceof Error ? e.name : "unknown"); // jamais l'identité de la personne
       return { error: "stripe" };
     }
+  }
+  try {
+    await cancelAll(m.tenant.id, id.data);
+  } catch (e) {
+    console.error("anonymize: paypal failed", e instanceof Error ? e.message : "unknown");
+    return { error: "paypal" };
   }
   const { data: done, error } = await db.rpc("anonymize_subscriber", { p_tenant: m.tenant.id, p_subscriber: id.data, p_actor: user.id } as never);
   if (error || !done) return { error: "generic" };
