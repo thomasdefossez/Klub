@@ -335,8 +335,11 @@ h3{margin:0;font-size:16px;font-family:var(--fd)}
 .demo[data-live=false] .demo-track i{animation-play-state:paused}
 @media(max-width:560px){.demo-count{right:-8px}.demo-steps button{font-size:12px}.price-sec{margin-top:64px}}
 /* Mon compte : options, facture à venir ; catalogue de l'éditeur */
-.acct{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.acct>.box{flex:999 1 560px}
-.acct-side{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
+/* Deux colonnes indépendantes sur toute la page : une carte pleine largeur dessous laisserait un vide à côté de la plus longue. */
+.acct{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.acct-main,.acct-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* Petit écran : une colonne, la facturation reste juste après les options */
+@media(max-width:935px){.acct{grid-template-columns:minmax(0,1fr)}.acct-main,.acct-side{display:contents}.acct-side>.box{order:1}.acct-main>.box{order:2}.acct-main>#options{order:0}.acct-side>:is(#team,#company,#language){order:3}}
 .acct-side .tier>:first-child{min-width:0}.acct-side .tier>:last-child{flex:none}
 .opt{display:flex;flex-direction:column;gap:14px;padding:18px;border:var(--b);border-radius:22px;background:#fff}
 .opt.on{background:#DDF9EC}.opt.ask{background:var(--cream)}

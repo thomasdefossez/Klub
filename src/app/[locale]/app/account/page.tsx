@@ -42,8 +42,8 @@ export default async function Account({ params, searchParams }: { params: Promis
   const notice = NOTICES.find((x) => x === n);
   const manage = canManageTeam(role);
   const jumps: [string, string][] = [
-    ["billing", t("acc.jumpBilling")], ...(paypal ? [["paypal", "PayPal"] as [string, string]] : []), ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []),
-    ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []), ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["language", t("common.language")],
+    ["billing", t("acc.jumpBilling")], ...(paypal ? [["paypal", "PayPal"] as [string, string]] : []), ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []),
+    ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []), ["language", t("common.language")],
   ];
   return (
     <>
@@ -53,47 +53,56 @@ export default async function Account({ params, searchParams }: { params: Promis
       <nav className="chips" aria-label={t("acc.jump")}>
         {jumps.map(([id, label]) => <a key={id} className="chip" href={`#${id}`}>{label}</a>)}
       </nav>
-      <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage} />
-      {paypal && <PayPalCard tenantId={tenant.id} owner={role === "owner"} locale={locale} />}
-      <section className="box" id="team">
-        <h2>{t("acc.team")}</h2>
-        <div className="list">
-          {(members.data ?? []).map((mb) => {
-            const p = (Array.isArray(mb.profiles) ? mb.profiles[0] : mb.profiles) as { email: string; first_name: string | null } | null;
-            const label = p?.first_name || p?.email || "?";
-            return (
-              <div className="li" key={mb.user_id}>
-                <span className="av">{initials(label)}</span>
-                <span style={{ flex: "1 1 180px", overflowWrap: "anywhere" }}><b>{label} {mb.user_id === me?.id ? t("acc.you") : ""}</b><br /><span className="s">{p?.email}</span></span>
-                <span className="tag">{t(`role.${mb.role}`)}</span>
-                {manage && mb.role !== "owner" && mb.user_id !== me?.id && (
-                  <form action={removeMember}><input type="hidden" name="user" value={mb.user_id} /><input type="hidden" name="locale" value={locale} /><button className="ghost danger" type="submit">{t("acc.remove")}</button></form>
-                )}
+      <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage}
+        main={
+          <>
+            {paypal && <PayPalCard tenantId={tenant.id} owner={role === "owner"} locale={locale} />}
+            {manage && <EInvoicingCard tenantId={tenant.id} owner={role === "owner"} locale={locale} result={pdp} />}
+            <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
+            <McpCard tenantId={tenant.id} manage={manage} locale={locale} />
+          </>
+        }
+        side={
+          <>
+            <section className="box" id="team">
+              <h2>{t("acc.team")}</h2>
+              <div className="list">
+                {(members.data ?? []).map((mb) => {
+                  const p = (Array.isArray(mb.profiles) ? mb.profiles[0] : mb.profiles) as { email: string; first_name: string | null } | null;
+                  const label = p?.first_name || p?.email || "?";
+                  return (
+                    <div className="li" key={mb.user_id}>
+                      <span className="av">{initials(label)}</span>
+                      <span style={{ flex: "1 1 180px", overflowWrap: "anywhere" }}><b>{label} {mb.user_id === me?.id ? t("acc.you") : ""}</b><br /><span className="s">{p?.email}</span></span>
+                      <span className="tag">{t(`role.${mb.role}`)}</span>
+                      {manage && mb.role !== "owner" && mb.user_id !== me?.id && (
+                        <form action={removeMember}><input type="hidden" name="user" value={mb.user_id} /><input type="hidden" name="locale" value={locale} /><button className="ghost danger" type="submit">{t("acc.remove")}</button></form>
+                      )}
+                    </div>
+                  );
+                })}
+                {(invites.data ?? []).map((iv) => (
+                  <div className="li" key={iv.id}>
+                    <span className="av" style={{ background: "var(--yel)" }}>{initials(iv.email)}</span>
+                    <span style={{ flex: "1 1 180px", overflowWrap: "anywhere" }}><b>{iv.email}</b><br /><span className="s">{f.dateTime(new Date(iv.expires_at), { dateStyle: "medium" })}</span></span>
+                    <span className="tag">{t(`role.${iv.role}`)}</span><span className="tag pending">{t("acc.pending")}</span>
+                    <form action={revokeInvite}><input type="hidden" name="id" value={iv.id} /><input type="hidden" name="locale" value={locale} /><button className="ghost danger" type="submit">{t("acc.revoke")}</button></form>
+                  </div>
+                ))}
               </div>
-            );
-          })}
-          {(invites.data ?? []).map((iv) => (
-            <div className="li" key={iv.id}>
-              <span className="av" style={{ background: "var(--yel)" }}>{initials(iv.email)}</span>
-              <span style={{ flex: "1 1 180px", overflowWrap: "anywhere" }}><b>{iv.email}</b><br /><span className="s">{f.dateTime(new Date(iv.expires_at), { dateStyle: "medium" })}</span></span>
-              <span className="tag">{t(`role.${iv.role}`)}</span><span className="tag pending">{t("acc.pending")}</span>
-              <form action={revokeInvite}><input type="hidden" name="id" value={iv.id} /><input type="hidden" name="locale" value={locale} /><button className="ghost danger" type="submit">{t("acc.revoke")}</button></form>
-            </div>
-          ))}
-        </div>
-        {manage && <InviteForm />}
-        <span className="note">{t("acc.ownerOnly")}</span>
-      </section>
-      {manage && (
-        <section className="box" id="company">
-          <div><h2>{t("company.title")}</h2><p className="hint">{t("company.lead")}</p></div>
-          <CompanyForm initial={{ legal_name: tenantQ.data?.legal_name ?? "", siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
-        </section>
-      )}
-      {manage && <EInvoicingCard tenantId={tenant.id} owner={role === "owner"} locale={locale} result={pdp} />}
-      <AssistantCard tenantId={tenant.id} role={role} locale={locale} />
-      <McpCard tenantId={tenant.id} manage={manage} locale={locale} />
-      <LanguageCard locale={locale} />
+              {manage && <InviteForm />}
+              <span className="note">{t("acc.ownerOnly")}</span>
+            </section>
+            {manage && (
+              <section className="box" id="company">
+                <div><h2>{t("company.title")}</h2><p className="hint">{t("company.lead")}</p></div>
+                <CompanyForm initial={{ legal_name: tenantQ.data?.legal_name ?? "", siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
+              </section>
+            )}
+            <LanguageCard locale={locale} />
+          </>
+        }
+      />
     </>
   );
 }
