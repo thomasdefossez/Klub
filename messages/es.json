@@ -1694,6 +1694,7 @@
    "off": "Retirada"
   },
   "offHelp": "Ya no está a la venta. Los suscriptores actuales continúan con normalidad.",
+  "paper": "Haz clic en «Editar» en la oferta que incluye la edición en papel, marca «Incluye la edición en papel» y guarda.",
   "none": "No hay ninguna oferta a la venta en tu página: por ahora nadie puede suscribirse.",
   "done": "Tu oferta está guardada.",
   "vatSaved": "Tipo de IVA guardado.",

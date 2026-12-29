@@ -1694,6 +1694,7 @@
    "off": "Retirée"
   },
   "offHelp": "Plus en vente. Les abonnés actuels continuent normalement.",
+  "paper": "Clique sur « Modifier » pour l’offre qui comprend le papier, coche « Comprend le papier », puis enregistre.",
   "none": "Aucune offre n’est en vente sur ta page : personne ne peut s’y abonner pour l’instant.",
   "done": "Ton offre est enregistrée.",
   "vatSaved": "Taux de TVA enregistré.",

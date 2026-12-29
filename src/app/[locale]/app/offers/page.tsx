@@ -11,10 +11,10 @@ import { CopyLink } from "@/components/CopyLink";
 import { Submit } from "@/components/Submit";
 import { VatForm } from "@/components/VatFields";
 
-export default async function Offers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ done?: string }> }) {
+export default async function Offers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ done?: string; paper?: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { done } = await searchParams;
+  const { done, paper } = await searchParams;
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const supabase = await createClient();
@@ -43,6 +43,7 @@ export default async function Offers({ params, searchParams }: { params: Promise
         {edit && <Link className="btn" href={`${page}/new`}>{t("offers.create")}</Link>}
       </div>
       {done && <p className="msg" role="status" style={{ margin: 0 }}>{t("offers.done")}</p>}
+      {paper && edit && <p className="msg" style={{ margin: 0 }}>{t("offers.paper")}</p>}
       {!offers.some((o) => o.active && !o.link_only) && <p className="msg" style={{ margin: 0 }}>{t("offers.none")}</p>}
       {offers.map((o) => {
         const name = o.name ?? t(`offer.${o.kind}`);

@@ -1694,6 +1694,7 @@
    "off": "Withdrawn"
   },
   "offHelp": "No longer on sale. Current subscribers continue as normal.",
+  "paper": "Click “Edit” on the offer that comes with the print edition, tick “Includes the print edition”, then save.",
   "none": "No offer is on sale on your page: nobody can subscribe there yet.",
   "done": "Your offer is saved.",
   "vatSaved": "VAT rate saved.",
