@@ -42,7 +42,7 @@ export default async function Mailings({ params, searchParams }: { params: Promi
       {!paper ? (
         <section className="box">
           <p style={{ margin: 0 }}>{t("mailing.noOffer")}</p>
-          <div><Link className="btn" href={`/${locale}/app/offers`}>{t("mailing.toOffers")}</Link></div>
+          <div><Link className="btn" href={`/${locale}/app/offers?paper=1`}>{t("mailing.toOffers")}</Link></div>
         </section>
       ) : edit && (
         <section className="box">
