@@ -1220,6 +1220,24 @@
    "none": "Nothing to add: you let every AI robot in."
   }
  },
+ "sent": {
+  "title": "Issues sent",
+  "none": "No issue sent yet.",
+  "post": "By post",
+  "carrier": "Carrier: {name}",
+  "carried": "By a carrier",
+  "more": "{n, plural, one {See # older issue} other {See # older issues}}",
+  "kept": "Kept for 12 months after each mailing.",
+  "state": {
+   "planned": "Planned",
+   "sent": "Sent",
+   "returned": "Returned",
+   "missed": "Not delivered",
+   "reported": "Reported as missing",
+   "resent": "Sent again",
+   "closed": "Report closed"
+  }
+ },
  "mailing": {
   "count": "{n, plural, one {# missing copy to handle} other {# missing copies to handle}}",
   "lead": "Prepare an issue: Klubo finds who should receive it and gives you the file for your printer.",
