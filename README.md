@@ -261,8 +261,22 @@ Un média ajoute PayPal dans « Mon compte » en collant les deux clés d'une ap
 
 Mise en service : appliquer la migration `20261228000048_paypal.sql` **avant** le code. Sans `PAYPAL_LIVE=1`, PayPal est en bac à sable et seul l'éditeur de Klubo le voit, dans son propre espace média. Le jour du passage au réel, un média relié en test colle ses vraies clés, et ses abonnements fictifs disparaissent.
 
+## Stancer, à la place de Stripe pour les cartes
+
+Un média colle la clé privée de son compte Stancer dans « Mon compte ». Les cartes de ses **nouveaux** abonnés passent alors par Stancer ; ses abonnés Stripe et PayPal ne changent pas, et il peut revenir à Stripe d'un clic. Carte seulement : le prélèvement SEPA de Stancer demande un identifiant créancier et la gestion des mandats.
+
+- **Klubo tient le calendrier.** Le premier paiement enregistre la carte chez Stancer, puis `/api/cron/stancer` (4 h 30 UTC, `CRON_SECRET`) demande chaque échéance le jour venu. Si ce passage ne tourne pas, rien n'est prélevé ; il rattrape au passage suivant.
+- **Jamais deux fois.** Une échéance est une ligne de `stancer_charges`, réservée avant l'appel ; elle porte un numéro unique chez Stancer, et une réponse perdue est recherchée avant tout nouvel essai.
+- **Refus** : nouveaux essais à J+3, J+7 et J+12, avec les mêmes e-mails que Stripe, puis l'abonnement s'arrête. Un paiement contesté à la banque l'arrête aussi.
+- **Enregistrer une carte sans payer** (mois offert, changement de carte) : une autorisation de 0,50 €, jamais encaissée.
+- **Appels de Stancer** sur `/api/webhooks/stancer/<média>` : adresse créée toute seule, signature vérifiée, état toujours relu chez Stancer.
+- **Différences avec Stripe** : pas de facture PDF pour l'abonné, et un changement de formule prend effet à la prochaine échéance.
+- **Clé** : chiffrée avec une clé tirée de `SUPABASE_SECRET_KEY`. Changer cette clé oblige chaque média à recoller la sienne.
+
+Mise en service : appliquer la migration `20261229000049_stancer.sql` **avant** le code. Sans `STANCER_LIVE=1`, tout est en mode test et visible par l'éditeur seul. Le jour du passage au réel, un média relié en test colle sa clé de production, et ses abonnements fictifs disparaissent.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.
 - Envoi des e-mails d'invitation, 2FA dans l'interface, journal d'audit consultable.
-- Autres prestataires (Adyen, Lyra, Stancer, GoCardless), lien avec le socle print.
+- Autres prestataires (Adyen, Lyra, GoCardless), lien avec le socle print.

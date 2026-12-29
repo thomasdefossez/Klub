@@ -9,6 +9,7 @@ import { subscriberName } from "@/lib/subscriber-name";
 import { bounds, curveDates, type Figures } from "@/lib/dashboard";
 import { ActiveChart } from "@/components/ActiveChart";
 import { paypalStatus } from "@/lib/paypal";
+import { stancerStatus } from "@/lib/stancer";
 import { stripeLive } from "@/lib/server-env";
 
 // Tableau de bord volontairement simple : 4 chiffres, 1 courbe, 3 alertes max, 5 derniers abonnés.
@@ -22,7 +23,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const supabase = await createClient();
   const { prevStart, prevSame, monthStart, now } = bounds();
   const dates = curveDates(now);
-  const [figQ, listsQ, latestQ, brandQ, stripeQ, paypal] = await Promise.all([
+  const [figQ, listsQ, latestQ, brandQ, stripeQ, paypal, stancer] = await Promise.all([
     supabase.rpc("dashboard_figures", {
       p_tenant: tenant.id, p_now: now.toISOString(), p_month: monthStart.toISOString(), p_prev: prevStart.toISOString(),
       p_prev_same: prevSame.toISOString(), p_points: dates.map((d) => d.toISOString()),
@@ -32,6 +33,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
     supabase.from("brand_settings").select("logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
     paypalStatus(tenant.id),
+    stancerStatus(tenant.id),
   ]);
   if (figQ.error || !figQ.data) throw new Error(`dashboard: ${figQ.error?.code ?? "empty"}`); // jamais de faux zéros
   const k = figQ.data as Figures;
@@ -42,8 +44,9 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
 
   // « À faire » : 3 alertes maximum, par ordre d'importance
   const todo: { text: string; href: string }[] = [];
+  if (stancer?.broken) todo.push({ text: t("dash.todo.stancer"), href: `/${locale}/app/account#stancer` }); // plus aucune échéance ne part
   if (paypal?.broken) todo.push({ text: t("dash.todo.paypal"), href: `/${locale}/app/account#paypal` });
-  if (!paypal?.ready && !(stripeQ.data as { charges_enabled: boolean } | null)?.charges_enabled) todo.push({ text: t("dash.todo.stripe"), href: `/${locale}/onboarding` });
+  if (!paypal?.ready && !stancer?.ready && !(stripeQ.data as { charges_enabled: boolean } | null)?.charges_enabled) todo.push({ text: t("dash.todo.stripe"), href: `/${locale}/onboarding` });
   const failed = (listsQ.data as { failed: number } | null)?.failed ?? 0; // le même nombre que la liste ouverte par le lien
   if (failed > 0) todo.push({ text: t("dash.todo.failed", { n: failed }), href: `/${locale}/app/subscribers?list=failed` });
   if (!brandQ.data) todo.push({ text: t("dash.todo.page"), href: `/${locale}/app/brand` });

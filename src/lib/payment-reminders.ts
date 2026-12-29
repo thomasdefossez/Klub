@@ -17,6 +17,9 @@ type Db = ReturnType<typeof adminClient>;
 /** Un impayé PayPal est désigné par son abonnement dans Klubo et sa date ; une facture Stripe par « in_… ». */
 const paypalSub = (invoiceId: string) => /^([0-9a-f-]{36}):\d{14}$/.exec(invoiceId)?.[1];
 
+/** Une échéance Stancer est désignée par « stancer:<numéro> ». */
+const stancerCharge = (invoiceId: string) => /^stancer:([0-9a-f-]{36})$/.exec(invoiceId)?.[1];
+
 type Row = { id: string; tenant_id: string; subscriber_id: string; invoice_id: string; amount_cents: number; step: number; failed_at: string };
 
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -82,6 +85,16 @@ async function remind(db: Db, r: Row, account: string | undefined, now: number):
     return sendStep({ locale: s.locale, amountCents: r.amount_cents, paypal: "late" });
   }
 
+  const charge = stancerCharge(r.invoice_id);
+  if (charge) {
+    const { data, error } = await db.from("stancer_charges").select("status, amount_cents, stancer_subscriptions(locale)").eq("id", charge).eq("tenant_id", r.tenant_id).maybeSingle();
+    if (error) throw new Error(error.message);
+    const c = data as unknown as { status: string; amount_cents: number; stancer_subscriptions: { locale: string } | null } | null;
+    if (c?.status === "open") return "retry"; // un nouvel essai est en route : on n'écrit pas aujourd'hui
+    if (c?.status !== "failed") return close(c?.status === "paid" ? "recovered" : "stopped");
+    return sendStep({ locale: c.stancer_subscriptions?.locale, amountCents: c.amount_cents });
+  }
+
   let inv: Stripe.Invoice;
   try {
     inv = await stripe().invoices.retrieve(r.invoice_id, {}, { stripeAccount: account });
@@ -122,7 +135,7 @@ export async function runReminders(now = Date.now(), budgetMs = 240_000) {
   for (const r of rows) {
     if (Date.now() - start > budgetMs) break;
     const account = accounts.get(r.tenant_id);
-    if (!account && !paypalSub(r.invoice_id)) continue;
+    if (!account && !paypalSub(r.invoice_id) && !stancerCharge(r.invoice_id)) continue;
     try {
       stats[await remind(db, r, account, now)]++;
     } catch (e) {

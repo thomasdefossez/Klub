@@ -24,7 +24,7 @@ export async function sendCancelEmail(c: MailContext, until: number | null): Pro
   ]);
 }
 
-/** Confirmation écrite du changement de formule. `paid` : montant débité aujourd'hui pour l'annuel ; `later` : à venir, accepté chez PayPal. */
+/** Confirmation écrite du changement de formule. `paid` : montant débité aujourd'hui pour l'annuel ; `later` : à venir (PayPal, Stancer). */
 export async function sendSwitchEmail(c: MailContext, priceCents: number, on: Date, how: { paid: number } | "month" | { later: "month" | "year" }) {
   const t = await getTranslations({ locale: c.locale, namespace: "mail" });
   const brand = c.site.name;

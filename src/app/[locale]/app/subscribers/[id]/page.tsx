@@ -19,7 +19,7 @@ import { AnonymizeCard } from "@/components/AnonymizeCard";
 import { AddressCard } from "@/components/AddressCard";
 import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
 
-const NOTICES = ["stripe", "paypal", "ended"] as const;
+const NOTICES = ["stripe", "paypal", "stancer", "ended"] as const;
 
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
   return (
@@ -37,7 +37,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, cancel_at_period_end, current_period_end, price_cents, offers(kind, name, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, price_cents, offers(kind, name, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
@@ -51,9 +51,9 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const today = parisDay();
   const contact = org && [s.first_name, s.last_name].filter(Boolean).join(" ");
   const ended = !!licence && institutionState(licence, today) === "ended"; // se prolonge, au lieu de se réactiver
-  // Payé en ligne (Stripe ou PayPal) : la période en cours va à son terme, et un abonnement fini ne se rouvre pas d'ici
-  const billed = !!(s.stripe_subscription_id || s.paypal_subscription_id);
-  const undo = !!s.stripe_subscription_id; // PayPal ne sait pas annuler une résiliation
+  // Payé en ligne (Stripe, PayPal ou Stancer) : la période en cours va à son terme, et un abonnement fini ne se rouvre pas d'ici
+  const billed = !!(s.stripe_subscription_id || s.paypal_subscription_id || s.stancer_subscription_id);
+  const undo = !!(s.stripe_subscription_id || s.stancer_subscription_id); // PayPal ne sait pas annuler une résiliation
   const planned = billed && s.cancel_at_period_end && s.status !== "cancelled";
   const until = s.current_period_end ? f.dateTime(new Date(s.current_period_end), { dateStyle: "long", timeZone: "Europe/Paris" }) : null;
   const later = billed && s.status === "active"; // résilier n'arrête l'accès qu'à la fin de la période
@@ -125,7 +125,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
         </section>}
       </div>
       {!s.anonymized_at && !org && <SubscriberActivity subscriberId={s.id} locale={locale} query={query} />}
-      {!s.anonymized_at && canAnonymize(role) && <AnonymizeCard id={s.id} name={name} locale={locale} provider={s.stripe_customer_id ? "stripe" : s.paypal_subscription_id ? "paypal" : null} active={s.status === "active"} />}
+      {!s.anonymized_at && canAnonymize(role) && <AnonymizeCard id={s.id} name={name} locale={locale} provider={s.stripe_customer_id ? "stripe" : s.stancer_subscription_id ? "stancer" : s.paypal_subscription_id ? "paypal" : null} active={s.status === "active"} />}
     </>
   );
 }

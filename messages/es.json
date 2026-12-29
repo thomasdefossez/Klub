@@ -154,7 +154,8 @@
    "page": "Personaliza tu página de suscripción",
    "logo": "Añade tu logo a tu página",
    "none": "Nada que hacer, todo en orden ✓",
-   "paypal": "PayPal ya no acepta tus claves: pégalas de nuevo"
+   "paypal": "PayPal ya no acepta tus claves: pégalas de nuevo",
+   "stancer": "Stancer ya no acepta tu clave: pégala de nuevo"
   },
   "latest": "Últimos suscriptores",
   "seeAll": "Ver todos",
@@ -233,7 +234,8 @@
   "n": {
    "stripe": "Stripe no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos.",
    "ended": "Esta suscripción ya estaba detenida: no se puede reabrir desde aquí.",
-   "paypal": "PayPal no ha confirmado el cambio. Recarga la página en unos minutos para comprobar el estado e inténtalo de nuevo si hace falta."
+   "paypal": "PayPal no ha confirmado el cambio. Recarga la página en unos minutos para comprobar el estado e inténtalo de nuevo si hace falta.",
+   "stancer": "No se pudo guardar el cambio, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
   },
   "payments": "Historial de pagos",
   "noPayments": "Aún no hay pagos.",
@@ -256,9 +258,11 @@
     "generic": "No se ha borrado nada en Klubo. Recarga la página e inténtalo de nuevo.",
     "stripe": "Stripe no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Inténtalo de nuevo en unos minutos.",
     "other": "Esta persona tiene otra suscripción en curso en tu cuenta de Stripe. Detenla primero en Stripe y vuelve a intentarlo.",
-    "paypal": "PayPal no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Comprueba tus claves de PayPal en Mi cuenta e inténtalo de nuevo."
+    "paypal": "PayPal no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Comprueba tus claves de PayPal en Mi cuenta e inténtalo de nuevo.",
+    "stancer": "Stancer no ha respondido como se esperaba, así que no se ha borrado nada en Klubo. Comprueba tu clave de Stancer en tu cuenta e inténtalo de nuevo."
    },
-   "paypal": "Si tiene una suscripción de PayPal en curso, se detiene de inmediato, sin reembolso. Los pagos ya realizados permanecen en tu cuenta de PayPal con su nombre, para tu contabilidad."
+   "paypal": "Si tiene una suscripción de PayPal en curso, se detiene de inmediato, sin reembolso. Los pagos ya realizados permanecen en tu cuenta de PayPal con su nombre, para tu contabilidad.",
+   "stancer": "Si tiene una suscripción en curso, se detiene de inmediato, sin reembolso, y su tarjeta y su ficha de cliente se eliminan de tu cuenta de Stancer. Los pagos ya realizados permanecen en Stancer, para tu contabilidad."
   },
   "type": {
    "all": "Todos",
@@ -435,6 +439,33 @@
    "waitingTitle": "Pago en curso",
    "waiting": "PayPal aún no ha confirmado tu pago. Recibirás un email en la dirección de tu cuenta de PayPal en cuanto tu suscripción esté activa.",
    "failed": "La suscripción con PayPal no se ha activado. Puedes intentarlo de nuevo."
+  },
+  "secureStancer": "Pago seguro con Stancer.",
+  "secureStancerPayPal": "Pago seguro con Stancer o PayPal.",
+  "buy": {
+   "check": "Para guardar tu tarjeta, tu banco comprueba 0,50 €, que nunca se cobran.",
+   "title": "Tus datos",
+   "first": "Nombre",
+   "last": "Apellidos",
+   "email": "Dirección de email",
+   "emailHelp": "La usarás para iniciar sesión y leer.",
+   "address": "Dirección de entrega",
+   "pay": "Suscribirme y pagar {amount} →",
+   "free": "Suscribirme y guardar mi tarjeta →",
+   "renew": "Después, la suscripción se renueva automáticamente a {price} {per}, con el mismo medio de pago, hasta que la canceles. Puedes cancelar en cualquier momento desde tu cuenta.",
+   "back": "← Volver a los planes",
+   "err": {
+    "name": "Indica tu nombre y apellidos.",
+    "email": "Esta dirección de email no es válida.",
+    "address": "Revisa la dirección: hacen falta calle y número, código postal y ciudad.",
+    "tooMany": "Demasiados intentos con esta dirección. Inténtalo de nuevo en una hora."
+   }
+  },
+  "paid": {
+   "lead": "Tu suscripción está activa. Recibirás un email de confirmación.",
+   "waitingTitle": "Pago en curso",
+   "waiting": "Esperamos la confirmación de tu pago. Recibirás un email en cuanto tu suscripción esté activa.",
+   "failed": "El pago no se ha realizado y no se ha cobrado nada. Puedes intentarlo de nuevo."
   }
  },
  "brand": {
@@ -843,7 +874,9 @@
    "settled": "Gracias, su pago se ha realizado y su acceso está restablecido.",
    "refused": "PayPal ha rechazado de nuevo el pago. Compruebe su medio de pago en PayPal e inténtelo otra vez.",
    "switchPlanned": "Su cambio de plan está programado.",
-   "switchWaiting": "PayPal aún no ha confirmado su cambio de plan. Mientras tanto, su plan actual continúa."
+   "switchWaiting": "PayPal aún no ha confirmado su cambio de plan. Mientras tanto, su plan actual continúa.",
+   "methodSaved": "Su medio de pago está actualizado.",
+   "cardWaiting": "Se está procesando un pago. Vuelva en unos minutos para ver el resultado."
   },
   "switch": {
    "year": "Pasar a la anual",
@@ -863,7 +896,10 @@
    "undo": "Seguir con la anual",
    "paypalHelp": "Nada que pagar hoy. PayPal le pide que acepte el nuevo plan; empieza en esta fecha y su plan actual continúa hasta entonces. Después se renueva automáticamente hasta que lo cancele.",
    "paypalConfirm": "Continuar a PayPal",
-   "plannedYear": "Pasará al plan anual el {date}, a {price} al año."
+   "plannedYear": "Pasará al plan anual el {date}, a {price} al año.",
+   "yearLaterHelp": "Nada que pagar hoy. Conserva su plan actual hasta esta fecha y después se cobra el plan anual.",
+   "yearLaterConfirm": "Confirmar el cambio al anual",
+   "undoYear": "Seguir con el mensual"
   },
   "print": {
    "title": "Edición en papel",
@@ -910,7 +946,11 @@
    "cut": "PayPal no ha podido cobrar su pago tras varios intentos: su acceso está detenido. Compruebe su medio de pago en PayPal y pague para recuperar el acceso.",
    "settle": "Pagar ahora con PayPal",
    "final": "Con PayPal, una cancelación no se puede deshacer: para volver tendrá que suscribirse de nuevo."
-  }
+  },
+  "cardCheck": "Al cambiar de tarjeta, su banco comprueba 0,50 €, que nunca se cobran.",
+  "cardNone": "Ninguna tarjeta guardada: añada una para que su suscripción continúe.",
+  "lateStancer": "Su último pago no se ha realizado. Pague ahora para conservar su acceso: la tarjeta utilizada servirá también para los próximos pagos.",
+  "payLate": "Pagar ahora"
  },
  "assist": {
   "open": "¿Una pregunta?",
@@ -1694,6 +1734,42 @@
    "other": "Ya hay suscriptores que pagan a través de otra cuenta de PayPal. Usa claves de esa misma cuenta: no ha cambiado nada.",
    "running": "Aún hay suscriptores que pagan con PayPal: sin las claves, Klubo no podría seguir ni detener sus suscripciones. Mejor oculta el botón.",
    "failed": "PayPal no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
+  }
+ },
+ "stancer": {
+  "lead": "Haz que las tarjetas de tus nuevos suscriptores pasen por Stancer, en lugar de Stripe. El dinero llega directamente a tu cuenta de Stancer y Klubo no cobra comisión.",
+  "test": "Prueba",
+  "testHelp": "Modo de prueba: ningún pago real. Solo tú ves Stancer, cuando has iniciado sesión en Klubo.",
+  "step1": "Crea una cuenta de Stancer: es gratis y para probar no se pide ningún documento.",
+  "step1Live": "Necesitas una cuenta de Stancer aprobada para pagos reales.",
+  "open": "Abrir Stancer",
+  "step2": "En tu espacio de Stancer, abre la página «Desarrolladores».",
+  "step3": "Copia aquí la clave privada de prueba: empieza por stest_.",
+  "step3Live": "Copia aquí la clave privada de producción: empieza por sprod_.",
+  "key": "Clave privada",
+  "keyHelp": "La clave se guarda cifrada y no se vuelve a mostrar.",
+  "connect": "Conectar Stancer",
+  "replace": "Reemplazar la clave",
+  "ok": "Stancer está conectado.",
+  "on": "Recibe las nuevas tarjetas",
+  "off": "Sin usar",
+  "broken": "Clave rechazada",
+  "brokenHelp": "Stancer ya no acepta esta clave. Las renovaciones esperan a que pegues una clave válida; tus suscriptores conservan su acceso.",
+  "stop": "Dejar de usar Stancer para las nuevas tarjetas",
+  "use": "Usar Stancer para las nuevas tarjetas",
+  "remove": "Quitar la clave",
+  "stay": "Esta elección solo afecta a los nuevos suscriptores. Los actuales siguen pagando como empezaron.",
+  "err": {
+   "ownerOnly": "Solo el propietario puede cambiar este ajuste.",
+   "verify": "Confirma primero tu dirección de email.",
+   "format": "No parece una clave de Stancer. Cópiala entera.",
+   "public": "Esta es la clave pública. Copia la clave privada: empieza por una s.",
+   "modeTest": "Es una clave para pagos reales, y aquí Stancer sigue en modo de prueba. Copia la clave que empieza por stest_.",
+   "modeLive": "Es una clave de prueba. Copia la clave de producción: empieza por sprod_.",
+   "refused": "Stancer ha rechazado esta clave. Cópiala de nuevo desde la página «Desarrolladores».",
+   "other": "Ya hay suscriptores que pagan por otra cuenta de Stancer. Usa una clave de esa misma cuenta: no ha cambiado nada.",
+   "running": "Aún hay suscriptores que pagan con Stancer: sin la clave, sus renovaciones se detendrían. Mejor deja de usarlo para las nuevas tarjetas.",
+   "failed": "Stancer no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
   }
  }
 }

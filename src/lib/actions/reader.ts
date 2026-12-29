@@ -10,6 +10,7 @@ import { closeReaderSession, currentReader, loadAccount, openReaderSession, read
 import { nextOffer, planMonthly, previewYearly, releaseSchedule, switchToYearly } from "@/lib/reader-plan";
 import { sendCancelEmail, sendSwitchEmail } from "@/lib/reader-mail";
 import { decide, settleBalance, switchUrl } from "@/lib/paypal-billing";
+import { changeMethod, setSubscription } from "@/lib/stancer-billing";
 
 // Actions de l'espace abonné. Chacune relit la session du lecteur et vérifie que l'abonnement visé est bien le sien.
 
@@ -57,7 +58,7 @@ async function target(fd: FormData) {
   try {
     const { account, subs } = await loadAccount(site, reader);
     const sub = subs.find((s) => s.id === fd.get("sub") && s.state !== "ended");
-    if (sub?.provider === "paypal") return { locale, site, urls, reader, account: null, sub };
+    if (sub && sub.provider !== "stripe") return { locale, site, urls, reader, account: null, sub };
     return account && sub ? { locale, site, urls, reader, account, sub } : null;
   } catch (e) {
     console.error("reader account: stripe read failed", e instanceof Error ? e.name : "unknown");
@@ -67,7 +68,19 @@ async function target(fd: FormData) {
 
 export async function changeCard(fd: FormData) {
   const c = await target(fd);
-  if (!c || c.account === null) return; // payé par PayPal : ça se change chez PayPal
+  if (!c) return;
+  if (c.sub.provider === "stancer") {
+    let to: string;
+    try {
+      // `null` : un paiement est déjà en route, un second ferait payer deux fois
+      to = (await changeMethod(c.site.tenantId, c.sub.id, c.locale, c.urls.absolute)) ?? `${c.urls.account}?n=cardWaiting`;
+    } catch (e) {
+      console.error("reader card: stancer failed", e instanceof Error ? e.message : "unknown");
+      to = `${c.urls.account}?n=error`;
+    }
+    redirect(to);
+  }
+  if (c.account === null) return; // payé par PayPal : ça se change chez PayPal
   let url: string | null = null;
   try {
     const session = await stripe().checkout.sessions.create(
@@ -114,7 +127,10 @@ export async function cancelSubscription(fd: FormData) {
   let until: number | null = null;
   try {
     // Période déjà payée : l'accès continue jusqu'à son terme. Accès déjà coupé pour impayé : arrêt immédiat.
-    if (c.account === null) {
+    if (c.sub.provider === "stancer") {
+      const r = await setSubscription(c.site.tenantId, c.sub.id, "cancelled");
+      until = r === "active" ? c.sub.until : null;
+    } else if (c.account === null) {
       const r = await decide(c.site.tenantId, c.sub.id, "cancelled");
       until = r !== "ended" && r.cancelAtEnd ? c.sub.until : null;
     } else if (c.sub.unpaid) await stripe().subscriptions.cancel(c.sub.id, {}, { stripeAccount: c.account });
@@ -136,15 +152,17 @@ export async function cancelSubscription(fd: FormData) {
 
 export async function resumeSubscription(fd: FormData) {
   const c = await target(fd);
-  if (!c || c.account === null) return;
+  if (!c) return;
   if (!c.sub.resumable) redirect(c.urls.account);
   try {
-    await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: false }, { stripeAccount: c.account });
+    if (c.account === null) {
+      if (c.sub.provider !== "stancer" || !(await setSubscription(c.site.tenantId, c.sub.id, "active"))) throw new Error("ended");
+    } else await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: false }, { stripeAccount: c.account });
   } catch (e) {
     console.error("reader resume failed", e instanceof Error ? e.name : "unknown");
     redirect(`${c.urls.account}?n=error`);
   }
-  await adminClient().from("subscribers").update({ cancel_at_period_end: false } as never).eq("tenant_id", c.site.tenantId).eq("stripe_subscription_id", c.sub.id);
+  if (c.account !== null) await adminClient().from("subscribers").update({ cancel_at_period_end: false } as never).eq("tenant_id", c.site.tenantId).eq("stripe_subscription_id", c.sub.id);
   await log(c, "subscriber.self_resume");
   redirect(`${c.urls.account}?n=resumed`);
 }
@@ -161,7 +179,20 @@ export async function switchPlan(fd: FormData) {
   try {
     const offer = await nextOffer(c.site, c.sub);
     if (!offer || offer.id !== fd.get("offer")) to = c.urls.account; // déjà changé, ou formule retirée
-    else if (c.account === null) {
+    else if (c.sub.provider === "stancer") {
+      // La nouvelle formule commence à la prochaine échéance, rien n'est débité aujourd'hui
+      if (offer.price_cents !== shown) to = recap;
+      else {
+        const { data, error } = await adminClient().from("stancer_subscriptions").update({ next_offer_id: offer.id, next_period: offer.kind, next_cents: offer.price_cents } as never)
+          .eq("id", c.sub.id).eq("tenant_id", c.site.tenantId).eq("status", "active").eq("cancel_at_end", false).is("next_cents", null).select("id");
+        if (error) throw new Error(error.message);
+        if (data?.length) {
+          await log(c, "subscriber.self_switch");
+          await sendSwitchEmail(c, offer.price_cents, c.sub.until ? new Date(c.sub.until * 1000) : new Date(), { later: offer.kind });
+        }
+        to = `${c.urls.account}?n=switchPlanned`;
+      }
+    } else if (c.account === null) {
       // PayPal : le lecteur accepte la nouvelle formule chez PayPal, elle commence à la prochaine échéance
       to = offer.price_cents === shown ? await switchUrl(c.site.tenantId, c.sub.id, offer, c.locale, c.urls.absolute) : recap;
     } else if (offer.kind === "month") {
@@ -192,13 +223,17 @@ export async function switchPlan(fd: FormData) {
   redirect(to);
 }
 
-/** Annule un passage au mensuel programmé : la formule annuelle continue. */
+/** Annule un changement de formule programmé : la formule en cours continue. */
 export async function keepPlan(fd: FormData) {
   const c = await target(fd);
-  if (!c || c.account === null) return;
+  if (!c || c.sub.provider === "paypal") return;
   if (c.sub.plannedCents === null) redirect(c.urls.account);
   try {
-    await releaseSchedule(c.account, c.sub);
+    if (c.account !== null) await releaseSchedule(c.account, c.sub);
+    else {
+      const { error } = await adminClient().from("stancer_subscriptions").update({ next_offer_id: null, next_period: null, next_cents: null } as never).eq("id", c.sub.id).eq("tenant_id", c.site.tenantId);
+      if (error) throw new Error(error.message);
+    }
   } catch (e) {
     console.error("reader keep plan failed", e instanceof Error ? e.name : "unknown");
     redirect(`${c.urls.account}?n=error`);

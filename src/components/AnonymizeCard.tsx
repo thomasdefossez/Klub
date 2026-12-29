@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { anonymize, type AnonymizeState } from "@/lib/actions/subscribers";
 import { Submit } from "@/components/Submit";
 
-export function AnonymizeCard({ id, name, locale, provider, active }: { id: string; name: string; locale: string; provider: "stripe" | "paypal" | null; active: boolean }) {
+export function AnonymizeCard({ id, name, locale, provider, active }: { id: string; name: string; locale: string; provider: "stripe" | "paypal" | "stancer" | null; active: boolean }) {
   const t = useTranslations("subs.anon");
   const [asking, setAsking] = useState(false);
   const [state, action] = useActionState<AnonymizeState, FormData>(anonymize, undefined);

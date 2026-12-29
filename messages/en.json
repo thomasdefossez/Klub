@@ -154,7 +154,8 @@
    "page": "Design your subscription page",
    "logo": "Add your logo to your page",
    "none": "Nothing to do, all good ✓",
-   "paypal": "PayPal no longer accepts your keys: paste them again"
+   "paypal": "PayPal no longer accepts your keys: paste them again",
+   "stancer": "Stancer no longer accepts your key: paste it again"
   },
   "latest": "Latest subscribers",
   "seeAll": "See all",
@@ -233,7 +234,8 @@
   "n": {
    "stripe": "Stripe didn’t respond as expected, so nothing has changed. Try again in a few minutes.",
    "ended": "This subscription was already stopped: it can’t be reopened from here.",
-   "paypal": "PayPal didn’t confirm the change. Reload the page in a few minutes to check the status, then try again if needed."
+   "paypal": "PayPal didn’t confirm the change. Reload the page in a few minutes to check the status, then try again if needed.",
+   "stancer": "The change couldn’t be saved, so nothing has changed. Try again in a few minutes."
   },
   "payments": "Payment history",
   "noPayments": "No payments yet.",
@@ -256,9 +258,11 @@
     "generic": "Nothing was erased in Klubo. Reload the page and try again.",
     "stripe": "Stripe didn’t respond as expected, so nothing was erased in Klubo. Try again in a few minutes.",
     "other": "This person has another running subscription in your Stripe account. Stop it in Stripe first, then try again.",
-    "paypal": "PayPal didn’t respond as expected, so nothing was erased in Klubo. Check your PayPal keys in My account, then try again."
+    "paypal": "PayPal didn’t respond as expected, so nothing was erased in Klubo. Check your PayPal keys in My account, then try again.",
+    "stancer": "Stancer didn’t respond as expected, so nothing was erased in Klubo. Check your Stancer key in My account, then try again."
    },
-   "paypal": "Any running PayPal subscription stops right away, with no refund. Payments already made stay in your PayPal account with their name, for your accounting."
+   "paypal": "Any running PayPal subscription stops right away, with no refund. Payments already made stay in your PayPal account with their name, for your accounting.",
+   "stancer": "Any running subscription stops right away, with no refund, and the card and customer are deleted from your Stancer account. Payments already made stay in Stancer, for your accounting."
   },
   "type": {
    "all": "All",
@@ -435,6 +439,33 @@
    "waitingTitle": "Payment in progress",
    "waiting": "PayPal hasn’t confirmed your payment yet. You will get an email at your PayPal account’s address as soon as your subscription is active.",
    "failed": "The PayPal subscription wasn’t set up. You can try again."
+  },
+  "secureStancer": "Secure payment by Stancer.",
+  "secureStancerPayPal": "Secure payment by Stancer or PayPal.",
+  "buy": {
+   "check": "To save your card, your bank checks €0.50, which is never charged.",
+   "title": "Your details",
+   "first": "First name",
+   "last": "Last name",
+   "email": "Email address",
+   "emailHelp": "You will use it to log in and read.",
+   "address": "Delivery address",
+   "pay": "Subscribe and pay {amount} →",
+   "free": "Subscribe and save my card →",
+   "renew": "Your subscription then renews automatically at {price} {per}, with the same payment method, until you cancel. You can cancel anytime in your account.",
+   "back": "← Back to the plans",
+   "err": {
+    "name": "Enter your first and last name.",
+    "email": "This email address isn’t valid.",
+    "address": "Check the address: number and street, postcode and town are required.",
+    "tooMany": "Too many attempts with this address. Try again in an hour."
+   }
+  },
+  "paid": {
+   "lead": "Your subscription is active. An email confirms it to you.",
+   "waitingTitle": "Payment in progress",
+   "waiting": "We are waiting for your payment to be confirmed. You will get an email as soon as your subscription is active.",
+   "failed": "The payment didn’t go through and nothing was charged. You can try again."
   }
  },
  "brand": {
@@ -843,7 +874,9 @@
    "settled": "Thank you, your payment went through and your access is back.",
    "refused": "PayPal refused the payment again. Check your payment method at PayPal, then try again.",
    "switchPlanned": "Your change of plan is scheduled.",
-   "switchWaiting": "PayPal hasn’t confirmed your change of plan yet. Your current plan continues until then."
+   "switchWaiting": "PayPal hasn’t confirmed your change of plan yet. Your current plan continues until then.",
+   "methodSaved": "Your payment method is up to date.",
+   "cardWaiting": "A payment is being processed. Come back in a few minutes to see the result."
   },
   "switch": {
    "year": "Switch to yearly",
@@ -863,7 +896,10 @@
    "undo": "Stay on yearly",
    "paypalHelp": "Nothing to pay today. PayPal asks you to accept the new plan; it starts on this date and your current plan continues until then. It then renews automatically until you cancel.",
    "paypalConfirm": "Continue to PayPal",
-   "plannedYear": "You will switch to yearly on {date}, at {price} per year."
+   "plannedYear": "You will switch to yearly on {date}, at {price} per year.",
+   "yearLaterHelp": "Nothing to pay today. You keep your current plan until this date, then the yearly plan is charged.",
+   "yearLaterConfirm": "Confirm the switch to yearly",
+   "undoYear": "Stay on monthly"
   },
   "print": {
    "title": "Print edition",
@@ -910,7 +946,11 @@
    "cut": "PayPal couldn’t collect your payment after several attempts, so your access has stopped. Check your payment method at PayPal, then pay to get your access back.",
    "settle": "Pay now with PayPal",
    "final": "With PayPal, a cancellation can’t be undone: to come back, you would subscribe again."
-  }
+  },
+  "cardCheck": "When you change your card, your bank checks €0.50, which is never charged.",
+  "cardNone": "No saved card: add one so your subscription continues.",
+  "lateStancer": "Your last payment didn’t go through. Pay now to keep your access: the card you use will also be used for the next payments.",
+  "payLate": "Pay now"
  },
  "assist": {
   "open": "Any questions?",
@@ -1694,6 +1734,42 @@
    "other": "Subscribers already pay through another PayPal account. Use keys from that same account: nothing has changed.",
    "running": "Subscribers still pay with PayPal: without the keys, Klubo could no longer follow or stop their subscriptions. Hide the button instead.",
    "failed": "PayPal didn’t respond as expected, so nothing has changed. Try again in a few minutes."
+  }
+ },
+ "stancer": {
+  "lead": "Have your new subscribers’ cards go through Stancer instead of Stripe. The money goes straight to your Stancer account, and Klubo takes no commission.",
+  "test": "Test",
+  "testHelp": "Test mode: no real payment. Only you see Stancer, when you are signed in to Klubo.",
+  "step1": "Create a Stancer account: it’s free, and no document is needed to test.",
+  "step1Live": "You need a Stancer account approved for real payments.",
+  "open": "Open Stancer",
+  "step2": "In your Stancer account, open the “Developers” page.",
+  "step3": "Copy the private test key here: it starts with stest_.",
+  "step3Live": "Copy the private production key here: it starts with sprod_.",
+  "key": "Private key",
+  "keyHelp": "The key is stored encrypted and never shown again.",
+  "connect": "Connect Stancer",
+  "replace": "Replace the key",
+  "ok": "Stancer is connected.",
+  "on": "Receives new cards",
+  "off": "Not used",
+  "broken": "Key refused",
+  "brokenHelp": "Stancer no longer accepts this key. Renewals wait until you paste a valid key; your subscribers keep their access.",
+  "stop": "Stop using Stancer for new cards",
+  "use": "Use Stancer for new cards",
+  "remove": "Remove the key",
+  "stay": "This choice only concerns new subscribers. Current ones keep paying the way they started.",
+  "err": {
+   "ownerOnly": "Only the owner can change this setting.",
+   "verify": "Confirm your email address first.",
+   "format": "That doesn’t look like a Stancer key. Copy it in full.",
+   "public": "This is the public key. Copy the private key: it starts with an s.",
+   "modeTest": "This is a key for real payments, and Stancer is still in test mode here. Copy the key that starts with stest_.",
+   "modeLive": "This is a test key. Copy the production key: it starts with sprod_.",
+   "refused": "Stancer refused this key. Copy it again from the “Developers” page.",
+   "other": "Subscribers already pay through another Stancer account. Use a key from that same account: nothing has changed.",
+   "running": "Subscribers still pay through Stancer: without the key, their renewals would stop. Stop using it for new cards instead.",
+   "failed": "Stancer didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
  }
 }
