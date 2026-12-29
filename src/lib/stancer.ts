@@ -76,7 +76,7 @@ export type Stancer = {
   refunds: (paymentId: string) => Promise<{ amount: number; status?: string | null }[]>;
   intentsOf: (orderId: string) => Promise<StancerIntent[]>;
   paymentsOf: (uniqueId: string) => Promise<StancerPayment[]>;
-  disputesSince: (seconds: number) => Promise<{ payment?: string | { id: string } | null; payment_intent?: string | { id: string } | null }[]>;
+  disputesSince: (seconds: number) => Promise<{ payment?: string | { id: string } | null; payment_intent?: string | { id: string } | null; status?: string | null }[]>;
   remove: (kind: "cards" | "customers", id: string) => Promise<void>;
 };
 
@@ -145,7 +145,7 @@ type Hook = { id: string; url?: string; secret?: string | null; enabled?: boolea
 async function ensureHook(key: string, tenantId: string): Promise<Hook | null> {
   const url = `${env().NEXT_PUBLIC_SITE_URL}/api/webhooks/stancer/${tenantId}`;
   try {
-    const known = (await call<{ webhooks?: Hook[] }>(key, "/webhooks/?limit=100"))?.webhooks?.find((w) => w.url === url && w.secret && w.enabled !== false);
+    const known = (await call<{ webhook_endpoints?: Hook[] }>(key, "/webhooks/?limit=100"))?.webhook_endpoints?.find((w) => w.url === url && w.secret && w.enabled !== false);
     const hook = known ?? (await call<Hook>(key, "/webhooks/", { body: { url } }));
     return hook.secret ? hook : null;
   } catch (e) {

@@ -19,8 +19,7 @@ export type StancerPayment = {
   /** authorized, to_capture, capture_sent, captured, disputed, refused, failed, expired, canceled… */
   status: string | null;
   card?: string | { id: string } | null;
-  date_paym?: number | null;
-  created?: number;
+  date_paym?: number | string | null;
 };
 export type StancerCard = { id: string; brand?: string | null; last4?: string | null; exp_month?: number | null; exp_year?: number | null; deleted?: boolean };
 
@@ -46,6 +45,13 @@ export function intentOutcome(i: Pick<StancerIntent, "status">, verifyOnly: bool
 }
 /** Le lecteur est revenu sans avoir payé */
 export const unfinished = (i: Pick<StancerIntent, "status">) => i.status.startsWith("require_");
+
+/** Date donnée par Stancer : secondes, ou texte ISO selon les réponses. Illisible ou absente : maintenant. */
+export function dateOf(d: number | string | null | undefined, now = new Date()): string {
+  const n = Number(d);
+  const at = !d ? now : new Date(Number.isFinite(n) ? n * 1000 : d);
+  return (Number.isNaN(at.getTime()) ? now : at).toISOString();
+}
 
 /** Remboursé en entier par le média ? Un remboursement en partie, ou qui a échoué, ne change rien. */
 export function fullyRefunded(amountCents: number, refunds: { amount: number; status?: string | null }[]): boolean {

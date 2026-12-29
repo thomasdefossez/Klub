@@ -4,7 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { journeyEvents, recordEvents } from "@/lib/activity";
 import { storeAddress } from "@/lib/mailings";
 import { stancerFor, stancerLive, StancerError, StancerNotConnected, type Stancer } from "@/lib/stancer";
-import { cardExpired, cardOf, customerBody, fullyRefunded, intentOutcome, label, paymentOutcome, payUrl, ref, unfinished, validSignature, VERIFY_CENTS, type StancerIntent, type StancerPayment } from "@/lib/stancer-rules";
+import { cardExpired, cardOf, customerBody, dateOf, fullyRefunded, intentOutcome, label, paymentOutcome, payUrl, ref, unfinished, validSignature, VERIFY_CENTS, type StancerIntent, type StancerPayment } from "@/lib/stancer-rules";
 import { openReminders } from "@/lib/payment-reminders";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
 import type { Offer } from "@/lib/offers";
@@ -34,7 +34,6 @@ const isRefused = (e: unknown) => e instanceof StancerError && e.status >= 400 &
 const isIntent = (id: string) => id.startsWith("pi_");
 /** Un impayé Stancer dans les relances, à côté des « in_… » de Stripe */
 const invoiceOf = (chargeId: string) => `stancer:${chargeId}`;
-const iso = (seconds: number | null | undefined) => new Date(seconds ? seconds * 1000 : Date.now()).toISOString();
 
 // ===== Résultat d'un paiement =====
 
@@ -43,16 +42,16 @@ type Seen = { end: "paid" | "failed" | null; at: string; details: Record<string,
 
 async function seeIntent(m: Stancer, i: StancerIntent, verifyOnly: boolean): Promise<Seen> {
   const end = intentOutcome(i, verifyOnly);
-  if (end !== "paid") return { end, at: iso(null), details: {}, payment: null, intent: i };
+  if (end !== "paid") return { end, at: dateOf(null), details: {}, payment: null, intent: i };
   const paid = ref(i.payment);
   const payment = paid ? await m.payment(paid) : null;
   const card = ref(payment?.card) ?? ref(i.card);
   const known = card ? await m.card(card) : null;
   // Sans carte gardée, aucune échéance suivante ne passerait : on le voit tout de suite, pas dans un mois
   if (!known) console.error("stancer: no reusable card", i.id);
-  return { end, at: iso(payment?.date_paym), details: known ? { first: "true", ...cardOf(known) } : {}, payment, intent: i };
+  return { end, at: dateOf(payment?.date_paym), details: known ? { first: "true", ...cardOf(known) } : {}, payment, intent: i };
 }
-const seePayment = (p: StancerPayment): Seen => ({ end: paymentOutcome(p.status), at: iso(p.date_paym), details: {}, payment: p, intent: null });
+const seePayment = (p: StancerPayment): Seen => ({ end: paymentOutcome(p.status), at: dateOf(p.date_paym), details: {}, payment: p, intent: null });
 
 /** Relit un essai chez Stancer. */
 const look = async (m: Stancer, c: Pick<Charge, "amount_cents">, paymentId: string): Promise<Seen> =>
@@ -259,8 +258,8 @@ async function collect(db: Db, m: Stancer, s: Sub, c: Charge): Promise<"asked" |
       description: label(s.tenants?.name ?? ""), order_id: c.id, unique_id: uniqueId(c),
     }, uniqueId(c));
   } catch (e) {
-    // 409 : cet essai existe déjà chez Stancer, sa réponse s'était perdue
-    if (e instanceof StancerError && e.status === 409) p = (await m.paymentsOf(uniqueId(c)))[0];
+    // Numéro déjà pris : cet essai existe chez Stancer, sa réponse s'était perdue
+    if (isRefused(e) || (e instanceof StancerError && e.status === 409)) p = (await m.paymentsOf(uniqueId(c)))[0];
     if (!p) {
       if (!isRefused(e) || (await cardUsable(m, s))) throw e; // panne, ou refus qui ne vient pas de l'abonné : nouvel essai demain
       await refuse(c);
@@ -404,6 +403,7 @@ export async function runStancer(budgetMs = 240_000) {
     const m = await account(tenant_id);
     if (!m) return;
     for (const d of await m.disputesSince(Math.floor((Date.now() - 4 * DAY) / 1000))) {
+      if (d.status === "won") continue; // le média a gardé l'argent
       const c = await chargeOf(tenant_id, [ref(d.payment), ref(d.payment_intent)]);
       if (c?.payment_id) await reverse(tenant_id, c.id, c.payment_id, true);
     }

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { test } from "node:test";
-import { cardExpired, cardOf, customerBody, fullyRefunded, intentOutcome, label, paymentOutcome, payUrl, readKey, sellable, unfinished, validSignature } from "../src/lib/stancer-rules.ts";
+import { cardExpired, cardOf, customerBody, dateOf, fullyRefunded, intentOutcome, label, paymentOutcome, payUrl, readKey, sellable, unfinished, validSignature } from "../src/lib/stancer-rules.ts";
 
 test("clé : la privée, et du bon mode", () => {
   const body = "a1B2".repeat(6);
@@ -47,6 +47,12 @@ test("carte : ce qu'on garde, et son dernier jour", () => {
 test("on n'envoie le lecteur que chez Stancer", () => {
   assert.equal(payUrl("https://payment.stancer.com/test_pi_1", "fr"), "https://payment.stancer.com/test_pi_1?lang=fr");
   for (const bad of ["https://payment.stancer.com.evil.fr/x", "http://payment.stancer.com/x", "javascript:alert(1)", null, ""]) assert.equal(payUrl(bad, "fr"), null);
+});
+
+test("dates de Stancer : secondes ou texte", () => {
+  const at = "2027-01-05T10:00:00.000Z", now = new Date("2027-02-01T00:00:00Z");
+  for (const d of [1799143200, "1799143200", "2027-01-05T10:00:00Z", "2027-01-05T10:00:00+00:00"]) assert.equal(dateOf(d, now), at);
+  for (const d of [null, undefined, 0, "bientôt"]) assert.equal(dateOf(d, now), now.toISOString());
 });
 
 test("remboursement : en entier seulement", () => {
