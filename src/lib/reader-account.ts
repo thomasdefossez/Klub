@@ -9,9 +9,11 @@ import type { Locale } from "@/i18n/routing";
 import type { Period } from "@/lib/offers";
 import { stripeLive } from "@/lib/server-env";
 import { paypalLive } from "@/lib/paypal";
+import { stancerLive } from "@/lib/stancer";
 
 // Espace abonné : session du lecteur, puis lecture en direct chez Stripe (abonnement, carte, factures).
 // Un abonnement payé par PayPal se lit dans la base, tenue à jour par les appels de PayPal (src/lib/paypal-billing.ts).
+// Un abonnement payé par Stancer est tenu par Klubo : il se lit aussi dans la base.
 // Session courte, dans un cookie HttpOnly propre à la marque, distincte du jeton de lecture du paywall.
 
 const PURPOSE = "klubo-reader-account-v1";
@@ -74,7 +76,7 @@ export async function readerUrls(site: Site, locale: Locale) {
 
 export type ReaderSub = {
   id: string;
-  provider: "stripe" | "paypal";
+  provider: "stripe" | "paypal" | "stancer";
   customerId: string;
   state: "active" | "ending" | "late" | "paused" | "ended";
   /** Résilier arrête l'accès tout de suite : la période en cours n'est pas payée */
@@ -146,11 +148,11 @@ function toView(s: Stripe.Subscription): ReaderSub {
  * Seuls les abonnements vendus par Klubo sont montrés : le compte Stripe du client peut servir à d'autres ventes.
  */
 export async function loadAccount(site: Site, reader: Reader): Promise<Loaded> {
-  const [s, p] = await Promise.all([loadStripe(site, reader), loadPayPal(site, reader)]);
+  const [s, p, x] = await Promise.all([loadStripe(site, reader), loadPayPal(site, reader), loadStancer(site, reader)]);
   // Un abonnement fini n'est montré que s'il n'y en a pas d'autre
-  const all = [...p.subs, ...s.subs];
+  const all = [...x.subs, ...p.subs, ...s.subs];
   const live = all.filter((x) => x.state !== "ended");
-  return { account: s.account, subs: live.length ? live : all.slice(0, 1), invoices: [...p.invoices, ...s.invoices].sort((a, b) => b.date - a.date) };
+  return { account: s.account, subs: live.length ? live : all.slice(0, 1), invoices: [...x.invoices, ...p.invoices, ...s.invoices].sort((a, b) => b.date - a.date) };
 }
 
 type Loaded = { account: string | null; subs: ReaderSub[]; invoices: ReaderInvoice[] };
@@ -181,6 +183,40 @@ async function loadPayPal(site: Site, reader: Reader): Promise<Pick<Loaded, "sub
     })),
     invoices: ((paid.data ?? []) as unknown as { id: string; paid_at: string; amount_cents: number; currency: string }[])
       .map((x): ReaderInvoice => ({ id: x.id, date: seconds(x.paid_at)!, amountCents: x.amount_cents, currency: x.currency, paid: true, pdf: null, payUrl: null })),
+  };
+}
+
+type StancerRow = {
+  id: string; customer_id: string | null; status: "active" | "late" | "paused" | "ended"; card_label: string | null; last4: string | null; card_expires: string | null;
+  period: Period; price_cents: number; offer_id: string | null; next_cents: number | null; next_period: Period | null; paid_until: string; cancel_at_end: boolean; ended_at: string | null;
+  stancer_charges: { id: string; kind: string; status: string; amount_cents: number; created_at: string; settled_at: string | null }[];
+};
+
+async function loadStancer(site: Site, reader: Reader): Promise<Pick<Loaded, "subs" | "invoices">> {
+  const { data, error } = await adminClient().from("stancer_subscriptions")
+    .select("id, customer_id, status, card_label, last4, card_expires, period, price_cents, offer_id, next_cents, next_period, paid_until, cancel_at_end, ended_at, stancer_charges(id, kind, status, amount_cents, created_at, settled_at)")
+    .eq("tenant_id", site.tenantId).eq("subscriber_id", reader.id).eq("live", stancerLive()).neq("status", "pending").order("created_at", { ascending: false }).limit(20);
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as unknown as StancerRow[];
+  return {
+    subs: rows.map((r): ReaderSub => {
+      const due = r.stancer_charges.some((c) => c.kind === "renewal" && (c.status === "open" || c.status === "failed"));
+      const state = r.status === "active" && r.cancel_at_end ? "ending" : r.status;
+      const [month, year] = (r.card_expires ?? "").split("/").map(Number);
+      const planned = state === "active" && !due && r.next_period !== null; // échéance déjà demandée : trop tard pour revenir en arrière
+      return {
+        id: r.id, provider: "stancer", customerId: r.customer_id ?? "", state,
+        unpaid: state === "late" || state === "paused", settle: false, resumable: state === "ending",
+        interval: r.period, offerId: r.offer_id, amountCents: r.price_cents, currency: "eur",
+        until: state === "ended" ? seconds(r.ended_at) : seconds(`${r.paid_until}T12:00:00Z`),
+        card: r.last4 && month && year ? { brand: r.card_label ?? "", last4: r.last4, month, year } : null, itemId: "", scheduleId: null,
+        plannedCents: planned ? r.next_cents : null, plannedTo: planned ? r.next_period : null, awaiting: false,
+        switchable: state === "active" && !due && r.next_cents === null,
+      };
+    }),
+    invoices: rows.flatMap((r) => r.stancer_charges
+      .filter((c) => c.amount_cents > 0 && (c.status === "paid" || (c.status === "failed" && r.status === "late")))
+      .map((c): ReaderInvoice => ({ id: c.id, date: seconds(c.settled_at ?? c.created_at)!, amountCents: c.amount_cents, currency: "eur", paid: c.status === "paid", pdf: null, payUrl: null }))),
   };
 }
 

@@ -6,10 +6,12 @@ import { uuidSchema } from "@/lib/validation";
 import type { Site } from "@/lib/paywall";
 import type { ReaderSub } from "@/lib/reader-account";
 import { paypalStatus } from "@/lib/paypal";
+import { stancerStatus } from "@/lib/stancer";
 import { stripeLive } from "@/lib/server-env";
 
 // Changement de formule par le lecteur.
-// Payé par PayPal : accepté chez PayPal, il prend effet à la prochaine échéance, dans les deux sens (src/lib/paypal-billing.ts). Payé par Stripe :
+// Payé par PayPal : accepté chez PayPal, il prend effet à la prochaine échéance, dans les deux sens (src/lib/paypal-billing.ts).
+// Payé par Stancer : à la prochaine échéance aussi, sans rien valider ailleurs (src/lib/actions/reader.ts). Payé par Stripe :
 // Mensuel vers annuel : tout de suite, une fois le paiement accepté. Annuel vers mensuel : à la fin de l'année déjà payée.
 
 export type NextOffer = { id: string; kind: "month" | "year"; name: string | null; price_cents: number; stripe_price_id: string | null; stripe_price_cents: number | null };
@@ -30,6 +32,7 @@ export async function nextOffer(site: Site, sub: ReaderSub): Promise<NextOffer |
     db.from("tenants").select("suspended_at").eq("id", site.tenantId).maybeSingle(),
     sub.provider === "paypal"
       ? paypalStatus(site.tenantId).then((p) => !!p && !p.broken)
+      : sub.provider === "stancer" ? stancerStatus(site.tenantId).then((p) => !!p && !p.broken)
       : db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle().then(({ data }) => !!(data as { charges_enabled: boolean } | null)?.charges_enabled),
     db.from("offers").select("id, kind, name, price_cents, stripe_price_id, stripe_price_cents").eq("tenant_id", site.tenantId).eq("kind", sub.interval === "month" ? "year" : "month").eq("active", true).eq("link_only", false).eq("print", paper).gt("price_cents", 0).order("created_at").order("id").limit(1).maybeSingle(),
   ]);

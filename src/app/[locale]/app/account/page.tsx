@@ -14,6 +14,8 @@ import { AccountBilling } from "@/components/AccountBilling";
 import { McpCard } from "@/components/McpCard";
 import { PayPalCard } from "@/components/PayPalCard";
 import { paypalOpen } from "@/lib/paypal";
+import { StancerCard } from "@/components/StancerCard";
+import { stancerOpen } from "@/lib/stancer";
 import { LanguageCard } from "@/components/LanguageCard";
 import { InviteForm } from "@/components/InviteForm";
 import { initials } from "@/lib/initials";
@@ -28,7 +30,7 @@ export default async function Account({ params, searchParams }: { params: Promis
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const [active, members, invites, pricing, tenantQ, einvoicing, assistant, paypal] = await Promise.all([
+  const [active, members, invites, pricing, tenantQ, einvoicing, assistant, paypal, stancer] = await Promise.all([
     supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("status", "active"),
     supabase.from("memberships").select("user_id, role, profiles(email, first_name)").eq("tenant_id", tenant.id).order("created_at"),
     canManageTeam(role) ? supabase.from("invitations").select("id, email, role, expires_at").eq("tenant_id", tenant.id).is("accepted_at", null) : Promise.resolve({ data: [] as Array<{ id: string; email: string; role: string; expires_at: string }> }),
@@ -37,12 +39,13 @@ export default async function Account({ params, searchParams }: { params: Promis
     canManageTeam(role) && superpdpOpen(),
     hasOption(tenant.id, "assistant"),
     canManageTeam(role) && paypalOpen(),
+    canManageTeam(role) && stancerOpen(),
   ]);
   const { n, pdp } = await searchParams;
   const notice = NOTICES.find((x) => x === n);
   const manage = canManageTeam(role);
   const jumps: [string, string][] = [
-    ["billing", t("acc.jumpBilling")], ...(paypal ? [["paypal", "PayPal"] as [string, string]] : []), ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []),
+    ["billing", t("acc.jumpBilling")], ...(stancer ? [["stancer", "Stancer"] as [string, string]] : []), ...(paypal ? [["paypal", "PayPal"] as [string, string]] : []), ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []),
     ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []), ["language", t("common.language")],
   ];
   return (
@@ -56,6 +59,7 @@ export default async function Account({ params, searchParams }: { params: Promis
       <AccountBilling tenantId={tenant.id} locale={locale} active={active.count ?? 0} pricing={pricing} suspended={!!tenantQ.data?.suspended_at} owner={role === "owner"} team={manage}
         main={
           <>
+            {stancer && <StancerCard tenantId={tenant.id} owner={role === "owner"} locale={locale} />}
             {paypal && <PayPalCard tenantId={tenant.id} owner={role === "owner"} locale={locale} />}
             {manage && <EInvoicingCard tenantId={tenant.id} owner={role === "owner"} locale={locale} result={pdp} />}
             <AssistantCard tenantId={tenant.id} role={role} locale={locale} />

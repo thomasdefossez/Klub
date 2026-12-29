@@ -9,7 +9,7 @@ import { subscriberName } from "@/lib/subscriber-name";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
 
-// E-mails automatiques aux abonnés, déclenchés par les webhooks Stripe et PayPal.
+// E-mails automatiques aux abonnés, déclenchés par les webhooks Stripe et PayPal, et par les échéances Stancer.
 // Inactifs tant que Brevo n'est pas configuré. Une clé unique (type + référence) empêche tout doublon.
 // Ne lève jamais d'erreur : un e-mail raté ne doit pas faire échouer le traitement du paiement.
 

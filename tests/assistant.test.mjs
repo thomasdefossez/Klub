@@ -61,3 +61,13 @@ test("payé par PayPal : ni changement de carte ni retour en arrière, l'échec 
   assert.match(planned.facts, /planned_switch_to_yearly_at/);
   assert.ok(!ids(planned).includes("keep_1"));
 });
+
+test("payé par Stancer : tout se fait ici, retour au mensuel compris", () => {
+  const stancer = (o) => sub({ provider: "stancer", ...o });
+  assert.ok(ids(run({ subs: [stancer({})] })).includes("card_1"));
+  const late = run({ subs: [stancer({ state: "late", unpaid: true })] });
+  assert.match(late.facts, /pay the overdue amount/);
+  const planned = run({ subs: [stancer({ plannedCents: 9900, plannedTo: "year", switchable: false })], offers: new Map() });
+  assert.match(planned.facts, /stay on monthly/);
+  assert.ok(ids(planned).includes("keep_1"));
+});

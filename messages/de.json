@@ -154,7 +154,8 @@
    "page": "Gestalte deine Abo-Seite",
    "logo": "Füge dein Logo hinzu",
    "none": "Nichts zu tun, alles läuft ✓",
-   "paypal": "PayPal akzeptiert deine Schlüssel nicht mehr: Füge sie erneut ein"
+   "paypal": "PayPal akzeptiert deine Schlüssel nicht mehr: Füge sie erneut ein",
+   "stancer": "Stancer akzeptiert deinen Schlüssel nicht mehr: Füge ihn erneut ein"
   },
   "latest": "Neueste Abonnenten",
   "seeAll": "Alle ansehen",
@@ -233,7 +234,8 @@
   "n": {
    "stripe": "Stripe hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut.",
    "ended": "Dieses Abo war bereits beendet: Es lässt sich hier nicht wieder öffnen.",
-   "paypal": "PayPal hat die Änderung nicht bestätigt. Lade die Seite in einigen Minuten neu, prüfe den Status und versuche es bei Bedarf erneut."
+   "paypal": "PayPal hat die Änderung nicht bestätigt. Lade die Seite in einigen Minuten neu, prüfe den Status und versuche es bei Bedarf erneut.",
+   "stancer": "Die Änderung konnte nicht gespeichert werden, es bleibt alles gleich. Versuche es in einigen Minuten erneut."
   },
   "payments": "Zahlungsverlauf",
   "noPayments": "Noch keine Zahlungen.",
@@ -256,9 +258,11 @@
     "generic": "In Klubo wurde nichts gelöscht. Lade die Seite neu und versuche es erneut.",
     "stripe": "Stripe hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Versuche es in ein paar Minuten erneut.",
     "other": "Diese Person hat ein weiteres laufendes Abo in deinem Stripe-Konto. Beende es zuerst in Stripe und versuche es dann erneut.",
-    "paypal": "PayPal hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Prüfe deine PayPal-Schlüssel in deinem Konto und versuche es erneut."
+    "paypal": "PayPal hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Prüfe deine PayPal-Schlüssel in deinem Konto und versuche es erneut.",
+    "stancer": "Stancer hat nicht wie erwartet geantwortet, daher wurde in Klubo nichts gelöscht. Prüfe deinen Stancer-Schlüssel in deinem Konto und versuche es erneut."
    },
-   "paypal": "Ein laufendes PayPal-Abo endet sofort, ohne Erstattung. Bereits erfolgte Zahlungen bleiben mit dem Namen in deinem PayPal-Konto, für deine Buchhaltung."
+   "paypal": "Ein laufendes PayPal-Abo endet sofort, ohne Erstattung. Bereits erfolgte Zahlungen bleiben mit dem Namen in deinem PayPal-Konto, für deine Buchhaltung.",
+   "stancer": "Ein laufendes Abo endet sofort, ohne Erstattung, und Karte und Kunde werden aus deinem Stancer-Konto gelöscht. Bereits erfolgte Zahlungen bleiben für deine Buchhaltung bei Stancer."
   },
   "type": {
    "all": "Alle",
@@ -435,6 +439,33 @@
    "waitingTitle": "Zahlung läuft",
    "waiting": "PayPal hat deine Zahlung noch nicht bestätigt. Du erhältst eine E-Mail an die Adresse deines PayPal-Kontos, sobald dein Abo aktiv ist.",
    "failed": "Das PayPal-Abo wurde nicht eingerichtet. Du kannst es erneut versuchen."
+  },
+  "secureStancer": "Sichere Zahlung über Stancer.",
+  "secureStancerPayPal": "Sichere Zahlung über Stancer oder PayPal.",
+  "buy": {
+   "check": "Zum Speichern der Karte prüft deine Bank 0,50 €, die nie abgebucht werden.",
+   "title": "Deine Angaben",
+   "first": "Vorname",
+   "last": "Nachname",
+   "email": "E-Mail-Adresse",
+   "emailHelp": "Damit meldest du dich zum Lesen an.",
+   "address": "Lieferadresse",
+   "pay": "Abonnieren und {amount} zahlen →",
+   "free": "Abonnieren und Karte speichern →",
+   "renew": "Dein Abo verlängert sich danach automatisch zu {price} {per} mit derselben Zahlungsart, bis du kündigst. Du kannst jederzeit in deinem Konto kündigen.",
+   "back": "← Zurück zu den Tarifen",
+   "err": {
+    "name": "Gib deinen Vor- und Nachnamen ein.",
+    "email": "Diese E-Mail-Adresse ist ungültig.",
+    "address": "Prüfe die Adresse: Straße und Hausnummer, Postleitzahl und Ort sind erforderlich.",
+    "tooMany": "Zu viele Versuche mit dieser Adresse. Versuche es in einer Stunde erneut."
+   }
+  },
+  "paid": {
+   "lead": "Dein Abo ist aktiv. Eine E-Mail bestätigt es dir.",
+   "waitingTitle": "Zahlung läuft",
+   "waiting": "Wir warten auf die Bestätigung deiner Zahlung. Du erhältst eine E-Mail, sobald dein Abo aktiv ist.",
+   "failed": "Die Zahlung ist fehlgeschlagen, es wurde nichts abgebucht. Du kannst es erneut versuchen."
   }
  },
  "brand": {
@@ -843,7 +874,9 @@
    "settled": "Danke, Ihre Zahlung ist eingegangen und Ihr Zugang ist wieder aktiv.",
    "refused": "PayPal hat die Zahlung erneut abgelehnt. Prüfen Sie Ihre Zahlungsart bei PayPal und versuchen Sie es noch einmal.",
    "switchPlanned": "Ihr Tarifwechsel ist geplant.",
-   "switchWaiting": "PayPal hat Ihren Tarifwechsel noch nicht bestätigt. Bis dahin läuft Ihr aktueller Tarif weiter."
+   "switchWaiting": "PayPal hat Ihren Tarifwechsel noch nicht bestätigt. Bis dahin läuft Ihr aktueller Tarif weiter.",
+   "methodSaved": "Ihre Zahlungsart ist aktuell.",
+   "cardWaiting": "Eine Zahlung wird bearbeitet. Schauen Sie in einigen Minuten wieder vorbei."
   },
   "switch": {
    "year": "Zum Jahresabo wechseln",
@@ -863,7 +896,10 @@
    "undo": "Beim Jahresabo bleiben",
    "paypalHelp": "Heute ist nichts zu zahlen. PayPal bittet Sie, den neuen Tarif zu bestätigen; er beginnt an diesem Datum, bis dahin läuft Ihr aktueller Tarif weiter. Danach verlängert er sich automatisch bis zu Ihrer Kündigung.",
    "paypalConfirm": "Weiter zu PayPal",
-   "plannedYear": "Sie wechseln am {date} zum Jahrestarif, für {price} pro Jahr."
+   "plannedYear": "Sie wechseln am {date} zum Jahrestarif, für {price} pro Jahr.",
+   "yearLaterHelp": "Heute ist nichts zu zahlen. Sie behalten Ihren aktuellen Tarif bis zu diesem Datum, dann wird der Jahrestarif abgebucht.",
+   "yearLaterConfirm": "Wechsel zum Jahrestarif bestätigen",
+   "undoYear": "Beim Monatstarif bleiben"
   },
   "print": {
    "title": "Printausgabe",
@@ -910,7 +946,11 @@
    "cut": "PayPal konnte Ihre Zahlung nach mehreren Versuchen nicht einziehen: Ihr Zugang ist gesperrt. Prüfen Sie Ihre Zahlungsart bei PayPal und zahlen Sie dann, um wieder Zugang zu erhalten.",
    "settle": "Jetzt mit PayPal zahlen",
    "final": "Bei PayPal lässt sich eine Kündigung nicht zurücknehmen: Um zurückzukehren, müssten Sie neu abonnieren."
-  }
+  },
+  "cardCheck": "Beim Kartenwechsel prüft Ihre Bank 0,50 €, die nie abgebucht werden.",
+  "cardNone": "Keine Karte gespeichert: Fügen Sie eine hinzu, damit Ihr Abo weiterläuft.",
+  "lateStancer": "Ihre letzte Zahlung ist fehlgeschlagen. Zahlen Sie jetzt, um Ihren Zugang zu behalten: Die verwendete Karte gilt auch für die nächsten Zahlungen.",
+  "payLate": "Jetzt bezahlen"
  },
  "assist": {
   "open": "Eine Frage?",
@@ -1694,6 +1734,42 @@
    "other": "Abonnenten zahlen bereits über ein anderes PayPal-Konto. Nutze Schlüssel dieses Kontos: Es wurde nichts geändert.",
    "running": "Es zahlen noch Abonnenten mit PayPal: Ohne die Schlüssel könnte Klubo ihre Abos weder verfolgen noch beenden. Blende stattdessen den Button aus.",
    "failed": "PayPal hat nicht wie erwartet geantwortet, daher wurde nichts geändert. Versuche es in einigen Minuten erneut."
+  }
+ },
+ "stancer": {
+  "lead": "Lass die Karten deiner neuen Abonnenten über Stancer statt über Stripe laufen. Das Geld geht direkt auf dein Stancer-Konto, Klubo nimmt keine Provision.",
+  "test": "Test",
+  "testHelp": "Testmodus: keine echten Zahlungen. Nur du siehst Stancer, wenn du bei Klubo angemeldet bist.",
+  "step1": "Erstelle ein Stancer-Konto: Es ist kostenlos, und zum Testen sind keine Unterlagen nötig.",
+  "step1Live": "Du brauchst ein für echte Zahlungen freigegebenes Stancer-Konto.",
+  "open": "Stancer öffnen",
+  "step2": "Öffne in deinem Stancer-Bereich die Seite „Entwickler“.",
+  "step3": "Kopiere den privaten Testschlüssel hierher: Er beginnt mit stest_.",
+  "step3Live": "Kopiere den privaten Produktionsschlüssel hierher: Er beginnt mit sprod_.",
+  "key": "Privater Schlüssel",
+  "keyHelp": "Der Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt.",
+  "connect": "Stancer verbinden",
+  "replace": "Schlüssel ersetzen",
+  "ok": "Stancer ist verbunden.",
+  "on": "Erhält neue Karten",
+  "off": "Nicht genutzt",
+  "broken": "Schlüssel abgelehnt",
+  "brokenHelp": "Stancer akzeptiert diesen Schlüssel nicht mehr. Verlängerungen warten, bis du einen gültigen Schlüssel einfügst; deine Abonnenten behalten ihren Zugang.",
+  "stop": "Stancer nicht mehr für neue Karten nutzen",
+  "use": "Stancer für neue Karten nutzen",
+  "remove": "Schlüssel entfernen",
+  "stay": "Diese Wahl betrifft nur neue Abonnenten. Bestehende zahlen weiter wie zu Beginn.",
+  "err": {
+   "ownerOnly": "Nur der Inhaber kann diese Einstellung ändern.",
+   "verify": "Bestätige zuerst deine E-Mail-Adresse.",
+   "format": "Das sieht nicht wie ein Stancer-Schlüssel aus. Kopiere ihn vollständig.",
+   "public": "Das ist der öffentliche Schlüssel. Kopiere den privaten: Er beginnt mit einem s.",
+   "modeTest": "Das ist ein Schlüssel für echte Zahlungen, Stancer läuft hier aber noch im Testmodus. Kopiere den Schlüssel, der mit stest_ beginnt.",
+   "modeLive": "Das ist ein Testschlüssel. Kopiere den Produktionsschlüssel: Er beginnt mit sprod_.",
+   "refused": "Stancer hat diesen Schlüssel abgelehnt. Kopiere ihn erneut von der Seite „Entwickler“.",
+   "other": "Abonnenten zahlen bereits über ein anderes Stancer-Konto. Nutze einen Schlüssel dieses Kontos: Es wurde nichts geändert.",
+   "running": "Abonnenten zahlen noch über Stancer: Ohne den Schlüssel würden ihre Verlängerungen stoppen. Nutze es stattdessen nicht mehr für neue Karten.",
+   "failed": "Stancer hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut."
   }
  }
 }
