@@ -26,7 +26,8 @@ export default async function Mailings({ params, searchParams }: { params: Promi
   const [{ data, count }, { data: open }, { count: paper }] = await Promise.all([
     supabase.from("mailings").select("id, title, ship_on, status, copies", { count: "exact" }).eq("tenant_id", tenant.id).order("ship_on", { ascending: false }).order("created_at", { ascending: false }).range((page - 1) * PER, page * PER - 1),
     supabase.from("mailing_lines").select("id, subscriber_id, recipient, line1, line2, postcode, city, country, mailings!inner(title)").eq("tenant_id", tenant.id).not("reported_at", "is", null).is("report_closed_at", null).order("reported_at").limit(PER),
-    supabase.from("offers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("active", true).eq("print", true),
+    // Même retirée de la vente : ses abonnés reçoivent toujours leurs numéros
+    supabase.from("offers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("print", true),
   ]);
   const carriers = (await canDeliver(tenant.id, role)) ? (await getCarriers(tenant.id)).filter((c) => c.active) : null;
   const reports = (open ?? []) as unknown as Report[];
