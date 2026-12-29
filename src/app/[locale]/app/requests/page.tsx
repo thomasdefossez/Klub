@@ -46,14 +46,15 @@ export default async function Requests({ params, searchParams }: { params: Promi
       </nav>
       <section className="box">
         {data?.length ? (
-          <div className="list">
+          <div className="list req-list">
             {data.map((r) => {
               const sub = Array.isArray(r.subscribers) ? r.subscribers[0] : r.subscribers;
               const name = sub ? subscriberName(sub, t("subs.anon.name")) : "";
               return (
                 <Link key={r.id} className="li" href={`/${locale}/app/requests/${r.id}`}>
                   <span className="av">{initials(name)}</span>
-                  <span className="req-what"><b>{name}</b><span className="req-q s">{(r.messages as Exchange[]).at(-1)?.q}</span></span>
+                  <b className="req-who">{name}</b>
+                  <span className="req-q">{(r.messages as Exchange[]).at(-1)?.q}</span>
                   <time className="s" dateTime={r.created_at}>{f.dateTime(new Date(r.created_at), { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Paris" })}</time>
                 </Link>
               );

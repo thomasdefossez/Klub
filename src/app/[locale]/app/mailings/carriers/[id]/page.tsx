@@ -48,63 +48,71 @@ export default async function CarrierPage({ params, searchParams }: { params: Pr
         <h1 style={{ fontSize: "clamp(24px,3vw,34px)", overflowWrap: "anywhere" }}>{c.name}</h1>
         {!c.active && <span className="tag">{t("gone")}</span>}
       </div>
-      <section className="box">
-        <div className="row between">
-          <h2>{t("statement", { month: label })}</h2>
-          <nav className="row noprint" aria-label={t("months")}>
-            <Link className="ghost" href={nav(shiftMonth(month, -1))} rel="prev">{t("prev")}</Link>
-            {month < today.slice(0, 7) + "-01" && <Link className="ghost" href={nav(next)} rel="next">{t("next")}</Link>}
-          </nav>
-        </div>
-        {lines.length ? (
-          <>
-            <p className="only-print">{tenant.name}</p>
-            <div className="legal-table pay-table">
-              <table>
-                <thead><tr>{(["issue", "given", "notDelivered", "ratePer", "amount"] as const).map((k) => <th key={k} scope="col">{t(`col.${k}`)}</th>)}</tr></thead>
-                <tbody>
-                  {lines.map((l) => (
-                    <tr key={l.mailing_id + l.sector_id}>
-                      <th scope="row"><Link href={`/${locale}/app/mailings/${l.mailing_id}/rounds/${l.sector_id}`}><b>{l.mailings.title}</b></Link><br /><span className="s">{date(l.mailings.ship_on)}{l.sector_id !== c.id && <> · {t("instead", { name: names.get(l.sector_id) ?? "" })}</>}</span></th>
-                      <td>{l.copies}</td><td>{l.missed}</td><td>{eur(l.rate_mills / 1000, 3)}</td><td>{eur(l.amount_cents / 100)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot><tr><th scope="row">{t("sum")}</th><td>{sum("copies")}</td><td>{sum("missed")}</td><td /><td><b>{eur(sum("amount_cents") / 100)}</b></td></tr></tfoot>
-              </table>
+      <div className={c.active ? "cols" : "stack"}>
+        <div className="main">
+          <section className="box">
+            <div className="row between">
+              <h2>{t("statement", { month: label })}</h2>
+              <nav className="row noprint" aria-label={t("months")}>
+                <Link className="ghost" href={nav(shiftMonth(month, -1))} rel="prev">{t("prev")}</Link>
+                {month < today.slice(0, 7) + "-01" && <Link className="ghost" href={nav(next)} rel="next">{t("next")}</Link>}
+              </nav>
             </div>
-            <p className="hint">{t("statementHelp")}</p>
-            <div className="row">
-              {next <= today && <CloseStatement id={c.id} month={month} closed={!!statement.data} />}
-              {statement.data && <span className="tag active">{t("closed")}</span>}
-              <PrintButton>{t("printStatement")}</PrintButton>
-            </div>
-          </>
-        ) : <p className="note" style={{ margin: 0 }}>{t("nothingMonth")}</p>}
-      </section>
-      {c.active && (
-        <>
-          <section className="box noprint">
-            <div><h2>{t("tour", { n: stops.length })}</h2><p className="hint">{t(stops.length ? "tourHelp" : "tourEmpty")}</p></div>
-            {stops.length > 0 && <div><Link className="btn" href={`/${locale}/app/mailings/carriers/map?c=${c.id}`}>{t("seeMap")}</Link></div>}
-            {stops.length > 0 && (
-              <div className="list">
-                {stops.map((s) => (
-                  <div className="li" key={s.subscriber_id}>
-                    <span className="ship-who"><Link href={`/${locale}/app/subscribers/${s.subscriber_id}#address`}><b>{s.recipient}</b></Link>{!s.placed && stops.some((x) => x.placed) && <> <span className="tag pending">{t("toPlace")}</span></>}<br /><span className="s">{[s.line1, s.line2, `${s.postcode} ${s.city}`].filter(Boolean).join(", ")}</span></span>
-                    <StopForm key={s.stop} subscriber={s.subscriber_id} stop={s.stop} max={stops.length} name={s.recipient} />
-                  </div>
-                ))}
+            {lines.length ? (
+              <>
+                <p className="only-print">{tenant.name}</p>
+                <div className="legal-table pay-table">
+                  <table>
+                    <thead><tr>{(["issue", "given", "notDelivered", "ratePer", "amount"] as const).map((k) => <th key={k} scope="col">{t(`col.${k}`)}</th>)}</tr></thead>
+                    <tbody>
+                      {lines.map((l) => (
+                        <tr key={l.mailing_id + l.sector_id}>
+                          <th scope="row"><Link href={`/${locale}/app/mailings/${l.mailing_id}/rounds/${l.sector_id}`}><b>{l.mailings.title}</b></Link><br /><span className="s">{date(l.mailings.ship_on)}{l.sector_id !== c.id && <> · {t("instead", { name: names.get(l.sector_id) ?? "" })}</>}</span></th>
+                          <td>{l.copies}</td><td>{l.missed}</td><td>{eur(l.rate_mills / 1000, 3)}</td><td>{eur(l.amount_cents / 100)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot><tr><th scope="row">{t("sum")}</th><td>{sum("copies")}</td><td>{sum("missed")}</td><td /><td><b>{eur(sum("amount_cents") / 100)}</b></td></tr></tfoot>
+                  </table>
+                </div>
+                <p className="hint">{t("statementHelp")}</p>
+                <div className="row">
+                  {next <= today && <CloseStatement id={c.id} month={month} closed={!!statement.data} />}
+                  {statement.data && <span className="tag active">{t("closed")}</span>}
+                  <PrintButton>{t("printStatement")}</PrintButton>
+                </div>
+              </>
+            ) : <p className="note" style={{ margin: 0 }}>{t("nothingMonth")}</p>}
+          </section>
+          {c.active && (
+            <section className="box noprint">
+              <div className="row between">
+                <div style={{ flex: "1 1 320px" }}><h2>{t("tour", { n: stops.length })}</h2><p className="hint">{t(stops.length ? "tourHelp" : "tourEmpty")}</p></div>
+                {stops.length > 0 && <Link className="btn" href={`/${locale}/app/mailings/carriers/map?c=${c.id}`}>{t("seeMap")}</Link>}
               </div>
-            )}
-          </section>
-          <section className="box noprint">
-            <h2>{t("settings")}</h2>
-            <CarrierForm carrier={c} rate={c.rate_mills ? f.number(c.rate_mills / 1000, { minimumFractionDigits: 2, maximumFractionDigits: 3 }) : ""} />
-            <RemoveCarrier id={c.id} />
-          </section>
-        </>
-      )}
+              {stops.length > 0 && (
+                <div className="list">
+                  {stops.map((s) => (
+                    <div className="li" key={s.subscriber_id}>
+                      <span className="ship-who"><Link href={`/${locale}/app/subscribers/${s.subscriber_id}#address`}><b>{s.recipient}</b></Link>{!s.placed && stops.some((x) => x.placed) && <> <span className="tag pending">{t("toPlace")}</span></>}<br /><span className="s">{[s.line1, s.line2, `${s.postcode} ${s.city}`].filter(Boolean).join(", ")}</span></span>
+                      <StopForm key={s.stop} subscriber={s.subscriber_id} stop={s.stop} max={stops.length} name={s.recipient} />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+        {c.active && (
+          <div className="side noprint">
+            <section className="box">
+              <h2>{t("settings")}</h2>
+              <CarrierForm carrier={c} rate={c.rate_mills ? f.number(c.rate_mills / 1000, { minimumFractionDigits: 2, maximumFractionDigits: 3 }) : ""} />
+              <RemoveCarrier id={c.id} />
+            </section>
+          </div>
+        )}
+      </div>
     </>
   );
 }

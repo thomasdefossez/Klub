@@ -61,30 +61,34 @@ async function Draft({ m, locale, edit, carriers }: Props) {
   const send = n.get(null) ?? 0;
   const aside = ASIDE.map((reason, i) => ({ reason, n: n.get(reason) ?? 0, people: (lists[i]?.data ?? []) as { subscriber_id: string; email: string; recipient: string | null }[] })).filter((r) => r.n > 0);
   return (
-    <>
-      <section className="box">
-        <div className="row"><span className="ship-n">{send}</span><b style={{ flex: "1 1 200px" }}>{t("toSend", { n: send })}</b></div>
-        {parts.some((x) => x.name) && <p style={{ margin: 0 }}>{parts.map((x) => t("part", { name: x.name || t("byPost"), n: x.n })).join(" · ")}</p>}
-        {send === 0 && <p className="note" style={{ margin: 0 }}>{t("err.empty")}</p>}
-        {edit && send > 0 && <><p className="hint">{t("lockHelp")}</p><LockMailing id={m.id} n={send} /></>}
-      </section>
-      {aside.length > 0 && (
-        <section className="box">
-          <div><h2>{t("aside")}</h2><p className="hint">{t("asideHelp")}</p></div>
-          {aside.map((r) => (
-            <details key={r.reason}>
-              <summary>{t(`reason.${r.reason}`, { n: r.n })}</summary>
-              <p className="hint" style={{ marginTop: 8 }}>{t(`fix.${r.reason}`)}</p>
-              <div className="list">
-                {r.people.map((s) => <Link key={s.subscriber_id} className="li" href={`/${locale}/app/subscribers/${s.subscriber_id}${r.reason === "address" || r.reason === "missing" ? "#address" : ""}`}><span className="ship-who"><b>{s.recipient ?? s.email}</b>{s.recipient && <><br /><span className="s">{s.email}</span></>}</span></Link>)}
-              </div>
-              {edit && r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
-            </details>
-          ))}
+    <div className={aside.length ? "cols" : "stack"}>
+      <div className="side">
+        <section className={aside.length ? "box" : "box band"}>
+          <div className="row"><span className="ship-n">{send}</span><b style={{ flex: "1 1 160px" }}>{t("toSend", { n: send })}</b></div>
+          {parts.some((x) => x.name) && <p style={{ margin: 0 }}>{parts.map((x) => t("part", { name: x.name || t("byPost"), n: x.n })).join(" · ")}</p>}
+          {send === 0 && <p className="note" style={{ margin: 0 }}>{t("err.empty")}</p>}
+          {edit && send > 0 && <><p className="hint">{t("lockHelp")}</p><LockMailing id={m.id} n={send} /></>}
         </section>
+        {edit && <form action={deleteMailing}><input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={m.id} /><Submit className="ghost danger">{t("delete")}</Submit></form>}
+      </div>
+      {aside.length > 0 && (
+        <div className="main">
+          <section className="box">
+            <div><h2>{t("aside")}</h2><p className="hint">{t("asideHelp")}</p></div>
+            {aside.map((r) => (
+              <details key={r.reason}>
+                <summary>{t(`reason.${r.reason}`, { n: r.n })}</summary>
+                <p className="hint" style={{ marginTop: 8 }}>{t(`fix.${r.reason}`)}</p>
+                <div className="list">
+                  {r.people.map((s) => <Link key={s.subscriber_id} className="li" href={`/${locale}/app/subscribers/${s.subscriber_id}${r.reason === "address" || r.reason === "missing" ? "#address" : ""}`}><span className="ship-who"><b>{s.recipient ?? s.email}</b>{s.recipient && <><br /><span className="s">{s.email}</span></>}</span></Link>)}
+                </div>
+                {edit && r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
+              </details>
+            ))}
+          </section>
+        </div>
       )}
-      {edit && <form action={deleteMailing}><input type="hidden" name="locale" value={locale} /><input type="hidden" name="id" value={m.id} /><Submit className="ghost danger">{t("delete")}</Submit></form>}
-    </>
+    </div>
   );
 }
 
@@ -105,53 +109,60 @@ async function Ready({ m, locale, edit, carriers, query }: Props & { query: { q?
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER));
   const href = (n: number) => `?${new URLSearchParams({ ...(q && { q }), p: String(n) })}`;
+  const list = tours.length > 0 && (
+    <section className="box">
+      <div><h2>{t("mailing.rounds")}</h2><p className="hint">{t("mailing.roundsHelp")}</p></div>
+      <div className="list">
+        {tours.map((r) => (
+          <Link key={r.sector_id} className="li" href={`/${locale}/app/mailings/${m.id}/rounds/${r.sector_id}`}>
+            <span className="ship-who"><b>{carriers!.get(r.carrier_id)}</b>{r.carrier_id !== r.sector_id && <><br /><span className="s">{t("delivery.instead", { name: carriers!.get(r.sector_id) ?? "" })}</span></>}</span>
+            {r.missed > 0 && <span className="tag failed">{t("mailing.missed", { n: r.missed })}</span>}
+            <span>{t("mailing.copies", { n: r.copies })}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+  const returns = edit && posted > 0;
   return (
-    <>
-      <section className="box">
-        <div className="row"><span className="ship-n">{m.copies}</span><b style={{ flex: "1 1 200px" }}>{t(tours.length ? "mailing.lockedAll" : "mailing.locked", { n: m.copies ?? 0 })}<br /><span className="s">{t("mailing.lockedMore", { aside: m.aside ?? 0, back: back ?? 0 })}</span></b></div>
-        {edit && posted > 0 && <><p className="hint">{tours.length > 0 && <><b>{t("mailing.posted", { n: posted })}</b> </>}{t("mailing.fileHelp")}</p><div><a className="btn" href={`/api/mailings/${m.id}/export?l=${locale}`} download>{t("mailing.file")}</a></div></>}
-      </section>
-      {tours.length > 0 && (
+    <div className="cols">
+      <div className="side">
         <section className="box">
-          <div><h2>{t("mailing.rounds")}</h2><p className="hint">{t("mailing.roundsHelp")}</p></div>
-          <div className="list">
-            {tours.map((r) => (
-              <Link key={r.sector_id} className="li" href={`/${locale}/app/mailings/${m.id}/rounds/${r.sector_id}`}>
-                <span className="ship-who"><b>{carriers!.get(r.carrier_id)}</b>{r.carrier_id !== r.sector_id && <><br /><span className="s">{t("delivery.instead", { name: carriers!.get(r.sector_id) ?? "" })}</span></>}</span>
-                {r.missed > 0 && <span className="tag failed">{t("mailing.missed", { n: r.missed })}</span>}
-                <span>{t("mailing.copies", { n: r.copies })}</span>
-              </Link>
-            ))}
-          </div>
+          <div className="row"><span className="ship-n">{m.copies}</span><b style={{ flex: "1 1 200px" }}>{t(tours.length ? "mailing.lockedAll" : "mailing.locked", { n: m.copies ?? 0 })}<br /><span className="s">{t("mailing.lockedMore", { aside: m.aside ?? 0, back: back ?? 0 })}</span></b></div>
+          {edit && posted > 0 && <><p className="hint">{tours.length > 0 && <><b>{t("mailing.posted", { n: posted })}</b> </>}{t("mailing.fileHelp")}</p><div><a className="btn" href={`/api/mailings/${m.id}/export?l=${locale}`} download>{t("mailing.file")}</a></div></>}
         </section>
-      )}
-      {edit && posted > 0 && (
-        <section className="box">
-          <div><h2>{t("mailing.returns")}</h2><p className="hint">{t("mailing.returnsHelp")}</p></div>
-          <form role="search" style={{ maxWidth: 400 }}>
-            <label className="sr" htmlFor="q">{t("mailing.search")}</label>
-            <input id="q" type="search" name="q" defaultValue={q} maxLength={60} placeholder={t("mailing.search")} />
-          </form>
-          {data?.length ? (
-            <div className="list">
-              {data.map((l) => (
-                <div className="li" key={l.id}>
-                  <span className="ship-who"><Link href={`/${locale}/app/subscribers/${l.subscriber_id}#address`}><b>{l.recipient}</b></Link><br /><span className="s">{l.postcode} {l.city}</span></span>
-                  {l.returned_at && <span className="tag failed">{t("mailing.returned")}</span>}
-                  {edit && <ReturnButton id={l.id} returned={!!l.returned_at} name={l.recipient} />}
-                </div>
-              ))}
-            </div>
-          ) : <p className="note" style={{ margin: 0 }}>{t(q ? "mailing.noMatch" : "mailing.erased")}</p>}
-        </section>
-      )}
-      {edit && posted > 0 && pages > 1 && (
-        <nav className="row between" aria-label={t("subs.pager")}>
-          {page > 1 ? <Link className="ghost" href={href(page - 1)} rel="prev">{t("subs.prev")}</Link> : <span />}
-          <span className="s">{t("subs.page", { from: (page - 1) * PER + 1, to: Math.min(page * PER, total), total })}</span>
-          {page < pages ? <Link className="ghost" href={href(page + 1)} rel="next">{t("subs.next")}</Link> : <span />}
-        </nav>
-      )}
-    </>
+        {returns && list}
+      </div>
+      <div className="main">
+        {!returns && list}
+        {returns && (
+          <section className="box">
+            <div><h2>{t("mailing.returns")}</h2><p className="hint">{t("mailing.returnsHelp")}</p></div>
+            <form role="search" style={{ maxWidth: 400 }}>
+              <label className="sr" htmlFor="q">{t("mailing.search")}</label>
+              <input id="q" type="search" name="q" defaultValue={q} maxLength={60} placeholder={t("mailing.search")} />
+            </form>
+            {data?.length ? (
+              <div className="list">
+                {data.map((l) => (
+                  <div className="li" key={l.id}>
+                    <span className="ship-who"><Link href={`/${locale}/app/subscribers/${l.subscriber_id}#address`}><b>{l.recipient}</b></Link><br /><span className="s">{l.postcode} {l.city}</span></span>
+                    {l.returned_at && <span className="tag failed">{t("mailing.returned")}</span>}
+                    {edit && <ReturnButton id={l.id} returned={!!l.returned_at} name={l.recipient} />}
+                  </div>
+                ))}
+              </div>
+            ) : <p className="note" style={{ margin: 0 }}>{t(q ? "mailing.noMatch" : "mailing.erased")}</p>}
+          </section>
+        )}
+        {returns && pages > 1 && (
+          <nav className="row between" aria-label={t("subs.pager")}>
+            {page > 1 ? <Link className="ghost" href={href(page - 1)} rel="prev">{t("subs.prev")}</Link> : <span />}
+            <span className="s">{t("subs.page", { from: (page - 1) * PER + 1, to: Math.min(page * PER, total), total })}</span>
+            {page < pages ? <Link className="ghost" href={href(page + 1)} rel="next">{t("subs.next")}</Link> : <span />}
+          </nav>
+        )}
+      </div>
+    </div>
   );
 }

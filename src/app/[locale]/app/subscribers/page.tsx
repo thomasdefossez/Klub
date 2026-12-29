@@ -148,22 +148,25 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
           </form>
         </div>
         {rows.length ? (
-          <div className="list">
+          <div className="list sub-list">
             {rows.map((s) => {
               const name = subscriberName(s, t("subs.anon.name"));
               const d = detail(s);
               const { payer, offer } = extra.get(s.id) ?? {};
               const licence = s.status === "active" ? licences.get(s.id) : undefined;
               const state = licence && institutionState(licence, today);
-              const sub = [s.anonymized_at ? "" : s.email, offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
+              const plan = [offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
               return (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
                   <span className="av">{initials(name)}</span>
-                  <span className="who"><b>{name}</b><br /><span className="s">{sub}</span></span>
-                  {s.kind === "organization" && <span className="tag">{t("subs.type.one")}</span>}
-                  {state && state !== "active" && <InstitutionTag state={state} />}
-                  {d.info && <span className="s">{d.info}</span>}
-                  <span className={`tag ${d.tone}`}>{d.tag}</span>
+                  <span className="who"><b>{name}</b>{!s.anonymized_at && <><br /><span className="s">{s.email}</span></>}</span>
+                  <span className="s sub-plan">{plan}</span>
+                  <span className="s sub-info">{d.info}</span>
+                  <span className="sub-tags">
+                    {s.kind === "organization" && <span className="tag">{t("subs.type.one")}</span>}
+                    {state && state !== "active" && <InstitutionTag state={state} />}
+                    <span className={`tag ${d.tone}`}>{d.tag}</span>
+                  </span>
                 </Link>
               );
             })}

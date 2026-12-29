@@ -28,7 +28,7 @@ export function VatForm({ vat, canEdit }: { vat: VatBps | null; canEdit: boolean
   const locale = useLocale();
   const [state, action] = useActionState(saveVat, undefined);
   return (
-    <form action={action} className="offer" style={{ maxWidth: 640 }}>
+    <form action={action} className="offer">
       <input type="hidden" name="locale" value={locale} />
       <fieldset disabled={!canEdit} className="offer-fields"><VatFields vat={vat} /></fieldset>
       {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{t("common.genericError")}</p>}
