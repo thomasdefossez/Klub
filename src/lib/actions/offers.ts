@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMembership, requireUser, canEditOffers } from "@/lib/dal";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { hasOption } from "@/lib/options";
-import { isPeriod, offerError, PERK_MAX, PERKS, type OfferError } from "@/lib/offers";
+import { isPeriod, isPrintBy, offerError, PERK_MAX, PERKS, type OfferError } from "@/lib/offers";
 import { parsePriceCents, uuidSchema } from "@/lib/validation";
 import { parseVat } from "@/lib/vat-rules";
 
@@ -37,6 +37,7 @@ export async function saveOffer(_: OfferState, fd: FormData): Promise<OfferState
   const error = offerError({ kind, name, price, intro });
   if (error) return { error };
   const t = await getTranslations({ locale: c.locale, namespace: "offer" });
+  const by = fd.get("print_by"); // absent sans papier ou sans portage : le réglage n'est pas touché
   const values = {
     name: name === t(kind) ? null : name, // nom d'origine : il reste traduit pour chaque lecteur
     price_cents: price!,
@@ -45,6 +46,7 @@ export async function saveOffer(_: OfferState, fd: FormData): Promise<OfferState
     perks: Array.from({ length: PERKS }, (_, n) => text(fd, `perk_${n}`).slice(0, PERK_MAX)).filter(Boolean),
     link_only: fd.get("link_only") === "on",
     ...((await hasOption(c.tid, "print")) && { print: fd.get("print") === "on" }), // sans l'option, le réglage du papier n'est pas touché
+    ...(isPrintBy(by) && (await hasOption(c.tid, "delivery")) && { print_by: by }),
   };
   const offers = c.supabase.from("offers");
   const { data, error: failed } = id.success

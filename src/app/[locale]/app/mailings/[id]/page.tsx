@@ -42,6 +42,18 @@ export default async function MailingPage({ params, searchParams }: { params: Pr
   );
 }
 
+/** Les deux chemins d'un numéro : la poste et les porteurs. */
+async function Ways({ posted, parts, locale }: { posted: number; parts: { name?: string | null; n: number }[]; locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "mailing" });
+  const carried = parts.reduce((s, x) => s + x.n, 0);
+  return (
+    <dl className="ways">
+      <div><dt>{t("way.post", { n: posted })}</dt><dd>{posted}</dd><dd className="s">{t("way.postHelp")}</dd></div>
+      <div><dt>{t("way.carrier", { n: carried })}</dt><dd>{carried}</dd><dd className="s">{parts.length ? parts.map((x) => t("part", { name: x.name!, n: x.n })).join(" · ") : t("way.nobody")}</dd></div>
+    </dl>
+  );
+}
+
 /** Avant validation : combien d'exemplaires, et qui est mis de côté. Recalculé à chaque visite. */
 async function Draft({ m, locale, edit, carriers }: Props) {
   const t = await getTranslations({ locale, namespace: "mailing" });
@@ -65,7 +77,7 @@ async function Draft({ m, locale, edit, carriers }: Props) {
       <div className="side">
         <section className={aside.length ? "box" : "box band"}>
           <div className="row"><span className="ship-n">{send}</span><b style={{ flex: "1 1 160px" }}>{t("toSend", { n: send })}</b></div>
-          {parts.some((x) => x.name) && <p style={{ margin: 0 }}>{parts.map((x) => t("part", { name: x.name || t("byPost"), n: x.n })).join(" · ")}</p>}
+          {!!carriers?.size && send > 0 && <Ways posted={parts.filter((x) => !x.name).reduce((s, x) => s + x.n, 0)} parts={parts.filter((x) => x.name)} locale={locale} />}
           {send === 0 && <p className="note" style={{ margin: 0 }}>{t("err.empty")}</p>}
           {edit && send > 0 && <><p className="hint">{t("lockHelp")}</p><LockMailing id={m.id} n={send} /></>}
         </section>
@@ -80,7 +92,7 @@ async function Draft({ m, locale, edit, carriers }: Props) {
                 <summary>{t(`reason.${r.reason}`, { n: r.n })}</summary>
                 <p className="hint" style={{ marginTop: 8 }}>{t(`fix.${r.reason}`)}</p>
                 <div className="list">
-                  {r.people.map((s) => <Link key={s.subscriber_id} className="li" href={`/${locale}/app/subscribers/${s.subscriber_id}${r.reason === "address" || r.reason === "missing" ? "#address" : ""}`}><span className="ship-who"><b>{s.recipient ?? s.email}</b>{s.recipient && <><br /><span className="s">{s.email}</span></>}</span></Link>)}
+                  {r.people.map((s) => <Link key={s.subscriber_id} className="li" href={`/${locale}/app/subscribers/${s.subscriber_id}${r.reason === "address" || r.reason === "area" || r.reason === "missing" ? "#address" : ""}`}><span className="ship-who"><b>{s.recipient ?? s.email}</b>{s.recipient && <><br /><span className="s">{s.email}</span></>}</span></Link>)}
                 </div>
                 {edit && r.n > r.people.length && <p className="note">{t("more", { n: r.n - r.people.length })}</p>}
               </details>
@@ -129,7 +141,8 @@ async function Ready({ m, locale, edit, carriers, query }: Props & { query: { q?
       <div className="side">
         <section className="box">
           <div className="row"><span className="ship-n">{m.copies}</span><b style={{ flex: "1 1 200px" }}>{t(tours.length ? "mailing.lockedAll" : "mailing.locked", { n: m.copies ?? 0 })}<br /><span className="s">{t("mailing.lockedMore", { aside: m.aside ?? 0, back: back ?? 0 })}</span></b></div>
-          {edit && posted > 0 && <><p className="hint">{tours.length > 0 && <><b>{t("mailing.posted", { n: posted })}</b> </>}{t("mailing.fileHelp")}</p><div><a className="btn" href={`/api/mailings/${m.id}/export?l=${locale}`} download>{t("mailing.file")}</a></div></>}
+          {tours.length > 0 && <Ways posted={posted} parts={tours.map((r) => ({ name: carriers!.get(r.carrier_id) ?? "", n: r.copies }))} locale={locale} />}
+          {edit && posted > 0 && <><p className="hint">{t("mailing.fileHelp")}</p><div><a className="btn" href={`/api/mailings/${m.id}/export?l=${locale}`} download>{t("mailing.file")}</a></div></>}
         </section>
         {returns && list}
       </div>

@@ -19,13 +19,18 @@ const TAG: Record<AddressStatus, string> = { ok: "active", review: "pending", no
 async function Delivery({ subscriberId, tenantId, locale }: { subscriberId: string; tenantId: string; locale: Locale }) {
   if (!(await canDeliver(tenantId, "manager"))) return null;
   const supabase = await createClient();
-  const [t, all, { data, error }] = await Promise.all([getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle()]);
+  const [t, all, { data, error }, offer] = await Promise.all([getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle(),
+    supabase.from("subscribers").select("offers(print_by)").eq("id", subscriberId).eq("tenant_id", tenantId).maybeSingle()]);
+  if (offer.error) throw new Error(`delivery offer: ${offer.error.code}`);
   if (error) throw new Error(`delivery of: ${error.code}`);
-  const d = data as { carrier_id: string | null; manual: boolean } | null;
+  const by = (offer.data?.offers as unknown as { print_by: string } | null)?.print_by;
+  const found = data as { carrier_id: string | null; manual: boolean } | null;
+  // Offre portée seulement, et aucun porteur ne passe : mis de côté à l'envoi
+  const d = found && { ...found, away: by === "carrier" && !found.manual && !found.carrier_id };
   const carriers = all.filter((c) => c.active);
   if (!d || !carriers.length) return null;
   const value = !d.manual ? "auto" : d.carrier_id ?? "post";
-  const now = d.carrier_id ? carriers.find((c) => c.id === d.carrier_id)?.name ?? "" : t("post");
+  const now = d.carrier_id ? carriers.find((c) => c.id === d.carrier_id)?.name ?? "" : d.away ? t("nobody") : t("post");
   return <ServedBy key={value} subscriber={subscriberId} value={value} auto={d.manual ? t("auto") : t("autoNow", { name: now })} carriers={carriers.map(({ id, name }) => ({ id, name }))} />;
 }
 

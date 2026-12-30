@@ -1272,6 +1272,7 @@
   "asideHelp": "These subscribers won’t receive this issue. Fix what you can: the list updates itself until you confirm.",
   "reason": {
    "address": "{n, plural, one {# address to correct} other {# addresses to correct}}",
+   "area": "{n, plural, one {# outside the carriers’ areas} other {# outside the carriers’ areas}}",
    "missing": "{n, plural, one {# with no address or name} other {# with no address or name}}",
    "unpaid": "{n, plural, one {# unpaid} other {# unpaid}}",
    "holiday": "{n, plural, one {# away} other {# away}}",
@@ -1279,6 +1280,7 @@
   },
   "fix": {
    "address": "Open the subscriber to correct or confirm their address.",
+   "area": "Their plan is delivered by carrier only. Add their postcode to a carrier, or choose “Post” on their record.",
    "missing": "Add the address and the name on the envelope. Subscribers can also do it in their account.",
    "unpaid": "They come back to the list as soon as they have paid.",
    "holiday": "They asked to pause their deliveries on this date.",
@@ -1308,9 +1310,14 @@
    "copies": "Copies"
   },
   "part": "{name}: {n}",
-  "byPost": "By post",
   "lockedAll": "{n, plural, one {copy to deliver} other {copies to deliver}}",
-  "posted": "{n, plural, one {# copy goes by post.} other {# copies go by post.}}",
+  "ways": "{posted} by post · {carried} by carrier",
+  "way": {
+   "post": "By post",
+   "postHelp": "In the printer’s file",
+   "carrier": "By carrier",
+   "nobody": "No carrier for this issue"
+  },
   "rounds": "Rounds",
   "roundsHelp": "Open a round to print its list and note the copies not delivered.",
   "missed": "{n} not delivered"
@@ -1422,8 +1429,9 @@
    }
   },
   "servedBy": "Delivered by",
-  "auto": "According to the postcode",
-  "autoNow": "According to the postcode: {name}",
+  "auto": "According to the plan and address",
+  "autoNow": "According to the plan and address: {name}",
+  "nobody": "no carrier",
   "post": "Post",
   "round": "{name}’s round",
   "copies": "{n, plural, one {# copy} other {# copies}}",
@@ -1697,6 +1705,17 @@
   "optional": "Optional",
   "link": "Only for people with the link",
   "linkHelp": "For students, a fair, a partner. It doesn’t appear on your page.",
+  "printBy": "How the print edition gets there",
+  "by": {
+   "auto": "According to the address",
+   "post": "Always by post",
+   "carrier": "By carrier only"
+  },
+  "byHelp": {
+   "auto": "By a carrier if one covers the address, by post otherwise.",
+   "post": "Even if a carrier covers the address.",
+   "carrier": "Outside your carriers’ areas, the copy is set aside and you decide."
+  },
   "preview": "What your reader sees",
   "sell": "Put on sale",
   "edit": "Edit",

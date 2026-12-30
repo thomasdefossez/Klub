@@ -1272,6 +1272,7 @@
   "asideHelp": "Ces abonnés ne recevront pas ce numéro. Corrige ce que tu peux : la liste se met à jour jusqu’à la validation.",
   "reason": {
    "address": "{n, plural, one {# adresse à corriger} other {# adresses à corriger}}",
+   "area": "{n, plural, one {# hors des secteurs} other {# hors des secteurs}}",
    "missing": "{n, plural, one {# sans adresse ou sans nom} other {# sans adresse ou sans nom}}",
    "unpaid": "{n, plural, one {# impayé} other {# impayés}}",
    "holiday": "{n, plural, one {# en vacances} other {# en vacances}}",
@@ -1279,6 +1280,7 @@
   },
   "fix": {
    "address": "Ouvre la fiche pour corriger ou confirmer l’adresse.",
+   "area": "Leur offre est portée seulement. Ajoute leur code postal à un porteur, ou choisis « La poste » sur leur fiche.",
    "missing": "Ajoute l’adresse et le nom sur l’enveloppe. L’abonné peut aussi le faire dans son espace.",
    "unpaid": "Ils reviennent dans la liste dès qu’ils ont payé.",
    "holiday": "Ils ont demandé à suspendre leurs envois à cette date.",
@@ -1308,9 +1310,14 @@
    "copies": "Exemplaires"
   },
   "part": "{name} : {n}",
-  "byPost": "Par la poste",
   "lockedAll": "{n, plural, one {exemplaire à distribuer} other {exemplaires à distribuer}}",
-  "posted": "{n, plural, one {# exemplaire part par la poste.} other {# exemplaires partent par la poste.}}",
+  "ways": "{posted, plural, one {# posté} other {# postés}} · {carried, plural, one {# porté} other {# portés}}",
+  "way": {
+   "post": "{n, plural, one {Posté} other {Postés}}",
+   "postHelp": "Dans le fichier de l’imprimeur",
+   "carrier": "{n, plural, one {Porté} other {Portés}}",
+   "nobody": "Aucun porteur pour ce numéro"
+  },
   "rounds": "Tournées",
   "roundsHelp": "Ouvre une tournée pour imprimer sa feuille de route et noter les exemplaires non livrés.",
   "missed": "{n, plural, one {# non livré} other {# non livrés}}"
@@ -1422,8 +1429,9 @@
    }
   },
   "servedBy": "Livré par",
-  "auto": "Selon son code postal",
-  "autoNow": "Selon son code postal : {name}",
+  "auto": "Selon son offre et son adresse",
+  "autoNow": "Selon son offre et son adresse : {name}",
+  "nobody": "aucun porteur",
   "post": "La poste",
   "round": "Tournée de {name}",
   "copies": "{n, plural, one {# exemplaire} other {# exemplaires}}",
@@ -1697,6 +1705,17 @@
   "optional": "Facultatif",
   "link": "Réservée à ceux qui ont le lien",
   "linkHelp": "Pour des étudiants, un salon, un partenaire. Elle n’apparaît pas sur ta page.",
+  "printBy": "Comment le papier arrive",
+  "by": {
+   "auto": "Selon l’adresse",
+   "post": "Toujours posté",
+   "carrier": "Porté seulement"
+  },
+  "byHelp": {
+   "auto": "Porté si un porteur dessert l’adresse, sinon posté.",
+   "post": "Même si un porteur dessert l’adresse.",
+   "carrier": "Hors des secteurs de tes porteurs, l’exemplaire est mis de côté et tu décides."
+  },
   "preview": "Ce que voit ton lecteur",
   "sell": "Mettre en vente",
   "edit": "Modifier",

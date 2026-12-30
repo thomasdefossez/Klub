@@ -1272,6 +1272,7 @@
   "asideHelp": "Questi abbonati non riceveranno questo numero. Correggi quello che puoi: l’elenco si aggiorna fino alla conferma.",
   "reason": {
    "address": "{n, plural, one {# indirizzo da correggere} other {# indirizzi da correggere}}",
+   "area": "{n, plural, one {# fuori zona} other {# fuori zona}}",
    "missing": "{n, plural, one {# senza indirizzo o nome} other {# senza indirizzo o nome}}",
    "unpaid": "{n, plural, one {# non pagato} other {# non pagati}}",
    "holiday": "{n, plural, one {# in vacanza} other {# in vacanza}}",
@@ -1279,6 +1280,7 @@
   },
   "fix": {
    "address": "Apri la scheda per correggere o confermare l’indirizzo.",
+   "area": "La loro offerta prevede solo il portatore. Aggiungi il loro codice postale a un portatore o scegli «Posta» nella loro scheda.",
    "missing": "Aggiungi l’indirizzo e il nome sulla busta. Anche l’abbonato può farlo nella sua area.",
    "unpaid": "Tornano nell’elenco appena hanno pagato.",
    "holiday": "Hanno chiesto di sospendere le consegne in questa data.",
@@ -1308,9 +1310,14 @@
    "copies": "Copie"
   },
   "part": "{name}: {n}",
-  "byPost": "Per posta",
   "lockedAll": "{n, plural, one {copia da distribuire} other {copie da distribuire}}",
-  "posted": "{n, plural, one {# copia parte per posta.} other {# copie partono per posta.}}",
+  "ways": "{posted} per posta · {carried} con portatore",
+  "way": {
+   "post": "Per posta",
+   "postHelp": "Nel file della tipografia",
+   "carrier": "Con portatore",
+   "nobody": "Nessun portatore per questo numero"
+  },
   "rounds": "Giri di consegna",
   "roundsHelp": "Apri un giro per stampare l’elenco e segnare le copie non consegnate.",
   "missed": "{n, plural, one {# non consegnata} other {# non consegnate}}"
@@ -1422,8 +1429,9 @@
    }
   },
   "servedBy": "Consegnato da",
-  "auto": "In base al codice postale",
-  "autoNow": "In base al codice postale: {name}",
+  "auto": "In base all’offerta e all’indirizzo",
+  "autoNow": "In base all’offerta e all’indirizzo: {name}",
+  "nobody": "nessun portatore",
   "post": "Posta",
   "round": "Giro di {name}",
   "copies": "{n, plural, one {# copia} other {# copie}}",
@@ -1697,6 +1705,17 @@
   "optional": "Facoltativo",
   "link": "Solo per chi ha il link",
   "linkHelp": "Per studenti, una fiera, un partner. Non appare sulla tua pagina.",
+  "printBy": "Come arriva la copia cartacea",
+  "by": {
+   "auto": "In base all’indirizzo",
+   "post": "Sempre per posta",
+   "carrier": "Solo con portatore"
+  },
+  "byHelp": {
+   "auto": "Con un portatore se copre l’indirizzo, altrimenti per posta.",
+   "post": "Anche se un portatore copre l’indirizzo.",
+   "carrier": "Fuori dalle zone dei tuoi portatori, la copia è messa da parte e decidi tu."
+  },
   "preview": "Cosa vede il tuo lettore",
   "sell": "Metti in vendita",
   "edit": "Modifica",
