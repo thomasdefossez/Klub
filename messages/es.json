@@ -1220,6 +1220,24 @@
    "none": "Nada que añadir: dejas entrar a todos los robots de IA."
   }
  },
+ "sent": {
+  "title": "Números enviados",
+  "none": "Ningún número enviado por ahora.",
+  "post": "Por correo",
+  "carrier": "Repartidor: {name}",
+  "carried": "Con un repartidor",
+  "more": "{n, plural, one {Ver # número anterior} other {Ver # números anteriores}}",
+  "kept": "Se guardan 12 meses después de cada envío.",
+  "state": {
+   "planned": "Previsto",
+   "sent": "Enviado",
+   "returned": "Devuelto",
+   "missed": "No entregado",
+   "reported": "Avisado como no recibido",
+   "resent": "Reenviado",
+   "closed": "Aviso cerrado"
+  }
+ },
  "mailing": {
   "count": "{n, plural, one {# ejemplar no recibido pendiente} other {# ejemplares no recibidos pendientes}}",
   "lead": "Prepara un número: Klubo encuentra quién debe recibirlo y te da el archivo para tu imprenta.",

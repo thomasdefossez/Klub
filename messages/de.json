@@ -1220,6 +1220,24 @@
    "none": "Nichts hinzuzufügen: Du lässt alle KI-Bots herein."
   }
  },
+ "sent": {
+  "title": "Verschickte Ausgaben",
+  "none": "Noch keine Ausgabe verschickt.",
+  "post": "Per Post",
+  "carrier": "Zusteller: {name}",
+  "carried": "Durch einen Zusteller",
+  "more": "{n, plural, one {# ältere Ausgabe anzeigen} other {# ältere Ausgaben anzeigen}}",
+  "kept": "Wird 12 Monate nach jedem Versand aufbewahrt.",
+  "state": {
+   "planned": "Geplant",
+   "sent": "Verschickt",
+   "returned": "Zurückgekommen",
+   "missed": "Nicht zugestellt",
+   "reported": "Als fehlend gemeldet",
+   "resent": "Neu verschickt",
+   "closed": "Meldung geschlossen"
+  }
+ },
  "mailing": {
   "count": "{n, plural, one {# fehlendes Exemplar offen} other {# fehlende Exemplare offen}}",
   "lead": "Bereite eine Ausgabe vor: Klubo findet die Empfänger und gibt dir die Datei für deine Druckerei.",
