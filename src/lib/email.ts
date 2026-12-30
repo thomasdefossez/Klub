@@ -26,7 +26,7 @@ export const emailConfigured = () => emailIssues().length === 0;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export async function sendEmail(opts: { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string }) {
+export async function sendEmail(opts: { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string; /** ligne de subscriber_emails, renvoyée par Brevo avec la remise */ id?: string }) {
   if (!emailConfigured()) throw new Error("email not configured");
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -36,6 +36,7 @@ export async function sendEmail(opts: { to: string; replyTo?: string; fromName: 
       sender: { name: opts.fromName.slice(0, 70), email: fromAddress() },
       to: [{ email: opts.to }],
       ...(opts.replyTo ? { replyTo: { email: opts.replyTo } } : {}),
+      ...(opts.id ? { headers: { "X-Mailin-custom": opts.id } } : {}),
       subject: opts.subject,
       textContent: opts.text,
       htmlContent: opts.html,

@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { getTranslations } from "next-intl/server";
 import { isLocale, defaultLocale, type Locale } from "@/i18n/routing";
-import { journeyEvents, recordEvents } from "@/lib/activity";
+import { recordJourney } from "@/lib/activity";
 import { saveShipping } from "@/lib/mailings";
 import type { Offer, Period } from "@/lib/offers";
 import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
@@ -64,7 +64,7 @@ export async function refresh(p: PayPal, r: Row): Promise<Applied["result"]> {
         address: { line1: a.address?.address_line_1 ?? null, line2: a.address?.address_line_2 ?? null, postal_code: a.address?.postal_code ?? null, city: a.address?.admin_area_2 ?? null, country: a.address?.country_code ?? null },
       } as Parameters<typeof saveShipping>[2]);
     }
-    if (applied.journey) await recordEvents(r.tenant_id, applied.subscriber, journeyEvents(applied.journey));
+    if (applied.journey) await recordJourney(r.tenant_id, applied.subscriber, applied.journey);
     await sendSubscriberEmail({ ...ids, kind: "welcome", ref: r.id, locale: applied.locale });
   }
   const owed = applied.now === "late" || applied.now === "unpaid";

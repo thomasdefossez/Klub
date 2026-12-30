@@ -53,6 +53,7 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   const curl = `curl ${base}/api/paywall/access \\\n  -H "Authorization: Bearer $KLUBO_SECRET_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"token":"<cookie klubo_token>","visitor":"<cookie klubo_visitor>","page":"/politique/budget","referrer":"https://www.google.fr/"}'\n\n# → {"access":true,"status":"active","plan":"month","expires":"…"}\n# → {"access":true,"reason":"free","visitor":"…"}   (cookie klubo_visitor)\n# → {"access":false,"reason":"limit"}`;
   const php = `<?php\n// Avant tout affichage : la fonction peut poser un cookie.\nfunction klubo_access(): bool {\n  $ch = curl_init('${base}/api/paywall/access');\n  curl_setopt_array($ch, [\n    CURLOPT_POST => true,\n    CURLOPT_RETURNTRANSFER => true,\n    CURLOPT_TIMEOUT => 3,\n    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . getenv('KLUBO_SECRET_KEY'), 'Content-Type: application/json'],\n    CURLOPT_POSTFIELDS => json_encode([\n      'token' => $_COOKIE['klubo_token'] ?? '',\n      'visitor' => $_COOKIE['klubo_visitor'] ?? '',\n      'page' => $_SERVER['REQUEST_URI'],\n      'referrer' => $_SERVER['HTTP_REFERER'] ?? '',\n    ]),\n  ]);\n  $res = json_decode(curl_exec($ch) ?: '{}', true);\n  if (!empty($res['visitor'])) {\n    setcookie('klubo_visitor', $res['visitor'], ['expires' => time() + 31536000, 'path' => '/', 'secure' => true, 'samesite' => 'Lax']);\n  }\n  return !empty($res['access']);\n}\n// echo klubo_access() ? $article_complet : $chapeau;`;
   const node = `async function kluboAccess(req, res) {\n  const r = await fetch("${base}/api/paywall/access", {\n    method: "POST",\n    headers: { Authorization: \`Bearer \${process.env.KLUBO_SECRET_KEY}\`, "Content-Type": "application/json" },\n    body: JSON.stringify({\n      token: req.cookies?.klubo_token,\n      visitor: req.cookies?.klubo_visitor,\n      page: req.originalUrl,\n      referrer: req.get("referer"),\n    }),\n    signal: AbortSignal.timeout(3000),\n  }).catch(() => null);\n  if (!r?.ok) return false;\n  const { access, visitor } = await r.json();\n  if (visitor) res.cookie("klubo_visitor", visitor, { maxAge: 31536000000, path: "/", secure: true, sameSite: "lax" });\n  return access === true;\n}`;
+  const consent = `<script>\n  // kluboChoice(true) / kluboChoice(false)\n  function kluboChoice(ok) {\n    window.kluboConsent = ok;\n    if (window.Klubo) Klubo.consent(ok);\n  }\n</script>`;
   const date = k.secret_created_at ? new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long" }).format(new Date(k.secret_created_at)) : "";
 
   return (
@@ -118,6 +119,12 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
         <h3>{t("paywall.step4Title")}</h3>
         <p>{t("paywall.step4Lead")}</p>
         <Snippet code={accountLink} />
+        </section>
+        <section>
+        <h3>{t("paywall.step5Title")}</h3>
+        <p>{t("paywall.step5Lead")}</p>
+        <Snippet code={consent} />
+        <p className="hint">{t("paywall.step5Hint")}</p>
         </section>
         </div>
       </details>

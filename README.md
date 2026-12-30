@@ -81,7 +81,14 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 
 ## Activité d'un abonné
 
-La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.
+La fiche d'un abonné montre ses paywalls affichés et cliqués, articles lus, origine, navigateur et appareil, connexions, étapes de paiement, e-mails envoyés et la vie de son abonnement (`subscriber_events`, `subscriber_emails`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés.
+
+- **Accord du lecteur.** `paywall.js` n'envoie la navigation que si le site du média a transmis un accord : `Klubo.consent(true)` ou `Klubo.consent(false)`, à chaque page et à chaque changement (ou `window.kluboConsent` avant le chargement du script). Le dernier choix est gardé sur l'abonné (`tracking`). Sans accord, l'accès marche, rien n'est suivi, et le lecteur n'entre jamais dans la liste « À risque ».
+- **Avant l'abonnement.** Avec l'accord, le parcours voyage dans le lien « S'abonner » puis dans la session de paiement : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas.
+- **Ce qu'on garde.** Le chemin de la page, le domaine d'origine (ou `utm_source`), la famille de navigateur et d'appareil (`src/lib/origin.ts`). Effacé après 12 mois par le passage quotidien.
+- **E-mails.** Brevo annonce la remise sur `/api/webhooks/brevo`. À régler une fois : une valeur au hasard (24 caractères minimum) dans `BREVO_WEBHOOK_SECRET` sur Vercel (Production, type Secret), puis dans Brevo un webhook transactionnel vers `https://<app>/api/webhooks/brevo`, authentification par jeton (`bearer`) avec la même valeur, événements `delivered`, `softBounce`, `hardBounce`, `blocked`, `invalid`, `spam`. Sans ce réglage, les e-mails restent « envoyés ». L'ouverture n'est pas suivie : la CNIL demande l'accord du lecteur.
+
+Les migrations `20261223000018_subscriber_activity.sql` et `20261230000051_activity_plus.sql` doivent être appliquées **avant** de déployer le code.
 
 ## Listes d'abonnés
 
