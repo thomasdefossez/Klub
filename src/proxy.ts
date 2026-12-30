@@ -25,7 +25,8 @@ function csp(nonce: string, supabaseUrl: string, tiles = "") {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' blob: data: ${supabaseUrl}${tiles}`,
     "font-src 'self'",
-    `connect-src 'self' ${supabaseUrl}`,
+    `connect-src 'self' ${supabaseUrl}${tiles}`,
+    "worker-src 'self'", // dessin de la carte des tournées
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://accounts.google.com " + supabaseUrl,
