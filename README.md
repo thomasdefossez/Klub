@@ -149,6 +149,7 @@ Option payante `print`, pour les médias qui postent un magazine ou un journal. 
 - **Envoi** (`/app/mailings`) : un numéro et une date. `mailing_candidates` prend les abonnés actifs dont la formule comprend le papier et met de côté les adresses à corriger, sans adresse, impayés, en vacances, ou résiliés avant l'envoi. La validation (`mailing_lock`) fige la liste ; le fichier CSV est trié par pays puis code postal.
 - **Adresses à l'étranger ou non vérifiées** : servies quand même, telles que saisies.
 - **Retour** : « Marquer revenu » passe l'adresse « à confirmer », l'abonné n'est plus servi avant correction.
+- **Fiche abonné** : « Numéros envoyés » liste ses exemplaires des 12 derniers mois et leur suite (revenu, non livré, signalé, renvoyé). Gestionnaires seulement.
 - **Espace abonné** : adresse, suspension (six mois au plus, sans effet sur le prix), et « Je ne l'ai pas reçu » de 7 à 60 jours après l'envoi. L'équipe renvoie un exemplaire elle-même, puis le note.
 - Conservation : noms et adresses de chaque envoi 12 mois, puis effacement par le passage quotidien ; effacement immédiat à l'anonymisation. Les compteurs restent.
 - La migration `20261224000029_mailings.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
