@@ -245,6 +245,7 @@ export const PRIVACY: LegalDoc = {
             ["Stancer", "Paiements par carte, si l’organisation l’a choisi à la place de Stripe", "[[à vérifier]]"],
             ["PayPal", "Paiements, si l’organisation le propose et que vous le choisissez", "[[à vérifier]]"],
             ["Brevo", "Envoi des e-mails", "[[à vérifier]]"],
+            ["Resend", "Envoi des e-mails, si Klubo l’utilise à la place de Brevo", "Envoi possible depuis l’Irlande, données conservées aux États-Unis"],
             ["Anthropic", "Assistant et création de page par IA", "Traitement non garanti dans l’Union européenne"],
             ["Google", "Connexion avec un compte Google, si vous la choisissez", "[[à vérifier]]"],
             ["IGN (Géoplateforme)", "Vérification d’une adresse postale. Pour les tournées de portage : position des adresses, trajet et fond de carte. Tout est envoyé sans nom ni e-mail ; pour le fond de carte, l’IGN reçoit l’adresse IP du membre de l’équipe qui regarde la carte", "France"],

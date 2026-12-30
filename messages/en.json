@@ -411,6 +411,9 @@
    "brevo_missing": "BREVO_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
    "brevo_smtp_key": "BREVO_API_KEY is an SMTP key (xsmtpsib-…). Use an API key instead (xkeysib-…, Brevo › SMTP & API › API keys).",
    "brevo_format": "BREVO_API_KEY doesn’t look like a Brevo API key (it should start with xkeysib-).",
+   "provider_unknown": "EMAIL_PROVIDER must be brevo or resend in Vercel (Production).",
+   "resend_missing": "RESEND_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
+   "resend_format": "RESEND_API_KEY doesn’t look like a Resend API key (it should start with re_).",
    "from_missing": "EMAIL_FROM is missing in Vercel (Production).",
    "from_format": "EMAIL_FROM isn’t a valid email address."
   },
