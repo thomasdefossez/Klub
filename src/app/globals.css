@@ -470,12 +470,11 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 /* Carte des tournées */
 .map-cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}.map-cols>*{min-width:0}
 .map{height:min(72vh,720px);min-height:320px;border:var(--b);border-radius:28px;overflow:hidden;background:#fff;isolation:isolate;font:inherit}
-.map .leaflet-tile-pane{filter:saturate(.45) brightness(1.06)}
-.map .leaflet-bar{border:var(--b);border-radius:14px;overflow:hidden}.map .leaflet-bar a{width:44px;height:44px;line-height:42px;color:var(--ink)}
-.map .leaflet-control-attribution{font:13px var(--fb);color:var(--ink);background:#fffc;padding:2px 10px}
-.map-pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:var(--b);border-radius:99px;font:700 14px/1 var(--fb);color:var(--ink);background:var(--c)}
+.map .maplibregl-ctrl-group{border:var(--b);border-radius:14px;overflow:hidden;box-shadow:none}.map .maplibregl-ctrl-group button{width:42px;height:42px}
+.map .maplibregl-ctrl.maplibregl-ctrl-attrib{font:13px var(--fb);color:var(--ink);background:#fffc;border-radius:14px;margin:0 12px 8px;padding:2px 10px}
+.map-pin{padding:0;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:var(--b);border-radius:99px;font:700 14px/1 var(--fb);color:var(--ink);background:var(--c)}
 .map-pin.near{border-style:dashed}.map-pin.on{outline:4px solid var(--pink)}
-.map-depot{display:flex;align-items:center;justify-content:center;width:max-content;height:28px;padding:0 10px;transform:translate(-50%,-50%);border-radius:8px;background:var(--ink);color:#fff;font:700 13px/1 var(--fb)}
+.map-depot{display:flex;align-items:center;justify-content:center;width:max-content;height:28px;padding:0 10px;border-radius:8px;background:var(--ink);color:#fff;font:700 13px/1 var(--fb)}
 .map-dot{display:inline-block;flex:none;width:14px;height:14px;margin-right:8px;border:2px solid var(--ink);border-radius:50%;background:var(--c)}
 .map-tour{max-height:420px;overflow:auto}
 .map-tour button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;padding:8px 4px;border:0;border-top:2px dashed #CFC4F5;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
