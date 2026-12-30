@@ -1,4 +1,5 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import { getTranslations } from "next-intl/server";
 import { intlLocale, type Locale } from "@/i18n/routing";
 import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
@@ -18,7 +19,7 @@ export async function sendCancelEmail(c: MailContext, until: number | null): Pro
   const t = await getTranslations({ locale: c.locale, namespace: "mail" });
   const fmt = dayIn(c.locale);
   const brand = c.site.name;
-  return sendReaderEmail(c, t("cancelled.subject", { brand }), t("cancelled.title"), [
+  return sendReaderEmail(c, "cancel_confirmed", t("cancelled.subject", { brand }), t("cancelled.title"), [
     t("cancelled.body", { brand, date: fmt.format(new Date()) }),
     until ? t("cancelled.until", { date: fmt.format(new Date(until * 1000)) }) : t("cancelled.now"),
   ]);
@@ -31,14 +32,15 @@ export async function sendSwitchEmail(c: MailContext, priceCents: number, on: Da
   const money = (cents: number) => new Intl.NumberFormat(intlLocale[c.locale], { style: "currency", currency: "EUR" }).format(cents / 100);
   const date = dayIn(c.locale).format(on);
   const price = money(priceCents);
-  await sendReaderEmail(c, t("switched.subject", { brand }), t("switched.title"), [
+  await sendReaderEmail(c, "plan_changed", t("switched.subject", { brand }), t("switched.title"), [
     how === "month" ? t("switched.month", { brand, date, price }) : "paid" in how ? t("switched.year", { brand, date, amount: money(how.paid), price }) : t(`switched.paypal.${how.later}`, { brand, date, price }),
   ]);
 }
 
 /** Email aux couleurs du client. Un échec d'envoi n'annule pas l'action du lecteur. */
-async function sendReaderEmail(c: MailContext, subject: string, title: string, paragraphs: string[]): Promise<boolean> {
+async function sendReaderEmail(c: MailContext, kind: "cancel_confirmed" | "plan_changed", subject: string, title: string, paragraphs: string[]): Promise<boolean> {
   if (!emailConfigured() || c.reader.email.endsWith("@example.com")) return false;
+  const id = randomUUID();
   try {
     const { data } = await adminClient().from("brand_settings").select("primary_color, logo_path").eq("tenant_id", c.site.tenantId).maybeSingle();
     const b = data as { primary_color: string; logo_path: string | null } | null;
@@ -46,7 +48,11 @@ async function sendReaderEmail(c: MailContext, subject: string, title: string, p
     const brand = c.site.name;
     const cta = { label: t("cancelled.cta"), url: c.urls.absolute };
     const footer = t("footer", { brand });
+    // Notée sur la fiche de l'abonné. Si la note échoue, la confirmation part quand même.
+    const { error } = await adminClient().from("subscriber_emails").insert({ id, tenant_id: c.site.tenantId, subscriber_id: c.reader.id, kind, ref: id } as never);
+    if (error) console.error("reader email log", error.code);
     await sendEmail({
+      id,
       to: c.reader.email,
       fromName: brand,
       subject,
@@ -55,6 +61,7 @@ async function sendReaderEmail(c: MailContext, subject: string, title: string, p
     });
     return true;
   } catch (e) {
+    await adminClient().from("subscriber_emails").delete().eq("id", id);
     console.error("reader email failed", e instanceof Error ? e.message : "unknown");
     return false;
   }

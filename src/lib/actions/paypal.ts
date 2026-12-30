@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { defaultLocale, isLocale } from "@/i18n/routing";
@@ -40,7 +41,7 @@ export async function startPayPal(_: CheckoutState, fd: FormData): Promise<Check
     const host = (dom as { hostname: string } | null)?.hostname;
     const base = host ? `https://${host}/${locale}` : `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`;
     const paper = offer.print && (await hasOption(tenant.id, "print"));
-    url = await startSubscription({ tenant, offer, paper, journey: journeyMetadata(fd), locale, base });
+    url = await startSubscription({ tenant, offer, paper, journey: journeyMetadata(fd, (await headers()).get("user-agent")), locale, base });
   } catch (e) {
     console.error("paypal checkout failed", e instanceof Error ? e.message : "unknown");
     return { error: "genericError" };

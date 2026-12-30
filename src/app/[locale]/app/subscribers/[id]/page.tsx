@@ -38,7 +38,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
@@ -120,7 +120,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
               <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}</span><span>{eur(p.amount_cents)}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
             )) : <p className="note">{t("subs.noPayments")}</p>}
           </section>}
-          {!s.anonymized_at && !org && <SubscriberActivity subscriberId={s.id} locale={locale} query={query} />}
+          {!s.anonymized_at && !org && <SubscriberActivity subscriberId={s.id} tracking={s.tracking === null ? null : { on: s.tracking, at: s.tracking_at }} locale={locale} query={query} />}
           {!s.anonymized_at && <section className="box">
             <h2>{t("subs.notes")}</h2>
             <form action={saveNote} className="stack">

@@ -1,4 +1,5 @@
 "use server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -110,7 +111,7 @@ export async function subscribeWithStancer(_: BuyerState, fd: FormData): Promise
     }
     const host = (dom as { hostname: string } | null)?.hostname;
     const base = host ? `https://${host}/${locale}` : `${env().NEXT_PUBLIC_SITE_URL}/${locale}/s/${tenant.slug}`;
-    url = await startSubscription({ tenant, offer, buyer: { email: email.data, first: first.data, last: last.data, address }, journey: journeyMetadata(fd), locale, base });
+    url = await startSubscription({ tenant, offer, buyer: { email: email.data, first: first.data, last: last.data, address }, journey: journeyMetadata(fd, (await headers()).get("user-agent")), locale, base });
   } catch (e) {
     console.error("stancer checkout failed", e instanceof Error ? e.message : "unknown"); // jamais l'identité de la personne
     return fail("failed");

@@ -39,7 +39,7 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
     const payer = i.kind === "payment_failed" || i.kind === "payment_reminder" ? s?.payers?.email : null;
     const to = payer ?? s?.email;
     if (!s || !to || to.endsWith("@example.com")) return "skipped"; // jamais vers les données de démonstration
-    const { error: dup } = await db.from("subscriber_emails").insert({ tenant_id: i.tenantId, subscriber_id: i.subscriberId, kind: i.kind, ref: i.ref.slice(0, 120) } as never);
+    const { data: row, error: dup } = await db.from("subscriber_emails").insert({ tenant_id: i.tenantId, subscriber_id: i.subscriberId, kind: i.kind, ref: i.ref.slice(0, 120), to_payer: !!payer } as never).select("id").single();
     if (dup) {
       if (dup.code === "23505") return "duplicate"; // déjà envoyé (ou en cours)
       throw new Error(dup.message);
@@ -100,6 +100,7 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
     const footer = payer ? name : t("footer", { brand: name }); // « votre abonnement » serait faux pour un payeur
     try {
       await sendEmail({
+        id: (row as { id: string }).id,
         to,
         fromName: name,
         subject,

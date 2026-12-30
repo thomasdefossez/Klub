@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { adminClient } from "@/lib/supabase/admin";
-import { journeyEvents, recordEvents } from "@/lib/activity";
+import { recordJourney } from "@/lib/activity";
 import { storeAddress } from "@/lib/mailings";
 import { stancerFor, stancerLive, StancerError, StancerNotConnected, type Stancer } from "@/lib/stancer";
 import { cardExpired, cardOf, customerBody, dateOf, fullyRefunded, intentOutcome, label, paymentOutcome, payUrl, ref, unfinished, validSignature, VERIFY_CENTS, type StancerIntent, type StancerPayment } from "@/lib/stancer-rules";
@@ -71,7 +71,7 @@ async function record(tenantId: string, chargeId: string, paymentId: string, see
       const { recipient, ...address } = r.address;
       await storeAddress(tenantId, r.subscriber, address, recipient).catch((e) => console.error("stancer: address not saved", reason(e)));
     }
-    if (r.journey) await recordEvents(tenantId, r.subscriber, journeyEvents(r.journey));
+    if (r.journey) await recordJourney(tenantId, r.subscriber, r.journey);
     if (r.address || r.journey) check(await db.from("stancer_subscriptions").update({ address: null, journey: null } as never).eq("id", r.subscription));
     await sendSubscriberEmail({ ...ids, kind: "welcome", ref: r.subscription, locale: r.locale });
   }

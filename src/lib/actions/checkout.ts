@@ -1,4 +1,5 @@
 "use server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isLocale, defaultLocale } from "@/i18n/routing";
@@ -57,7 +58,7 @@ export async function startCheckout(_: CheckoutState, fd: FormData): Promise<Che
         billing_address_collection: "required",
         // Papier compris : Stripe demande le nom et l'adresse de livraison, repris au retour du webhook
         ...(paper && { shipping_address_collection: { allowed_countries: [...addressCountries] } }),
-        metadata: { klubo_offer_id: offer.id, ...journeyMetadata(fd) },
+        metadata: { klubo_offer_id: offer.id, ...journeyMetadata(fd, (await headers()).get("user-agent")) },
         subscription_data: { ...(tax && { default_tax_rates: [tax] }), metadata: { klubo_offer_id: offer.id, klubo_tenant_id: tenant.id, klubo_locale: locale } },
       },
       { stripeAccount: account.account_id },

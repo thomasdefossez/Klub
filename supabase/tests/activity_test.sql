@@ -104,3 +104,45 @@ begin
   assert (select count(*) from public.subscriber_events where subscriber_id = x) = 0, 'cascade';
 end $$;
 select 'ALL ACTIVITY TESTS PASSED';
+
+-- A5. E-mails, accord du lecteur, appareil
+insert into public.subscribers(tenant_id, email) values (:'tl', 'plus@r.fr') returning id as p \gset
+insert into public.subscriber_emails(tenant_id, subscriber_id, kind, ref) values (:'tl', :'p', 'welcome', 'a5_1') returning id as m1 \gset
+insert into public.subscriber_emails(tenant_id, subscriber_id, kind, ref, to_payer) values (:'tl', :'p', 'payment_failed', 'a5_2', true);
+select set_config('t.p', :'p', false), set_config('t.m1', :'m1', false);
+do $$
+declare p uuid := current_setting('t.p')::uuid; m uuid := current_setting('t.m1')::uuid; tl uuid := current_setting('t.tl')::uuid;
+begin
+  perform public.record_email_delivery(m, 'delivered', now());
+  perform public.record_email_delivery(m, 'soft_bounced', now());
+  assert (select delivery from public.subscriber_emails where id = m) = 'delivered', 'un état en retard ne fait pas reculer';
+  perform public.record_email_delivery(m, 'spam', now());
+  assert (select delivery from public.subscriber_emails where id = m) = 'spam', 'signalé après réception';
+  perform public.set_subscriber_tracking(current_setting('t.tm')::uuid, p, true);
+  assert (select tracking is null from public.subscribers where id = p), 'accord noté par une autre marque';
+  perform public.set_subscriber_tracking(tl, p, true);
+  perform public.record_subscriber_event(tl, p, 'paywall_view', '/a', 'linkedin.com', now(), 'mobile', 'Safari');
+  perform public.record_subscriber_event(tl, p, 'paywall_click', '/a', 'linkedin.com', now(), 'mobile', 'Safari');
+end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000a8');
+do $$
+declare p uuid := current_setting('t.p')::uuid; j jsonb := public.subscriber_activity_summary(current_setting('t.p')::uuid, now() - interval '30 days');
+begin
+  assert (select array_agg(mail) from public.subscriber_activity where subscriber_id = p and type like 'email_%') = array['welcome'], 'e-mail du payeur montré à tort';
+  assert j->'counts'->>'paywall_click' = '1' and j->'counts'->>'email_spam' = '1', 'clic et e-mail comptés';
+  assert j->'sources' = '[{"n": 1, "source": "linkedin.com"}]'::jsonb and j->'devices' = '[{"n": 1, "device": "mobile", "browser": "Safari"}]'::jsonb, 'origine et appareil';
+  begin perform public.record_email_delivery(current_setting('t.m1')::uuid, 'spam', now()); raise exception 'remise ouverte aux membres';
+  exception when insufficient_privilege then null; end;
+  begin perform public.set_subscriber_tracking(current_setting('t.tl')::uuid, p, true); raise exception 'accord ouvert aux membres';
+  exception when insufficient_privilege then null; end;
+  begin update public.subscribers set tracking = true where id = p; raise exception 'accord modifiable par le média';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$
+declare p uuid := current_setting('t.p')::uuid;
+begin
+  perform public.anonymize_subscriber(current_setting('t.tl')::uuid, p, null);
+  assert (select tracking is null and tracking_at is null from public.subscribers where id = p), 'accord gardé après anonymisation';
+end $$;
+select 'ACTIVITY PLUS PASSED';
