@@ -84,36 +84,40 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         })}
       </div>
 
-      <section className="box">
-        <h2>{t("dash.curve")}</h2>
-        <ActiveChart points={points} label={t("dash.curve")} monthFmt={(d) => f.dateTime(d, { month: "short" })} numFmt={(n) => f.number(n)} />
-      </section>
-
-      <div className="duo">
-        <section className="box">
-          <h2>{t("dash.todoTitle")}</h2>
-          {todo.length ? (
-            <div className="list">
-              {todo.slice(0, 3).map((x) => (
-                <Link key={x.text} className="li" href={x.href}><span aria-hidden="true">👉</span><span style={{ flex: 1, fontWeight: 700 }}>{x.text}</span><span aria-hidden="true">→</span></Link>
-              ))}
-            </div>
-          ) : <p className="note">{t("dash.todo.none")}</p>}
-        </section>
-        <section className="box">
-          <div className="row between"><h2>{t("dash.latest")}</h2><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("dash.seeAll")}</Link></div>
-          {latestQ.data?.length ? (
-            <div className="list">
-              {latestQ.data.map((s) => (
-                <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
-                  <span className="av">{initials(subscriberName(s, t("subs.anon.name")))}</span>
-                  <span style={{ flex: 1 }}><b>{subscriberName(s, t("subs.anon.name"))}</b><br /><span className="s">{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
-                  <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
-                </Link>
-              ))}
-            </div>
-          ) : <p className="note">{t("dash.empty")}</p>}
-        </section>
+      <div className="cols">
+        <div className="main">
+          <section className="box">
+            <h2>{t("dash.curve")}</h2>
+            <ActiveChart points={points} label={t("dash.curve")} monthFmt={(d) => f.dateTime(d, { month: "short" })} numFmt={(n) => f.number(n)} />
+          </section>
+          <section className="box">
+            <h2>{t("dash.todoTitle")}</h2>
+            {todo.length ? (
+              <div className="list">
+                {todo.slice(0, 3).map((x) => (
+                  <Link key={x.text} className="li" href={x.href}><span aria-hidden="true">👉</span><span style={{ flex: 1, fontWeight: 700 }}>{x.text}</span><span aria-hidden="true">→</span></Link>
+                ))}
+              </div>
+            ) : <p className="note">{t("dash.todo.none")}</p>}
+          </section>
+        </div>
+        <div className="side">
+          <section className="box">
+            <h2>{t("dash.latest")}</h2>
+            {latestQ.data?.length ? (
+              <div className="list">
+                {latestQ.data.map((s) => (
+                  <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
+                    <span className="av">{initials(subscriberName(s, t("subs.anon.name")))}</span>
+                    <span style={{ flex: 1 }}><b>{subscriberName(s, t("subs.anon.name"))}</b><br /><span className="s">{f.dateTime(new Date(s.started_at), { dateStyle: "medium" })}</span></span>
+                    <span className={`tag ${s.status}`}>{t(`subs.status.${s.status}`)}</span>
+                  </Link>
+                ))}
+              </div>
+            ) : <p className="note">{t("dash.empty")}</p>}
+            {!!latestQ.data?.length && <div><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("dash.seeAll")}</Link></div>}
+          </section>
+        </div>
       </div>
     </>
   );

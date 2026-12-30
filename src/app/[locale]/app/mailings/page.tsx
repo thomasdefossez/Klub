@@ -39,59 +39,65 @@ export default async function Mailings({ params, searchParams }: { params: Promi
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.mailings")}</h1>
         <p className="hint">{t("mailing.lead")}</p>
       </div>
-      {!paper ? (
-        <section className="box">
-          <p style={{ margin: 0 }}>{t("mailing.noOffer")}</p>
-          <div><Link className="btn" href={`/${locale}/app/offers?paper=1`}>{t("mailing.toOffers")}</Link></div>
-        </section>
-      ) : edit && (
-        <section className="box">
-          <h2>{t("mailing.new")}</h2>
-          <NewMailing today={parisDay()} />
-        </section>
-      )}
-      {carriers && (
-        <section className="box">
-          <div className="row between">
-            <div style={{ flex: "1 1 260px" }}><h2>{t("delivery.title")}</h2><p className="hint">{carriers.length ? carriers.slice(0, 4).map((c) => c.name).join(", ") + (carriers.length > 4 ? "…" : "") : t("delivery.first")}</p></div>
-            <Link className="ghost" href={`/${locale}/app/mailings/carriers`}>{t(carriers.length ? "delivery.manage" : "delivery.new")}</Link>
-          </div>
-        </section>
-      )}
-      {reports.length > 0 && (
-        <section className="box">
-          <div><h2>{t("mailing.reports")}</h2><p className="hint">{t("mailing.reportsHelp")}{!!carriers?.length && ` ${t("delivery.reportNote")}`}</p></div>
-          <div className="list">
-            {reports.map((r) => (
-              <div className="li" key={r.id}>
-                <span className="ship-who"><Link href={`/${locale}/app/subscribers/${r.subscriber_id}`}><b>{r.recipient}</b></Link> · {r.mailings.title}<br /><span className="s">{[r.line1, r.line2, `${r.postcode} ${r.city}`, r.country !== "FR" && r.country].filter(Boolean).join(", ")}</span></span>
-                {edit && <ReportButtons id={r.id} name={r.recipient} />}
+      <div className="cols">
+        <div className="side">
+          {!paper ? (
+            <section className="box">
+              <p style={{ margin: 0 }}>{t("mailing.noOffer")}</p>
+              <div><Link className="btn" href={`/${locale}/app/offers?paper=1`}>{t("mailing.toOffers")}</Link></div>
+            </section>
+          ) : edit && (
+            <section className="box">
+              <h2>{t("mailing.new")}</h2>
+              <NewMailing today={parisDay()} />
+            </section>
+          )}
+          {carriers && (
+            <section className="box">
+              <div className="row between">
+                <div style={{ flex: "1 1 260px" }}><h2>{t("delivery.title")}</h2><p className="hint">{carriers.length ? carriers.slice(0, 4).map((c) => c.name).join(", ") + (carriers.length > 4 ? "…" : "") : t("delivery.first")}</p></div>
+                <Link className="ghost" href={`/${locale}/app/mailings/carriers`}>{t(carriers.length ? "delivery.manage" : "delivery.new")}</Link>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
-      <section className="box">
-        <h2>{t("mailing.history")}</h2>
-        {data?.length ? (
-          <div className="list">
-            {data.map((m) => (
-              <Link key={m.id} className="li" href={`/${locale}/app/mailings/${m.id}`}>
-                <span className="ship-who"><b>{m.title}</b><br /><span className="s">{f.dateTime(new Date(`${m.ship_on}T12:00:00Z`), { dateStyle: "long", timeZone: "UTC" })}</span></span>
-                {m.copies !== null && <span>{t("mailing.copies", { n: m.copies })}</span>}
-                <span className={`tag ${m.status === "ready" ? "active" : "pending"}`}>{t(`mailing.status.${m.status}`)}</span>
-              </Link>
-            ))}
-          </div>
-        ) : <p className="note" style={{ margin: 0 }}>{t("mailing.none")}</p>}
-      </section>
-      {pages > 1 && (
-        <nav className="row between" aria-label={t("subs.pager")}>
-          {page > 1 ? <Link className="ghost" href={`?p=${page - 1}`} rel="prev">{t("subs.prev")}</Link> : <span />}
-          <span className="s">{t("subs.page", { from: (page - 1) * PER + 1, to: Math.min(page * PER, total), total })}</span>
-          {page < pages ? <Link className="ghost" href={`?p=${page + 1}`} rel="next">{t("subs.next")}</Link> : <span />}
-        </nav>
-      )}
+            </section>
+          )}
+        </div>
+        <div className="main">
+          {reports.length > 0 && (
+            <section className="box">
+              <div><h2>{t("mailing.reports")}</h2><p className="hint">{t("mailing.reportsHelp")}{!!carriers?.length && ` ${t("delivery.reportNote")}`}</p></div>
+              <div className="list">
+                {reports.map((r) => (
+                  <div className="li" key={r.id}>
+                    <span className="ship-who"><Link href={`/${locale}/app/subscribers/${r.subscriber_id}`}><b>{r.recipient}</b></Link> · {r.mailings.title}<br /><span className="s">{[r.line1, r.line2, `${r.postcode} ${r.city}`, r.country !== "FR" && r.country].filter(Boolean).join(", ")}</span></span>
+                    {edit && <ReportButtons id={r.id} name={r.recipient} />}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          <section className="box">
+            <h2>{t("mailing.history")}</h2>
+            {data?.length ? (
+              <div className="list">
+                {data.map((m) => (
+                  <Link key={m.id} className="li" href={`/${locale}/app/mailings/${m.id}`}>
+                    <span className="ship-who"><b>{m.title}</b><br /><span className="s">{f.dateTime(new Date(`${m.ship_on}T12:00:00Z`), { dateStyle: "long", timeZone: "UTC" })}</span></span>
+                    {m.copies !== null && <span>{t("mailing.copies", { n: m.copies })}</span>}
+                    <span className={`tag ${m.status === "ready" ? "active" : "pending"}`}>{t(`mailing.status.${m.status}`)}</span>
+                  </Link>
+                ))}
+              </div>
+            ) : <p className="note" style={{ margin: 0 }}>{t("mailing.none")}</p>}
+          </section>
+          {pages > 1 && (
+            <nav className="row between" aria-label={t("subs.pager")}>
+              {page > 1 ? <Link className="ghost" href={`?p=${page - 1}`} rel="prev">{t("subs.prev")}</Link> : <span />}
+              <span className="s">{t("subs.page", { from: (page - 1) * PER + 1, to: Math.min(page * PER, total), total })}</span>
+              {page < pages ? <Link className="ghost" href={`?p=${page + 1}`} rel="next">{t("subs.next")}</Link> : <span />}
+            </nav>
+          )}
+        </div>
+      </div>
     </>
   );
 }

@@ -45,35 +45,41 @@ export default async function Offers({ params, searchParams }: { params: Promise
       {done && <p className="msg" role="status" style={{ margin: 0 }}>{t("offers.done")}</p>}
       {paper && edit && <p className="msg" style={{ margin: 0 }}>{t("offers.paper")}</p>}
       {!offers.some((o) => o.active && !o.link_only) && <p className="msg" style={{ margin: 0 }}>{t("offers.none")}</p>}
-      {offers.map((o) => {
-        const name = o.name ?? t(`offer.${o.kind}`);
-        const tag = !o.active ? "off" : o.link_only ? "link" : "on";
-        return (
-          <section className={`offer-row ${tag}`} key={o.id} aria-label={name}>
-            <div>
-              <div className="row"><h2>{name}</h2><span className={`tag ${tag === "on" ? "active" : tag === "link" ? "pending" : ""}`}>{t(`offers.tag.${tag}`)}</span>{o.print && <span className="tag">{t("offer.print")}</span>}</div>
-              <p>{priceLine(o)}</p>
-              {!o.active && <p className="s">{t("offers.offHelp")}</p>}
-            </div>
-            <div className="row">
-              {o.active && o.link_only && <CopyLink url={`${base}?offer=${o.id}`} label={t("offers.copyLink")} done={t("offers.copied")} />}
-              {edit && (
-                <>
-                  <Link className="ghost" href={`${page}/${o.id}`} aria-label={`${t("offers.edit")}, ${name}`}>{t("offers.edit")}</Link>
-                  <Link className="ghost" href={`${page}/new?from=${o.id}`} aria-label={`${t("offers.copy")}, ${name}`}>{t("offers.copy")}</Link>
-                  <form action={setOfferActive}>
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="id" value={o.id} />
-                    <input type="hidden" name="active" value={o.active ? "0" : "1"} />
-                    <Submit className="ghost">{t(o.active ? "offers.withdraw" : "offers.restore")}</Submit>
-                  </form>
-                </>
-              )}
-            </div>
-          </section>
-        );
-      })}
-      <VatForm vat={tax?.vat_bps ?? null} canEdit={edit} />
+      <div className="cols">
+        <div className="main">
+          {offers.map((o) => {
+            const name = o.name ?? t(`offer.${o.kind}`);
+            const tag = !o.active ? "off" : o.link_only ? "link" : "on";
+            return (
+              <section className={`offer-row ${tag}`} key={o.id} aria-label={name}>
+                <div>
+                  <div className="row"><h2>{name}</h2><span className={`tag ${tag === "on" ? "active" : tag === "link" ? "pending" : ""}`}>{t(`offers.tag.${tag}`)}</span>{o.print && <span className="tag">{t("offer.print")}</span>}</div>
+                  <p>{priceLine(o)}</p>
+                  {!o.active && <p className="s">{t("offers.offHelp")}</p>}
+                </div>
+                <div className="row">
+                  {o.active && o.link_only && <CopyLink url={`${base}?offer=${o.id}`} label={t("offers.copyLink")} done={t("offers.copied")} />}
+                  {edit && (
+                    <>
+                      <Link className="ghost" href={`${page}/${o.id}`} aria-label={`${t("offers.edit")}, ${name}`}>{t("offers.edit")}</Link>
+                      <Link className="ghost" href={`${page}/new?from=${o.id}`} aria-label={`${t("offers.copy")}, ${name}`}>{t("offers.copy")}</Link>
+                      <form action={setOfferActive}>
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="id" value={o.id} />
+                        <input type="hidden" name="active" value={o.active ? "0" : "1"} />
+                        <Submit className="ghost">{t(o.active ? "offers.withdraw" : "offers.restore")}</Submit>
+                      </form>
+                    </>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+        <div className="side">
+          <VatForm vat={tax?.vat_bps ?? null} canEdit={edit} />
+        </div>
+      </div>
     </>
   );
 }

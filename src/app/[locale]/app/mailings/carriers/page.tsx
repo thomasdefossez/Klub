@@ -25,39 +25,47 @@ export default async function Carriers({ params, searchParams }: { params: Promi
   return (
     <>
       <div><Link className="ghost" href={`/${locale}/app/mailings`}>{t("back")}</Link></div>
-      <div className="stack" style={{ gap: 6 }}>
-        <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("title")}</h1>
-        <p className="hint">{t("lead")}</p>
+      <div className="row between">
+        <div className="stack" style={{ gap: 6, flex: "1 1 320px" }}>
+          <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("title")}</h1>
+          <p className="hint">{t("lead")}</p>
+        </div>
+        {carriers.some((c) => c.active) && <Link className="btn" href={`/${locale}/app/mailings/carriers/map`}>{t("seeMap")}</Link>}
       </div>
-      {carriers.some((c) => c.active) && <div><Link className="btn" href={`/${locale}/app/mailings/carriers/map`}>{t("seeMap")}</Link></div>}
-      {carriers.length > 0 && (
-        <section className="box">
-          <div className="row between">
-            <h2 className="cap">{label}</h2>
-            <nav className="row" aria-label={t("months")}>
-              <Link className="ghost" href={`?m=${shiftMonth(month, -1).slice(0, 7)}`} rel="prev">{t("prev")}</Link>
-              {m < today.slice(0, 7) && <Link className="ghost" href={`?m=${shiftMonth(month, 1).slice(0, 7)}`} rel="next">{t("next")}</Link>}
-            </nav>
+      <div className={carriers.length ? "cols" : "stack"}>
+        {carriers.length > 0 && (
+          <div className="main">
+            <section className="box">
+              <div className="row between">
+                <h2 className="cap">{label}</h2>
+                <nav className="row" aria-label={t("months")}>
+                  <Link className="ghost" href={`?m=${shiftMonth(month, -1).slice(0, 7)}`} rel="prev">{t("prev")}</Link>
+                  {m < today.slice(0, 7) && <Link className="ghost" href={`?m=${shiftMonth(month, 1).slice(0, 7)}`} rel="next">{t("next")}</Link>}
+                </nav>
+              </div>
+              <div className="list">
+                {carriers.map((c) => {
+                  const x = totals.get(c.id);
+                  return (
+                    <Link key={c.id} className="li" href={`/${locale}/app/mailings/carriers/${c.id}?m=${m}`}>
+                      <span className="ship-who"><b>{c.name}</b><br /><span className="s">{c.active ? c.postcodes.slice(0, 6).join(", ") + (c.postcodes.length > 6 ? "…" : "") || t("noSector") : t("gone")}</span></span>
+                      {x?.closed && <span className="tag active">{t("closed")}</span>}
+                      {x ? <span>{t("delivered", { n: x.copies - x.missed })} · <b>{eur(x.amount_cents)}</b></span> : <span className="s">{t("nothing")}</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+              {totals.size > 0 && <div className="row between"><b>{t("total", { amount: eur(sum) })}</b><a className="ghost" href={`/api/carriers/export?m=${m}&l=${locale}`} download>{t("file")}</a></div>}
+            </section>
           </div>
-          <div className="list">
-            {carriers.map((c) => {
-              const x = totals.get(c.id);
-              return (
-                <Link key={c.id} className="li" href={`/${locale}/app/mailings/carriers/${c.id}?m=${m}`}>
-                  <span className="ship-who"><b>{c.name}</b><br /><span className="s">{c.active ? c.postcodes.slice(0, 6).join(", ") + (c.postcodes.length > 6 ? "…" : "") || t("noSector") : t("gone")}</span></span>
-                  {x?.closed && <span className="tag active">{t("closed")}</span>}
-                  {x ? <span>{t("delivered", { n: x.copies - x.missed })} · <b>{eur(x.amount_cents)}</b></span> : <span className="s">{t("nothing")}</span>}
-                </Link>
-              );
-            })}
-          </div>
-          {totals.size > 0 && <div className="row between"><b>{t("total", { amount: eur(sum) })}</b><a className="ghost" href={`/api/carriers/export?m=${m}&l=${locale}`} download>{t("file")}</a></div>}
-        </section>
-      )}
-      <section className="box">
-        <h2>{t("new")}</h2>
-        <CarrierForm />
-      </section>
+        )}
+        <div className="side">
+          <section className="box">
+            <h2>{t("new")}</h2>
+            <CarrierForm />
+          </section>
+        </div>
+      </div>
     </>
   );
 }

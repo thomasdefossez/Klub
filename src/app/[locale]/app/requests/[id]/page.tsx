@@ -37,38 +37,44 @@ export default async function RequestPage({ params }: { params: Promise<{ locale
   return (
     <>
       <div><Link className="ghost" href={`/${locale}/app/requests?s=${status}`}>{t("req.all")}</Link></div>
-      <section className="box">
-        <div className="row">
-          <span className="av" style={{ width: 64, height: 64, fontSize: 22 }}>{initials(name)}</span>
-          <span style={{ flex: "1 1 220px" }}><h1 style={{ fontSize: "clamp(24px,3vw,34px)", overflowWrap: "anywhere" }}>{name}</h1><span className="s">{sub.email} · {t("req.received", { date: when(r.created_at) })}</span></span>
-          <span className={`tag ${status === "open" ? "pending" : "active"}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`req.status.${status}`)}</span>
+      <div className="cols">
+        <div className="side">
+          <section className="box">
+            <div className="row" style={{ flexWrap: "nowrap" }}>
+              <span className="av" style={{ width: 52, height: 52, fontSize: 18 }}>{initials(name)}</span>
+              <span style={{ flex: "1 1 180px" }}><h1 style={{ fontSize: "clamp(22px,2.4vw,28px)", overflowWrap: "anywhere" }}>{name}</h1><span className="s">{sub.email} · {t("req.received", { date: when(r.created_at) })}</span></span>
+            </div>
+            <div><span className={`tag ${status === "open" ? "pending" : "active"}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`req.status.${status}`)}</span></div>
+            <div className="row">
+              <Link className="ghost" href={`/${locale}/app/subscribers/${r.subscriber_id}`}>{t("req.profile")}</Link>
+              {edit && (
+                <form action={setRequestStatus}>
+                  <input type="hidden" name="id" value={r.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="status" value={status === "open" ? "done" : "open"} />
+                  <Submit className="ghost">{t(status === "open" ? "req.close" : "req.reopen")}</Submit>
+                </form>
+              )}
+            </div>
+          </section>
         </div>
-        <div className="row">
-          <Link className="ghost" href={`/${locale}/app/subscribers/${r.subscriber_id}`}>{t("req.profile")}</Link>
-          {edit && (
-            <form action={setRequestStatus}>
-              <input type="hidden" name="id" value={r.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="status" value={status === "open" ? "done" : "open"} />
-              <Submit className="ghost">{t(status === "open" ? "req.close" : "req.reopen")}</Submit>
-            </form>
-          )}
+        <div className="main">
+          <section className="box">
+            <h2>{t("req.talk")}</h2>
+            <ol className="talk">
+              {(r.messages as Exchange[]).map((m, i) => (
+                <Fragment key={i}>
+                  <li className="them"><span className="s">{name}</span><p>{m.q}</p></li>
+                  <li><span className="s">{t("req.assistant")}</span><p>{m.a}</p></li>
+                </Fragment>
+              ))}
+              {replies?.map((x) => <li key={x.id} className="team"><span className="s">{t("req.team", { date: when(x.sent_at) })}</span><p>{x.body}</p></li>)}
+            </ol>
+          </section>
+          <section className="box">
+            <h2>{t("req.reply")}</h2>
+            {!edit ? <p className="note">{t("req.readonly")}</p> : settings?.support_email ? <RequestReply id={r.id} email={sub.email} support={settings.support_email} /> : <p className="note">{t("req.noAddress")}</p>}
+          </section>
         </div>
-      </section>
-      <section className="box">
-        <h2>{t("req.talk")}</h2>
-        <ol className="talk">
-          {(r.messages as Exchange[]).map((m, i) => (
-            <Fragment key={i}>
-              <li className="them"><span className="s">{name}</span><p>{m.q}</p></li>
-              <li><span className="s">{t("req.assistant")}</span><p>{m.a}</p></li>
-            </Fragment>
-          ))}
-          {replies?.map((x) => <li key={x.id} className="team"><span className="s">{t("req.team", { date: when(x.sent_at) })}</span><p>{x.body}</p></li>)}
-        </ol>
-      </section>
-      <section className="box">
-        <h2>{t("req.reply")}</h2>
-        {!edit ? <p className="note">{t("req.readonly")}</p> : settings?.support_email ? <RequestReply id={r.id} email={sub.email} support={settings.support_email} /> : <p className="note">{t("req.noAddress")}</p>}
-      </section>
+      </div>
     </>
   );
 }

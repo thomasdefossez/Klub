@@ -28,9 +28,9 @@ export default async function NewOrganization({ params }: { params: Promise<{ lo
         <p className="hint">{t("inst.lead")}</p>
       </div>
       {!emailConfigured() && <p className="msg" style={{ margin: 0 }}>{t("paywall.emailMissing")}</p>}
-      <div className="duo">
-        <section className="box"><OrganizationForm initial={{ name: "", first_name: "", last_name: "", email: "", domains: "", seats: "", ends_on: end.toISOString().slice(0, 10), offer: "" }} papers={papers} /></section>
-        <WhoReads />
+      <div className="cols">
+        <div className="main"><section className="box"><OrganizationForm initial={{ name: "", first_name: "", last_name: "", email: "", domains: "", seats: "", ends_on: end.toISOString().slice(0, 10), offer: "" }} papers={papers} /></section></div>
+        <div className="side"><WhoReads /></div>
       </div>
     </>
   );
