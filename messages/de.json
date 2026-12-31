@@ -1924,5 +1924,63 @@
    "running": "Abonnenten zahlen noch über Stancer: Ohne den Schlüssel würden ihre Verlängerungen stoppen. Nutze es stattdessen nicht mehr für neue Karten.",
    "failed": "Stancer hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut."
   }
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} zurückholen: Schalte deine Erinnerungen wieder ein",
+   "unpaid": "{amount} von {n, plural, one {# Abonnenten} other {# Abonnenten}} zurückholen",
+   "cards": "{amount} sichern: {n, plural, one {Eine Karte läuft bald ab} other {# Karten laufen bald ab}}",
+   "leaving": "{amount} sichern: {n, plural, one {Ein Abonnent ist bald weg} other {# Abonnenten sind bald weg}}",
+   "quiet": "{amount} sichern: {n, plural, one {Ein Abonnent liest dich nicht mehr} other {# Abonnenten lesen dich nicht mehr}}"
+  },
+  "title": "Bis zu {amount} diese Woche",
+  "why": {
+   "reminders": "{n, plural, one {Eine Zahlung wurde abgelehnt} other {Bei # Abonnenten wurde die Zahlung abgelehnt}}, und deine automatischen Erinnerungen sind aus.",
+   "unpaid": "{n, plural, one {Ein Abonnent hat nicht bezahlt} other {# Abonnenten haben nicht bezahlt}}, auch nach allen Erinnerungen von Klubo.",
+   "cards": "{n, plural, one {Die Karte eines Abonnenten läuft vor der nächsten Zahlung ab} other {Bei # Abonnenten läuft die Karte vor der nächsten Zahlung ab}}, die in den nächsten 30 Tagen fällig ist. Banken erneuern manche Karten von selbst, aber nicht alle.",
+   "leaving": "{n, plural, one {Ein Abonnent hat gekündigt und verliert} other {# Abonnenten haben gekündigt und verlieren}} in den nächsten 30 Tagen den Zugang.",
+   "quiet": "{n, plural, one {Ein Abonnent war seit über 30 Tagen nicht da, und sein Abo verlängert sich} other {# Abonnenten waren seit über 30 Tagen nicht da, und ihre Abos verlängern sich}} in den nächsten 30 Tagen."
+  },
+  "do": {
+   "reminders": "Deine Aktion: Schalte die Erinnerungen wieder ein. Klubo schreibt für dich.",
+   "unpaid": "Deine Aktion: Schreib selbst. Eine persönliche Nachricht kann ankommen, wo eine automatische ungelesen bleibt.",
+   "cards": "Deine Aktion: Bitte darum, die Karte im Abo-Bereich zu aktualisieren.",
+   "leaving": "Deine Aktion: Frag nach dem Grund und sag, dass es für ein Umdenken noch nicht zu spät ist.",
+   "quiet": "Deine Aktion: Schick deinen besten aktuellen Artikel."
+  },
+  "how": {
+   "due": "Dieser Betrag steht noch aus. Es ist das Maximum, wenn alle zahlen.",
+   "next": "Dieser Betrag ist die Summe der nächsten Zahlungen, gemessen an der letzten erhaltenen. Es ist das Maximum, wenn alle bleiben."
+  },
+  "cta": "Ansehen, wer",
+  "footer": "Klubo schickt dir montags einen Tipp für {brand}, nur wenn es etwas zu tun gibt.",
+  "stop": "Diese E-Mail nicht mehr erhalten",
+  "card": {
+   "title": "Montagstipp",
+   "on": "An",
+   "off": "Aus",
+   "lead": "Eine E-Mail am Montag: eine einzige Aktion und was sie bringen kann. Gibt es nichts zu tun, kommt nichts. Die Einstellung gilt nur für dich.",
+   "turnOff": "Nicht mehr erhalten",
+   "turnOn": "Erhalten",
+   "see": "Letzten ansehen"
+  },
+  "week": "Woche vom {date}",
+  "people": "{n, plural, =0 {Niemand mehr} one {# Abonnent betroffen} other {# Abonnenten betroffen}}",
+  "copy": "Adressen kopieren",
+  "copied": "Kopiert",
+  "settled": "Seit dem Versand der E-Mail ist alles erledigt. Nichts mehr zu tun.",
+  "more": "Und {n} weitere: „Adressen kopieren“ schließt sie ein.",
+  "openReminders": "Erinnerungen öffnen",
+  "settings": "Diese E-Mail erhalten oder nicht",
+  "none": "Noch kein Tipp. Der erste kommt an einem Montag, sobald die Zahlungen deiner Abonnenten etwas zu tun zeigen.",
+  "off": {
+   "title": "Montagstipp abbestellen?",
+   "lead": "Du erhältst diese E-Mail nicht mehr. In „Mein Konto“ kannst du sie wieder einschalten.",
+   "button": "Nicht mehr erhalten",
+   "doneTitle": "Erledigt",
+   "done": "Du erhältst den Montagstipp nicht mehr.",
+   "badTitle": "Dieser Link funktioniert nicht",
+   "bad": "Schalte diese E-Mail in „Mein Konto“ unter „Montagstipp“ aus."
+  }
  }
 }

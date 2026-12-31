@@ -1924,5 +1924,63 @@
    "running": "Aún hay suscriptores que pagan con Stancer: sin la clave, sus renovaciones se detendrían. Mejor deja de usarlo para las nuevas tarjetas.",
    "failed": "Stancer no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
   }
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} por recuperar: vuelve a activar tus recordatorios",
+   "unpaid": "{amount} por recuperar de {n, plural, one {# suscriptor} other {# suscriptores}}",
+   "cards": "{amount} que conservar: {n, plural, one {una tarjeta está a punto de caducar} other {# tarjetas están a punto de caducar}}",
+   "leaving": "{amount} que conservar: {n, plural, one {un suscriptor está a punto de irse} other {# suscriptores están a punto de irse}}",
+   "quiet": "{amount} que conservar: {n, plural, one {un suscriptor ya no te lee} other {# suscriptores ya no te leen}}"
+  },
+  "title": "Hasta {amount} esta semana",
+  "why": {
+   "reminders": "{n, plural, one {Se ha rechazado un pago} other {# suscriptores tienen un pago rechazado}} y tus recordatorios automáticos están desactivados.",
+   "unpaid": "{n, plural, one {Un suscriptor no ha pagado} other {# suscriptores no han pagado}}, ni siquiera tras todos los recordatorios de Klubo.",
+   "cards": "{n, plural, one {La tarjeta de un suscriptor caduca antes de su próximo pago} other {# suscriptores tienen una tarjeta que caduca antes de su próximo pago}}, previsto en 30 días. Los bancos renuevan algunas por su cuenta, no todas.",
+   "leaving": "{n, plural, one {Un suscriptor se ha dado de baja y pierde su acceso} other {# suscriptores se han dado de baja y pierden su acceso}} en los próximos 30 días.",
+   "quiet": "{n, plural, one {Un suscriptor no viene desde hace más de 30 días y su suscripción se renueva} other {# suscriptores no vienen desde hace más de 30 días y su suscripción se renueva}} en los próximos 30 días."
+  },
+  "do": {
+   "reminders": "Tu acción: vuelve a activar los recordatorios. Klubo escribe por ti.",
+   "unpaid": "Tu acción: escríbeles tú. Un mensaje personal puede llegar donde un correo automático no se lee.",
+   "cards": "Tu acción: pídeles que actualicen su tarjeta en su espacio de suscriptor.",
+   "leaving": "Tu acción: pregúntales por qué y diles que aún están a tiempo de cambiar de opinión.",
+   "quiet": "Tu acción: envíales tu mejor artículo del momento."
+  },
+  "how": {
+   "due": "Este importe es lo que aún te deben. Es un máximo, si todos pagan.",
+   "next": "Este importe suma sus próximos pagos, según el último que recibiste. Es un máximo, si todos se quedan."
+  },
+  "cta": "Ver quiénes son",
+  "footer": "Klubo te envía un consejo los lunes para {brand}, solo cuando hay algo que hacer.",
+  "stop": "Dejar de recibir este correo",
+  "card": {
+   "title": "Consejo del lunes",
+   "on": "Activado",
+   "off": "Desactivado",
+   "lead": "Un correo los lunes: una sola acción y lo que puede aportar. Si no hay nada que hacer, no se envía nada. Este ajuste solo vale para ti.",
+   "turnOff": "Dejar de recibirlo",
+   "turnOn": "Recibirlo",
+   "see": "Ver el último"
+  },
+  "week": "Semana del {date}",
+  "people": "{n, plural, =0 {Ya nadie} one {# suscriptor afectado} other {# suscriptores afectados}}",
+  "copy": "Copiar las direcciones",
+  "copied": "Copiado",
+  "settled": "Todo está resuelto desde el envío del correo. No queda nada por hacer.",
+  "more": "Y {n} más: «Copiar las direcciones» los incluye.",
+  "openReminders": "Abrir los recordatorios",
+  "settings": "Recibir o no este correo",
+  "none": "Todavía no hay consejos. El primero llega un lunes, en cuanto los pagos de tus suscriptores muestren algo que hacer.",
+  "off": {
+   "title": "¿Dejar el consejo del lunes?",
+   "lead": "Dejarás de recibir este correo. Podrás volver a activarlo en Mi cuenta.",
+   "button": "Dejar de recibirlo",
+   "doneTitle": "Hecho",
+   "done": "Ya no recibirás el consejo del lunes.",
+   "badTitle": "Este enlace no funciona",
+   "bad": "Desactiva este correo en Mi cuenta, en «Consejo del lunes»."
+  }
  }
 }

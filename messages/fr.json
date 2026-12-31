@@ -1924,5 +1924,63 @@
    "running": "Des abonnés paient encore par Stancer : sans la clé, leurs renouvellements s’arrêteraient. Arrête plutôt de l’utiliser pour les nouvelles cartes.",
    "failed": "Stancer n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
   }
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} à récupérer : rallume tes relances",
+   "unpaid": "{amount} à récupérer auprès de {n, plural, one {# abonné} other {# abonnés}}",
+   "cards": "{amount} à garder : {n, plural, one {une carte va expirer} other {# cartes vont expirer}}",
+   "leaving": "{amount} à garder : {n, plural, one {un abonné va partir} other {# abonnés vont partir}}",
+   "quiet": "{amount} à garder : {n, plural, one {un abonné ne te lit plus} other {# abonnés ne te lisent plus}}"
+  },
+  "title": "Jusqu’à {amount} cette semaine",
+  "why": {
+   "reminders": "{n, plural, one {Un paiement a été refusé} other {# abonnés ont un paiement refusé}}, et tes relances automatiques sont coupées.",
+   "unpaid": "{n, plural, one {Un abonné n’a pas payé} other {# abonnés n’ont pas payé}}, même après toutes les relances de Klubo.",
+   "cards": "{n, plural, one {La carte d’un abonné expire avant son prochain paiement} other {# abonnés ont une carte qui expire avant leur prochain paiement}}, prévu sous 30 jours. Les banques en renouvellent certaines toutes seules, pas toutes.",
+   "leaving": "{n, plural, one {Un abonné a résilié et perd son accès} other {# abonnés ont résilié et perdent leur accès}} d’ici 30 jours.",
+   "quiet": "{n, plural, one {Un abonné n’est pas venu depuis plus de 30 jours, et son abonnement se renouvelle} other {# abonnés ne sont pas venus depuis plus de 30 jours, et leur abonnement se renouvelle}} d’ici 30 jours."
+  },
+  "do": {
+   "reminders": "Ton action : rallume les relances. Klubo écrit à ta place.",
+   "unpaid": "Ton action : écris-leur toi-même. Un mot personnel peut passer là où un e-mail automatique n’est pas lu.",
+   "cards": "Ton action : demande-leur de mettre à jour leur carte dans leur espace abonné.",
+   "leaving": "Ton action : demande-leur pourquoi, et dis-leur qu’il est encore temps de changer d’avis.",
+   "quiet": "Ton action : envoie-leur ton meilleur article du moment."
+  },
+  "how": {
+   "due": "Ce montant est ce qui te reste dû. C’est un maximum, si tout le monde paie.",
+   "next": "Ce montant additionne leurs prochains paiements, d’après le dernier que tu as reçu. C’est un maximum, si tout le monde reste."
+  },
+  "cta": "Voir qui est concerné",
+  "footer": "Klubo t’envoie un conseil le lundi pour {brand}, seulement quand il y a quelque chose à faire.",
+  "stop": "Ne plus recevoir cet e-mail",
+  "card": {
+   "title": "Conseil du lundi",
+   "on": "Activé",
+   "off": "Coupé",
+   "lead": "Un e-mail le lundi : une seule action, et ce qu’elle peut rapporter. Rien ne part s’il n’y a rien à faire. Ce réglage ne vaut que pour toi.",
+   "turnOff": "Ne plus le recevoir",
+   "turnOn": "Le recevoir",
+   "see": "Voir le dernier"
+  },
+  "week": "Semaine du {date}",
+  "people": "{n, plural, =0 {Plus personne} one {# abonné concerné} other {# abonnés concernés}}",
+  "copy": "Copier les adresses",
+  "copied": "Copié",
+  "settled": "Tout est réglé depuis l’envoi de l’e-mail. Plus rien à faire.",
+  "more": "Et {n} de plus : « Copier les adresses » les comprend.",
+  "openReminders": "Ouvrir les relances",
+  "settings": "Recevoir ou non cet e-mail",
+  "none": "Pas encore de conseil. Le premier arrive un lundi, dès que les paiements de tes abonnés montrent quelque chose à faire.",
+  "off": {
+   "title": "Arrêter le conseil du lundi ?",
+   "lead": "Tu ne recevras plus cet e-mail. Tu pourras le rallumer dans Mon compte.",
+   "button": "Ne plus le recevoir",
+   "doneTitle": "C’est fait",
+   "done": "Tu ne recevras plus le conseil du lundi.",
+   "badTitle": "Ce lien ne marche pas",
+   "bad": "Coupe cet e-mail dans Mon compte, à « Conseil du lundi »."
+  }
  }
 }

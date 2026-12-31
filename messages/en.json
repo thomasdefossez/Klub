@@ -1924,5 +1924,63 @@
    "running": "Subscribers still pay through Stancer: without the key, their renewals would stop. Stop using it for new cards instead.",
    "failed": "Stancer didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} to recover: turn your reminders back on",
+   "unpaid": "{amount} to recover from {n, plural, one {one subscriber} other {# subscribers}}",
+   "cards": "{amount} to keep: {n, plural, one {a card is about to expire} other {# cards are about to expire}}",
+   "leaving": "{amount} to keep: {n, plural, one {a subscriber is about to leave} other {# subscribers are about to leave}}",
+   "quiet": "{amount} to keep: {n, plural, one {a subscriber has stopped reading you} other {# subscribers have stopped reading you}}"
+  },
+  "title": "Up to {amount} this week",
+  "why": {
+   "reminders": "{n, plural, one {A payment was declined} other {# subscribers have a declined payment}}, and your automatic reminders are off.",
+   "unpaid": "{n, plural, one {A subscriber hasn’t paid} other {# subscribers haven’t paid}}, even after all of Klubo’s reminders.",
+   "cards": "{n, plural, one {A subscriber’s card expires before their next payment} other {# subscribers have a card that expires before their next payment}}, due within 30 days. Banks renew some cards on their own, not all of them.",
+   "leaving": "{n, plural, one {A subscriber has cancelled and loses} other {# subscribers have cancelled and lose}} access within 30 days.",
+   "quiet": "{n, plural, one {A subscriber hasn’t visited for over 30 days, and their subscription renews} other {# subscribers haven’t visited for over 30 days, and their subscriptions renew}} within 30 days."
+  },
+  "do": {
+   "reminders": "Your action: turn reminders back on. Klubo writes for you.",
+   "unpaid": "Your action: write to them yourself. A personal message works where an automatic one goes unread.",
+   "cards": "Your action: ask them to update their card in their subscriber area.",
+   "leaving": "Your action: ask them why they’re leaving, and tell them they can still change their mind.",
+   "quiet": "Your action: send them your best recent article."
+  },
+  "how": {
+   "due": "This amount is what they still owe you. It’s a maximum, if everyone pays.",
+   "next": "This amount adds up their next payments, based on the last one you received. It’s a maximum, if everyone stays."
+  },
+  "cta": "See who",
+  "footer": "Klubo sends you one piece of advice on Mondays for {brand}, only when there is something to do.",
+  "stop": "Stop receiving this email",
+  "card": {
+   "title": "Monday advice",
+   "on": "On",
+   "off": "Off",
+   "lead": "One email on Mondays: a single action, and what it can bring in. Nothing is sent if there’s nothing to do. This setting only applies to you.",
+   "turnOff": "Stop receiving it",
+   "turnOn": "Receive it",
+   "see": "See the latest"
+  },
+  "week": "Week of {date}",
+  "people": "{n, plural, =0 {Nobody left} one {# subscriber to contact} other {# subscribers to contact}}",
+  "copy": "Copy the addresses",
+  "copied": "Copied",
+  "settled": "It’s all settled since the email was sent. Nothing left to do.",
+  "more": "And {n} more: “Copy the addresses” includes them.",
+  "openReminders": "Open reminders",
+  "settings": "Receive this email or not",
+  "none": "No advice yet. The first one arrives on a Monday, as soon as your subscribers’ payments show something to do.",
+  "off": {
+   "title": "Stop the Monday advice?",
+   "lead": "You’ll stop receiving this email. You can turn it back on in My account.",
+   "button": "Stop receiving it",
+   "doneTitle": "Done",
+   "done": "You won’t receive the Monday advice any more.",
+   "badTitle": "This link doesn’t work",
+   "bad": "Turn this email off in My account, under “Monday advice”."
+  }
  }
 }
