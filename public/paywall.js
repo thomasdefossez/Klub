@@ -43,6 +43,8 @@
     var secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie = COOKIE + "=" + encodeURIComponent(v) + "; Path=/; Max-Age=" + (days ? days * 86400 : 0) + "; SameSite=Lax" + secure;
   }
+  // Article offert par un abonné. Le lien porte le cadeau après le « # » : ni le site ni ses outils de mesure ne le reçoivent.
+  var GIFT = PREVIEW ? "" : (location.hash.match(/^#klubo-gift=([0-9a-f-]{36})$/) || [])[1] || "";
   function post(path, body) {
     if (PREVIEW) return Promise.resolve(PREVIEW.answer ? PREVIEW.answer(path) : { __status: 503 });
     return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
@@ -95,17 +97,32 @@
       if (consent !== null) { var choice = consent; consent = null; setConsent(choice); }
     }
     if (!cfg) return;
-    if (state.access) { if (state.institution) via(targets[targets.length - 1], cfg, state.institution); return; }
+    if (state.access) { 
+      if (state.institution) via(targets[targets.length - 1], cfg, state.institution);
+      else if (cfg.gift) offerGift(targets[targets.length - 1], cfg);
+      return;
+    }
     function block(ask) {
       for (var i = 0; i < targets.length; i++) render(targets[i], cfg, state.loggedIn, i === 0, ask, state.institution);
     }
+    // Lien cadeau : l'e-mail contre cet article. S'il n'est plus bon, le paywall habituel, avec une ligne qui le dit.
+    function locked(ask) {
+      if (!GIFT) return block(ask);
+      return post("gift/open", { site: SITE, gift: GIFT, page: PAGE + location.search }).then(function (r) {
+        if (r.ok) return block("gift");
+        if (r.__status !== 410) return block(ask);
+        cfg.t.locked = cfg.t.giftGone;
+        block(ask);
+      }, function () { block(ask); });
+    }
     if (PREVIEW) return block(PREVIEW.ask);
-    if (!cfg.gate) return block(false);
+    if (!cfg.gate && !getVisitor()) return locked(false);
     // Le média laisse lire certains visiteurs. Sans réponse, l'article reste bloqué.
     return post("visit", { site: SITE, visitor: getVisitor(), page: PAGE + location.search, ref: document.referrer }).then(function (v) {
       setVisitor(v.visitor);
-      if (!v.access) block(v.reason === "email");
-    }, function () { block(false); });
+      if (!v.access) return locked(v.reason === "email");
+      if (v.reason === "gift") giftNote(targets[targets.length - 1], cfg);
+    }, function () { locked(false); });
   }).catch(function () { /* hors ligne : le serveur a déjà limité le contenu */ });
 
   // Aucun cookie : si le lecteur accepte le suivi, le parcours voyage dans le lien, et n'est enregistré que s'il s'abonne.
@@ -150,13 +167,14 @@
     if (PREVIEW) win.setAttribute("open", ""); else win.showModal();
   }
 
-  // Infolettre : l'e-mail contre quelques articles. La phrase d'accord est toujours affichée avec le bouton.
-  function newsletterStep(box, t) {
-    box.appendChild(el("h2", null, t.nlHeadline));
-    box.appendChild(el("p", null, t.nlSub));
+  // L'e-mail contre quelques articles (infolettre), ou contre celui qu'un abonné offre (gift).
+  // La phrase d'accord est toujours affichée avec le bouton.
+  function newsletterStep(box, t, gift) {
+    box.appendChild(el("h2", null, gift ? t.giftHeadline : t.nlHeadline));
+    box.appendChild(el("p", null, gift ? t.giftSub : t.nlSub));
     var f = el("form");
     var inp = el("input", { id: "klubo-nl", type: "email", required: "", autocomplete: "email", maxlength: "120", placeholder: t.email });
-    var b = el("button", { class: "btn", type: "submit" }, t.nlButton);
+    var b = el("button", { class: "btn", type: "submit" }, gift ? t.giftButton : t.nlButton);
     f.appendChild(el("label", { class: "sr", for: "klubo-nl" }, t.email));
     f.appendChild(inp); f.appendChild(b);
     box.appendChild(f);
@@ -168,16 +186,20 @@
       e.preventDefault();
       b.disabled = true;
       err.textContent = "";
-      post("newsletter", { site: SITE, email: inp.value.trim(), lang: LANG, page: PAGE + location.search, visitor: getVisitor() }).then(function (r) {
+      var sent = { site: SITE, email: inp.value.trim(), lang: LANG, page: PAGE + location.search, visitor: getVisitor() };
+      if (gift) sent.gift = GIFT;
+      post(gift ? "gift/open" : "newsletter", sent).then(function (r) {
+        if (gift && r.visitor) history.replaceState(null, "", PAGE + location.search); // l'adresse à repartager n'est plus celle du cadeau
+        if (r.__status === 410) return fail(t.giftGone);
         // La page est relue : le serveur du média peut alors envoyer l'article complet.
         if (r.visitor) { setVisitor(r.visitor); location.reload(); return; }
         fail();
-      }, fail);
+      }, function () { fail(); });
     };
-    function fail() {
+    function fail(why) {
       b.disabled = false;
       err.textContent = "";
-      err.appendChild(el("span", { class: "err" }, t.nlError));
+      err.appendChild(el("span", { class: "err" }, why || t.nlError));
     }
   }
 
@@ -192,6 +214,74 @@
     out.onclick = window.Klubo.logout;
     p.appendChild(out);
     root.appendChild(p);
+  }
+
+  // Une ligne sous l'article, dans la police du média. Rend la racine et le paragraphe à remplir.
+  function under(target, cfg) {
+    var host = el("div", { "data-klubo-gift": "" });
+    target.parentNode.insertBefore(host, target.nextSibling);
+    var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host, s = cfg.style;
+    root.appendChild(el("style", null, ":host{all:initial;display:block}*{box-sizing:border-box}.g{font:15px/1.5 " + s.font + ";color:" + s.text + ";background:" + s.bg + ";border:1px solid rgb(128 128 128/.35);border-radius:14px;max-width:560px;margin:24px auto;padding:16px 18px;text-align:center}.g.bare{border:0;background:none;padding:0}p{margin:0 0 12px}p:last-child{margin:0}p.s{font-size:13px;opacity:.8;margin-top:12px}" +
+      ".btn{background:" + s.accent + ";color:" + s.accentInk + ";border:0;border-radius:" + s.radius + ";padding:13px 22px;font:700 15px/1 " + s.font + ";cursor:pointer;text-decoration:none}.btn[disabled]{opacity:.6;cursor:wait}a{color:inherit;font-weight:700}" +
+      ".r{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}input{flex:1 1 200px;min-width:0;padding:11px 12px;border:1px solid #888;border-radius:8px;font:14px " + s.font + ";color:#111;background:#fff}"));
+    var box = el("div", { class: "g" });
+    root.appendChild(box);
+    return box;
+  }
+
+  // L'ami lit l'article offert : on lui dit d'où il vient, et où s'abonner.
+  function giftNote(target, cfg) {
+    var p = el("p", null, cfg.t.giftVia + " ");
+    p.appendChild(subscribeLink("", cfg.subscribeUrl, cfg.t.subscribe));
+    under(target, cfg).appendChild(p);
+  }
+
+  // Abonné : offrir l'article qu'il lit. Le lien n'est créé qu'au clic, et c'est lui qui l'envoie.
+  function offerGift(target, cfg) {
+    var t = cfg.t, box = under(target, cfg);
+    box.className = "g bare";
+    var b = el("button", { class: "btn", type: "button" }, t.giftOffer);
+    box.appendChild(b);
+    var said = el("p", { class: "s", role: "status" });
+    b.onclick = function () {
+      b.disabled = true;
+      post("gift", { site: SITE, token: getToken(), page: PAGE + location.search, lang: LANG }).then(function (r) {
+        if (r.gift) return show(r);
+        said.textContent = r.text || t.unavailable;
+        box.appendChild(said);
+        if (r.__status !== 429) b.disabled = false; else b.remove();
+      }, function () { b.disabled = false; said.textContent = t.unavailable; box.appendChild(said); });
+    };
+    function show(r) {
+      // Sans les étiquettes de provenance : l'ami vient de son ami, pas de la campagne qui a amené l'abonné.
+      var u = new URL(location.href);
+      Array.from(u.searchParams.keys()).forEach(function (k) { if (/^(utm_|fbclid$|gclid$)/i.test(k)) u.searchParams.delete(k); });
+      u.hash = "klubo-gift=" + r.gift;
+      var url = u.toString();
+      box.className = "g";
+      box.textContent = "";
+      box.appendChild(el("p", null, r.text));
+      var row = el("div", { class: "r" });
+      var inp = el("input", { readonly: "", "aria-label": t.giftLink });
+      inp.value = url;
+      inp.onfocus = function () { inp.select(); };
+      var copy = el("button", { class: "btn", type: "button" }, t.giftCopy);
+      copy.onclick = function () {
+        function done() { copy.textContent = t.giftCopied; }
+        function byHand() { inp.focus(); inp.select(); if (document.execCommand("copy")) done(); }
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, byHand); else byHand();
+      };
+      row.appendChild(inp);
+      row.appendChild(copy);
+      if (navigator.share) {
+        var send = el("button", { class: "btn", type: "button" }, t.giftSend);
+        send.onclick = function () { navigator.share({ title: document.title, url: url }).catch(function () { /* partage annulé */ }); };
+        row.appendChild(send);
+      }
+      box.appendChild(row);
+      box.appendChild(el("p", { class: "s" }, r.left));
+      (navigator.share ? row.lastChild : copy).focus();
+    }
   }
 
   function render(target, cfg, loggedIn, first, ask, institution) {
@@ -238,7 +328,7 @@
     if (cfg.layout === "modal" && first) openModal(root, box, t);
 
     if (s.logo) box.appendChild(el("img", { class: "logo", src: s.logo, alt: cfg.name }));
-    if (ask && !loggedIn) newsletterStep(box, t);
+    if (ask === "gift" || (ask && !loggedIn)) newsletterStep(box, t, ask === "gift");
     else {
       ask = false;
       box.appendChild(el("h2", null, t.headline));
