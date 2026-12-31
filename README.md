@@ -101,6 +101,17 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 - **Affichage** (`/api/paywall/preview`) : cadre isolé sans accès aux cookies de Klubo, scripts du site retirés et interdits par la CSP, aucun formulaire. La réponse ne s'ouvre pas en dehors de Klubo.
 - Limites : un site qui bloque les robots, ou dont le texte n'apparaît qu'avec du JavaScript, ne peut pas être montré. Le paywall s'affiche alors sur une page d'exemple.
 
+## Démos pour les prospects
+
+Espace éditeur, onglet Démos (`/fr/admin/demos`) : l'adresse d'un média suffit. Klubo lit un de ses articles, son nom, ses couleurs et son icône, puis donne un lien (`/<langue>/demo/<id>`) à envoyer. Le prospect voit son article avec un paywall à ses couleurs, sans compte.
+
+- **Une copie, lue une seule fois** à la création (mêmes protections que l'aperçu du paywall) et gardée dans `prospect_demos` : à l'ouverture du lien, le serveur de Klubo n'appelle plus le site du prospect. Le navigateur du visiteur y charge images et styles, sans dire d'où il vient.
+- **Affichage** : cadre isolé, scripts retirés et interdits par la CSP, rien de cliquable. L'adresse du cadre ne s'ouvre pas seule, et la page dit qu'il s'agit d'une copie faite par Klubo. Jamais indexée.
+- **Lien** : identifiant tiré au hasard, valable 30 jours, retiré dès que la démo est supprimée. La copie est alors effacée (sinon par le passage quotidien). 100 démos en cours au plus.
+- **Ouvertures** : un compteur et une date, rien sur la personne. Une visite par demi-heure, sans celles de l'éditeur.
+- Limite : un site qui bloque les robots ne peut pas être copié.
+- La migration `20261231000060_prospect_demos.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
 ## Voir comme un lecteur
 
 `/reader` (compte connecté) : tout le chemin du lecteur, du paywall à l'espace abonné, avec les offres et les couleurs du média. Lecture seule : l'avancement tient dans l'adresse, l'abonné d'exemple est fabriqué à l'affichage (`src/lib/reader-demo.ts`), et la page ne contient aucune action.

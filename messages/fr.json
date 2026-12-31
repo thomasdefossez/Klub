@@ -2,6 +2,24 @@
  "meta": {
   "title": "Klubo, lance tes abonnements"
  },
+ "demo": {
+  "meta": "{name} avec son paywall, par Klubo",
+  "kicker": "Démo préparée pour {name}",
+  "title": "Transforme les lecteurs de {name} en abonnés.",
+  "lead": "Voici un de tes articles, avec un paywall à tes couleurs. Fais-le défiler : tes lecteurs lisent le début, puis sont invités à s’abonner.",
+  "frame": "Article avec le paywall",
+  "loading": "Ton article se charge…",
+  "failed": "L’article ne peut pas s’afficher pour le moment. Recharge la page.",
+  "note": "Copie figée d’une page de {host}, faite par Klubo pour cette démo : publicités et vidéos peuvent manquer. Rien n’a été installé sur ton site. Ce lien marche jusqu’au {date}.",
+  "next": "Pour le mettre en ligne",
+  "step1": "Relie tes paiements : l’argent arrive directement chez toi.",
+  "step2": "Choisis tes offres et tes prix.",
+  "step3": "Fais installer le paywall sur ton site, avec le mode d’emploi fourni.",
+  "free": "Gratuit jusqu’à {free} abonnés actifs.",
+  "goneTitle": "Cette démo n’est plus disponible.",
+  "goneLead": "Le lien a expiré ou a été retiré. Demande-en un nouveau à la personne qui te l’a envoyé.",
+  "discover": "Découvrir Klubo"
+ },
  "common": {
   "back": "← Retour",
   "save": "Enregistrer",
