@@ -529,3 +529,7 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 .lists a:hover{background:var(--cream)}
 .lists a[aria-current]{background:var(--yel);box-shadow:0 6px 0 var(--ink)}
 .tag.risk{background:var(--yel)}
+/* Reprise des abonnés d'un autre outil */
+.imp-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start}
+.imp-sample{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-table{min-width:560px;font-size:14px}

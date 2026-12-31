@@ -314,6 +314,10 @@
    "none": "Aucun abonné de ce type pour l’instant."
   },
   "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page.",
+  "imported": {
+   "until": "Repris de ton ancien outil, payé jusqu’au {date}. L’accès se ferme le lendemain, sauf si cette personne enregistre sa carte dans Klubo.",
+   "noEnd": "Repris de ton ancien outil, sans date payée. L’accès reste ouvert tant que tu ne le fermes pas."
+  },
   "restNow": "En pause, à sa demande. L’abonnement reprend tout seul le {until}, avec le prochain paiement.",
   "restSoon": "À sa demande, une pause est prévue du {from} au {until}.",
   "restHelp": "Seul cet abonné peut écourter la pause, depuis son espace : reprendre lui fait payer une nouvelle période."
@@ -341,7 +345,8 @@
    "not_found": "Aucune adresse proche dans la Base Adresse Nationale. Vérifie la saisie.",
    "foreign": "Seules les adresses en France peuvent être vérifiées.",
    "unavailable": "Le service d’adresses n’a pas répondu. L’adresse est gardée : enregistre-la à nouveau plus tard pour la vérifier.",
-   "returned": "Un exemplaire est revenu. Corrige l’adresse, ou confirme-la pour reprendre les envois."
+   "returned": "Un exemplaire est revenu. Corrige l’adresse, ou confirme-la pour reprendre les envois.",
+   "imported": "Reprise de ton ancien outil, pas encore vérifiée. Enregistre-la pour la vérifier."
   },
   "useProposal": "Utiliser l’adresse proposée",
   "keepMine": "Confirmer l’adresse saisie",
@@ -993,6 +998,7 @@
    "switchWaiting": "PayPal n’a pas encore confirmé votre changement de formule. D’ici là, votre formule actuelle continue.",
    "methodSaved": "Votre moyen de paiement est à jour.",
    "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat.",
+   "continued": "Merci, votre carte est enregistrée. Rien n’est prélevé aujourd’hui.",
    "monthGiven": "Votre mois offert est enregistré. Merci de rester avec nous.",
    "pausePlanned": "Votre pause est enregistrée."
   },
@@ -1069,6 +1075,16 @@
   "cardNone": "Aucune carte enregistrée : ajoutez-en une pour que votre abonnement continue.",
   "lateStancer": "Votre dernier paiement n’est pas passé. Réglez-le maintenant pour garder votre accès : la carte utilisée servira aussi pour les suivants.",
   "payLate": "Régler maintenant",
+  "prepaid": {
+   "title": "Votre abonnement est payé jusqu’au {date}.",
+   "lead": "{brand} a changé d’outil d’abonnement, et votre carte n’a pas été transmise. Enregistrez-la pour continuer à lire après cette date.",
+   "go": "Enregistrer ma carte : {plan}, {price} {per}",
+   "note": "Rien à payer aujourd’hui. Premier paiement le {date}, puis renouvellement automatique. Vous pouvez résilier ici à tout moment.",
+   "stripe": "Vous avez déjà payé jusque-là : votre premier paiement aura lieu le {date}.",
+   "later": "Vous n’avez rien à faire pour l’instant. Pour modifier ou résilier votre abonnement, contactez {brand}.",
+   "over": "La période que vous aviez payée est terminée. Réabonnez-vous pour continuer à lire.",
+   "again": "Me réabonner"
+  },
   "why": {
    "title": "Pourquoi partez-vous ?",
    "optional": "Facultatif : vous pouvez résilier ci-dessus sans répondre.",
@@ -1992,6 +2008,155 @@
    "running": "Des abonnés paient encore par Stancer : sans la clé, leurs renouvellements s’arrêteraient. Arrête plutôt de l’utiliser pour les nouvelles cartes.",
    "failed": "Stancer n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
   }
+ },
+ "import": {
+  "open": "Reprendre mes abonnés d’un autre outil",
+  "lead": "Change d’outil sans perdre personne : tes abonnés gardent leur accès jusqu’à la date qu’ils ont déjà payée.",
+  "none": "Aucun",
+  "empty": "(vide)",
+  "column": "Colonne {n}",
+  "moves": {
+   "title": "Ce que Klubo reprend",
+   "who": "Adresse e-mail, prénom et nom",
+   "plan": "Formule, statut et date de début",
+   "end": "La date payée : l’accès se ferme le lendemain, sauf si la carte est enregistrée",
+   "address": "Adresse postale, à vérifier"
+  },
+  "redo": {
+   "title": "Ce que tes abonnés devront refaire",
+   "card": "Enregistrer leur carte dans leur espace abonné : aucun fichier ne peut la transmettre. Rien n’est prélevé avant la date déjà payée.",
+   "later": "Se réabonner une fois la date payée passée : avec Stancer, la carte ne s’enregistre pas à l’avance.",
+   "login": "Se connecter avec un code reçu par e-mail. Leur ancien mot de passe ne sert plus."
+  },
+  "lost": "Les anciens paiements et factures restent dans ton ancien outil : gardes-en une copie.",
+  "noStripe": "Tes abonnés ne peuvent pas encore enregistrer leur carte : Stripe n’est pas relié.",
+  "connect": "Relier Stripe",
+  "left": {
+   "title": "Encore à faire passer",
+   "body": "{n, plural, one {# abonné repris n’a pas encore enregistré sa carte.} other {# abonnés repris n’ont pas encore enregistré leur carte.}}",
+   "soon": "{n, plural, one {# perd son accès dans les 30 jours.} other {# perdent leur accès dans les 30 jours.}}"
+  },
+  "past": {
+   "title": "Reprises précédentes",
+   "line": "{created, plural, one {# ajouté} other {# ajoutés}}, {updated, plural, one {# mis à jour} other {# mis à jour}}"
+  },
+  "undo": {
+   "open": "Annuler cette reprise",
+   "ask": "Les personnes qu’elle a ajoutées sont retirées de Klubo et perdent leur accès. Celles qui paient déjà par Klubo restent.",
+   "yes": "Oui, les retirer",
+   "no": "Les garder",
+   "error": "Rien n’a été retiré. Recharge la page et réessaie."
+  },
+  "file": {
+   "title": "1. Ton fichier",
+   "lead": "Dans ton ancien outil, exporte tes abonnés en CSV. Depuis Excel : Fichier, Enregistrer sous, CSV.",
+   "label": "Fichier CSV",
+   "stays": "Le fichier est lu sur ton ordinateur. Rien ne part chez Klubo avant le contrôle.",
+   "sample": "Télécharger un modèle",
+   "err": {
+    "excel": "C’est un fichier Excel. Ouvre-le, puis choisis Fichier, Enregistrer sous, CSV.",
+    "empty": "Ce fichier ne contient aucun abonné.",
+    "tooBig": "Ce fichier dépasse 10 Mo. Coupe-le en deux.",
+    "tooMany": "Ce fichier dépasse 20 000 lignes. Coupe-le en plusieurs.",
+    "read": "Ce fichier est illisible. Exporte-le de nouveau en CSV."
+   }
+  },
+  "cols": {
+   "title": "2. Les colonnes",
+   "lead": "{n, plural, one {# ligne lue.} other {# lignes lues.}} Klubo a reconnu les colonnes : vérifie, et corrige si besoin.",
+   "none": "Pas dans mon fichier",
+   "sample": "Ex. {value}",
+   "noEmail": "Choisis la colonne de l’e-mail : c’est avec lui que chaque abonné se connecte.",
+   "noEnd": "Sans la date payée, l’accès reste ouvert tant que tu ne le fermes pas toi-même.",
+   "tooMany": "La colonne choisie pour « {field} » contient trop de valeurs différentes. Choisis-en une autre."
+  },
+  "field": {
+   "email": "E-mail",
+   "first": "Prénom",
+   "last": "Nom",
+   "name": "Nom complet, s’il est dans une seule colonne",
+   "end": "Payé jusqu’au",
+   "start": "Abonné depuis le",
+   "status": "Statut",
+   "plan": "Formule",
+   "line1": "Numéro et rue",
+   "line2": "Complément d’adresse",
+   "postcode": "Code postal",
+   "city": "Ville",
+   "country": "Pays"
+  },
+  "order": {
+   "label": "Comment lire les dates ? 05/06, c’est…",
+   "dmy": "le 5 juin (jour en premier)",
+   "mdy": "le 6 mai (mois en premier)"
+  },
+  "states": {
+   "title": "Que veulent dire tes statuts ?",
+   "choose": "À choisir…",
+   "active": "Actif",
+   "paused": "Suspendu",
+   "ended": "Résilié : accès jusqu’à la date payée",
+   "skip": "Ne pas reprendre",
+   "missing": "{n, plural, one {Il reste un statut à expliquer.} other {Il reste # statuts à expliquer.}}"
+  },
+  "plans": {
+   "title": "À quelle offre Klubo correspond chaque formule ?",
+   "none": "Sans offre"
+  },
+  "check": {
+   "title": "3. Le contrôle",
+   "open": "À reprendre",
+   "aside": "Lignes illisibles",
+   "over": "Terminés ou écartés",
+   "firsts": "Les premiers, tels que Klubo les lit",
+   "name": "Nom",
+   "leaving": "{n, plural, one {# abonné résilié garde son accès jusqu’à la date payée.} other {# abonnés résiliés gardent leur accès jusqu’à la date payée.}}",
+   "late": "{n, plural, one {# abonné actif a une date déjà passée : il n’est pas repris.} other {# abonnés actifs ont une date déjà passée : ils ne sont pas repris.}} Si c’est beaucoup, vérifie la colonne « Payé jusqu’au ».",
+   "noEnd": "{n, plural, one {# n’a pas de date payée : son accès reste ouvert tant que tu ne le fermes pas.} other {# n’ont pas de date payée : leur accès reste ouvert tant que tu ne le fermes pas.}}",
+   "noStart": "{n, plural, one {# n’a pas de date de début : Klubo note aujourd’hui, il compte donc dans les nouveaux du mois.} other {# n’ont pas de date de début : Klubo note aujourd’hui, ils comptent donc dans les nouveaux du mois.}}",
+   "noOffer": "{n, plural, one {# n’a pas d’offre Klubo : il la choisira en enregistrant sa carte.} other {# n’ont pas d’offre Klubo : ils la choisiront en enregistrant leur carte.}}",
+   "duplicates": "{n, plural, one {# ligne répète un e-mail : la date la plus tardive est gardée.} other {# lignes répètent un e-mail : la date la plus tardive est gardée.}}",
+   "noAddress": "{n, plural, one {# est repris sans adresse postale : incomplète, ou pays non reconnu.} other {# sont repris sans adresse postale : incomplète, ou pays non reconnu.}}",
+   "problems": "{n, plural, one {Voir la ligne illisible} other {Voir les # lignes illisibles}}",
+   "line": "Ligne {n}",
+   "more": "Et {n, plural, one {# autre} other {# autres}}.",
+   "go": "Contrôler avec Klubo",
+   "failed": "Le contrôle n’a pas abouti. Rien n’a changé. Réessaie."
+  },
+  "problem": {
+   "noEmail": "Pas d’adresse e-mail",
+   "badEmail": "E-mail incorrect : {value}",
+   "badEnd": "Date payée illisible : {value}",
+   "badStart": "Date de début illisible : {value}"
+  },
+  "sure": {
+   "new": "{n, plural, =0 {Aucun nouvel abonné.} one {# nouvel abonné va être ajouté.} other {# nouveaux abonnés vont être ajoutés.}}",
+   "known": "{n, plural, one {# déjà repris : sa date, sa formule et son nom sont mis à jour.} other {# déjà repris : leur date, leur formule et leur nom sont mis à jour.}}",
+   "kept": "{n, plural, one {# déjà dans Klubo autrement : on n’y touche pas.} other {# déjà dans Klubo autrement : on n’y touche pas.}}",
+   "bill": "Klubo se paie à l’abonné actif : de {now} à environ {then} HT par mois, hors options.",
+   "silent": "Aucun e-mail ne leur sera envoyé.",
+   "go": "{n, plural, one {Reprendre # personne} other {Reprendre # personnes}}"
+  },
+  "sending": "{n} sur {total} traités. Garde cette page ouverte.",
+  "stopped": "La reprise s’est arrêtée en route : {n, plural, one {# personne ajoutée} other {# personnes ajoutées}}. Continue : personne ne sera ajouté deux fois.",
+  "resume": "Continuer",
+  "done": {
+   "title": "{n, plural, =0 {Tes abonnés sont à jour.} one {# abonné repris.} other {# abonnés repris.}}",
+   "updated": "{n, plural, one {# mis à jour.} other {# mis à jour.}}",
+   "kept": "{n, plural, one {# déjà dans Klubo, ou résilié par ton équipe : laissé tel quel.} other {# déjà dans Klubo, ou résiliés par ton équipe : laissés tels quels.}}",
+   "refused": "{n, plural, one {# ligne refusée par Klubo.} other {# lignes refusées par Klubo.}}",
+   "silent": "Ils peuvent déjà lire. Klubo ne leur a rien envoyé : c’est toi qui choisis quand les prévenir.",
+   "see": "Voir mes abonnés"
+  },
+  "letter": {
+   "title": "Préviens tes abonnés, quand tu le décides",
+   "lead": "Un message prêt à envoyer avec ton outil habituel.",
+   "body": "Bonjour,\n\n{brand} change d’outil d’abonnement. Votre abonnement continue : vous gardez votre accès jusqu’à la date que vous avez déjà payée.\n\nPour vous connecter, indiquez cette adresse e-mail ici : {url}\nVous recevrez un code. Il n’y a plus de mot de passe.\n\nPour continuer à lire après cette date, enregistrez votre carte sur la même page. Rien ne sera prélevé avant.",
+   "bodyLater": "Bonjour,\n\n{brand} change d’outil d’abonnement. Votre abonnement continue : vous gardez votre accès jusqu’à la date que vous avez déjà payée.\n\nPour vous connecter, indiquez cette adresse e-mail ici : {url}\nVous recevrez un code. Il n’y a plus de mot de passe.\n\nPour continuer à lire après cette date, réabonnez-vous sur la même page une fois qu’elle est passée.",
+   "copy": "Copier le message",
+   "copied": "Copié"
+  },
+  "stopOld": "Avant de l’envoyer, coupe le renouvellement automatique dans ton ancien outil. Sinon, tes abonnés pourraient payer deux fois."
  },
  "retention": {
   "title": "Quand un abonné résilie",

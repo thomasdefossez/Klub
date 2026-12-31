@@ -314,6 +314,10 @@
    "none": "No subscriber of this type yet."
   },
   "paypalEnding": "This person pays with PayPal: a cancellation can’t be undone. To come back, they subscribe again on your page.",
+  "imported": {
+   "until": "Brought in from your old tool, paid until {date}. Access closes the day after, unless this person saves their card in Klubo.",
+   "noEnd": "Brought in from your old tool, with no date paid up to. Access stays open until you close it."
+  },
   "restNow": "On a break at their request. It restarts by itself on {until}, with the next payment.",
   "restSoon": "At their request, a pause is planned from {from} to {until}.",
   "restHelp": "Only this reader can shorten the pause, from their account: restarting charges a new period."
@@ -341,7 +345,8 @@
    "not_found": "No similar address in the French national address database. Check what was typed.",
    "foreign": "Only addresses in France can be checked.",
    "unavailable": "The address service didn’t answer. The address is saved: save it again later to check it.",
-   "returned": "A copy came back. Correct the address, or confirm it to start sending again."
+   "returned": "A copy came back. Correct the address, or confirm it to start sending again.",
+   "imported": "Taken from your old tool, not checked. Save it to check it."
   },
   "useProposal": "Use the proposed address",
   "keepMine": "Confirm the address as entered",
@@ -993,6 +998,7 @@
    "switchWaiting": "PayPal hasn’t confirmed your change of plan yet. Your current plan continues until then.",
    "methodSaved": "Your payment method is up to date.",
    "cardWaiting": "A payment is being processed. Come back in a few minutes to see the result.",
+   "continued": "Thank you, your card is saved. Nothing is charged today.",
    "monthGiven": "Your free month is recorded. Thank you for staying.",
    "pausePlanned": "Your pause is recorded."
   },
@@ -1069,6 +1075,16 @@
   "cardNone": "No saved card: add one so your subscription continues.",
   "lateStancer": "Your last payment didn’t go through. Pay now to keep your access: the card you use will also be used for the next payments.",
   "payLate": "Pay now",
+  "prepaid": {
+   "title": "Your subscription is paid until {date}.",
+   "lead": "{brand} has changed its subscription tool, and your card was not passed on. Save it to keep reading after this date.",
+   "go": "Save my card: {plan}, {price} {per}",
+   "note": "Nothing to pay today. First payment on {date}, then automatic renewal. You can cancel here at any time.",
+   "stripe": "You have already paid until this date: your first payment will be on {date}.",
+   "later": "You have nothing to do for now. To change or cancel your subscription, contact {brand}.",
+   "over": "The period you had paid for is over. Subscribe again to keep reading.",
+   "again": "Subscribe again"
+  },
   "why": {
    "title": "Why are you leaving?",
    "optional": "Optional: you can cancel above without answering.",
@@ -1992,6 +2008,155 @@
    "running": "Subscribers still pay through Stancer: without the key, their renewals would stop. Stop using it for new cards instead.",
    "failed": "Stancer didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
+ },
+ "import": {
+  "open": "Bring in subscribers from another tool",
+  "lead": "Change tools without losing anyone: your subscribers keep their access until the date they have already paid for.",
+  "none": "None",
+  "empty": "(empty)",
+  "column": "Column {n}",
+  "moves": {
+   "title": "What Klubo brings in",
+   "who": "Email address, first and last name",
+   "plan": "Plan, status and start date",
+   "end": "The date paid up to: access closes the day after, unless they have saved their card",
+   "address": "Postal address, to be checked"
+  },
+  "redo": {
+   "title": "What your subscribers will have to redo",
+   "card": "Save their card in their subscriber area. No file can carry it over. Nothing is charged before the date already paid for.",
+   "later": "Subscribe again once the paid date has passed. With Stancer, a card can’t be saved in advance.",
+   "login": "Log in with a code received by email. Their old password no longer works."
+  },
+  "lost": "Past payments and invoices stay in your old tool: keep a copy.",
+  "noStripe": "Your subscribers can’t save their card yet: Stripe isn’t connected.",
+  "connect": "Connect Stripe",
+  "left": {
+   "title": "Still to switch",
+   "body": "{n, plural, one {# subscriber you brought in hasn’t saved a card yet.} other {# subscribers you brought in haven’t saved a card yet.}}",
+   "soon": "{n, plural, one {# loses access within 30 days.} other {# lose access within 30 days.}}"
+  },
+  "past": {
+   "title": "Previous imports",
+   "line": "{created, plural, one {# added} other {# added}}, {updated, plural, one {# updated} other {# updated}}"
+  },
+  "undo": {
+   "open": "Undo",
+   "ask": "The people it added are removed from Klubo and lose their access. Those who already pay through Klubo stay.",
+   "yes": "Yes, remove them",
+   "no": "Keep them",
+   "error": "Nothing was removed. Reload the page and try again."
+  },
+  "file": {
+   "title": "1. Your file",
+   "lead": "In your old tool, export your subscribers as CSV. From Excel: File, Save as, CSV.",
+   "label": "CSV file",
+   "stays": "The file is read on your computer. Nothing goes to Klubo before you check.",
+   "sample": "Download a sample",
+   "err": {
+    "excel": "This is an Excel file. Open it, then choose File, Save as, CSV.",
+    "empty": "This file has no subscribers.",
+    "tooBig": "This file is over 10 MB. Split it in two.",
+    "tooMany": "This file has more than 20,000 rows. Split it into several.",
+    "read": "This file can’t be read. Export it again as CSV."
+   }
+  },
+  "cols": {
+   "title": "2. The columns",
+   "lead": "{n, plural, one {# row read.} other {# rows read.}} Klubo recognised the columns: check them, and correct if needed.",
+   "none": "Not in my file",
+   "sample": "E.g. {value}",
+   "noEmail": "Choose the email column: it is how each subscriber logs in.",
+   "noEnd": "Without the date paid up to, access stays open until you close it yourself.",
+   "tooMany": "The column chosen for “{field}” holds too many different values. Choose another one."
+  },
+  "field": {
+   "email": "Email",
+   "first": "First name",
+   "last": "Last name",
+   "name": "Full name, if in one column",
+   "end": "Paid until",
+   "start": "Subscriber since",
+   "status": "Status",
+   "plan": "Plan",
+   "line1": "Number and street",
+   "line2": "Address line 2",
+   "postcode": "Postcode",
+   "city": "Town",
+   "country": "Country"
+  },
+  "order": {
+   "label": "How are the dates written? 05/06 is…",
+   "dmy": "5 June (day first)",
+   "mdy": "6 May (month first)"
+  },
+  "states": {
+   "title": "What do your statuses mean?",
+   "choose": "Choose…",
+   "active": "Active",
+   "paused": "Paused",
+   "ended": "Cancelled: access until the date paid",
+   "skip": "Leave out",
+   "missing": "{n, plural, one {Choose the meaning of one more status.} other {Choose the meaning of # more statuses.}}"
+  },
+  "plans": {
+   "title": "Which of your Klubo plans matches?",
+   "none": "No plan"
+  },
+  "check": {
+   "title": "3. Check",
+   "open": "To bring in",
+   "aside": "Unreadable rows",
+   "over": "Ended or left out",
+   "firsts": "The first ones, as Klubo reads them",
+   "name": "Name",
+   "leaving": "{n, plural, one {# cancelled subscriber keeps access until the date paid.} other {# cancelled subscribers keep access until the date paid.}}",
+   "late": "{n, plural, one {# active subscriber has a date already past, so is left out.} other {# active subscribers have a date already past, so are left out.}} If that seems like a lot, check the “Paid until” column.",
+   "noEnd": "{n, plural, one {# has no date paid up to: access stays open until you close it.} other {# have no date paid up to: access stays open until you close it.}}",
+   "noStart": "{n, plural, one {# has no start date: today’s date is used, so they count as new this month.} other {# have no start date: today’s date is used, so they count as new this month.}}",
+   "noOffer": "{n, plural, one {# has no Klubo plan: they will choose one when saving their card.} other {# have no Klubo plan: they will choose one when saving their card.}}",
+   "duplicates": "{n, plural, one {# row repeats an email: the latest date is kept.} other {# rows repeat an email: the latest date is kept.}}",
+   "noAddress": "{n, plural, one {# is brought in without a postal address: incomplete, or country not recognised.} other {# are brought in without a postal address: incomplete, or country not recognised.}}",
+   "problems": "{n, plural, one {See the unreadable row} other {See the # unreadable rows}}",
+   "line": "Row {n}",
+   "more": "And {n, plural, one {# more} other {# more}}.",
+   "go": "Check with Klubo",
+   "failed": "The check didn’t go through. Nothing was changed. Try again."
+  },
+  "problem": {
+   "noEmail": "No email address",
+   "badEmail": "Invalid email: {value}",
+   "badEnd": "Unreadable date paid up to: {value}",
+   "badStart": "Unreadable start date: {value}"
+  },
+  "sure": {
+   "new": "{n, plural, =0 {No new subscriber.} one {# new subscriber will be added.} other {# new subscribers will be added.}}",
+   "known": "{n, plural, one {# already brought in: their date, plan and name are updated.} other {# already brought in: their date, plan and name are updated.}}",
+   "kept": "{n, plural, one {# already in Klubo by another route: left as is.} other {# already in Klubo by another route: left as they are.}}",
+   "bill": "Klubo charges per active subscriber: from {now} to about {then} a month before tax, excluding options.",
+   "silent": "No email will be sent to them.",
+   "go": "{n, plural, one {Bring in # person} other {Bring in # people}}"
+  },
+  "sending": "{n} of {total} processed. Keep this page open.",
+  "stopped": "The import stopped partway: {n, plural, one {# person added} other {# people added}}. Carry on: nobody will be added twice.",
+  "resume": "Carry on",
+  "done": {
+   "title": "{n, plural, =0 {Your subscribers are up to date.} one {# subscriber brought in.} other {# subscribers brought in.}}",
+   "updated": "{n, plural, one {# updated.} other {# updated.}}",
+   "kept": "{n, plural, one {# already in Klubo, or cancelled by your team: left as is.} other {# already in Klubo, or cancelled by your team: left as they are.}}",
+   "refused": "{n, plural, one {# row refused by Klubo.} other {# rows refused by Klubo.}}",
+   "silent": "They can already read. Klubo hasn’t written to them: you choose when to tell them.",
+   "see": "See my subscribers"
+  },
+  "letter": {
+   "title": "Tell your subscribers, when you decide",
+   "lead": "A message ready to send with your usual tool.",
+   "body": "Hello,\n\n{brand} is changing its subscription tool. Your subscription continues: you keep your access until the date you have already paid for.\n\nTo log in, enter this email address here: {url}\nYou will receive a code. You no longer need a password.\n\nTo keep reading after that date, save your card on the same page. Nothing will be charged before then.",
+   "bodyLater": "Hello,\n\n{brand} is changing its subscription tool. Your subscription continues: you keep your access until the date you have already paid for.\n\nTo log in, enter this email address here: {url}\nYou will receive a code. You no longer need a password.\n\nTo keep reading after that date, subscribe again on the same page once it has passed.",
+   "copy": "Copy the message",
+   "copied": "Copied"
+  },
+  "stopOld": "Before sending it, turn off automatic renewal in your old tool. Otherwise your subscribers could pay twice."
  },
  "retention": {
   "title": "When a subscriber cancels",
