@@ -181,7 +181,7 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .walk-failed{margin:20px}
 .pub-offer .walk-second{margin-top:0}
 @media(max-width:860px){.walk-in{padding:8px 14px}.walk-steps{gap:0}.walk-steps a{min-width:36px;padding:0 6px;justify-content:center}.walk-steps a:not([aria-current]) .walk-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.walk-steps a[aria-current]{padding:0 12px}.walk-next{padding:6px 16px}}
-@media(max-width:480px){.walk-steps a{min-width:28px;padding:0 4px}.walk-steps a[aria-current] .walk-n{display:none}}
+@media(max-width:480px){.walk-bar{position:static}.walk-steps{flex-wrap:nowrap}.walk-steps a,.walk-steps a[aria-current]{min-width:30px;padding:0}.walk-steps a[aria-current] .walk-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.walk-in strong,.walk-in p{font-size:14px;line-height:1.35}}
 /* Studio de marque (back-office) */
 .studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:1fr}}

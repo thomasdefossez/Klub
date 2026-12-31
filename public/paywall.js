@@ -32,6 +32,7 @@
   }
   // Articles offerts : compteur signé par Klubo, sans rien qui identifie le visiteur.
   function getVisitor() {
+    if (PREVIEW) return "";
     var m = document.cookie.match(/(?:^|;\s*)klubo_visitor=([^;]+)/);
     return m ? decodeURIComponent(m[1]) : "";
   }
