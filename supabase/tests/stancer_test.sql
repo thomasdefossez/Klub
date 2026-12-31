@@ -107,8 +107,7 @@ do $$ declare s uuid := pg_temp.start('m6@m.fr'); c uuid; begin
   update public.stancer_charges set status = 'open', checkout = true, payment_id = 'paym_m62' where id = c;
   assert public.stancer_settle(pg_temp.t(), c, 'paym_m61', true, now()) ->> 'result' = 'stale', 'ancien essai ignoré';
   assert pg_temp.pay(c, true) ->> 'result' = 'paid';
-  -- La date vient du premier paiement, il y a un mois : un 31, l'échéance suivante reste au 30
-  assert (select status = 'active' and paid_until = ((public.paris_today() - interval '1 month')::date + interval '2 months')::date from public.stancer_subscriptions where id = s);
+  assert (select status = 'active' and paid_until = (public.paris_today() + interval '1 month')::date from public.stancer_subscriptions where id = s);
   assert (select status from public.payments where provider_ref = c::text) = 'paid';
 end $$;
 
@@ -161,7 +160,7 @@ do $$ declare s uuid := pg_temp.start('m10@m.fr'); c uuid; begin
   perform pg_temp.at_term(s);
   c := pg_temp.ask(s, 'paym_m102'); assert (select amount_cents = 9000 and months = 12 from public.stancer_charges where id = c);
   perform pg_temp.pay(c, true);
-  assert (select period = 'year' and price_cents = 9000 and next_cents is null and paid_until = ((public.paris_today() - interval '2 months')::date + interval '14 months')::date from public.stancer_subscriptions where id = s);
+  assert (select period = 'year' and price_cents = 9000 and next_cents is null and paid_until = (public.paris_today() + interval '1 year')::date from public.stancer_subscriptions where id = s);
   assert (select price_cents from public.subscribers where email = 'm10@m.fr') = 9000;
 end $$;
 
