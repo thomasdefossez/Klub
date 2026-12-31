@@ -2022,6 +2022,39 @@
    "failed": "Stancer didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
  },
+ "mails": {
+  "title": "Your subscribers’ emails",
+  "lead": "Exactly what they receive, with your saved logo and main colour. Each subscriber gets it in their own language.",
+  "kind": {
+   "welcome": "Welcome",
+   "failed": "Payment declined",
+   "reminder1": "Reminder 1",
+   "reminder2": "Reminder 2",
+   "reminder3": "Reminder 3",
+   "cancelled": "Cancellation",
+   "ended": "End of subscription"
+  },
+  "when": {
+   "welcome": "Sent as soon as the subscription is active.",
+   "failed": "Sent as soon as a payment is declined.",
+   "reminder1": "Sent 3 days after the declined payment, if it is still unpaid.",
+   "reminder2": "Sent 7 days after the declined payment, if it is still unpaid.",
+   "reminder3": "Sent 12 days after the declined payment, if it is still unpaid.",
+   "cancelled": "Sent when a subscriber cancels from their account.",
+   "ended": "Sent when the subscription ends."
+  },
+  "remindersOff": "Your reminders are off: this email isn’t sent. Turn them on in Subscribers.",
+  "send": "Send me a test",
+  "sendTo": "To {email} only. No subscriber receives it.",
+  "sent": "“{mail}” sent to {email}. Check your spam folder if you don’t see it.",
+  "frame": "Preview: {mail}",
+  "err": {
+   "forbidden": "Only the owner and admins can send a test.",
+   "unavailable": "Email sending isn’t available right now.",
+   "tooMany": "The limit for test emails has been reached. Try again tomorrow.",
+   "failed": "The test didn’t go out. Try again in a moment."
+  }
+ },
  "pass": {
   "count": "{n, plural, one {# answer needed} other {# answers needed}}",
   "title": "Shared pass",

@@ -1,13 +1,10 @@
 import "server-only";
-import { getTranslations } from "next-intl/server";
 import { adminClient } from "@/lib/supabase/admin";
-import { env } from "@/lib/env";
-import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
-import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
-import { isPeriod } from "@/lib/offers";
+import { emailConfigured, sendEmail } from "@/lib/email";
+import { endedMail, mailMoney, mailTexts, paymentMail, renderMail, welcomeMail } from "@/lib/mail-content";
 import { subscriberName } from "@/lib/subscriber-name";
 import { subscribeUrl } from "@/lib/paywall-config";
-import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/routing";
 
 // E-mails automatiques aux abonnés, déclenchés par les webhooks Stripe et PayPal, et par les échéances Stancer.
 // Inactifs tant que l'envoi d'e-mails n'est pas configuré. Une clé unique (type + référence) empêche tout doublon.
@@ -53,68 +50,24 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
     if (!tn) return "skipped";
     const b = brand as { primary_color: string; logo_path: string | null } | null;
     const locale: Locale = isLocale(i.locale) ? i.locale : defaultLocale;
-    const t = await getTranslations({ locale, namespace: "mail" });
-    const name = tn.name;
-    const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
-
-    let subject = "", title = "", paragraphs: string[] = [], cta: { label: string; url: string } | undefined;
-    if (i.kind === "welcome") {
-      subject = t("welcome.subject", { brand: name });
-      title = t("welcome.title");
-      const plan = offer?.name ?? (isPeriod(offer?.kind) ? t(`plan.${offer.kind}`) : null);
-      paragraphs = [plan ? t("welcome.body", { plan, brand: name }) : t("welcome.bodyNoPlan", { brand: name }), t("welcome.login", { email: s.email })];
-      cta = { label: t("welcome.cta"), url: `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
-    } else if (i.kind === "payment_failed" || i.kind === "payment_reminder") {
-      const amount = new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: (i.currency || "EUR").toUpperCase() }).format((i.amountCents ?? 0) / 100);
-      if (i.kind === "payment_failed") {
-        subject = t("failed.subject", { brand: name });
-        title = t("failed.title");
-        paragraphs = [t("failed.body", { amount, brand: name })];
-      } else {
-        const n = i.step === 1 || i.step === 2 ? i.step : 3;
-        subject = t(`reminder.${n}.subject`, { brand: name });
-        title = t(`reminder.${n}.title`);
-        paragraphs = [t(`reminder.${n}.body`, { amount, brand: name }), t("reminder.paid")];
-      }
-      if (i.paypal === "late") paragraphs = [t("paypal.late", { amount, brand: name }), ...(i.kind === "payment_reminder" ? [t("reminder.paid")] : [])];
-      if (i.paypal === "cut") {
-        subject = t("paypal.cutSubject", { brand: name });
-        title = t("paypal.cutTitle");
-        paragraphs = [t("paypal.cut", { amount, brand: name })];
-      }
-      // Espace abonné : la nouvelle carte sert aussi aux prochaines échéances et relance la facture impayée.
-      // Le payeur, lui, n'a pas cet espace : il règle la facture directement.
-      if (payer) {
-        const step = i.kind === "payment_failed" ? "failed" : "reminder.1"; // les textes suivants parlent de « votre accès »
-        subject = t(`${step}.subject`, { brand: name });
-        title = t(`${step}.title`);
-        paragraphs = [t("failed.beneficiary", { amount, name: subscriberName(s, ""), brand: name })];
-      }
-      cta = { label: t(payer && i.payUrl ? "failed.pay" : "failed.cta"), url: payer && i.payUrl ? i.payUrl : `${await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale)}/account` };
-    } else {
-      subject = t("ended.subject", { brand: name });
-      title = t("ended.title");
-      paragraphs = [t("ended.body", { brand: name })];
-      cta = { label: t("ended.cta"), url: await subscribeUrl({ tenantId: i.tenantId, name, slug: tn.slug }, locale) };
-    }
-    const footer = payer ? name : t("footer", { brand: name }); // « votre abonnement » serait faux pour un payeur
+    const t = await mailTexts(locale);
+    const brandName = tn.name;
+    const page = await subscribeUrl({ tenantId: i.tenantId, name: tn.name, slug: tn.slug }, locale);
+    const content = i.kind === "welcome"
+      ? welcomeMail(t, { brand: brandName, page, email: s.email, offer: Array.isArray(s.offers) ? s.offers[0] : s.offers })
+      : i.kind === "ended"
+        ? endedMail(t, { brand: brandName, page })
+        : paymentMail(t, {
+            brand: brandName,
+            page,
+            amount: mailMoney(locale, i.amountCents ?? 0, i.currency || "EUR"),
+            reminder: i.kind === "payment_reminder",
+            step: i.step,
+            paypal: i.paypal,
+            payer: payer ? { subscriber: subscriberName(s, ""), payUrl: i.payUrl } : undefined,
+          });
     try {
-      await sendEmail({
-        id: (row as { id: string }).id,
-        to,
-        fromName: name,
-        subject,
-        text: [title, "", ...paragraphs, ...(cta ? ["", `${cta.label} : ${cta.url}`] : []), "", footer].join("\n"),
-        html: brandEmailHtml({
-          brand: name,
-          logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b?.logo_path ?? null),
-          color: b?.primary_color && HEX.test(b.primary_color) ? b.primary_color : BRAND_DEFAULT.primary_color,
-          title,
-          paragraphs,
-          cta,
-          footer,
-        }),
-      });
+      await sendEmail({ id: (row as { id: string }).id, to, ...renderMail({ name: brandName, ...b }, content) });
     } catch (e) {
       // Échec d'envoi : on libère la clé pour qu'un nouvel événement puisse réessayer.
       await db.from("subscriber_emails").delete().eq("kind", i.kind).eq("ref", i.ref.slice(0, 120));
