@@ -166,6 +166,29 @@
   "over": "Hai superato la soglia gratuita.",
   "finish": "Completa la configurazione"
  },
+ "launch": {
+  "title": "Tutto pronto per il lancio?",
+  "count": "{n} su {total}",
+  "done": "fatto",
+  "todo": "da fare",
+  "payment": {
+   "title": "Collegare i pagamenti",
+   "how": "Con Stripe, per incassare con carta.",
+   "or": "Oppure con:"
+  },
+  "offer": {
+   "title": "Creare un’offerta",
+   "how": "Un prezzo, al mese o all’anno."
+  },
+  "page": {
+   "title": "Personalizzare la tua pagina",
+   "how": "I tuoi colori, il tuo logo, le tue parole."
+  },
+  "paywall": {
+   "title": "Installare il paywall",
+   "how": "Si spunta quando un articolo riservato si apre sul tuo sito."
+  }
+ },
  "subs": {
   "search": "Cerca un abbonato",
   "total": "{n, plural, one {# abbonato} other {# abbonati}}",
