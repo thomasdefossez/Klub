@@ -449,6 +449,7 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 @media(max-width:860px){.legal{grid-template-columns:minmax(0,1fr);gap:28px}.legal nav{position:static}.legal nav a{padding:10px 0}}
 /* Envois papier */
 .ship-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ship-form label:first-of-type{flex:1 1 260px}.ship-form label{flex:0 1 200px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0}.ways div{border:var(--b);border-radius:18px;padding:10px 14px;background:#fff}.ways dt{font-weight:700}.ways dd{margin:0}.ways dd:not(.s){font:900 30px/1.15 var(--fd)}
 .ship-n{font:900 56px/1 var(--fd)}
 .ship-who{flex:1 1 220px;overflow-wrap:anywhere}
 .pub-print{display:flex;flex-direction:column;gap:12px;border-top:1px solid color-mix(in srgb,var(--txt) 14%,transparent);padding-top:14px}

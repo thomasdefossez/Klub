@@ -1310,6 +1310,7 @@
   "asideHelp": "Estos suscriptores no recibirán este número. Corrige lo que puedas: la lista se actualiza hasta que la valides.",
   "reason": {
    "address": "{n, plural, one {# dirección por corregir} other {# direcciones por corregir}}",
+   "area": "{n, plural, one {# fuera de zona} other {# fuera de zona}}",
    "missing": "{n, plural, one {# sin dirección o sin nombre} other {# sin dirección o sin nombre}}",
    "unpaid": "{n, plural, one {# impagado} other {# impagados}}",
    "holiday": "{n, plural, one {# de vacaciones} other {# de vacaciones}}",
@@ -1317,6 +1318,7 @@
   },
   "fix": {
    "address": "Abre la ficha para corregir o confirmar la dirección.",
+   "area": "Su oferta solo se reparte a mano. Añade su código postal a un repartidor o elige «Correo» en su ficha.",
    "missing": "Añade la dirección y el nombre del sobre. El suscriptor también puede hacerlo en su espacio.",
    "unpaid": "Vuelven a la lista en cuanto pagan.",
    "holiday": "Han pedido suspender los envíos en esta fecha.",
@@ -1346,9 +1348,14 @@
    "copies": "Ejemplares"
   },
   "part": "{name}: {n}",
-  "byPost": "Por correo",
   "lockedAll": "{n, plural, one {ejemplar por repartir} other {ejemplares por repartir}}",
-  "posted": "{n, plural, one {# ejemplar va por correo.} other {# ejemplares van por correo.}}",
+  "ways": "{posted} por correo · {carried} con repartidor",
+  "way": {
+   "post": "Por correo",
+   "postHelp": "En el archivo de la imprenta",
+   "carrier": "Con repartidor",
+   "nobody": "Ningún repartidor para este número"
+  },
   "rounds": "Rutas",
   "roundsHelp": "Abre una ruta para imprimir su lista y anotar los ejemplares no entregados.",
   "missed": "{n, plural, one {# no entregado} other {# no entregados}}"
@@ -1460,8 +1467,9 @@
    }
   },
   "servedBy": "Entregado por",
-  "auto": "Según su código postal",
-  "autoNow": "Según su código postal: {name}",
+  "auto": "Según su oferta y su dirección",
+  "autoNow": "Según su oferta y su dirección: {name}",
+  "nobody": "ningún repartidor",
   "post": "Correo",
   "round": "Ruta de {name}",
   "copies": "{n, plural, one {# ejemplar} other {# ejemplares}}",
@@ -1735,6 +1743,17 @@
   "optional": "Opcional",
   "link": "Solo para quien tenga el enlace",
   "linkHelp": "Para estudiantes, una feria, un socio. No aparece en tu página.",
+  "printBy": "Cómo llega el papel",
+  "by": {
+   "auto": "Según la dirección",
+   "post": "Siempre por correo",
+   "carrier": "Solo con repartidor"
+  },
+  "byHelp": {
+   "auto": "Con un repartidor si cubre la dirección; si no, por correo.",
+   "post": "Aunque un repartidor cubra la dirección.",
+   "carrier": "Fuera de las zonas de tus repartidores, el ejemplar se aparta y tú decides."
+  },
   "preview": "Lo que ve tu lector",
   "sell": "Poner a la venta",
   "edit": "Editar",

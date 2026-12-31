@@ -5,17 +5,17 @@ import { saveOffer } from "@/lib/actions/offers";
 import { PubOffer } from "@/components/PubOffer";
 import { PubShell } from "@/components/PubShell";
 import type { Brand } from "@/lib/brand";
-import { INTRO_PERIODS, NAME_MAX, PERIODS, PERK_MAX, type Offer, type Period } from "@/lib/offers";
+import { INTRO_PERIODS, NAME_MAX, PERIODS, PERK_MAX, PRINT_BY, type Offer, type Period, type PrintBy } from "@/lib/offers";
 import { parsePriceCents } from "@/lib/validation";
 import { intlLocale, type Locale } from "@/i18n/routing";
 
-type Draft = { kind: Period; name: string; price: string; intro: boolean; introPrice: string; introPeriods: number; perks: string[]; link: boolean; print: boolean };
+type Draft = { kind: Period; name: string; price: string; intro: boolean; introPrice: string; introPeriods: number; perks: string[]; link: boolean; print: boolean; by: PrintBy };
 const MODELS = ["month", "year", "intro", "link"] as const;
 type Model = (typeof MODELS)[number];
 
-type Props = { /** offre à modifier */ id?: string; /** offre de départ, à modifier ou à dupliquer */ from?: Offer; /** option « Envois papier » ouverte */ print: boolean; brand: Brand; brandName: string; logo: string | null };
+type Props = { /** offre à modifier */ id?: string; /** offre de départ, à modifier ou à dupliquer */ from?: Offer; /** option « Envois papier » ouverte */ print: boolean; /** option « Portage » ouverte */ delivery: boolean; brand: Brand; brandName: string; logo: string | null };
 
-export function OfferForm({ id, from, print, brand, brandName, logo }: Props) {
+export function OfferForm({ id, from, print, delivery, brand, brandName, logo }: Props) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const [state, action, pending] = useActionState(saveOffer, undefined);
@@ -24,7 +24,7 @@ export function OfferForm({ id, from, print, brand, brandName, logo }: Props) {
 
   const model = (m: Model): Draft => {
     const all = t("offers.perkAll"), free = t("offers.perkFree");
-    const base: Draft = { kind: "month", name: t("offer.month"), price: amount(799), intro: false, introPrice: amount(100), introPeriods: 1, perks: pad([all, free]), link: false, print: false };
+    const base: Draft = { kind: "month", name: t("offer.month"), price: amount(799), intro: false, introPrice: amount(100), introPeriods: 1, perks: pad([all, free]), link: false, print: false, by: "auto" };
     if (m === "year") return { ...base, kind: "year", name: t("offer.year"), price: amount(7900), perks: pad([all]) };
     if (m === "intro") return { ...base, name: t("offers.discovery"), intro: true };
     if (m === "link") return { ...base, name: t("offers.reduced"), price: amount(399), link: true };
@@ -35,7 +35,7 @@ export function OfferForm({ id, from, print, brand, brandName, logo }: Props) {
     return {
       kind: o.kind, name: id ? name : t("offers.copyOf", { name }).slice(0, NAME_MAX), price: amount(o.price_cents),
       intro: o.intro_price_cents !== null, introPrice: amount(o.intro_price_cents ?? 100), introPeriods: o.intro_periods ?? 1,
-      perks: pad(o.perks), link: o.link_only, print: o.print,
+      perks: pad(o.perks), link: o.link_only, print: o.print, by: o.print_by,
     };
   };
   const [picked, setPicked] = useState<Model | null>(from ? null : "month");
@@ -92,6 +92,14 @@ export function OfferForm({ id, from, print, brand, brandName, logo }: Props) {
             ))}
           </fieldset>
           {print && <label className="chk"><input type="checkbox" name="print" checked={d.print} onChange={(e) => set({ print: e.target.checked })} /><b>{t("offer.print")}</b></label>}
+          {print && delivery && d.print && (
+            <label className="f">{t("offers.printBy")}
+              <select name="print_by" value={d.by} onChange={(e) => set({ by: e.target.value as PrintBy })}>
+                {PRINT_BY.map((b) => <option key={b} value={b}>{t(`offers.by.${b}`)}</option>)}
+              </select>
+              <span className="s">{t(`offers.byHelp.${d.by}`)}</span>
+            </label>
+          )}
           <label className="chk"><input type="checkbox" name="link_only" checked={d.link} onChange={(e) => set({ link: e.target.checked })} /><span><b>{t("offers.link")}</b><br /><span className="s">{t("offers.linkHelp")}</span></span></label>
           {state?.error && <p className="msg err" role="alert">{state.error === "failed" ? t("common.genericError") : t(`offers.err.${state.error}`)}</p>}
           <div><button type="submit" className="btn" disabled={pending} aria-busy={pending}>{t(id ? "common.save" : "offers.sell")}</button></div>

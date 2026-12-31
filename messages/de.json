@@ -1310,6 +1310,7 @@
   "asideHelp": "Diese Abonnenten erhalten die Ausgabe nicht. Behebe, was du kannst: Die Liste aktualisiert sich bis zur Bestätigung.",
   "reason": {
    "address": "{n, plural, one {# Adresse zu korrigieren} other {# Adressen zu korrigieren}}",
+   "area": "{n, plural, one {# außerhalb der Gebiete} other {# außerhalb der Gebiete}}",
    "missing": "{n, plural, one {# ohne Adresse oder Namen} other {# ohne Adresse oder Namen}}",
    "unpaid": "{n, plural, one {# unbezahlt} other {# unbezahlt}}",
    "holiday": "{n, plural, one {# im Urlaub} other {# im Urlaub}}",
@@ -1317,6 +1318,7 @@
   },
   "fix": {
    "address": "Öffne das Profil, um die Adresse zu korrigieren oder zu bestätigen.",
+   "area": "Ihr Angebot wird nur per Zusteller geliefert. Gib ihre Postleitzahl einem Zusteller oder wähle „Post“ in ihrem Profil.",
    "missing": "Ergänze Adresse und Namen. Abonnenten können das auch in ihrem Bereich tun.",
    "unpaid": "Sie kommen zurück auf die Liste, sobald sie bezahlt haben.",
    "holiday": "Sie haben die Lieferung an diesem Datum ausgesetzt.",
@@ -1346,9 +1348,14 @@
    "copies": "Exemplare"
   },
   "part": "{name}: {n}",
-  "byPost": "Per Post",
   "lockedAll": "{n, plural, one {Exemplar zu verteilen} other {Exemplare zu verteilen}}",
-  "posted": "{n, plural, one {# Exemplar geht per Post.} other {# Exemplare gehen per Post.}}",
+  "ways": "{posted} per Post · {carried} per Zusteller",
+  "way": {
+   "post": "Per Post",
+   "postHelp": "In der Druckereidatei",
+   "carrier": "Per Zusteller",
+   "nobody": "Kein Zusteller für diese Ausgabe"
+  },
   "rounds": "Touren",
   "roundsHelp": "Öffne eine Tour, um ihre Liste zu drucken und nicht zugestellte Exemplare zu notieren.",
   "missed": "{n} nicht zugestellt"
@@ -1460,8 +1467,9 @@
    }
   },
   "servedBy": "Zugestellt durch",
-  "auto": "Nach Postleitzahl",
-  "autoNow": "Nach Postleitzahl: {name}",
+  "auto": "Nach Angebot und Adresse",
+  "autoNow": "Nach Angebot und Adresse: {name}",
+  "nobody": "kein Zusteller",
   "post": "Post",
   "round": "Tour von {name}",
   "copies": "{n, plural, one {# Exemplar} other {# Exemplare}}",
@@ -1735,6 +1743,17 @@
   "optional": "Optional",
   "link": "Nur für Personen mit dem Link",
   "linkHelp": "Für Studierende, eine Messe, einen Partner. Es erscheint nicht auf deiner Seite.",
+  "printBy": "So kommt die Printausgabe an",
+  "by": {
+   "auto": "Je nach Adresse",
+   "post": "Immer per Post",
+   "carrier": "Nur per Zusteller"
+  },
+  "byHelp": {
+   "auto": "Per Zusteller, wenn einer die Adresse beliefert, sonst per Post.",
+   "post": "Auch wenn ein Zusteller die Adresse beliefert.",
+   "carrier": "Außerhalb der Gebiete deiner Zusteller wird das Exemplar zurückgestellt und du entscheidest."
+  },
   "preview": "Was dein Leser sieht",
   "sell": "Verkauf starten",
   "edit": "Bearbeiten",

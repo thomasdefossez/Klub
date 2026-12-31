@@ -8,7 +8,7 @@ import { addressSchema, recipientSchema } from "@/lib/validation";
 // Envois papier (option « print »). La base décide qui est servi : voir mailing_candidates dans la migration 29.
 
 /** Raisons de mettre un abonné de côté, de la plus facile à régler à celle où il n'y a rien à faire. */
-export const ASIDE = ["address", "missing", "unpaid", "holiday", "ended"] as const;
+export const ASIDE = ["address", "area", "missing", "unpaid", "holiday", "ended"] as const;
 export type Aside = (typeof ASIDE)[number];
 
 /** Numéros non reçus à traiter, ou null si le média n'a pas l'option : l'onglet est alors caché. */
