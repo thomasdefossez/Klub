@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { localeNames, locales } from "@/i18n/routing";
 
-export function LangSwitch() {
+/** `query` : à garder en changeant de langue, « ?offer=… » par exemple */
+export function LangSwitch({ query = "" }: { query?: string }) {
   const path = usePathname();
   const current = useLocale();
   const t = useTranslations("common");
@@ -12,7 +13,7 @@ export function LangSwitch() {
   return (
     <div className="lang" role="group" aria-label={t("language")}>
       {locales.map((l) => (
-        <Link key={l} href={`/${l}${rest ? "/" + rest : ""}`} aria-current={l === current} hrefLang={l} prefetch={false}>
+        <Link key={l} href={`/${l}${rest ? "/" + rest : ""}${query}`} aria-current={l === current} hrefLang={l} prefetch={false}>
           {localeNames[l]}
         </Link>
       ))}

@@ -2,21 +2,24 @@
 import { useActionState, useEffect, useEffectEvent, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import type { FeatureGroup, Map as LeafletMap } from "leaflet";
-import "leaflet/dist/leaflet.css";
+import type { Feature, FeatureCollection, Geometry } from "geojson";
+import type { GeoJSONSource, Map as MapView, MapLayerMouseEvent, Marker } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import type { Choice } from "@/components/DeliveryForms";
 import { Submit } from "@/components/Submit";
 import { placeStop } from "@/lib/actions/delivery";
 import { calculateTour, locateStops, restoreTour, saveDepot, type Calculated } from "@/lib/actions/delivery-map";
 import type { Depot, MapStop } from "@/lib/delivery";
 import type { Walk } from "@/lib/ign";
+import { mapStyle } from "@/lib/map-style";
 import { lengthOf, outline, type Place } from "@/lib/tour";
 
-type Leaflet = typeof import("leaflet");
-const TILES = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
+type MapLibre = typeof import("maplibre-gl");
+const INK = "#1B1238";
+const NOTHING: FeatureCollection = { type: "FeatureCollection", features: [] };
+const feature = (geometry: Geometry, properties: Record<string, string | boolean>): Feature => ({ type: "Feature", geometry, properties });
 const COLORS = ["#FFD23F", "#6EE7B7", "#FF9CCB", "#9CC9FF", "#FFB27A", "#C9B3FF", "#D5E86B", "#F2F2F2"];
 const at = (s: MapStop): Place => [s.lon!, s.lat!];
-const flip = (p: Place): [number, number] => [p[1], p[0]]; // Leaflet veut la latitude d'abord
 const straight = (places: Place[]): Walk => ({ metres: lengthOf(places), path: places, street: false });
 
 /** Les tournées sur le Plan IGN. first : le porteur affiché en arrivant, sinon tous les secteurs. */
@@ -208,76 +211,91 @@ function DepotForm({ depot }: { depot: Depot | null }) {
 
 type PlanTour = { id: string; name: string; color: string; stops: MapStop[] };
 
-/** Le plan lui-même. Leaflet ne marche que dans le navigateur : chargé après l'affichage. */
+/** Le plan lui-même. MapLibre ne marche que dans le navigateur : chargé après l'affichage. */
 function Plan({ tours, numbered, path, depot, picked, pick, view, total }: { tours: PlanTour[]; numbered: boolean; path: Place[] | null; depot: Depot | null; picked: string | null; pick: (id: string) => void; view: string | null; total: number }) {
   const t = useTranslations("delivery");
   const box = useRef<HTMLDivElement>(null);
   const framed = useRef<string | null>(null);
-  const [ready, setReady] = useState<{ L: Leaflet; map: LeafletMap; layer: FeatureGroup } | null>(null);
-  const text = useRef({ credit: t("map.credit"), zoomInTitle: t("map.zoomIn"), zoomOutTitle: t("map.zoomOut") });
+  const [ready, setReady] = useState<{ lib: MapLibre; map: MapView } | null>(null);
+  const text = useRef({ credit: t("map.credit"), locale: { "Map.Title": t("map.title"), "NavigationControl.ZoomIn": t("map.zoomIn"), "NavigationControl.ZoomOut": t("map.zoomOut") } });
 
   useEffect(() => {
-    let map: LeafletMap | undefined;
+    let map: MapView | undefined;
     let gone = false;
-    import("leaflet").then((m) => {
-      const L = (m.default ?? m) as Leaflet;
+    import("maplibre-gl").then((lib) => {
       if (gone || !box.current) return;
-      const { credit, ...zoom } = text.current;
-      // Molette coupée : elle bloquerait le défilement de la page
-      map = L.map(box.current, { zoomControl: false, scrollWheelZoom: false, minZoom: 5, maxZoom: 19 }).setView([46.6, 2.4], 6);
-      map.attributionControl.setPrefix(false);
-      L.control.zoom(zoom).addTo(map);
-      L.tileLayer(TILES, { attribution: credit, minZoom: 5, maxZoom: 19, referrerPolicy: "no-referrer" }).addTo(map);
-      setReady({ L, map, layer: L.featureGroup().addTo(map) });
+      lib.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href);
+      const { credit, locale } = text.current;
+      // Molette coupée : elle bloquerait le défilement de la page. Le nord reste en haut.
+      const m = map = new lib.Map({ container: box.current, style: mapStyle(credit), center: [2.4, 46.6], zoom: 4.5, minZoom: 4, maxZoom: 18.5, scrollZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, attributionControl: { compact: false }, locale });
+      m.touchZoomRotate.disableRotation();
+      m.keyboard.disableRotation();
+      m.addControl(new lib.NavigationControl({ showCompass: false }), "top-left");
+      m.once("style.load", () => {
+        if (gone) return;
+        for (const id of ["areas", "tour", "dots"]) m.addSource(id, { type: "geojson", data: NOTHING });
+        m.addLayer({ id: "areas", type: "fill", source: "areas", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.35 } }, "water-name");
+        m.addLayer({ id: "areas-edge", type: "line", source: "areas", layout: { "line-join": "round" }, paint: { "line-color": INK, "line-width": 2.5, "line-dasharray": [2.5, 2] } }, "water-name");
+        // Le trajet passe sous les noms de rues, qui restent lisibles
+        m.addLayer({ id: "tour-edge", type: "line", source: "tour", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": INK, "line-width": 9 } }, "water-name");
+        m.addLayer({ id: "tour", type: "line", source: "tour", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 4.5 } }, "water-name");
+        m.addLayer({ id: "dots", type: "circle", source: "dots", paint: { "circle-radius": ["case", ["get", "on"], 11, 8], "circle-color": ["get", "color"], "circle-stroke-color": ["case", ["get", "on"], "#FF5CA8", INK], "circle-stroke-width": ["case", ["get", "on"], 4, 2.5] } });
+        for (const [event, cursor] of [["mouseenter", "pointer"], ["mouseleave", ""]] as const) m.on(event, "dots", () => { m.getCanvas().style.cursor = cursor; });
+        setReady({ lib, map: m });
+      });
     }).catch(() => undefined); // sans plan, les listes suffisent
     return () => { gone = true; map?.remove(); };
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    const { L, map, layer } = ready;
-    layer.clearLayers();
-    const ink = "#1B1238";
-    if (path && path.length > 1) {
-      L.polyline(path.map(flip), { color: "#fff", weight: 9, interactive: false }).addTo(layer);
-      L.polyline(path.map(flip), { color: ink, weight: 4, interactive: false }).addTo(layer);
-    }
+    const { lib, map } = ready;
+    const markers: Marker[] = [];
+    const areas: Feature[] = [];
+    const dots: Feature[] = [];
+    const seenAll: Place[] = [...(path ?? [])];
     for (const c of tours) {
       const seen = c.stops.filter((s) => s.lon !== null);
-      if (!numbered && seen.length > 2) L.polygon(outline(seen.map(at)).map(flip), { color: ink, weight: 2.5, dashArray: "7 6", fillColor: c.color, fillOpacity: 0.35, interactive: false }).addTo(layer);
+      seenAll.push(...seen.map(at));
+      if (!numbered && seen.length > 2) { const ring = outline(seen.map(at)); areas.push(feature({ type: "Polygon", coordinates: [[...ring, ring[0]]] }, { color: c.color })); }
       // Un seul point par endroit ; un nouvel appui passe au voisin suivant
       const spots = new Map<string, MapStop[]>();
       for (const s of seen) { const k = at(s).join(); spots.set(k, [...(spots.get(k) ?? []), s]); }
       for (const group of spots.values()) {
         const i = group.findIndex((s) => s.subscriber_id === picked);
-        const next = () => pick(group[(i + 1) % group.length].subscriber_id);
-        const where = flip(at(group[0]));
-        if (!numbered) {
-          L.circleMarker(where, { radius: i < 0 ? 8 : 11, color: i < 0 ? ink : "#FF5CA8", weight: i < 0 ? 2.5 : 4, fillColor: c.color, fillOpacity: 1 }).on("click", next).addTo(layer);
-          continue;
-        }
-        const el = document.createElement("span");
+        const next = group[(i + 1) % group.length].subscriber_id;
+        if (!numbered) { dots.push(feature({ type: "Point", coordinates: at(group[0]) }, { color: c.color, on: i >= 0, next })); continue; }
+        const el = document.createElement("button");
+        el.type = "button";
         el.className = `map-pin${group.every((s) => s.geo === "exact") ? "" : " near"}${i < 0 ? "" : " on"}`;
         el.style.setProperty("--c", c.color);
         el.textContent = `${group[Math.max(i, 0)].stop}${group.length > 1 ? "+" : ""}`;
-        const label = group.map((s) => `${s.stop}. ${s.recipient}`).join(", ");
-        const marker = L.marker(where, { icon: L.divIcon({ html: el, className: "", iconSize: [34, 34] }), zIndexOffset: i < 0 ? 0 : 1000 }).on("click", next).addTo(layer);
-        marker.getElement()?.setAttribute("aria-label", label);
+        el.addEventListener("click", () => pick(next));
+        markers.push(new lib.Marker({ element: el }).setLngLat(at(group[0])).addTo(map));
+        el.setAttribute("aria-label", group.map((s) => `${s.stop}. ${s.recipient}`).join(", ")); // après l'ajout, qui pose un nom par défaut
       }
     }
     if (depot) {
       const el = document.createElement("span");
       el.className = "map-depot";
       el.textContent = t("map.depot");
-      L.marker([depot.lat, depot.lon], { icon: L.divIcon({ html: el, className: "", iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(layer);
+      markers.push(new lib.Marker({ element: el }).setLngLat([depot.lon, depot.lat]).addTo(map));
+      seenAll.push([depot.lon, depot.lat]);
     }
+    const fill = (id: string, features: Feature[]) => map.getSource<GeoJSONSource>(id)?.setData({ type: "FeatureCollection", features });
+    fill("areas", areas);
+    fill("dots", dots);
+    fill("tour", path && path.length > 1 ? [feature({ type: "LineString", coordinates: path }, { color: tours[0]?.color ?? "#fff" })] : []);
+    const tap = (e: MapLayerMouseEvent) => { const id = e.features?.[0]?.properties.next; if (id) pick(id); };
+    map.on("click", "dots", tap);
     // Recadrer en changeant de porteur ou quand de nouveaux points arrivent, pas à chaque réglage
     const frame = `${view}:${total}:${depot?.address ?? ""}`;
-    if (framed.current !== frame && layer.getLayers().length) {
+    if (framed.current !== frame && seenAll.length) {
       framed.current = frame;
-      map.fitBounds(layer.getBounds(), { padding: [36, 36], maxZoom: 17, animate: false });
+      map.fitBounds(seenAll.reduce((b, p) => b.extend(p), new lib.LngLatBounds()), { padding: 48, maxZoom: 16, animate: false });
     }
+    return () => { map.off("click", "dots", tap); markers.forEach((m) => m.remove()); };
   }, [ready, tours, numbered, path, depot, picked, pick, view, total, t]);
 
-  return <div ref={box} className="map" role="region" aria-label={t("map.title")} />;
+  return <div ref={box} className="map" />;
 }

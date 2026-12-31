@@ -87,3 +87,12 @@ test("depuis l'accueil : premier article du même site, ou le flux RSS", () => {
   assert.deepEqual(feedArticles(`<rss><channel><link>https://m.fr/</link><item><title>x</title><link><![CDATA[https://m.fr/a]]></link></item></channel></rss>`, u("https://m.fr/")).map(String), ["https://m.fr/a"]);
   assert.deepEqual(feedArticles(`<feed><entry><link rel="alternate" href="https://m.fr/b"/></entry></feed>`, u("https://m.fr/")).map(String), ["https://m.fr/b"]);
 });
+
+test("pages piégées : aucune lecture ne dure", () => {
+  const base = u("https://lemedia.fr/");
+  const t = Date.now();
+  for (const evil of ["<meta ".repeat(500_000), "<a ".repeat(900_000), "<link ".repeat(500_000), "<item>".repeat(500_000), '"@type":' + " ".repeat(2_900_000), "<meta " + "og:type\" ".repeat(300_000), "<a " + "href=".repeat(500_000)]) {
+    saysArticle(evil); articleLinks(evil, base); feedLink(evil, base); feedArticles(evil, base);
+  }
+  assert.ok(Date.now() - t < 5000, `${Date.now() - t} ms`);
+});

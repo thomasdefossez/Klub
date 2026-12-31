@@ -2,7 +2,7 @@
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Submit } from "@/components/Submit";
-import { connectSuperPdp, disconnectSuperPdp, followEInvoices, sendEInvoice, type InvoiceValues } from "@/lib/actions/superpdp";
+import { connectSuperPdp, disconnectSuperPdp, followEInvoices, saveEInvoiceIban, sendEInvoice, type InvoiceValues } from "@/lib/actions/superpdp";
 
 const Locale = () => <input type="hidden" name="locale" value={useLocale()} />;
 
@@ -31,7 +31,7 @@ export function FollowButton({ invoice, label }: { invoice?: string; label: stri
 }
 
 /** `id` : identifiant de la future facture, neuf à chaque affichage. Renvoyer le même formulaire ne crée pas de deuxième facture. */
-export function InvoiceForm({ id, subscriber, initial, rate, sandbox }: { id: string; subscriber: string; initial: InvoiceValues; rate: string; sandbox: boolean }) {
+export function InvoiceForm({ id, subscriber, initial, rate, sandbox, iban }: { id: string; subscriber: string; initial: InvoiceValues; rate: string; sandbox: boolean; iban: string }) {
   const t = useTranslations("einv");
   const common = useTranslations("common");
   const [state, action] = useActionState(sendEInvoice, undefined);
@@ -59,11 +59,27 @@ export function InvoiceForm({ id, subscriber, initial, rate, sandbox }: { id: st
         <label className="f">{t("amount")}<input type="text" name="amount" required maxLength={14} inputMode="decimal" defaultValue={v.amount} /><span className="hint" style={{ fontWeight: 400 }}>{t("amountHelp", { rate })}</span></label>
         <label className="f">{t("due")}<input type="date" name="due" required defaultValue={v.due} /></label>
       </div>
-      <label className="f">{t("iban")}<input type="text" name="iban" required maxLength={42} spellCheck={false} defaultValue={v.iban} /></label>
+      <p style={{ margin: 0 }}><span className="s">{t("iban")}</span><br /><b style={{ overflowWrap: "anywhere" }}>{iban}</b><br /><span className="hint">{t("ibanFixed")}</span></p>
       <p className="hint" style={{ margin: 0 }}>{t(sandbox ? "sendSandbox" : "sendHelp")}</p>
       <div><Submit>{t("send")}</Submit></div>
       {state?.error && <p className="msg err" role="alert" style={{ margin: 0, overflowWrap: "anywhere" }}>{state.error === "failed" ? common("genericError") : t(`err.${state.error}`)}{state.detail && <><br /><span className="s">{state.detail}</span></>}</p>}
       {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("sent", { number: state.ok })}</p>}
+    </form>
+  );
+}
+
+/** Mon compte : l'IBAN de toutes les factures électroniques. */
+export function IbanForm({ iban }: { iban: string }) {
+  const t = useTranslations();
+  const [state, action] = useActionState(saveEInvoiceIban, undefined);
+  return (
+    <form action={action} className="stack" autoComplete="off">
+      <Locale />
+      <label className="f">{t("einv.iban")}<input type="text" name="iban" required maxLength={42} spellCheck={false} defaultValue={state?.typed ?? iban} /></label>
+      <p className="hint" style={{ margin: 0 }}>{t("einv.ibanHelp")}</p>
+      <div><Submit className="ghost">{t("common.save")}</Submit></div>
+      {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{state.error === "iban" ? t("einv.err.iban") : t("common.genericError")}</p>}
+      {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("einv.ibanSaved")}</p>}
     </form>
   );
 }

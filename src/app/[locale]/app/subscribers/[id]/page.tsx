@@ -17,7 +17,10 @@ import { hasOption } from "@/lib/options";
 import { parisDay } from "@/lib/options-rules";
 import { AnonymizeCard } from "@/components/AnonymizeCard";
 import { AddressCard } from "@/components/AddressCard";
+import { SentCopies } from "@/components/SentCopies";
 import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
+
+const NOTICES = ["stripe", "paypal", "stancer", "ended"] as const;
 
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
   return (
@@ -29,15 +32,18 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const { locale, id } = await params;
   if (!isLocale(locale) || !uuidSchema.safeParse(id).success) notFound();
   const query = await searchParams;
-  const { confirm } = query;
+  const { confirm, n } = query;
+  const notice = NOTICES.find((x) => x === n);
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, note, anonymized_at, stripe_customer_id, offers(kind, price_cents)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, import_id, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
+  const { data: rest } = await supabase.from("subscriber_pauses").select("starts_at, ends_at").eq("subscriber_id", id).eq("replaced", false).gt("ends_at", new Date().toISOString()).maybeSingle();
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
+  const amount: number | undefined = s.price_cents ?? (s.import_id ? undefined : offer?.price_cents); // ce qu'il paie, même si le prix de l'offre a changé depuis
   const name = subscriberName(s, t("subs.anon.name"));
   const eur = (c: number) => f.number(c / 100, { style: "currency", currency: "EUR" });
   const edit = canEditSubscribers(role);
@@ -47,57 +53,92 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const today = parisDay();
   const contact = org && [s.first_name, s.last_name].filter(Boolean).join(" ");
   const ended = !!licence && institutionState(licence, today) === "ended"; // se prolonge, au lieu de se réactiver
+  // Payé en ligne (Stripe, PayPal ou Stancer) : la période en cours va à son terme, et un abonnement fini ne se rouvre pas d'ici
+  const billed = !!(s.stripe_subscription_id || s.paypal_subscription_id || s.stancer_subscription_id);
+  const undo = !!(s.stripe_subscription_id || s.stancer_subscription_id); // PayPal ne sait pas annuler une résiliation
+  const planned = billed && s.cancel_at_period_end && s.status !== "cancelled";
+  const long = (d: string) => f.dateTime(new Date(d), { dateStyle: "long", timeZone: "Europe/Paris" });
+  const end = rest?.starts_at ?? s.current_period_end; // en pause : la période payée finit quand la pause commence
+  const until = end ? long(end) : null;
+  const later = billed && s.status === "active"; // résilier n'arrête l'accès qu'à la fin de la période
   return (
     <>
       <div><Link className="ghost" href={`/${locale}/app/subscribers`}>{t("subs.all")}</Link></div>
-      <section className="box">
-        <div className="row">
-          <span className="av" style={{ width: 64, height: 64, fontSize: 22 }}>{initials(name)}</span>
-          <span className="who"><h1 style={{ fontSize: "clamp(24px,3vw,34px)" }}>{name}</h1><span className="s">{contact && `${contact} · `}{!s.anonymized_at && `${s.email} · `}{t("subs.since", { date: f.dateTime(new Date(s.started_at), { dateStyle: "long" }) })}</span></span>
-          {org && <span className="tag" style={{ fontSize: 14, padding: "6px 14px" }}>{t("subs.type.one")}</span>}
-          <span className={`tag ${s.status}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`subs.status.${s.status}`)}</span>
+      <div className="cols">
+        <div className="side">
+          <section className="box">
+            <div className="row" style={{ flexWrap: "nowrap" }}>
+              <span className="av" style={{ width: 52, height: 52, fontSize: 18 }}>{initials(name)}</span>
+              <span className="who"><h1 style={{ fontSize: "clamp(22px,2.4vw,28px)", overflowWrap: "anywhere" }}>{name}</h1><span className="s">{contact && `${contact} · `}{!s.anonymized_at && `${s.email} · `}{t("subs.since", { date: f.dateTime(new Date(s.started_at), { dateStyle: "long" }) })}</span></span>
+            </div>
+            <div className="row" style={{ gap: 8 }}>
+              {org && <span className="tag" style={{ fontSize: 14, padding: "6px 14px" }}>{t("subs.type.one")}</span>}
+              <span className={`tag ${s.status}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`subs.status.${s.status}`)}</span>
+            </div>
+            {!org && <div className="facts">
+              <div className="fact"><span className="s">{t("subs.plan")}</span><b>{offer ? (offer.name ?? t(`offer.${offer.kind}`)) : "·"}</b></div>
+              <div className="fact"><span className="s">{t("subs.amount")}</span><b>{amount === undefined ? "·" : eur(amount)}</b></div>
+            </div>}
+            {s.import_id && s.status !== "cancelled" && <p className="note">{until ? t("subs.imported.until", { date: until }) : t("subs.imported.noEnd")}</p>}
+            {org && !open && <p className="msg" style={{ margin: 0 }}>{t("inst.off")}</p>}
+            {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
+              <>
+                {notice && <p className="msg err" role="alert">{t(`subs.n.${notice}`)}</p>}
+                {rest && <p className="msg" role="status">{t(s.status === "paused" ? "subs.restNow" : "subs.restSoon", { from: long(rest.starts_at), until: long(rest.ends_at) })}</p>}
+                {planned && <p className="msg" role="status">{until ? t("subs.endsOn", { date: until }) : t("subs.endsSoon")}</p>}
+                {s.status === "cancelled" ? (billed ? <p className="note">{t("subs.over")}</p> : !ended && <div><StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /></div>) : confirm === "1" && !planned ? (
+                  <>
+                    <p><b>{later ? (until ? t("subs.askUntil", { date: until }) : t("subs.askLater")) : t("subs.askNow")}</b></p>
+                    <div className="row">
+                      <StatusBtn id={s.id} locale={locale} to="cancelled" label={t("subs.confirmCancel")} cls="ghost danger" />
+                      <Link className="ghost" href="?">{t("subs.dontCancel")}</Link>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="row">
+                      {s.status === "paused" && !rest && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
+                      {s.status === "active" && planned && undo && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.undoCancel")} />}
+                      {s.status === "active" && !planned && !rest && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
+                      {!planned && <Link className="ghost danger" href="?confirm=1">{t("subs.cancel")}</Link>}
+                    </div>
+                    <p className="note">{t(rest ? "subs.restHelp" : s.status === "paused" ? "subs.pausedHelp" : planned ? (undo ? "subs.undoHelp" : "subs.paypalEnding") : "subs.pauseHelp")}</p>
+                  </>
+                )}
+              </>
+            ) : <p className="note">{t("subs.readonly")}</p>}
+          </section>
+          {!s.anonymized_at && edit && (
+            <>
+              <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} name={s.org_name ?? [s.first_name, s.last_name].filter(Boolean).join(" ")} />
+              <PayerCard subscriberId={s.id} tenantId={tenant.id} payerId={s.payer_id} name={name} org={org ? { siren: s.siren ?? "", vat_number: s.vat_number ?? "" } : null} locale={locale} />
+            </>
+          )}
         </div>
-        {!org && <div className="facts">
-          <div className="fact"><span className="s">{t("subs.plan")}</span><b>{offer ? t(`offer.${offer.kind}`) : "·"}</b></div>
-          <div className="fact"><span className="s">{t("subs.amount")}</span><b>{offer ? eur(offer.price_cents) : "·"}</b></div>
-        </div>}
-        {org && !open && <p className="msg" style={{ margin: 0 }}>{t("inst.off")}</p>}
-        {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
-          <div className="row">
-            {s.status === "paused" && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
-            {s.status === "active" && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
-            {s.status === "cancelled" ? !ended && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /> : confirm === "1" ? <StatusBtn id={s.id} locale={locale} to="cancelled" label={t("subs.confirmCancel")} cls="ghost danger" /> : <Link className="ghost danger" href={`?confirm=1`}>{t("subs.cancel")}</Link>}
-          </div>
-        ) : <p className="note">{t("subs.readonly")}</p>}
-      </section>
-      {licence && <LicenceCards org={{ ...s, org_name: s.org_name! }} i={licence} today={today} tenantId={tenant.id} locale={locale} edit={edit} />}
-      {!s.anonymized_at && edit && (
-        <div className="duo">
-          <PayerCard subscriberId={s.id} tenantId={tenant.id} payerId={s.payer_id} name={name} org={org ? { siren: s.siren ?? "", vat_number: s.vat_number ?? "" } : null} locale={locale} />
-          <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} name={s.org_name ?? [s.first_name, s.last_name].filter(Boolean).join(" ")} />
+        <div className="main">
+          {licence && <LicenceCards org={{ ...s, org_name: s.org_name! }} i={licence} today={today} tenantId={tenant.id} locale={locale} edit={edit} />}
+          {!s.anonymized_at && edit && <EInvoicesCard subscriberId={s.id} tenantId={tenant.id} tenantName={tenant.name} payerId={s.payer_id} org={org ? { name: s.org_name!, siren: s.siren } : null} locale={locale} />}
+          {!s.anonymized_at && edit && <SentCopies subscriberId={s.id} tenantId={tenant.id} locale={locale} paper={!!offer?.print} />}
+          {(!org || !!pays?.length) && <section className="box">
+            <h2>{t("subs.payments")}</h2>
+            {pays?.length ? pays.map((p) => (
+              <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}</span><span>{eur(p.amount_cents)}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
+            )) : <p className="note">{t("subs.noPayments")}</p>}
+          </section>}
+          {!s.anonymized_at && !org && <SubscriberActivity subscriberId={s.id} tracking={s.tracking === null ? null : { on: s.tracking, at: s.tracking_at }} locale={locale} query={query} />}
+          {!s.anonymized_at && <section className="box">
+            <h2>{t("subs.notes")}</h2>
+            <form action={saveNote} className="stack">
+              <input type="hidden" name="id" value={s.id} /><input type="hidden" name="locale" value={locale} />
+              <label className="sr" htmlFor="note">{t("subs.notes")}</label>
+              <textarea id="note" name="note" maxLength={1000} defaultValue={s.note ?? ""} readOnly={!edit} />
+              <span className="note">{t("subs.notesHint")}</span>
+              {edit && <div><button className="ghost" type="submit">{t("common.save")}</button></div>}
+            </form>
+          </section>}
+          {!s.anonymized_at && canAnonymize(role) && <AnonymizeCard id={s.id} name={name} locale={locale} provider={s.stripe_customer_id ? "stripe" : s.stancer_subscription_id ? "stancer" : s.paypal_subscription_id ? "paypal" : null} active={s.status === "active"} />}
         </div>
-      )}
-      {!s.anonymized_at && edit && <EInvoicesCard subscriberId={s.id} tenantId={tenant.id} tenantName={tenant.name} payerId={s.payer_id} org={org ? { name: s.org_name!, siren: s.siren } : null} locale={locale} />}
-      <div className="duo">
-        {(!org || !!pays?.length) && <section className="box">
-          <h2>{t("subs.payments")}</h2>
-          {pays?.length ? pays.map((p) => (
-            <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}</span><span>{eur(p.amount_cents)}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
-          )) : <p className="note">{t("subs.noPayments")}</p>}
-        </section>}
-        {!s.anonymized_at && <section className="box">
-          <h2>{t("subs.notes")}</h2>
-          <form action={saveNote} className="stack">
-            <input type="hidden" name="id" value={s.id} /><input type="hidden" name="locale" value={locale} />
-            <label className="sr" htmlFor="note">{t("subs.notes")}</label>
-            <textarea id="note" name="note" maxLength={1000} defaultValue={s.note ?? ""} readOnly={!edit} />
-            <span className="note">{t("subs.notesHint")}</span>
-            {edit && <div><button className="ghost" type="submit">{t("common.save")}</button></div>}
-          </form>
-        </section>}
       </div>
-      {!s.anonymized_at && !org && <SubscriberActivity subscriberId={s.id} locale={locale} query={query} />}
-      {!s.anonymized_at && canAnonymize(role) && <AnonymizeCard id={s.id} name={name} locale={locale} stripe={!!s.stripe_customer_id} active={s.status === "active"} />}
     </>
   );
 }

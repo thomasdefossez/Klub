@@ -15,6 +15,9 @@ const loc = (fd: FormData) => {
 // L'URL de retour est construite depuis la configuration, jamais depuis l'en-tête Host (anti-redirection ouverte, INP-08)
 const callback = (locale: string, next: string) => `${env().NEXT_PUBLIC_SITE_URL}/auth/callback?next=${encodeURIComponent(`/${locale}${next}`)}`;
 
+// Après la connexion : le tableau de bord, ou la demande d’accès d’un assistant. Aucune autre valeur du formulaire n’est suivie.
+const landing = (fd: FormData) => (fd.get("next") === "/connect" ? "/connect" : "/app");
+
 function mapError(status?: number): AuthState {
   return { error: status === 429 ? "tooMany" : "genericError" };
 }
@@ -39,14 +42,14 @@ export async function login(_: AuthState, fd: FormData): Promise<AuthState> {
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return error.status === 429 ? mapError(429) : { error: "invalid" };
-  redirect(`/${loc(fd)}/app`);
+  redirect(`/${loc(fd)}${landing(fd)}`);
 }
 
 export async function magicLink(_: AuthState, fd: FormData): Promise<AuthState> {
   const parsed = emailSchema.safeParse(fd.get("email"));
   if (!parsed.success) return { error: "fixFields", fields: ["email"] };
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithOtp({ email: parsed.data, options: { shouldCreateUser: false, emailRedirectTo: callback(loc(fd), "/app") } });
+  const { error } = await supabase.auth.signInWithOtp({ email: parsed.data, options: { shouldCreateUser: false, emailRedirectTo: callback(loc(fd), landing(fd)) } });
   if (error && error.status === 429) return mapError(429);
   return { ok: true };
 }
@@ -81,12 +84,14 @@ export async function resetPassword(_: AuthState, fd: FormData): Promise<AuthSta
   }
   // Les autres appareils connectés sont déconnectés (si quelqu'un avait volé une session)
   await supabase.auth.signOut({ scope: "others" });
+  // Ses assistants reliés aussi : un voleur aurait pu en relier un
+  await supabase.from("mcp_connections").delete().eq("user_id", claims.claims.sub);
   redirect(`/${loc(fd)}/app`);
 }
 
 export async function google(fd: FormData) {
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback(loc(fd), "/app") } });
+  const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback(loc(fd), landing(fd)) } });
   if (error || !data.url) redirect(`/${loc(fd)}/login`);
   redirect(data.url);
 }

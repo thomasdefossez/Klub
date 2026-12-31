@@ -31,7 +31,7 @@ export const normEmail = (raw: unknown) => {
 
 // Jeton de lecture signé (HMAC-SHA256) avec une clé dérivée de la clé serveur Supabase : pas de variable en plus.
 // Une clé par usage : un jeton de lecture (lisible par le site du média) n'ouvre jamais l'espace abonné, et inversement.
-type Purpose = "klubo-paywall-token-v1" | "klubo-reader-account-v1" | "klubo-visitor-v1";
+type Purpose = "klubo-paywall-token-v1" | "klubo-reader-account-v1" | "klubo-visitor-v1" | "klubo-pass-v1";
 function tokenKey(purpose: Purpose) {
   return createHmac("sha256", serverEnv("SUPABASE_SECRET_KEY")).update(purpose).digest();
 }
@@ -61,6 +61,8 @@ export function unseal(purpose: Purpose, token: unknown): Claims | null {
 export const signToken = (tenantId: string, subscriberId: string) => seal("klubo-paywall-token-v1", tenantId, subscriberId, TOKEN_DAYS * 86400);
 /** Lecteur d'une institution : même jeton, mais « i: » devant sa place. Il n'est jamais pris pour un abonné. */
 const INSTITUTION = "i:";
+/** Lecteur d'un pass commun : « p: » devant le numéro qu'il a chez ce média seulement. */
+const PASS = "p:";
 export const readToken = (token: unknown) => unseal("klubo-paywall-token-v1", token);
 
 // Compteur d'un visiteur anonyme : signé pour qu'il ne puisse pas se rajouter des articles, sans rien qui l'identifie.
@@ -106,6 +108,12 @@ export async function accessFor(tenantId: string, token: unknown, read = false) 
     const i = await institutionAccess(tenantId, c.s.slice(INSTITUTION.length), read);
     if (!i) return { access: false as const, reason: "unknown" as const };
     return { institution: i.name, access: i.open, status: i.open ? "active" : "cancelled", plan: "institution", expires };
+  }
+  if (c.s.startsWith(PASS)) {
+    const { data: open, error } = await adminClient().rpc("pass_check" as never, { p_tenant: tenantId, p_access: c.s.slice(PASS.length), p_read: read } as never);
+    if (error) console.error("pass_check", error.code);
+    if (typeof open !== "boolean") return { access: false as const, reason: "unknown" as const };
+    return { access: open as boolean, status: open ? "active" : "cancelled", plan: "pass", expires };
   }
   const { data } = await adminClient()
     .from("subscribers")
@@ -192,6 +200,14 @@ export async function verifyCode(site: Site, email: string, code: unknown): Prom
   const place = sub?.status === "active" ? null : await joinInstitution(site.tenantId, email);
   if (place && place !== "full") return { token: signToken(site.tenantId, INSTITUTION + place.id) };
   return sub ? { token: signToken(site.tenantId, sub.id) } : place;
+}
+
+/** Billet du pass commun contre un jeton de lecture, une seule fois et chez ce média seulement. */
+export async function passToken(tenantId: string, ticket: unknown): Promise<string | null> {
+  if (typeof ticket !== "string" || !/^[\w-]{43}$/.test(ticket)) return null;
+  const { data, error } = await adminClient().rpc("pass_ticket_use" as never, { p_tenant: tenantId, p_hash: sha256(ticket) } as never);
+  if (error) console.error("pass_ticket_use", error.code);
+  return typeof data === "string" ? signToken(tenantId, PASS + data) : null;
 }
 
 // Appels depuis le site du média (autre domaine) : CORS ouvert, sans cookie. La clé publique n'ouvre aucun droit.

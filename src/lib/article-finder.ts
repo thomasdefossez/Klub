@@ -1,3 +1,4 @@
+// Les expressions ont une longueur limitée : une page piégée (des balises jamais fermées) ne doit pas occuper le serveur.
 // À partir de l'adresse d'un site, trouver un vrai article : c'est là que le paywall s'affiche.
 const SKIP = /\/(tags?|categor(y|ies|ie)|auteurs?|authors?|autor(es)?|newsletters?|abonn\w*|subscri\w*|login|connexion|account|compte|legal|mentions\w*|cgu|cgv|privacy|cookies?|contact|about|a-propos|qui-sommes-nous|search|recherche|page|podcasts?|videos?|shop|boutique)([/.-]|$)/i;
 const FILE = /\.(jpe?g|png|gif|webp|svg|pdf|mp[34]|zip|xml|json|css|js)$/i;
@@ -10,7 +11,7 @@ export const isHome = (u: URL) => /^\/([a-z]{2}(-[a-z]{2})?\/?|index\.\w+)?$/i.t
 
 /** La page se déclare elle-même comme un article (Open Graph ou données structurées). */
 export const saysArticle = (html: string) =>
-  /<meta[^>]+og:type["'][^>]+["']article["']/i.test(html) || /<meta[^>]+["']article["'][^>]+og:type/i.test(html) || /"@type"\s*:\s*\[?\s*"(News|Blog|Report|Opinion|Analysis|Review)?(Article|Posting)"/i.test(html);
+  /<meta[^<>]{1,400}og:type["'][^<>]{1,400}["']article["']/i.test(html) || /<meta[^<>]{1,400}["']article["'][^<>]{1,400}og:type/i.test(html) || /"@type"\s{0,9}:\s{0,9}\[?\s{0,9}"(News|Blog|Report|Opinion|Analysis|Review)?(Article|Posting)"/i.test(html);
 
 /** L'adresse ressemble à celle d'un article : un titre en toutes lettres, souvent un numéro ou une date. */
 export function looksLikeArticle(u: URL): boolean {
@@ -30,7 +31,7 @@ function resolve(href: string, base: URL): URL | null {
 /** Premiers liens d'articles de la page, dans l'ordre d'affichage (la une d'abord). */
 export function articleLinks(html: string, base: URL, max = 2): URL[] {
   const out = new Map<string, URL>();
-  for (const m of html.matchAll(/<a\s[^>]*?href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+  for (const m of html.matchAll(/<a\s[^<>]{0,2000}?href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
     const u = resolve(m[1] ?? m[2] ?? "", base);
     if (u && u.href !== base.href && looksLikeArticle(u)) out.set(u.href, u);
     if (out.size >= max) break;
@@ -40,7 +41,7 @@ export function articleLinks(html: string, base: URL, max = 2): URL[] {
 
 /** Flux RSS ou Atom annoncé par la page. */
 export function feedLink(html: string, base: URL): URL | null {
-  for (const [tag] of html.matchAll(/<link\s[^>]*>/gi)) {
+  for (const [tag] of html.matchAll(/<link\s[^<>]{1,2000}>/gi)) {
     if (!/application\/(rss|atom)\+xml/i.test(tag) || /comment/i.test(tag)) continue;
     const href = /href\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1];
     const u = href ? resolve(href, base) : null;
@@ -51,7 +52,8 @@ export function feedLink(html: string, base: URL): URL | null {
 
 export function feedArticles(xml: string, base: URL, max = 2): URL[] {
   const out: URL[] = [];
-  for (const [item] of xml.matchAll(/<(?:item|entry)[\s>][\s\S]*?<\/(?:item|entry)>/gi)) {
+  const end = Math.max(xml.lastIndexOf("</item>"), xml.lastIndexOf("</entry>"));
+  for (const [item] of xml.slice(0, end + 8).matchAll(/<(?:item|entry)[\s>][\s\S]*?<\/(?:item|entry)>/gi)) {
     const link = /<link>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/i.exec(item)?.[1] ?? /<link\s[^>]*href=["']([^"']+)["']/i.exec(item)?.[1];
     const u = link ? resolve(link, base) : null;
     if (u && !isHome(u)) out.push(u);

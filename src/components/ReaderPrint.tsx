@@ -5,7 +5,7 @@ import { parisDay } from "@/lib/options-rules";
 import type { Site } from "@/lib/paywall";
 import { addDays, copyState } from "@/lib/print-rules";
 import type { Reader } from "@/lib/reader-account";
-import { loadPrint } from "@/lib/reader-print";
+import { loadPrint, type ReaderPrintData } from "@/lib/reader-print";
 
 /** Édition papier dans l'espace abonné : où elle part, vacances, derniers numéros. Rien si la formule n'en comprend pas. */
 export async function ReaderPrint({ site, reader, locale }: { site: Site; reader: Reader; locale: Locale }) {
@@ -16,7 +16,10 @@ export async function ReaderPrint({ site, reader, locale }: { site: Site; reader
     console.error(e instanceof Error ? e.message : "reader print"); // le reste de l'espace abonné continue de marcher
     return null;
   }
-  if (!p) return null;
+  return p && <PrintCard site={site} p={p} locale={locale} />;
+}
+
+export async function PrintCard({ site, p, locale }: { site: Pick<Site, "name" | "slug">; p: ReaderPrintData; locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "reader.print" });
   const today = parisDay();
   const day = (d: string) => new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));

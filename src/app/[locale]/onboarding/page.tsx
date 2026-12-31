@@ -5,7 +5,7 @@ import { isLocale } from "@/i18n/routing";
 import { getMembership, requireUser } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { BrandForm } from "@/components/BrandForm";
-import { OffersForm } from "@/components/OffersForm";
+import { FirstOffers } from "@/components/FirstOffers";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
 import { StripeConnect } from "@/components/StripeConnect";
@@ -27,11 +27,8 @@ export default async function Onboarding({ params, searchParams }: { params: Pro
     body = (<><h1>{t("onb.brandTitle")}</h1><BrandForm /></>);
   } else if (step === 2) {
     const supabase = await createClient();
-    const [{ data }, { data: tax }] = await Promise.all([
-      supabase.from("offers").select("kind, price_cents, active").eq("tenant_id", m!.tenant.id),
-      supabase.from("tenants").select("vat_bps").eq("id", m!.tenant.id).maybeSingle(),
-    ]);
-    body = (<><h1>{t("onb.offersTitle")}</h1><p className="lead">{t("onb.offersLead")}</p><OffersForm offers={data ?? []} vat={tax?.vat_bps ?? null} submitLabel={t("onb.next")} /></>);
+    const { data: tax } = await supabase.from("tenants").select("vat_bps").eq("id", m!.tenant.id).maybeSingle();
+    body = (<><h1>{t("onb.offersTitle")}</h1><p className="lead">{t("onb.offersLead")}</p><FirstOffers vat={tax?.vat_bps ?? null} /></>);
   } else {
     const supabase = await createClient();
     let { data: acc } = await supabase.from("stripe_accounts").select("account_id, details_submitted, charges_enabled").eq("tenant_id", m!.tenant.id).eq("livemode", stripeLive()).maybeSingle();

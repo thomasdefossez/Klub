@@ -12,7 +12,7 @@ export function AssistantForm({ initial }: { initial: { enabled: boolean; suppor
     // onReset bloqué : React vide le formulaire après l'envoi, la saisie doit rester
     <form action={action} className="stack" onReset={(e) => e.preventDefault()}>
       <input type="hidden" name="locale" value={locale} />
-      <label className="row" style={{ gap: 10 }}><input type="checkbox" name="enabled" defaultChecked={initial.enabled} /> {t("enable")}</label>
+      <label className="chk"><input type="checkbox" name="enabled" defaultChecked={initial.enabled} /><span>{t("enable")}</span></label>
       <label className="f">
         {t("email")}
         <input type="email" name="support_email" maxLength={120} defaultValue={initial.support_email ?? ""} />

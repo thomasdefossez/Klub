@@ -11,7 +11,7 @@ export function Copy({ text }: { text: string }) {
   const t = useTranslations("domain");
   const [done, setDone] = useState(false);
   return (
-    <button type="button" className="ghost" style={{ height: 34, padding: "0 12px", fontSize: 13 }} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); }); }}>
+    <button type="button" className="ghost" style={{ minHeight: 34, padding: "0 12px", fontSize: 13 }} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); }); }}>
       {done ? t("copied") : t("copy")}
     </button>
   );

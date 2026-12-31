@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { billingLive, billingOpen } from "@/lib/klubo-billing";
@@ -8,8 +9,8 @@ import { AddMethod, OptionCard, type OptionView } from "@/components/OptionCard"
 
 const INCLUDED = ["paywall", "reminders", "brand"] as const;
 
-/** Mon compte, partie Klubo : options, prochaine facture, moyen de paiement et factures. */
-export async function AccountBilling({ tenantId, locale, active, pricing, suspended, owner, team }: { tenantId: string; locale: Locale; active: number; pricing: Pricing; suspended: boolean; owner: boolean; team: boolean }) {
+/** Mon compte, en deux colonnes sur toute la page : options, prochaine facture, moyen de paiement et factures, puis les autres cartes (`main` à gauche, `side` à droite). */
+export async function AccountBilling({ tenantId, locale, active, pricing, suspended, owner, team, main, side }: { tenantId: string; locale: Locale; active: number; pricing: Pricing; suspended: boolean; owner: boolean; team: boolean; main: ReactNode; side: ReactNode }) {
   const [t, f, catalog, mine] = await Promise.all([getTranslations({ locale }), getFormatter({ locale }), getCatalog(), getTenantOptions(tenantId)]);
   const eur = (cents: number) => f.number(cents / 100, { style: "currency", currency: "EUR" });
   const today = parisDay();
@@ -51,65 +52,67 @@ export async function AccountBilling({ tenantId, locale, active, pricing, suspen
   const included = [...INCLUDED.map((k) => t(`opt.i.${k}`)), ...catalog.filter((o) => o.mode === "incl" && o.available).map((o) => t(`opt.n.${o.key}`))];
 
   return (
-    <>
-      <div className="acct">
+    <div className="acct" id="billing">
+      <div className="acct-main">
         {views.length > 0 && (
-          <section className="box">
+          <section className="box" id="options">
             <div><h2>{t("opt.title")}</h2><p className="hint" style={{ fontSize: 16 }}>{t("opt.lead")}</p></div>
             {views.map((o) => <OptionCard key={o.key} o={o} manage={owner && open && !suspended} method={!!method} />)}
             {!owner && <p className="note" style={{ margin: 0 }}>{t("opt.ownerOnly")}</p>}
             {owner && !open && <p className="note" style={{ margin: 0 }}>{t("opt.err.closed")}</p>}
           </section>
         )}
-        <div className="acct-side">
-          <section className="box" style={{ background: "var(--cream)" }}>
-            <h2>{t("opt.next", { month: monthName(next) })}</h2>
-            <span className="price" style={{ fontSize: 36 }}>{eur(totalCents(lines))}</span>
-            <div className="stack" style={{ gap: 8 }}>
-              {!lines.some((l) => l.kind === "subs") && <div className="tier"><span>{t("opt.lineSubs", { n: active })}</span><b>{eur(0)}</b></div>}
-              {lines.map((l, i) => (
-                <div className="tier" key={i}>
-                  <span>{l.kind === "subs" ? `${t("opt.lineSubs", { n: l.quantity })}, ${t("opt.lineFree", { n: f.number(free) })}` : l.kind === "prorata" ? t("opt.lineProrata", { name: t(`opt.n.${l.key}`), month: monthName(l.month) }) : t(`opt.n.${l.key}`)}</span>
-                  <b>{eur(l.cents)}</b>
-                </div>
-              ))}
-            </div>
-            <span className="note">{t("opt.estimate")}</span>
-          </section>
-          {team && open && (
-            <section className="box">
-              <h2>{t("opt.method")}</h2>
-              {method ? <div className="row between"><b>{method}</b>{owner && <AddMethod label={t("opt.changeMethod")} className="ghost" />}</div> : (
-                <><p style={{ margin: 0 }}>{t("opt.noMethod")}</p>{owner && <AddMethod label={t("opt.addMethod")} className="ghost" />}</>
-              )}
-              {!billingLive() && <span className="note">{t("opt.test")}</span>}
-            </section>
-          )}
+        {team && (
           <section className="box">
-            <h2>{t("opt.included")}</h2>
-            <div className="stack" style={{ gap: 8 }}>
-              {included.map((name) => <div className="tier" key={name} style={{ alignItems: "flex-start" }}><span>{name}</span><span className="tag active">{t("opt.inclTag")}</span></div>)}
-            </div>
+            <h2>{t("acc.invoices")}</h2>
+            {mine.invoices.length === 0 ? <p className="note" style={{ margin: 0 }}>{t("acc.noInvoices")}</p> : (
+              <div className="list">
+                {mine.invoices.map((i) => (
+                  <div className="li" key={i.id}>
+                    <b style={{ flex: "1 1 160px" }}>{f.dateTime(asDate(i.month), { month: "long", year: "numeric", timeZone: "UTC" })}</b>
+                    <span>{eur(i.total_cents)}</span>
+                    <span className={`tag ${i.status === "paid" ? "active" : i.status === "open" || i.status === "no_method" ? "failed" : ""}`}>{t(`opt.inv.${i.status}`)}</span>
+                    {i.hosted_url?.startsWith("https://") && <a className="ghost" href={i.hosted_url} target="_blank" rel="noreferrer">{t("opt.inv.see")}</a>}
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
-        </div>
+        )}
+        {main}
       </div>
-      {team && (
-        <section className="box">
-          <h2>{t("acc.invoices")}</h2>
-          {mine.invoices.length === 0 ? <p className="note" style={{ margin: 0 }}>{t("acc.noInvoices")}</p> : (
-            <div className="list">
-              {mine.invoices.map((i) => (
-                <div className="li" key={i.id}>
-                  <b style={{ flex: "1 1 160px" }}>{f.dateTime(asDate(i.month), { month: "long", year: "numeric", timeZone: "UTC" })}</b>
-                  <span>{eur(i.total_cents)}</span>
-                  <span className={`tag ${i.status === "paid" ? "active" : i.status === "open" || i.status === "no_method" ? "failed" : ""}`}>{t(`opt.inv.${i.status}`)}</span>
-                  {i.hosted_url?.startsWith("https://") && <a className="ghost" href={i.hosted_url} target="_blank" rel="noreferrer">{t("opt.inv.see")}</a>}
-                </div>
-              ))}
-            </div>
-          )}
+      <div className="acct-side">
+        <section className="box" style={{ background: "var(--cream)" }}>
+          <h2>{t("opt.next", { month: monthName(next) })}</h2>
+          <span className="price" style={{ fontSize: 36 }}>{eur(totalCents(lines))}</span>
+          <div className="stack" style={{ gap: 8 }}>
+            {!lines.some((l) => l.kind === "subs") && <div className="tier"><span>{t("opt.lineSubs", { n: active })}</span><b>{eur(0)}</b></div>}
+            {lines.map((l, i) => (
+              <div className="tier" key={i}>
+                <span>{l.kind === "subs" ? `${t("opt.lineSubs", { n: l.quantity })}, ${t("opt.lineFree", { n: f.number(free) })}` : l.kind === "prorata" ? t("opt.lineProrata", { name: t(`opt.n.${l.key}`), month: monthName(l.month) }) : t(`opt.n.${l.key}`)}</span>
+                <b>{eur(l.cents)}</b>
+              </div>
+            ))}
+          </div>
+          <span className="note">{t("opt.estimate")}</span>
         </section>
-      )}
-    </>
+        {team && open && (
+          <section className="box">
+            <h2>{t("opt.method")}</h2>
+            {method ? <div className="row between"><b>{method}</b>{owner && <AddMethod label={t("opt.changeMethod")} className="ghost" />}</div> : (
+              <><p style={{ margin: 0 }}>{t("opt.noMethod")}</p>{owner && <AddMethod label={t("opt.addMethod")} className="ghost" />}</>
+            )}
+            {!billingLive() && <span className="note">{t("opt.test")}</span>}
+          </section>
+        )}
+        <section className="box">
+          <h2>{t("opt.included")}</h2>
+          <div className="stack" style={{ gap: 8 }}>
+            {included.map((name) => <div className="tier" key={name} style={{ alignItems: "flex-start" }}><span>{name}</span><span className="tag active">{t("opt.inclTag")}</span></div>)}
+          </div>
+        </section>
+        {side}
+      </div>
+    </div>
   );
 }

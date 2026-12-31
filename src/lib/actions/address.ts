@@ -23,7 +23,7 @@ export async function saveAddress(_: AddressState, fd: FormData): Promise<Addres
   const c = await context(fd);
   if (!c) return { error: "failed" };
   const input = addressSchema.safeParse(Object.fromEntries(["line1", "line2", "postcode", "city", "country"].map((k) => [k, fd.get(k) ?? ""])));
-  // Champ présent avec l'option « Envois papier » seulement ; vide : on reprend le nom de l'abonné
+  // Vide : on reprend le nom de l'abonné
   const name = fd.has("recipient") ? recipientSchema.safeParse(fd.get("recipient")) : null;
   if (!input.success || name?.success === false) return { error: "fields" };
   const check = await checkAddress(input.data);

@@ -25,7 +25,8 @@ function csp(nonce: string, supabaseUrl: string, tiles = "") {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' blob: data: ${supabaseUrl}${tiles}`,
     "font-src 'self'",
-    `connect-src 'self' ${supabaseUrl}`,
+    `connect-src 'self' ${supabaseUrl}${tiles}`,
+    "worker-src 'self'", // dessin de la carte des tournées
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https://accounts.google.com " + supabaseUrl,
@@ -109,8 +110,8 @@ export async function proxy(request: NextRequest) {
     return res;
   }
 
-  // API (webhooks signés, retours Stripe) : pas de langue, pas de CSP HTML, pas de session.
-  if (pathname.startsWith("/api/")) return NextResponse.next();
+  // API (webhooks signés, retours Stripe) et adresses normalisées des assistants : pas de langue, pas de CSP HTML, pas de session.
+  if (pathname.startsWith("/api/") || pathname.startsWith("/.well-known/")) return NextResponse.next();
 
   if (!isLocale(first) && !pathname.startsWith("/auth/")) {
     const url = request.nextUrl.clone();
@@ -149,7 +150,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const section = pathname.split("/")[2];
-  if (isLocale(first) && (section === "app" || section === "admin" || section === "admin-code" || section === "onboarding" || section === "reset") && !userId) {
+  if (isLocale(first) && (section === "app" || section === "admin" || section === "admin-code" || section === "onboarding" || section === "reader" || section === "reset") && !userId) {
     const url = request.nextUrl.clone();
     url.pathname = section === "reset" ? `/${first}/forgot` : `/${first}/login`;
     url.search = "";

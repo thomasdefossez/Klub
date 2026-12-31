@@ -20,16 +20,16 @@ export async function EInvoicesCard({ subscriberId, tenantId, tenantName, payerI
   const supabase = await createClient();
   const { data: c } = await supabase.from("superpdp_connections").select("sandbox, broken").eq("tenant_id", tenantId).maybeSingle();
   if (!c) return null;
-  const [t, f, { data: rows }, { data: tenant }, { data: last }, { data: payer }, { data: post }] = await Promise.all([
+  const [t, f, { data: rows }, { data: tenant }, { data: payer }, { data: post }] = await Promise.all([
     getTranslations({ locale, namespace: "einv" }), getFormatter({ locale }),
     supabase.from("einvoices").select("id, number, sandbox, total_cents, issued_on, due_on, status").eq("tenant_id", tenantId).eq("subscriber_id", subscriberId).order("created_at", { ascending: false }).limit(24),
-    supabase.from("tenants").select("vat_bps").eq("id", tenantId).maybeSingle(),
-    supabase.from("einvoices").select("iban").eq("tenant_id", tenantId).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("tenants").select("vat_bps, einvoice_iban").eq("id", tenantId).maybeSingle(),
     payerId ? supabase.from("payers").select("name, address, siren").eq("id", payerId).maybeSingle() : Promise.resolve({ data: null }),
     payerId ? Promise.resolve({ data: null }) : supabase.from("subscriber_addresses").select("line1, postcode, city").eq("subscriber_id", subscriberId).maybeSingle(),
   ]);
   const day = (d: string) => f.dateTime(new Date(`${d}T12:00:00Z`), { dateStyle: "medium", timeZone: "UTC" });
   const vat = tenant?.vat_bps as number | null | undefined;
+  const iban = (tenant?.einvoice_iban as string | null | undefined) ?? null;
   const siren = (payerId ? payer?.siren : org?.siren) ?? "";
   const place = payerId ? splitAddress(payer?.address ?? "") : { line1: post?.line1 ?? "", postcode: post?.postcode ?? "", city: post?.city ?? "" };
   const list = (rows ?? []) as Row[];
@@ -51,14 +51,15 @@ export async function EInvoicesCard({ subscriberId, tenantId, tenantName, payerI
       {!list.length && <p className="note">{t("none")}</p>}
       {c.broken ? <p className="msg err" style={{ margin: 0 }}>{t("err.link")} <Link href={`/${locale}/app/account#einvoicing`}>{t("goAccount")}</Link></p>
         : vat === null || vat === undefined ? <p className="msg err" style={{ margin: 0 }}>{t("err.vat")} <Link href={`/${locale}/app/offers`}>{t("goOffers")}</Link></p>
+        : !iban ? <p className="msg err" style={{ margin: 0 }}>{t("err.noIban")} <Link href={`/${locale}/app/account#einvoicing`}>{t("goAccount")}</Link></p>
         : <>
           {list.length > 0 && <FollowButton label={t("refresh")} />}
           <details>
             <summary className="ghost">{t("new")}</summary>
             <div style={{ marginTop: 14 }}>
-              <InvoiceForm key={list[0]?.id ?? "first"} id={randomUUID()} subscriber={subscriberId} sandbox={c.sandbox} rate={vat ? f.number(vat / 10000, { style: "percent", maximumFractionDigits: 1 }) : "none"} initial={{
+              <InvoiceForm key={list[0]?.id ?? "first"} id={randomUUID()} subscriber={subscriberId} sandbox={c.sandbox} iban={iban} rate={vat ? f.number(vat / 10000, { style: "percent", maximumFractionDigits: 1 }) : "none"} initial={{
                 name: (payerId ? payer?.name : org?.name) ?? "", siren, address: c.sandbox ? "" : siren.slice(0, 9), ...place,
-                label: t("defaultLabel", { name: tenantName }), from: "", to: "", amount: "", due: plusDays(parisDay(), 30), iban: last?.iban ?? "",
+                label: t("defaultLabel", { name: tenantName }), from: "", to: "", amount: "", due: plusDays(parisDay(), 30),
               }} />
             </div>
           </details>

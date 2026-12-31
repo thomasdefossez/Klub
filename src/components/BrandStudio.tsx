@@ -2,11 +2,13 @@
 import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { removeLogo, saveBrand, suggestFromPrompt, uploadLogo, type AiState, type BrandState } from "@/lib/actions/brand";
-import { CORNERS, FONTS, HEX, contrast, inkOn, type Brand } from "@/lib/brand";
+import { CORNERS, FONTS, HEX, contrast, type Brand } from "@/lib/brand";
+import { PubOffer, type ShownOffer } from "@/components/PubOffer";
 import { PubShell } from "@/components/PubShell";
+import { yearlySaving } from "@/lib/offers";
 import { Submit } from "@/components/Submit";
 
-type Offer = { kind: "month" | "year"; price: string };
+const DEMO: ShownOffer[] = ([["month", 799], ["year", 7900]] as const).map(([kind, price_cents]) => ({ kind, price_cents, name: null, perks: [], intro_price_cents: null, intro_periods: null, print: false }));
 // Palettes de départ : un clic, puis on ajuste
 const PRESETS: [string, string, string][] = [
   ["#1B1238", "#FF5CA8", "#FFFFFF"],
@@ -25,7 +27,7 @@ function Feedback({ state }: { state: BrandState }) {
   return <p className="msg err" role="alert">{k === "genericError" ? t("common.genericError") : t(`brand.err.${k}`)}</p>;
 }
 
-export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: { initial: Brand; name: string; logo: string | null; offers: Offer[]; canEdit: boolean; aiReady: boolean }) {
+export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: { initial: Brand; name: string; logo: string | null; offers: ShownOffer[]; canEdit: boolean; aiReady: boolean }) {
   const t = useTranslations();
   const locale = useLocale();
   const [b, setB] = useState<Brand>(initial);
@@ -40,20 +42,20 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
   }, undefined);
   const set = <K extends keyof Brand>(k: K, v: Brand[K]) => setB((x) => ({ ...x, [k]: v }));
   const lowContrast = HEX.test(b.primary_color) && HEX.test(b.bg_color) && contrast(b.primary_color, b.bg_color) < 1.6;
-  const demo: Offer[] = offers.length ? offers : [{ kind: "month", price: "7,99 €" }, { kind: "year", price: "79 €" }];
+  const demo = offers.length ? offers : DEMO;
 
   return (
     <div className="studio">
       <div className="stack">
-        {canEdit && (
+        {canEdit && aiReady && (
           <form action={aiAction} className="box" style={{ background: "var(--cream)" }}>
             <input type="hidden" name="locale" value={locale} />
             <h2>{t("brand.ai.title")}</h2>
             <label className="f">
               <span className="s" style={{ fontWeight: 400 }}>{t("brand.ai.hint")}</span>
-              <textarea name="prompt" maxLength={600} required disabled={!aiReady} placeholder={t("brand.ai.placeholder")} />
+              <textarea name="prompt" maxLength={600} required placeholder={t("brand.ai.placeholder")} />
             </label>
-            {aiReady ? <div><Submit>{t("brand.ai.go")}</Submit></div> : <p className="s">{t("brand.ai.err.unavailable")}</p>}
+            <div><Submit>{t("brand.ai.go")}</Submit></div>
             {ai?.ok && <p className="msg" role="status">{ai.why} {t("brand.ai.done")}</p>}
             {ai && !ai.ok && <p className="msg err" role="alert">{ai.error === "genericError" ? t("common.genericError") : t(`brand.ai.err.${ai.error}`)}</p>}
           </form>
@@ -76,7 +78,8 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
           </form>
         )}
 
-        <form action={action} className="box">
+        {/* onReset bloqué : après l'envoi, React remettrait typographie et angles à leur valeur d'arrivée sur la page */}
+        <form action={action} className="box" onReset={(e) => e.preventDefault()}>
           <input type="hidden" name="locale" value={locale} />
           <fieldset disabled={!canEdit} className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
             <h2>{t("brand.colors")}</h2>
@@ -133,13 +136,8 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
           <h1>{b.headline || t("pub.title", { brand: name })}</h1>
           <p className="lead">{b.tagline || t("pub.lead")}</p>
           <div className="pub-offers">
-            {demo.map((o) => (
-              <div className={`pub-offer${o.kind === "year" ? " best" : ""}`} key={o.kind}>
-                {o.kind === "year" && <span className="pub-badge" style={{ color: inkOn(b.accent_color) }}>{t("pub.saveBadge", { n: 17 })}</span>}
-                <b>{t(`offer.${o.kind}`)}</b>
-                <span><span className="pub-price">{o.price}</span> <span className="s">{t(o.kind === "month" ? "pub.perMonth" : "pub.perYear")}</span></span>
-                <span className="pub-btn" aria-hidden="true">{t("pub.subscribe")}</span>
-              </div>
+            {demo.map((o, i) => (
+              <PubOffer key={i} offer={o} save={yearlySaving(demo)}><span className="pub-btn" aria-hidden="true">{t("pub.subscribe")}</span></PubOffer>
             ))}
           </div>
           <p className="note">{t("pub.secure")}</p>

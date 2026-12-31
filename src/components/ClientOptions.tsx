@@ -9,7 +9,7 @@ export async function ClientOptions({ id, locale }: { id: string; locale: string
   const [t, catalog, mine] = await Promise.all([getTranslations({ locale: "fr", namespace: "opt" }), getEditorOptions(), getClientOptions(id)]);
   const forSale = catalog.filter((o) => o.mode === "paid" && o.available && o.price_cents !== null);
   return (
-    <div className="duo">
+    <div className="stack" style={{ gap: 16 }}>
       <section className="box">
         <h2>Ses options payantes</h2>
         {forSale.length === 0 && <p className="note" style={{ margin: 0 }}>Aucune option en vente. Règle-les dans l&apos;onglet Options.</p>}

@@ -25,7 +25,7 @@ export function CompanyForm({ id, initial }: { id?: string; initial: CompanyIds 
       {id && <input type="hidden" name="id" value={id} />}<input type="hidden" name="locale" value={useLocale()} />
       {!id && <label className="f">{t("company.legalName")}<input type="text" name="legal_name" maxLength={120} autoComplete="organization" defaultValue={v.legal_name} /><span className="hint" style={{ fontWeight: 400 }}>{t("company.legalHelp")}</span></label>}
       <CompanyFields v={v} siret={!!id} />
-      <div><Submit className="ghost">{t("common.save")}</Submit></div>
+      <div><Submit className={id ? "ghost" : "btn"}>{t("common.save")}</Submit></div>
       {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{t(state.error === "failed" ? "common.genericError" : `company.err.${state.error}`)}</p>}
       {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("company.saved")}</p>}
     </form>
