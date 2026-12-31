@@ -149,7 +149,8 @@
   "brand": "Meine Seite",
   "paywall": "Paywall",
   "requests": "Anfragen",
-  "mailings": "Versand"
+  "mailings": "Versand",
+  "pass": "Pass"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
@@ -2008,6 +2009,84 @@
    "running": "Abonnenten zahlen noch über Stancer: Ohne den Schlüssel würden ihre Verlängerungen stoppen. Nutze es stattdessen nicht mehr für neue Karten.",
    "failed": "Stancer hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut."
   }
+ },
+ "pass": {
+  "count": "{n, plural, one {# Antwort erwartet} other {# Antworten erwartet}}",
+  "title": "Gemeinsamer Pass",
+  "lead": "Ein Abo für mehrere unabhängige Medien, und ein Anteil für jedes.",
+  "preparing": "In Vorbereitung: Leser können ihn noch nicht kaufen, und es fließt kein Geld. Die Beträge sind Testrechnungen.",
+  "state": {
+   "invited": "Deine Antwort fehlt",
+   "accepted": "Du bist dabei",
+   "changed": "Regeln geändert, neue Zustimmung nötig",
+   "declined": "Du hast abgelehnt",
+   "left": "Du bist ausgestiegen"
+  },
+  "rulePrice": "Der Leser zahlt {price} pro Monat inkl. MwSt. und liest alle Medien des Passes.",
+  "ruleSplit": "{pct} des Preises werden gleichmäßig auf die Medien verteilt. Der Rest geht an die, die dieser Leser gelesen hat, je nach Anzahl der Tage.",
+  "ruleRead": "Der ganze Preis geht an die Medien, die dieser Leser gelesen hat, je nach Anzahl der Tage.",
+  "ruleEqual": "Der Preis wird gleichmäßig auf die Medien verteilt.",
+  "ruleNothing": "Hat er im Monat nichts gelesen, wird alles gleichmäßig verteilt.",
+  "ruleKlubo": "Klubo behält {pct} deines Anteils ohne MwSt.",
+  "example": "Was dir ein Leser pro Monat bringt",
+  "ex": {
+   "onlyMe": "wenn er nur dich liest",
+   "everyone": "wenn er alle gleich viel liest",
+   "onlyOthers": "wenn er nur die anderen liest"
+  },
+  "exampleHelp": "Ohne MwSt., nach Abzug von Klubos Anteil, mit {n} Medien im Pass und deinem MwSt.-Satz von {vat}. Bankgebühren sind nicht enthalten.",
+  "exampleNoVat": "Ohne MwSt., nach Abzug von Klubos Anteil, mit {n} Medien im Pass und {vat} MwSt., da du deinen Satz noch nicht gewählt hast (Reiter Angebote). Bankgebühren sind nicht enthalten.",
+  "shares": "Deine Anteile",
+  "col": {
+   "month": "Monat",
+   "readers": "Gelesen von",
+   "days": "Lesetage",
+   "gross": "Anteil inkl. MwSt.",
+   "vat": "MwSt.",
+   "klubo": "Klubo",
+   "due": "Für dich ohne MwSt."
+  },
+  "of": "{n} von {total}",
+  "running": "läuft",
+  "sharesHelp": "Ein abgeschlossener Monat ändert sich nicht mehr. Ein Tag zählt pro Leser einmal, egal wie viele Artikel er öffnet.",
+  "yourAnswer": "Deine Antwort",
+  "yourPlace": "Dein Platz im Pass",
+  "others": "Schon dabei: {names}. Weitere können dazukommen.",
+  "alone": "Noch hat kein anderes Medium zugestimmt.",
+  "site": "Adresse deiner Website",
+  "siteHelp": "Eine Seite, auf der das Klubo-Paywall-Skript installiert ist: Dort kommen die Leser des Passes bereits angemeldet an.",
+  "accept": "Zustimmen",
+  "decline": "Ablehnen",
+  "ownerOnly": "Nur der Kontoinhaber kann antworten.",
+  "since": "Zugestimmt am {date}.",
+  "leave": "Zum Monatsende aussteigen",
+  "leaveConfirm": "Zum Monatsende aussteigen? Für eine Rückkehr muss Klubo dich neu einladen.",
+  "ending": "Du verlässt den Pass am {date}. Der laufende Monat zählt noch.",
+  "leftHelp": "Leser des Passes haben keinen Zugang mehr zu deinen Artikeln. Deine früheren Monate bleiben hier.",
+  "sees": "Wer sieht was",
+  "see1": "Die anderen Medien im Pass und die eingeladenen sehen deinen Namen, nie deine Zahlen. Bei nur zwei Medien kann jedes den Anteil des anderen ableiten.",
+  "see2": "Du siehst, wie viele Leser des Passes dich lesen. Die E-Mail eines Lesers siehst du nur, wenn er sie dir geben möchte.",
+  "see3": "Diese Leser stehen nicht in deiner Abonnentenliste und zählen nicht für deine Klubo-Rechnung.",
+  "emails": "Leser, die dir ihre E-Mail gegeben haben",
+  "emailsNone": "Noch keine.",
+  "err": {
+   "changed": "Die Regeln haben sich gerade geändert. Lies sie noch einmal, bevor du antwortest.",
+   "vat": "Wähle zuerst deinen MwSt.-Satz im Reiter Angebote: Dein Anteil hängt davon ab.",
+   "site": "Diese Adresse ist ungültig. Sie sollte aussehen wie www.dasmedium.de.",
+   "left": "Du verlässt diesen Pass. Klubo muss dich neu einladen.",
+   "failed": "Deine Antwort wurde nicht gespeichert. Lade die Seite neu und versuche es noch einmal."
+  }
+ },
+ "passr": {
+  "lead": "Ein Zugang für mehrere unabhängige Medien.",
+  "test": "Testversion, nur auf Einladung. Ihnen wird nichts berechnet.",
+  "none": "Noch ist kein Medium verfügbar. Schauen Sie bald wieder vorbei.",
+  "read": "{name} lesen",
+  "hidden": "{name} hat Ihre E-Mail nicht.",
+  "shared": "{name} sieht Ihre E-Mail.",
+  "share": "Meine E-Mail weitergeben",
+  "unshare": "Nicht mehr weitergeben",
+  "privacy": "Die Medien sehen, dass ein Leser des Passes da war, aber nicht wer, außer Sie geben ihnen Ihre E-Mail. Um den Preis aufzuteilen, notiert Klubo die Tage, an denen Sie jedes Medium lesen, nicht die Artikel."
  },
  "import": {
   "open": "Abonnenten aus einem anderen Tool übernehmen",

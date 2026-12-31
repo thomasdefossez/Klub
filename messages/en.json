@@ -149,7 +149,8 @@
   "brand": "My page",
   "paywall": "Paywall",
   "requests": "Requests",
-  "mailings": "Mailings"
+  "mailings": "Mailings",
+  "pass": "Pass"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -2008,6 +2009,84 @@
    "running": "Subscribers still pay through Stancer: without the key, their renewals would stop. Stop using it for new cards instead.",
    "failed": "Stancer didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
+ },
+ "pass": {
+  "count": "{n, plural, one {# answer needed} other {# answers needed}}",
+  "title": "Shared pass",
+  "lead": "One subscription for several independent media, and a share for each.",
+  "preparing": "Still being prepared: readers can’t buy it yet and no money changes hands. The amounts are test calculations.",
+  "state": {
+   "invited": "Your answer is needed",
+   "accepted": "You’re in",
+   "changed": "Rules changed: new approval needed",
+   "declined": "You declined",
+   "left": "You left"
+  },
+  "rulePrice": "The reader pays {price} per month, VAT included, and reads every media in the pass.",
+  "ruleSplit": "{pct} of the price is shared equally between the media. The rest goes to the ones this reader has read, according to the number of days.",
+  "ruleRead": "The whole price goes to the media this reader has read, according to the number of days.",
+  "ruleEqual": "The price is shared equally between the media.",
+  "ruleNothing": "If they read nothing in the month, everything is shared equally.",
+  "ruleKlubo": "Klubo keeps {pct} of your share, excluding VAT.",
+  "example": "What one reader brings you each month",
+  "ex": {
+   "onlyMe": "if they read only you",
+   "everyone": "if they read everyone equally",
+   "onlyOthers": "if they read only the others"
+  },
+  "exampleHelp": "Excluding VAT, after Klubo’s share, with {n} media in the pass and your {vat} VAT rate. Bank fees are not included.",
+  "exampleNoVat": "Excluding VAT, after Klubo’s share, with {n} media in the pass and VAT at {vat}, as you haven’t chosen your rate yet (Plans tab). Bank fees are not included.",
+  "shares": "Your shares",
+  "col": {
+   "month": "Month",
+   "readers": "Read by",
+   "days": "Days read",
+   "gross": "Share incl. VAT",
+   "vat": "VAT",
+   "klubo": "Klubo",
+   "due": "Yours excl. VAT"
+  },
+  "of": "{n} of {total}",
+  "running": "in progress",
+  "sharesHelp": "A finished month no longer changes. A day counts once per reader, however many articles they open.",
+  "yourAnswer": "Your answer",
+  "yourPlace": "Your place in the pass",
+  "others": "Already in: {names}. Others may join.",
+  "alone": "No other media has accepted yet.",
+  "site": "Address of your site",
+  "siteHelp": "A page where the Klubo paywall script is installed: that is where readers of the pass will arrive, already logged in.",
+  "accept": "I agree",
+  "decline": "Decline",
+  "ownerOnly": "Only the owner of the account can answer.",
+  "since": "Approved on {date}.",
+  "leave": "Leave at the end of the month",
+  "leaveConfirm": "Leave the pass at the end of the month? To come back, Klubo will have to invite you again.",
+  "ending": "You leave the pass on {date}. The current month still counts.",
+  "leftHelp": "Readers of the pass no longer have access to your articles. Your past months stay here.",
+  "sees": "Who sees what",
+  "see1": "The other media in the pass, and those invited, see your name, never your figures. With only two media, each can work out the other’s share.",
+  "see2": "You see how many readers of the pass read you. You see a reader’s email only if they choose to give it to you.",
+  "see3": "These readers are not in your subscribers list and don’t count in your Klubo invoice.",
+  "emails": "Readers who gave you their email",
+  "emailsNone": "None yet.",
+  "err": {
+   "changed": "The rules have just changed. Read them again before you answer.",
+   "vat": "First choose your VAT rate in the Plans tab: your share depends on it.",
+   "site": "This address isn’t valid. It should look like www.yourmedia.com.",
+   "left": "You are leaving this pass. Klubo has to invite you again.",
+   "failed": "Your answer wasn’t saved. Reload the page and try again."
+  }
+ },
+ "passr": {
+  "lead": "One access to read several independent media.",
+  "test": "Trial version, by invitation only. You will not be charged.",
+  "none": "No media is open yet. Come back soon.",
+  "read": "Read {name}",
+  "hidden": "{name} doesn’t have your email.",
+  "shared": "{name} can see your email.",
+  "share": "Give them my email",
+  "unshare": "Take back my email",
+  "privacy": "The media see that a reader of the pass came, but not who, unless you give them your email. To share the price between them, Klubo notes the days you read each one, not the articles."
  },
  "import": {
   "open": "Bring in subscribers from another tool",

@@ -81,6 +81,17 @@
     token: getToken,
   };
 
+  // Le lecteur arrive de la page de son pass commun : son billet, dans l'adresse, le connecte ici. Un abonné du média garde sa connexion.
+  var ticket = !PREVIEW && SITE && (location.hash.match(/^#klubo-pass=([\w-]{43})$/) || [])[1];
+  if (ticket) {
+    history.replaceState(history.state, "", location.pathname + location.search);
+    (getToken() ? post("me", { site: SITE, token: getToken() }) : Promise.resolve({})).then(function (s) {
+      return s.access ? {} : post("pass", { site: SITE, ticket: ticket });
+    }).then(function (r) {
+      if (r.token) { setToken(r.token, r.days || 30); location.reload(); }
+    }).catch(function () { /* hors ligne : le paywall reste affiché */ });
+  }
+
   // Bandeau chargé avant ce script : il laisse son choix dans window.kluboConsent.
   setConsent(window.kluboConsent);
 
@@ -99,7 +110,7 @@
     if (!cfg) return;
     if (state.access) { 
       if (state.institution) via(targets[targets.length - 1], cfg, state.institution);
-      else if (cfg.gift) offerGift(targets[targets.length - 1], cfg);
+      else if (cfg.gift && !state.pass) offerGift(targets[targets.length - 1], cfg);
       return;
     }
     function block(ask) {
