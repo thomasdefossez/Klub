@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { ensurePrice, stripe } from "@/lib/stripe";
 import { uuidSchema } from "@/lib/validation";
+import { PERIOD_MONTHS, type Offer } from "@/lib/offers";
 import type { Site } from "@/lib/paywall";
 import type { ReaderSub } from "@/lib/reader-account";
 import { paypalStatus } from "@/lib/paypal";
@@ -18,6 +19,19 @@ export type NextOffer = { id: string; kind: "month" | "year"; name: string | nul
 
 const idOf = (x: string | { id: string } | null | undefined) => (typeof x === "string" ? x : x?.id ?? undefined);
 
+/** Le média peut-il encore encaisser par ce prestataire ? */
+export async function selling(site: Site, provider: ReaderSub["provider"]): Promise<boolean> {
+  const db = adminClient();
+  const [{ data: t }, open] = await Promise.all([
+    db.from("tenants").select("suspended_at").eq("id", site.tenantId).maybeSingle(),
+    provider === "paypal"
+      ? paypalStatus(site.tenantId).then((p) => !!p && !p.broken)
+      : provider === "stancer" ? stancerStatus(site.tenantId).then((p) => !!p && !p.broken)
+      : db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle().then(({ data }) => !!(data as { charges_enabled: boolean } | null)?.charges_enabled),
+  ]);
+  return !!t && !(t as { suspended_at: string | null }).suspended_at && open;
+}
+
 /**
  * L'offre à l'autre rythme (mensuel ou annuel), si elle est en vente. Mêmes conditions que la page d'abonnement : jamais une offre réservée à un lien.
  * S'il y en a plusieurs, la première créée ; et avec le papier seulement si le lecteur le reçoit déjà, pour ne rien lui retirer ni ajouter sans le dire.
@@ -28,15 +42,11 @@ export async function nextOffer(site: Site, sub: ReaderSub): Promise<NextOffer |
   const mine = uuidSchema.safeParse(sub.offerId);
   const { data: current } = mine.success ? await db.from("offers").select("print").eq("id", mine.data).eq("tenant_id", site.tenantId).maybeSingle() : { data: null };
   const paper = !!(current as { print: boolean } | null)?.print;
-  const [{ data: t }, open, { data: off }] = await Promise.all([
-    db.from("tenants").select("suspended_at").eq("id", site.tenantId).maybeSingle(),
-    sub.provider === "paypal"
-      ? paypalStatus(site.tenantId).then((p) => !!p && !p.broken)
-      : sub.provider === "stancer" ? stancerStatus(site.tenantId).then((p) => !!p && !p.broken)
-      : db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", site.tenantId).eq("livemode", stripeLive()).maybeSingle().then(({ data }) => !!(data as { charges_enabled: boolean } | null)?.charges_enabled),
+  const [open, { data: off }] = await Promise.all([
+    selling(site, sub.provider),
     db.from("offers").select("id, kind, name, price_cents, stripe_price_id, stripe_price_cents").eq("tenant_id", site.tenantId).eq("kind", sub.interval === "month" ? "year" : "month").eq("active", true).eq("link_only", false).eq("print", paper).gt("price_cents", 0).order("created_at").order("id").limit(1).maybeSingle(),
   ]);
-  if (!t || (t as { suspended_at: string | null }).suspended_at || !open) return null;
+  if (!open) return null;
   return off as NextOffer | null;
 }
 
@@ -64,8 +74,8 @@ export async function switchToYearly(account: string, sub: ReaderSub, price: str
   return { payUrl: inv.hosted_invoice_url };
 }
 
-/** Programme le passage au mensuel à la fin de l'année payée. */
-export async function planMonthly(account: string, sub: ReaderSub, offer: NextOffer) {
+/** Programme une autre offre à la fin de la période payée. */
+export async function planOffer(account: string, sub: ReaderSub, offer: Pick<Offer, "id" | "kind" | "price_cents"> & Pick<NextOffer, "stripe_price_id" | "stripe_price_cents">) {
   const opt = { stripeAccount: account };
   const price = await ensurePrice(offer, account);
   await releaseSchedule(account, sub);
@@ -82,10 +92,10 @@ export async function planMonthly(account: string, sub: ReaderSub, offer: NextOf
       {
         end_behavior: "release",
         proration_behavior: "none",
-        metadata: { klubo_next: "month", klubo_next_cents: String(offer.price_cents) },
+        metadata: { klubo_next: offer.kind, klubo_next_cents: String(offer.price_cents), klubo_next_offer: offer.id },
         phases: [
           { ...shared, items: now.items.map((i) => ({ price: idOf(i.price), quantity: i.quantity ?? 1 })), start_date: now.start_date, end_date: now.end_date, proration_behavior: "none" },
-          { ...shared, items: [{ price, quantity: 1 }], duration: { interval: "month", interval_count: 1 }, proration_behavior: "none" },
+          { ...shared, items: [{ price, quantity: 1 }], duration: offer.kind === "year" ? { interval: "year", interval_count: 1 } : { interval: "month", interval_count: PERIOD_MONTHS[offer.kind] }, proration_behavior: "none" },
         ],
       },
       opt,

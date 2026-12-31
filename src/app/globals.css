@@ -119,6 +119,9 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .pub-auto{width:auto}
 .pub-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--txt);font:600 15px var(--pf-b);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pub label.f{color:var(--txt)}
+.pub-why{gap:8px}
+.pub-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:var(--r-btn);color:var(--txt);font:600 15px var(--pf-b);text-decoration:none}
+.pub-chip[aria-current=true]{background:var(--txt);color:var(--bgc);border-color:var(--txt)}
 .pub input[type=text],.pub input[type=email],.pub input[type=date],.pub select{border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:min(var(--r-btn),14px);background:#fff;color:#111;font:500 17px var(--pf-b)}
 .pub input:focus-visible,.pub select:focus-visible,.pub button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 .pub .msg.err{background:#fff;color:#B00020;border:1.5px solid #B00020}
@@ -167,6 +170,21 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .pub-chip:disabled{opacity:.5}
 .pub textarea{min-height:48px;padding:11px 14px;border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:min(var(--r-btn),14px);background:#fff;color:#111;font:500 16px/1.45 var(--pf-b);resize:vertical}
 .pub textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+/* « Voir comme un lecteur » : barre de Klubo au-dessus des pages du client */
+.walk-full{display:flex;flex-direction:column;height:100dvh}
+.walk-bar{position:sticky;top:0;z-index:50;flex:none;border-bottom:var(--b);background:var(--cream)}
+.walk-in{display:flex;flex-direction:column;gap:8px;max-width:1180px;margin:0 auto;padding:10px 20px}.walk-in p{margin:0;font-size:15px;line-height:1.4}
+.walk-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.walk-row .ghost{flex:none;background:#fff}
+.walk-steps{display:flex;flex-wrap:wrap;gap:4px}
+.walk-steps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none}
+.walk-steps a:hover{background:#fff}.walk-steps a[aria-current]{background:var(--ink);color:var(--yel)}
+.walk-next{flex:none;min-height:44px;font-size:15px}
+.walk-frame{flex:1;width:100%;min-height:0;border:0;background:#fff}
+.walk-failed{margin:20px}
+.pub-offer .walk-second{margin-top:0}
+@media(max-width:860px){.walk-in{padding:8px 14px}.walk-steps{gap:0}.walk-steps a{min-width:36px;padding:0 6px;justify-content:center}.walk-steps a:not([aria-current]) .walk-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.walk-steps a[aria-current]{padding:0 12px}.walk-next{padding:6px 16px}}
+@media(max-width:480px){.walk-bar{position:static}.walk-steps{flex-wrap:nowrap}.walk-steps a,.walk-steps a[aria-current]{min-width:30px;padding:0}.walk-steps a[aria-current] .walk-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.walk-in strong,.walk-in p{font-size:14px;line-height:1.35}}
 /* Studio de marque (back-office) */
 .studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:1fr}}
@@ -195,6 +213,13 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .trend{font-size:13px;font-weight:700;color:var(--mute)}.trend.up{color:#0B7A4B}.trend.down{color:var(--err)}
 @media(max-width:600px){.chart text{font-size:20px}}
 .chart .dot{transition:r .18s var(--out)}.chart .pt:hover .dot{r:7}
+/* « Prêt à lancer ? » : une étape par colonne, une par ligne sur téléphone */
+.launch ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.launch li{position:relative;display:flex;gap:10px;padding:12px;border:2px solid var(--ink);border-radius:18px}.launch li.next{background:var(--cream)}.launch li.ok{border-color:#CFC4F5}
+.launch li:not(.ok):hover{box-shadow:0 4px 0 var(--ink)}
+.launch li>div{flex:1}.launch li div>a{font-weight:700;text-decoration:none}.launch li div>a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.launch li p{margin-top:2px}.launch li p a{position:relative;font-weight:700}
+.tick{width:24px;height:24px;flex:none;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#fff}.ok>.tick{background:var(--mint)}
 /* Tableau de bord animé. Tout part de l'état final : sans animation (réglage de l'appareil, impression), rien ne manque. */
 .kpi b{clip-path:inset(-4px 0)}.roll{white-space:nowrap}.roll span{display:inline-block;animation:rise .6s var(--out) calc(var(--d) + var(--i)*45ms) both}
 .chart .line{stroke-dasharray:1;animation:draw var(--draw) cubic-bezier(.3333,.6667,.6667,1) both} /* = t(2 - t), pour rester calé sur les points */
@@ -511,3 +536,7 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 .lists a:hover{background:var(--cream)}
 .lists a[aria-current]{background:var(--yel);box-shadow:0 6px 0 var(--ink)}
 .tag.risk{background:var(--yel)}
+/* Reprise des abonnés d'un autre outil */
+.imp-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start}
+.imp-sample{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-table{min-width:560px;font-size:14px}

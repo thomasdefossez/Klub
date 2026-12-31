@@ -42,6 +42,13 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 - **Changement de formule par le lecteur** : entre mensuel et annuel seulement, vers la première offre publique de l'autre rythme qui a, comme la sienne, le papier ou non.
 - La migration `20261227000045_free_offers.sql` doit être appliquée **juste avant** de déployer le code : entre les deux, l'ancien écran Offres ne peut plus enregistrer. Le reste continue de marcher.
 
+## « Prêt à lancer ? »
+
+En haut du tableau de bord, pour le propriétaire et les admins, avant le lancement seulement. Rien n'est enregistré : chaque case est relue à l'affichage (`src/lib/launch.ts`, règles dans `src/lib/launch-rules.ts`).
+
+- **Paiement** : Stripe, Stancer ou PayPal encaisse. **Offre** : une offre payante visible sur la page. **Page** : « Ma page » enregistrée une fois. **Paywall** (médias seulement) : le site du média a chargé le script sur un article réservé au moins une fois (`api_usage`, appel `config`).
+- La liste disparaît quand tout est coché, ou dès le premier abonné venu de la page. Les abonnés importés ne comptent pas.
+
 ## Envoi des e-mails
 
 Un seul service à la fois, pour tous les médias : Brevo, ou Resend si `EMAIL_PROVIDER=resend`. Il n'y a pas de bascule automatique : après une réponse perdue, elle pourrait envoyer deux fois le même e-mail. Pour changer, modifier la variable dans Vercel puis redéployer.
@@ -78,6 +85,17 @@ Trois modes : tout le monde (par défaut), après des articles offerts, ou infol
 - Infolettre : `newsletter_signups` garde l'adresse, la phrase acceptée, la date et la page. Adresses non vérifiées, export CSV, effacement à la demande, à l'anonymisation de l'abonné et après 3 ans. Klubo n'envoie pas l'infolettre.
 - Migration `20261224000027_paywall_rules.sql`, à appliquer après la 26. Sans elles, tout le monde est bloqué, comme avant.
 
+### Offrir un article
+
+Un abonné en cours offre l'article qu'il lit ; son ami le lit contre son e-mail. Éteint au départ, réglé dans l'onglet Paywall (`paywall_settings.gift_per_month`, 1 à 20 articles par abonné et par mois).
+
+- **Klubo n'écrit pas à l'ami** : l'abonné copie ou partage le lien lui-même. L'ami ne reçoit un e-mail (confirmation de l'infolettre) que s'il a laissé son adresse.
+- **Le lien** (`<article>#klubo-gift=<id>`) ouvre un seul article, 14 jours et 5 amis au plus ; durées et places dans `src/lib/paywall-settings.ts`. Offrir deux fois le même article redonne le même lien. Le média qui éteint l'option coupe les liens en cours.
+- **L'accès de l'ami** (30 jours) est noté dans le cookie signé `klubo_visitor`, relu par `/api/paywall/access` : rien à changer sur le serveur du média, s'il envoie déjà `visitor` et `page`.
+- **Ce que voit le média** : des totaux sur 12 mois, sans savoir qui a offert ni qui a lu. La base garde une empreinte de l'e-mail de l'ami, jamais l'adresse (sauf dans l'infolettre).
+- Limites : l'adresse de l'ami n'est pas vérifiée avant la lecture ; un visiteur qui a encore des articles offerts lit sans voir la demande d'e-mail.
+- Migration `20261231000064_article_gifts.sql` à appliquer **avant** de déployer le code : sans elle, l'onglet Paywall ne peut plus enregistrer.
+
 ## Goodies & Tools
 
 Page publique `/fr/tools`, liée au pied de page de l'accueil. Les calculs (`src/lib/tools.ts`) se font dans le navigateur, rien n'est enregistré. Deux listes datées sont à relire de temps en temps : les tarifs de Stripe et les noms des robots d'IA.
@@ -95,6 +113,24 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 - **Site d'exemple** (bouton « Voir un exemple ») : un article inventé, au nom du média, sans adresse à saisir. Textes dans `paywall.preview.demo.*` ; « | » sépare les paragraphes, les rubriques et les titres.
 - Limites : un site qui bloque les robots, ou dont le texte n'apparaît qu'avec du JavaScript, ne peut pas être montré. Le paywall s'affiche alors sur une page d'exemple.
 
+## Démos pour les prospects
+
+Espace éditeur, onglet Démos (`/fr/admin/demos`) : l'adresse d'un média suffit. Klubo lit un de ses articles, son nom, ses couleurs et son icône, puis donne un lien (`/<langue>/demo/<id>`) à envoyer. Le prospect voit son article avec un paywall à ses couleurs, sans compte.
+
+- **Une copie, lue une seule fois** à la création (mêmes protections que l'aperçu du paywall) et gardée dans `prospect_demos` : à l'ouverture du lien, le serveur de Klubo n'appelle plus le site du prospect. Le navigateur du visiteur y charge images et styles, sans dire d'où il vient.
+- **Affichage** : cadre isolé, scripts retirés et interdits par la CSP, rien de cliquable. L'adresse du cadre ne s'ouvre pas seule, et la page dit qu'il s'agit d'une copie faite par Klubo. Jamais indexée.
+- **Lien** : identifiant tiré au hasard, valable 30 jours, retiré dès que la démo est supprimée. La copie est alors effacée (sinon par le passage quotidien). 100 démos en cours au plus.
+- **Ouvertures** : un compteur et une date, rien sur la personne. Une visite par demi-heure, sans celles de l'éditeur.
+- Limite : un site qui bloque les robots ne peut pas être copié.
+- La migration `20261231000060_prospect_demos.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
+## Voir comme un lecteur
+
+`/reader` (compte connecté) : tout le chemin du lecteur, du paywall à l'espace abonné, avec les offres et les couleurs du média. Lecture seule : l'avancement tient dans l'adresse, l'abonné d'exemple est fabriqué à l'affichage (`src/lib/reader-demo.ts`), et la page ne contient aucune action.
+
+- Les écrans de l'espace abonné sont partagés avec la vraie page (`src/components/ReaderScreens.tsx`) : `demo` y remplace chaque action par un lien. Toute nouvelle action doit passer par `Act`.
+- Le paywall est le vrai `paywall.js`, sur l'article d'exemple de l'aperçu ; `src/preview/frame.js` répond à sa place à Klubo.
+
 ## Activité d'un abonné
 
 La fiche d'un abonné montre ses paywalls affichés et cliqués, articles lus, origine, navigateur et appareil, connexions, étapes de paiement, e-mails envoyés et la vie de son abonnement (`subscriber_events`, `subscriber_emails`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés.
@@ -109,6 +145,20 @@ Les migrations `20261223000018_subscriber_activity.sql` et `20261230000051_activ
 ## Listes d'abonnés
 
 L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscriber_lists` : **à risque** (actif, aucune visite depuis plus de 30 jours, compté au plus tôt depuis la première visite enregistrée chez ce média ; ni organisations, ni formules papier, qu’on ne peut pas juger à leurs visites), **paiement refusé** (relance ouverte) et **nouveaux** (arrivés depuis le 1er du mois, hors résiliés). La migration `20261227000042_subscriber_lists.sql` doit être appliquée **avant** de déployer le code.
+
+## Reprendre les abonnés d'un autre outil
+
+`/app/subscribers/import` (propriétaire et admins, bouton dans l'onglet Abonnés) : le média dépose l'export CSV de son ancien outil, vérifie ce que Klubo a compris, puis reprend ses abonnés avec leur échéance.
+
+- **Lecture** (`src/lib/import-rules.ts`) : dans le navigateur, le fichier lui-même n'est jamais envoyé. Colonnes, statuts, formules et dates sont devinés puis corrigeables ; un statut inconnu bloque la suite tant que le média n'a pas choisi. 20 000 lignes par fichier. Excel : enregistrer en CSV d'abord.
+- **Écriture** (`import_rows`) : par paquets, rejouable sans créer personne en double. Un abonné déjà présent dans Klubo et qui ne vient pas d'une reprise n'est jamais modifié. 50 reprises par jour, 50 000 abonnés repris par média.
+- **Une personne reprise** a `subscribers.import_id` et un dernier jour payé (`current_period_end`). Son accès se ferme le lendemain (`end_imports`, passage quotidien), sauf si elle enregistre sa carte dans son espace abonné : l'abonnement Stripe est alors créé avec `trial_end` à cette date, donc rien n'est payé deux fois (`src/lib/prepaid.ts`). Dès que la carte est enregistrée, `import_id` est effacé et l'ancienneté gardée.
+- **Aucun e-mail** ne part de Klubo aux personnes reprises. Le média reçoit un message prêt à copier, à envoyer lui-même.
+- **Annuler** : pendant 7 jours, `import_undo` retire les personnes créées par la reprise, sauf celles qui ont enregistré leur carte.
+- **Pas repris** : cartes, anciens paiements, factures, organisations. Le média doit arrêter les renouvellements dans son ancien outil, sinon l'abonné peut payer deux fois.
+- **Même compte Stripe que l'ancien outil** : `stripe-webhooks.ts` ignore les anciens abonnements d'une personne reprise, leur arrêt ne coupe pas son accès.
+- Limite : la carte s'enregistre à l'avance avec Stripe seulement. Avec Stancer ou PayPal, l'abonné se réabonne après son échéance.
+- La migration `20261231000070_subscriber_import.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
 
 ## Espace éditeur (`/fr/admin`)
 
@@ -141,6 +191,18 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 ## Espace abonné
 
 `/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite l’envoi des e-mails.
+
+## Retenir un abonné qui résilie
+
+Réglage dans l'onglet Offres, « Quand un abonné résilie », **désactivé par défaut**. Pour chaque raison (trop cher, pas le temps, contenu, autre), le média choisit : rien, une pause, un mois offert ou une offre moins chère (elle peut être réservée à un lien).
+
+- **La résiliation ne change pas.** Le bouton « Confirmer la résiliation » reste en premier et demande le même nombre de clics. La question est facultative, dessous, et rien ne s'affiche tant que le lecteur ne donne pas de raison. Règles lues : page de la DGCCRF sur la résiliation en ligne et art. D. 215-3 du code de la consommation. Ne pas mettre d'offre avant ce bouton.
+- **Pause** (1, 2 ou 3 mois) : elle commence à la fin de la période payée, sans accès ni paiement, puis l'abonnement reprend tout seul. Un e-mail prévient une semaine avant. Le lecteur peut reprendre plus tôt ou résilier ; le média peut seulement résilier.
+- **Mois offert** : la prochaine échéance recule d'un mois. Pause et mois offert : une fois par an et par abonné, jamais pendant un prix de bienvenue.
+- **Offre moins chère** : proposée seulement si elle coûte moins cher par mois, appliquée à la prochaine échéance.
+- **Paiement** : Stripe (date déplacée par `trial_end`, sans prorata) et Stancer (échéance déplacée dans notre calendrier) font les trois. PayPal ne propose que l'offre moins chère, à accepter chez PayPal.
+- **Code** : `src/lib/retention-rules.ts` (règles), `retention.ts`, `reader-pause.ts`, cron `/api/cron/pauses` (4 h UTC, avant Stancer). Tables `retention_settings`, `cancel_answers`, `subscriber_pauses`.
+- **Mise en ligne** : appliquer `20261231000065_retention.sql` **avant** de déployer le code, car l'espace abonné lit `subscriber_pauses`.
 
 ## Assistant IA de l’espace abonné
 
@@ -299,6 +361,27 @@ Un média colle la clé privée de son compte Stancer dans « Mon compte ». Les
 - **Clé** : chiffrée avec une clé tirée de `SUPABASE_SECRET_KEY`. Changer cette clé oblige chaque média à recoller la sienne.
 
 Mise en service : appliquer la migration `20261229000049_stancer.sql` **avant** le code. Sans `STANCER_LIVE=1`, tout est en mode test et visible par l'éditeur seul. Le jour du passage au réel, un média relié en test colle sa clé de production, et ses abonnements fictifs disparaissent.
+
+## Pass commun entre médias (en préparation)
+
+Un lecteur s'abonne à plusieurs médias d'un coup, et Klubo calcule la part de chacun. **Rien n'est en vente** : un pass est « brouillon » ou « en essai », il n'existe pas d'état « ouvert ». Aucun paiement ni versement n'est écrit. L'éditeur le prépare dans `/fr/admin/pass`, un média ne voit l'onglet Pass qu'une fois invité, et seuls les lecteurs d'essai ajoutés à la main se connectent.
+
+- **Accord** : le propriétaire du média accepte des règles précises (prix, commission, partage). Toute modification redemande l'accord et ferme le pass chez lui en attendant. Un départ prend effet le 1er du mois suivant.
+- **Calcul** (`pass_month`) : par lecteur, une part à égalité, le reste selon les jours où il a lu chaque média. Rien lu : tout à égalité. Entiers exacts au centime. La TVA du média est dans le prix, la commission se prend sur le hors taxes, les frais bancaires ne sont pas comptés. Un mois fini est figé par le passage quotidien.
+- **Accès** : le lecteur se connecte chez Klubo, jamais sur le site d'un média, puis arrive avec un ticket à usage unique de 2 minutes (`#klubo-pass=`) que `paywall.js` échange contre un jeton valable pour ce seul média.
+- **Cloisonnement** : aucune table du pass n'est lisible directement. Un lecteur porte un identifiant différent chez chaque média, qui ne voit son e-mail que si le lecteur le donne. Les jours de lecture sont effacés après environ trois mois.
+- Données personnelles : `pass_readers`, `pass_access`, `pass_reads`, `pass_codes`.
+- La migration `20261231000075_media_pass.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
+## Conseil du lundi
+
+Chaque lundi, `/api/cron/weekly-advice` (9 h UTC, `CRON_SECRET`) écrit aux propriétaires et admins de chaque média : une seule action, et ce qu'elle peut rapporter. Migration `20261231000073_weekly_advice.sql`, à appliquer **avant** le code.
+
+- **Cinq actions possibles**, la plus grosse somme en jeu l'emporte : rallumer les relances, écrire à ceux qui n'ont pas payé après toutes les relances, prévenir ceux dont la carte expire avant leur prochain paiement (date lue chez Stripe ou Stancer), rattraper ceux qui ont résilié et partent sous 30 jours, réveiller ceux qui ne viennent plus et se renouvellent sous 30 jours.
+- **Le montant** est ce qui reste dû, ou le dernier paiement encaissé de chaque abonné, plafonné au prix actuel de son offre. Un abonné sans paiement encaissé n'est pas compté. Rien de neuf : aucun e-mail.
+- **Pas de répétition** : un abonné n'est pas signalé deux fois pour la même raison en 4 semaines. Un seul conseil par média et par semaine (`weekly_advice`).
+- **Couper** : lien en bas de l'e-mail (sans connexion, signé avec `CRON_SECRET` : changer ce secret périme les anciens liens), ou Mon compte. Chacun pour soi.
+- **Plafond** : 100 e-mails par passage, pour laisser le quota Brevo aux abonnés. Au-delà, les journaux disent combien de médias n'ont rien reçu.
 
 ## Prochaines étapes
 
