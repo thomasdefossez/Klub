@@ -166,6 +166,18 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 `/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite l’envoi des e-mails.
 
+## Retenir un abonné qui résilie
+
+Réglage dans l'onglet Offres, « Quand un abonné résilie », **désactivé par défaut**. Pour chaque raison (trop cher, pas le temps, contenu, autre), le média choisit : rien, une pause, un mois offert ou une offre moins chère (elle peut être réservée à un lien).
+
+- **La résiliation ne change pas.** Le bouton « Confirmer la résiliation » reste en premier et demande le même nombre de clics. La question est facultative, dessous, et rien ne s'affiche tant que le lecteur ne donne pas de raison. Règles lues : page de la DGCCRF sur la résiliation en ligne et art. D. 215-3 du code de la consommation. Ne pas mettre d'offre avant ce bouton.
+- **Pause** (1, 2 ou 3 mois) : elle commence à la fin de la période payée, sans accès ni paiement, puis l'abonnement reprend tout seul. Un e-mail prévient une semaine avant. Le lecteur peut reprendre plus tôt ou résilier ; le média peut seulement résilier.
+- **Mois offert** : la prochaine échéance recule d'un mois. Pause et mois offert : une fois par an et par abonné, jamais pendant un prix de bienvenue.
+- **Offre moins chère** : proposée seulement si elle coûte moins cher par mois, appliquée à la prochaine échéance.
+- **Paiement** : Stripe (date déplacée par `trial_end`, sans prorata) et Stancer (échéance déplacée dans notre calendrier) font les trois. PayPal ne propose que l'offre moins chère, à accepter chez PayPal.
+- **Code** : `src/lib/retention-rules.ts` (règles), `retention.ts`, `reader-pause.ts`, cron `/api/cron/pauses` (4 h UTC, avant Stancer). Tables `retention_settings`, `cancel_answers`, `subscriber_pauses`.
+- **Mise en ligne** : appliquer `20261231000065_retention.sql` **avant** de déployer le code, car l'espace abonné lit `subscriber_pauses`.
+
 ## Assistant IA de l’espace abonné
 
 Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une question, l’IA (Claude) répond et propose au plus **un bouton**, qui mène aux actions existantes de la page. L’éditeur règle le nombre de conversations comprises par mois dans la fiche client (200 par défaut) ; le média l’allume dans Mon compte, avec l’adresse de son service abonnés et ce que l’assistant doit savoir.
