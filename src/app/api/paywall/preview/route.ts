@@ -3,50 +3,40 @@ import type { NextRequest } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale } from "@/i18n/routing";
 import { getMembership } from "@/lib/dal";
-import { paywallConfig } from "@/lib/paywall-config";
-import { demoPreview, findArticle, issuePage, sitePreview } from "@/lib/paywall-preview";
+import { paywallConfig, paywallSettings } from "@/lib/paywall-config";
+import { demoPreview, findArticle, inOwnFrame, issuePage, previewResponse, sitePreview } from "@/lib/paywall-preview";
 import { FetchError, parseSite } from "@/lib/safe-fetch";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export const maxDuration = 20;
 const PER_HOUR = 30;
-
-// Contenu venu d'un autre site : origine isolée (sandbox sans allow-same-origin), aucun script sauf le nôtre, aucun envoi.
-const csp = (nonce: string) =>
-  [
-    "sandbox allow-scripts",
-    "default-src 'none'",
-    `script-src 'nonce-${nonce}'`,
-    "style-src https: 'unsafe-inline'",
-    "img-src https: data:",
-    "font-src https: data:",
-    "form-action 'none'",
-    "frame-ancestors 'self'",
-    "upgrade-insecure-requests",
-  ].join("; ");
+const WALK = ["paywall", "read"] as const;
 
 // GET /api/paywall/preview?lang=fr[&url=…] : page d'exemple ou page du média, avec son paywall. Réservé aux comptes connectés.
 export async function GET(req: NextRequest) {
-  // Uniquement dans le cadre de la page « Paywall » : un lien envoyé à un client n'affiche jamais un autre site sous l'adresse de Klubo.
-  if (req.headers.get("sec-fetch-dest") !== "iframe" || req.headers.get("sec-fetch-site") !== "same-origin") return new Response("Not found", { status: 404 });
+  if (!inOwnFrame(req.headers)) return new Response("Not found", { status: 404 });
 
+  // Visite « comme un lecteur » : article bloqué (paywall), puis ouvert (read). Site d'exemple seulement.
+  const walk = WALK.find((w) => w === req.nextUrl.searchParams.get("walk"));
   const nonce = randomBytes(16).toString("base64");
-  const send = (html: string) =>
-    new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp(nonce), "Cache-Control": "private, no-store" } });
+  const send = (html: string) => previewResponse(nonce, html, !!walk);
 
   const m = await getMembership();
   if (!m) return send(issuePage(nonce, "generic"));
   const l = req.nextUrl.searchParams.get("lang");
   const locale = isLocale(l) ? l : defaultLocale;
-  const url = req.nextUrl.searchParams.get("url");
+  const url = walk ? null : req.nextUrl.searchParams.get("url");
   const { tenant } = m;
 
   try {
-    const config = await paywallConfig({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale);
+    const base = await paywallConfig({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale);
+    const config = walk ? { ...base, walk, ask: (await paywallSettings(tenant.id)).mode === "newsletter" } : base;
     if (!url) {
-      const t = await getTranslations({ locale, namespace: "paywall.preview" });
-      return send(await demoPreview(nonce, config, locale, t("demoTitle")));
+      const t = await getTranslations({ locale, namespace: "paywall.preview.demo" });
+      const list = (k: "sections" | "body" | "others") => t(k).split("|");
+      const page = { site: tenant.name, sections: list("sections"), subscribe: t("subscribe"), kicker: t("kicker"), title: t("title"), lead: t("lead"), body: list("body"), more: t("more"), others: list("others") };
+      return send(await demoPreview(nonce, config, locale, page));
     }
     const since = new Date(Date.now() - 3600_000).toISOString();
     const { count, error } = await adminClient().from("audit_log").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("action", "paywall.preview").gte("at", since);

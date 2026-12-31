@@ -136,7 +136,7 @@ function ActionButton({ a, home, hidden }: { a: Exclude<AssistantAction, { kind:
       <form action={FORMS[a.kind]}>
         {hidden}
         <input type="hidden" name="sub" value={a.sub} />
-        <Submit className="pub-btn pub-auto">{t(a.kind === "card" ? "reader.changeCard" : a.kind === "keep" ? "reader.switch.undo" : "reader.resume")}</Submit>
+        <Submit className="pub-btn pub-auto">{t(a.kind === "card" ? "reader.changeCard" : a.kind === "keep" ? "reader.switch.back" : "reader.resume")}</Submit>
       </form>
     );
   }

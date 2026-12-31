@@ -63,7 +63,11 @@ export async function forgetSignup(_: ForgetState, fd: FormData): Promise<Forget
   const supabase = await createClient();
   const { data, error } = await supabase.from("newsletter_signups").delete().eq("tenant_id", m.tenant.id).eq("email", email).select("email");
   if (error) return { error: "genericError" };
-  if (data.length) await supabase.rpc("log_action", { tid: m.tenant.id, act: "newsletter.forget", tgt: "1" });
+  // Même demande, même effet : l'empreinte gardée s'il a lu un article offert par un abonné
+  const { data: friend, error: failed } = await supabase.rpc("article_gift_forget", { p_tenant: m.tenant.id, p_email: email });
+  if (failed) return { error: "genericError" };
+  const done = !!data.length || friend === true;
+  if (done) await supabase.rpc("log_action", { tid: m.tenant.id, act: "newsletter.forget", tgt: "1" });
   revalidatePath(`/${locale}/app/paywall`);
-  return { done: data.length ? "yes" : "unknown" };
+  return { done: done ? "yes" : "unknown" };
 }

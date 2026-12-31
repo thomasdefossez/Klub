@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale, intlLocale } from "@/i18n/routing";
@@ -11,6 +12,7 @@ import { emailIssues } from "@/lib/email";
 import { Copy } from "@/components/DomainCard";
 import { PaywallStudio } from "@/components/PaywallStudio";
 import { NewsletterCard } from "@/components/NewsletterCard";
+import { giftStats } from "@/lib/gifts";
 import { newsletterCount } from "@/lib/newsletter";
 import { PaywallSecret } from "@/components/PaywallSecret";
 
@@ -44,6 +46,7 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   const k = await keys(tenant.id);
   const settings = await paywallSettings(tenant.id);
   const signups = canEditSubscribers(role) ? await newsletterCount(tenant.id) : 0;
+  const gifts = await giftStats(tenant.id);
   const issues = emailIssues();
   const base = env().NEXT_PUBLIC_SITE_URL;
   const script = `<script src="${base}/paywall.js" data-site="${k.site_key}" data-lang="${locale}" defer></script>`;
@@ -58,9 +61,12 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <div className="stack" style={{ gap: 6 }}>
-        <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.paywall")}</h1>
-        <p className="lead">{t("paywall.title")}</p>
+      <div className="row between">
+        <div className="stack" style={{ gap: 6 }}>
+          <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.paywall")}</h1>
+          <p className="lead">{t("paywall.title")}</p>
+        </div>
+        <Link className="ghost" href={`/${locale}/reader`}>{t("walk.open")}</Link>
       </div>
       {issues.length > 0 && (
         <div className="msg">
@@ -75,8 +81,9 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
         initial={settings}
         defaults={{ headline: t("pw.headline"), message: t("pw.sub", { brand: tenant.name }), button: t("pw.subscribe"), nl_headline: t("pw.nlHeadline") }}
         canEdit={canEditOffers(role)}
+        gifts={gifts}
       />
-      {canEditSubscribers(role) && (settings.mode === "newsletter" || signups > 0) && <NewsletterCard count={signups} />}
+      {canEditSubscribers(role) && (settings.mode === "newsletter" || settings.gift_per_month > 0 || signups > 0 || !!gifts?.readers) && <NewsletterCard count={signups} forget={signups > 0 || !!gifts?.readers} />}
 
       {/* Pour le développeur du média : ouvert tant que la clé secrète n'existe pas, donc tant que rien n'est installé */}
       <details className="box domain" id="install" open={!k.secret_hint}>

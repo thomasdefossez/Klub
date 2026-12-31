@@ -33,6 +33,8 @@ const STATE: Record<ReaderSub["state"], string> = {
 
 const PAYPAL_LATE = "last payment failed; PayPal tries again within a few days; the reader must check the payment method in their PayPal account";
 const STANCER_LATE = "last payment failed; a new try happens within a few days; the reader can pay now with a card, using the button";
+const PAUSED = "paused at the reader's request: no access and no payment until next_payment_on, when it restarts by itself; the reader can restart now with the button on this page, which charges a new period today";
+const PAUSE_AHEAD = "active; at the reader's request, a pause without access or payment starts on pause_starts_on, then it restarts by itself on next_payment_on; the button on this page drops the pause";
 const PAYPAL_CUT = "PayPal gave up after several failed payments, access is stopped; the reader can pay the balance with the button shown on this page";
 
 export function assistantFacts(i: FactsInput): { facts: string; actions: Map<string, AssistantAction> } {
@@ -51,20 +53,20 @@ export function assistantFacts(i: FactsInput): { facts: string; actions: Map<str
     const paypal = s.provider === "paypal";
     if (running && !paypal) button(`card_${n}`, s.provider === "stancer" && s.state === "late" ? "pay the overdue amount with a card, kept for the next payments" : "change the card", { kind: "card", sub: s.id });
     if (running && offer) button(`switch_${n}`, `switch to ${offer.kind === "year" ? "yearly" : "monthly"} at ${money(offer.price_cents, "eur")}`, { kind: "switch", sub: s.id, to: offer.kind });
-    if (running && !paypal && s.plannedCents !== null) button(`keep_${n}`, `stay on ${s.plannedTo === "year" ? "monthly: drops the planned switch to yearly" : "yearly: drops the planned switch to monthly"}, as soon as it is clicked`, { kind: "keep", sub: s.id });
+    if (running && !paypal && s.plannedCents !== null) button(`keep_${n}`, "keep the current plan: drops the planned change, as soon as it is clicked", { kind: "keep", sub: s.id });
     if (live && s.resumable) button(`resume_${n}`, "undo the cancellation, as soon as it is clicked", { kind: "resume", sub: s.id });
     if (running) button(`cancel_${n}`, s.unpaid ? "cancel, effective immediately" : "cancel at the end of the period already paid", { kind: "cancel", sub: s.id });
     // Paiement en retard ou pause : la date de fin de période ne veut rien dire pour le lecteur
     const dated = s.until && (s.state === "active" || s.state === "ending" || s.state === "ended") ? { [s.state === "active" ? "next_payment_on" : s.state === "ended" ? "ended_on" : "access_until"]: day(s.until) } : {};
     return {
       number: n,
-      state: paypal && s.state === "late" ? (s.settle ? PAYPAL_CUT : PAYPAL_LATE) : s.provider === "stancer" && s.state === "late" ? STANCER_LATE : STATE[s.state],
+      state: s.pause ? (s.unpaid ? PAUSED : PAUSE_AHEAD) : paypal && s.state === "late" ? (s.settle ? PAYPAL_CUT : PAYPAL_LATE) : s.provider === "stancer" && s.state === "late" ? STANCER_LATE : STATE[s.state],
       paid_with: paypal ? "PayPal; the payment method is changed on the PayPal website, not here; a cancellation cannot be undone" : undefined,
       plan: s.interval === "month" ? "monthly" : s.interval === "year" ? "yearly" : s.interval === "quarter" ? "quarterly" : "other",
       price: s.amountCents === null ? null : money(s.amountCents, s.currency),
-      ...dated,
+      ...(s.pause ? { pause_starts_on: day(s.pause.from), next_payment_on: day(s.pause.until) } : dated),
       card_expires: s.card ? `${String(s.card.month).padStart(2, "0")}/${s.card.year}` : null,
-      [s.plannedTo === "year" ? "planned_switch_to_yearly_at" : "planned_switch_to_monthly_at"]: s.plannedCents === null ? undefined : money(s.plannedCents, s.currency),
+      [`planned_switch_to_${{ month: "monthly", quarter: "quarterly", year: "yearly" }[s.plannedTo ?? "month"]}_at`]: s.plannedCents === null ? undefined : money(s.plannedCents, s.currency),
       yearly_switch_waiting_for_payment: s.awaiting || undefined,
       buttons,
     };

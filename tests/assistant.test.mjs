@@ -68,6 +68,6 @@ test("payé par Stancer : tout se fait ici, retour au mensuel compris", () => {
   const late = run({ subs: [stancer({ state: "late", unpaid: true })] });
   assert.match(late.facts, /pay the overdue amount/);
   const planned = run({ subs: [stancer({ plannedCents: 9900, plannedTo: "year", switchable: false })], offers: new Map() });
-  assert.match(planned.facts, /stay on monthly/);
+  assert.match(planned.facts, /keep the current plan/);
   assert.ok(ids(planned).includes("keep_1"));
 });

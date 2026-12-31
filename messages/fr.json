@@ -2,6 +2,24 @@
  "meta": {
   "title": "Klubo, lance tes abonnements"
  },
+ "demo": {
+  "meta": "{name} avec son paywall, par Klubo",
+  "kicker": "Démo préparée pour {name}",
+  "title": "Transforme les lecteurs de {name} en abonnés.",
+  "lead": "Voici un de tes articles, avec un paywall à tes couleurs. Fais-le défiler : tes lecteurs lisent le début, puis sont invités à s’abonner.",
+  "frame": "Article avec le paywall",
+  "loading": "Ton article se charge…",
+  "failed": "L’article ne peut pas s’afficher pour le moment. Recharge la page.",
+  "note": "Copie figée d’une page de {host}, faite par Klubo pour cette démo : publicités et vidéos peuvent manquer. Rien n’a été installé sur ton site. Ce lien marche jusqu’au {date}.",
+  "next": "Pour le mettre en ligne",
+  "step1": "Relie tes paiements : l’argent arrive directement chez toi.",
+  "step2": "Choisis tes offres et tes prix.",
+  "step3": "Fais installer le paywall sur ton site, avec le mode d’emploi fourni.",
+  "free": "Gratuit jusqu’à {free} abonnés actifs.",
+  "goneTitle": "Cette démo n’est plus disponible.",
+  "goneLead": "Le lien a expiré ou a été retiré. Demande-en un nouveau à la personne qui te l’a envoyé.",
+  "discover": "Découvrir Klubo"
+ },
  "common": {
   "back": "← Retour",
   "save": "Enregistrer",
@@ -131,7 +149,8 @@
   "brand": "Ma page",
   "paywall": "Paywall",
   "requests": "Demandes",
-  "mailings": "Envois"
+  "mailings": "Envois",
+  "pass": "Pass"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -165,6 +184,29 @@
   "left": "Encore {n} abonnés avant la première facture.",
   "over": "Tu as dépassé le seuil gratuit.",
   "finish": "Terminer la configuration"
+ },
+ "launch": {
+  "title": "Prêt à lancer ?",
+  "count": "{n} sur {total}",
+  "done": "fait",
+  "todo": "à faire",
+  "payment": {
+   "title": "Relier le paiement",
+   "how": "Avec Stripe, pour encaisser par carte.",
+   "or": "Ou avec :"
+  },
+  "offer": {
+   "title": "Créer une offre",
+   "how": "Un prix, au mois ou à l’année."
+  },
+  "page": {
+   "title": "Personnaliser ta page",
+   "how": "Tes couleurs, ton logo, tes mots."
+  },
+  "paywall": {
+   "title": "Installer le paywall",
+   "how": "Se coche quand un article réservé s’ouvre sur ton site."
+  }
  },
  "subs": {
   "search": "Rechercher un abonné",
@@ -272,7 +314,14 @@
    "label": "Type d’abonné",
    "none": "Aucun abonné de ce type pour l’instant."
   },
-  "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page."
+  "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page.",
+  "imported": {
+   "until": "Repris de ton ancien outil, payé jusqu’au {date}. L’accès se ferme le lendemain, sauf si cette personne enregistre sa carte dans Klubo.",
+   "noEnd": "Repris de ton ancien outil, sans date payée. L’accès reste ouvert tant que tu ne le fermes pas."
+  },
+  "restNow": "En pause, à sa demande. L’abonnement reprend tout seul le {until}, avec le prochain paiement.",
+  "restSoon": "À sa demande, une pause est prévue du {from} au {until}.",
+  "restHelp": "Seul cet abonné peut écourter la pause, depuis son espace : reprendre lui fait payer une nouvelle période."
  },
  "addr": {
   "title": "Adresse postale",
@@ -297,7 +346,8 @@
    "not_found": "Aucune adresse proche dans la Base Adresse Nationale. Vérifie la saisie.",
    "foreign": "Seules les adresses en France peuvent être vérifiées.",
    "unavailable": "Le service d’adresses n’a pas répondu. L’adresse est gardée : enregistre-la à nouveau plus tard pour la vérifier.",
-   "returned": "Un exemplaire est revenu. Corrige l’adresse, ou confirme-la pour reprendre les envois."
+   "returned": "Un exemplaire est revenu. Corrige l’adresse, ou confirme-la pour reprendre les envois.",
+   "imported": "Reprise de ton ancien outil, pas encore vérifiée. Enregistre-la pour la vérifier."
   },
   "useProposal": "Utiliser l’adresse proposée",
   "keepMine": "Confirmer l’adresse saisie",
@@ -437,7 +487,19 @@
    "frame": "Aperçu de ton paywall",
    "shown": "Article affiché : {title}",
    "note": "C’est une copie figée de ta page : publicités, vidéos et certaines polices peuvent manquer.",
-   "demoTitle": "Le titre de ton article",
+   "demo": {
+    "sections": "Actualité|Région|Culture|Sport|Idées",
+    "subscribe": "S’abonner",
+    "kicker": "Région",
+    "title": "Après quarante-deux ans, le fleuve rouvre à la baignade",
+    "lead": "Eau plus propre, zones délimitées et sauveteurs : la ville mise sur ses berges pour passer l’été.",
+    "body": "Tôt ce matin, quelques dizaines d’habitants attendaient déjà sur le ponton, la serviette sur l’épaule. À huit heures précises, la corde a été levée.|« J’ai appris à nager ici, enfant, avant l’interdiction, raconte une institutrice à la retraite, encore ruisselante. Je ne pensais pas y revenir un jour. »|La baignade était interdite depuis quarante-deux ans. La pollution, le passage des bateaux et un été d’accidents à répétition avaient convaincu la ville de poser des barrières.|Le tournant date d’il y a six ans, quand les vieux égouts ont enfin été séparés des eaux de pluie. En deux saisons, les relevés se sont améliorés.|Depuis, l’eau est analysée chaque matin, de mai à septembre. Les résultats sont affichés à l’entrée et sur le site de la ville avant l’ouverture.|Trois zones sont délimitées : une pour les enfants, une pour les nageurs et une pour ceux qui veulent simplement se rafraîchir. Des sauveteurs veillent jusqu’à vingt heures.|Le projet a coûté moins cher qu’une piscine neuve, souligne la mairie. L’essentiel du budget est allé aux pontons, aux douches et à la végétation des berges.|Tout le monde n’est pas convaincu. Les pêcheurs craignent pour les frayères, et des riverains redoutent le bruit les soirs de forte chaleur.|Un comité réunissant habitants, pêcheurs et commerçants se retrouvera chaque mois pour ajuster les horaires.|Les cafés du quai voient déjà la différence. L’un d’eux a doublé son nombre de tables et embauché deux personnes pour la saison.|D’autres villes au bord du fleuve observent de près. Deux d’entre elles ont demandé à visiter le site avant la fin de l’été.|Si le temps le permet, une baignade nocturne sera testée le dernier samedi d’août, à la lueur des lampions.",
+    "more": "À lire aussi",
+    "others": "Le train de nuit revient sur la ligne de la côte|Un village rouvre son cinéma, fauteuil après fauteuil|Les boulangers reviennent aux blés oubliés"
+   },
+   "try": "Voir un exemple",
+   "tryTitle": "Ton paywall sur un site d’exemple",
+   "tryNote": "L’article est inventé. Les réglages montrés sont ceux de la page, même si tu ne les as pas encore enregistrés.",
    "issue": {
     "badUrl": "Cette adresse ne peut pas être lue. Vérifie-la : elle doit ressembler à www.monsite.fr.",
     "notFound": "Aucune page à cette adresse. Vérifie l’orthographe.",
@@ -488,7 +550,12 @@
    "view": "Ce que voit ton lecteur",
    "viewEmail": "En arrivant",
    "viewAfter": "Articles offerts épuisés",
-   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}"
+   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}",
+   "gift": "Articles offerts par tes abonnés",
+   "giftOn": "Un abonné peut offrir un article à un ami",
+   "giftHint": "Un bouton apparaît sous l’article. Ton abonné envoie le lien, son ami lit contre son e-mail, et rejoint ton infolettre s’il confirme. Un lien ouvre un seul article, pendant {days} jours et pour {seats} personnes au plus.",
+   "giftMax": "Articles à offrir, par abonné et par mois",
+   "giftStats": "Sur 12 mois : {gifts, plural, one {# article offert} other {# articles offerts}}, {readers, plural, =0 {aucun ami n’a encore lu} one {# ami a lu} other {# amis ont lu}}, {subscribed, plural, =0 {aucun ne s’est encore abonné} one {# s’est abonné ensuite} other {# se sont abonnés ensuite}}."
   },
   "nl": {
    "title": "Les adresses de ton infolettre",
@@ -802,6 +869,22 @@
    "cutSubject": "Votre accès à {brand} est arrêté",
    "cutTitle": "Votre paiement n’est pas passé",
    "cut": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand} après plusieurs essais : votre accès est arrêté. Vous pouvez régler depuis votre espace abonné pour le retrouver aussitôt."
+  },
+  "stay": {
+   "monthSubject": "Votre mois offert à {brand}",
+   "monthTitle": "Votre mois offert est confirmé",
+   "month": "Votre abonnement à {brand} continue, avec un mois offert. Votre prochain paiement est le {date}.",
+   "pauseSubject": "Votre abonnement à {brand} sera en pause",
+   "pauseTitle": "Votre pause est confirmée",
+   "pause": "Votre accès à {brand} continue jusqu’au {from}, puis votre abonnement est en pause, sans rien à payer. Il reprend tout seul le {until}.",
+   "cheaperSubject": "Votre formule {brand} change",
+   "cheaperTitle": "Votre nouveau prix est confirmé",
+   "cheaper": "À partir du {date}, votre abonnement à {brand} coûte {price}. D’ici là, rien ne change. Il se renouvelle automatiquement jusqu’à votre résiliation.",
+   "price": "Ce paiement sera de {price}.",
+   "free": "Vous pouvez résilier à tout moment dans votre espace abonné.",
+   "soonSubject": "Votre abonnement à {brand} reprend bientôt",
+   "soonTitle": "Votre pause se termine",
+   "soon": "Votre abonnement à {brand} reprend le {date}, avec votre prochain paiement."
   }
  },
  "rem": {
@@ -844,6 +927,19 @@
   "nlButton": "Continuer la lecture",
   "nlConsent": "En continuant, vous acceptez de recevoir l’infolettre de {brand}. Vous pourrez vous désinscrire à tout moment.",
   "nlError": "Ça n’a pas fonctionné. Vérifiez votre e-mail et réessayez.",
+  "giftOffer": "Offrir cet article à un ami",
+  "giftReady": "{n, plural, one {Envoyez ce lien à un ami : il lira l’article en laissant son e-mail. Il marche jusqu’au {date}, pour une personne.} other {Envoyez ce lien à un ami : il lira l’article en laissant son e-mail. Il marche jusqu’au {date}, pour # personnes au plus.}}",
+  "giftLeft": "{n, plural, =0 {C’était votre dernier article à offrir ce mois-ci.} one {Vous pouvez encore offrir # article ce mois-ci.} other {Vous pouvez encore offrir # articles ce mois-ci.}}",
+  "giftLimit": "{n, plural, one {Vous avez déjà offert votre article du mois. Vous pourrez en offrir un autre le mois prochain.} other {Vous avez déjà offert vos # articles du mois. Vous pourrez en offrir d’autres le mois prochain.}}",
+  "giftLink": "Lien à envoyer",
+  "giftCopy": "Copier le lien",
+  "giftCopied": "Copié",
+  "giftSend": "Envoyer",
+  "giftHeadline": "Cet article vous est offert",
+  "giftSub": "Un abonné de {brand} vous l’offre. Laissez votre e-mail pour le lire.",
+  "giftButton": "Lire l’article",
+  "giftGone": "Ce lien cadeau n’est plus valable : il a expiré ou a déjà servi.",
+  "giftVia": "Cet article vous a été offert par un abonné de {brand}.",
   "instQ": "Votre université, bibliothèque ou entreprise est abonnée ?",
   "instLogin": "Lire avec mon établissement",
   "instEmail": "Votre e-mail d’étudiant ou de travail",
@@ -914,7 +1010,10 @@
    "switchPlanned": "Votre changement de formule est programmé.",
    "switchWaiting": "PayPal n’a pas encore confirmé votre changement de formule. D’ici là, votre formule actuelle continue.",
    "methodSaved": "Votre moyen de paiement est à jour.",
-   "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat."
+   "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat.",
+   "continued": "Merci, votre carte est enregistrée. Rien n’est prélevé aujourd’hui.",
+   "monthGiven": "Votre mois offert est enregistré. Merci de rester avec nous.",
+   "pausePlanned": "Votre pause est enregistrée."
   },
   "switch": {
    "year": "Passer à l’annuel",
@@ -988,7 +1087,46 @@
   "cardCheck": "Quand vous changez de carte, votre banque vérifie 0,50 €, jamais débités.",
   "cardNone": "Aucune carte enregistrée : ajoutez-en une pour que votre abonnement continue.",
   "lateStancer": "Votre dernier paiement n’est pas passé. Réglez-le maintenant pour garder votre accès : la carte utilisée servira aussi pour les suivants.",
-  "payLate": "Régler maintenant"
+  "payLate": "Régler maintenant",
+  "prepaid": {
+   "title": "Votre abonnement est payé jusqu’au {date}.",
+   "lead": "{brand} a changé d’outil d’abonnement, et votre carte n’a pas été transmise. Enregistrez-la pour continuer à lire après cette date.",
+   "go": "Enregistrer ma carte : {plan}, {price} {per}",
+   "note": "Rien à payer aujourd’hui. Premier paiement le {date}, puis renouvellement automatique. Vous pouvez résilier ici à tout moment.",
+   "stripe": "Vous avez déjà payé jusque-là : votre premier paiement aura lieu le {date}.",
+   "later": "Vous n’avez rien à faire pour l’instant. Pour modifier ou résilier votre abonnement, contactez {brand}.",
+   "over": "La période que vous aviez payée est terminée. Réabonnez-vous pour continuer à lire.",
+   "again": "Me réabonner"
+  },
+  "why": {
+   "title": "Pourquoi partez-vous ?",
+   "optional": "Facultatif : vous pouvez résilier ci-dessus sans répondre.",
+   "price": "C’est trop cher",
+   "time": "Je n’ai pas le temps de lire",
+   "content": "Le contenu ne me convient plus",
+   "other": "Une autre raison",
+   "thanks": "Merci. Votre réponse est transmise à {brand} quand vous confirmez la résiliation."
+  },
+  "stay": {
+   "monthTitle": "Un mois offert.",
+   "month": "{brand} vous offre un mois de plus à partir du {from}. Votre prochain paiement, {price}, est repoussé au {date}. Vous pouvez résilier d’ici là.",
+   "monthConfirm": "Accepter le mois offert",
+   "pauseTitle": "Faites une pause.",
+   "pause": "Vous gardez votre accès jusqu’au {date}. Ensuite, ni accès ni paiement pendant la pause. Votre abonnement reprend tout seul, avec un paiement de {price}. Un e-mail vous prévient une semaine avant.",
+   "pauseConfirm": "{n, plural, one {# mois} other {# mois}}, reprise le {date}",
+   "cheaperTitle": "{name}, à {price}.",
+   "cheaper": "Rien à payer aujourd’hui : le nouveau prix commence le {date}, puis se renouvelle automatiquement jusqu’à votre résiliation.",
+   "noPaper": "Vous ne recevrez plus l’édition papier.",
+   "paypal": "PayPal vous demandera d’accepter ce nouveau prix.",
+   "cheaperConfirm": "Passer à cette formule",
+   "planned": "À partir du {date}, vous paierez {price}."
+  },
+  "pause": {
+   "soon": "Actif jusqu’au {from}, puis en pause. Reprise le {until}, avec votre prochain paiement.",
+   "now": "En pause. Reprise le {until}, avec votre prochain paiement.",
+   "undo": "Annuler la pause",
+   "resume": "Reprendre maintenant et payer {price}"
+  }
  },
  "assist": {
   "open": "Une question ?",
@@ -1257,6 +1395,42 @@
    "note": "robots.txt est une demande, pas un verrou : seul un paywall qui coupe l’article côté serveur le protège vraiment. Liste de décembre 2026.",
    "none": "Rien à ajouter : tu laisses entrer tous les robots d’IA."
   }
+ },
+ "walk": {
+  "open": "Voir comme un lecteur",
+  "safe": "Vue lecteur : rien n’est payé ni enregistré.",
+  "quit": "Quitter",
+  "next": "Suivant →",
+  "end": "Terminer",
+  "steps": "Étapes de la visite",
+  "step": {
+   "article": "Paywall",
+   "offers": "Formules",
+   "pay": "Paiement",
+   "welcome": "Bienvenue",
+   "read": "Lecture",
+   "account": "Espace abonné"
+  },
+  "hint": {
+   "article": "Ton lecteur ouvre un article réservé, sur un site d’exemple. Les boutons du paywall marchent : essaie-les.",
+   "offers": "Ton lecteur choisit une formule sur ta page d’abonnement.",
+   "pay": "Ici, ton lecteur saisit son e-mail et sa carte sur la page sécurisée de {provider}. La visite saute cette page.",
+   "payPaypal": "Ici, ton lecteur se connecte à PayPal et accepte l’abonnement. La visite saute cette page.",
+   "payPaper": "L’adresse de livraison est demandée aussi.",
+   "welcome": "Paiement accepté : voici la page où ton lecteur revient.",
+   "read": "Ton abonné se connecte avec un code reçu par e-mail, puis lit l’article en entier.",
+   "account": "Ton abonné gère tout ici, sans toi. Essaie de changer de formule ou de résilier."
+  },
+  "assistant": "Ton assistant IA apparaît aussi sur cette page.",
+  "examples": "Tu n’as pas encore d’offre en vente : celles-ci sont des exemples. <a>Créer mes offres</a>",
+  "closed": "Ta vraie page n’affiche pas encore de formules : <a>relie un moyen de paiement</a> pour l’ouvrir.",
+  "today": "À payer aujourd’hui",
+  "skip": "Continuer sans payer →",
+  "email": "lecteur@exemple.fr",
+  "name": "Camille Martin",
+  "street": "12 rue des Lilas",
+  "invoice": "Ici, ton abonné télécharge sa facture en PDF.",
+  "paypal": "Ici, ton abonné va chez PayPal pour changer son moyen de paiement."
  },
  "sent": {
   "title": "Numéros envoyés",
@@ -1879,6 +2053,318 @@
    "unavailable": "L’envoi d’e-mails n’est pas disponible pour le moment.",
    "tooMany": "La limite d’e-mails de test est atteinte. Réessaie demain.",
    "failed": "Le test n’est pas parti. Réessaie dans un instant."
+  }
+ },
+ "pass": {
+  "count": "{n, plural, one {# réponse attendue} other {# réponses attendues}}",
+  "title": "Pass commun",
+  "lead": "Un seul abonnement pour plusieurs médias indépendants, et une part pour chacun.",
+  "preparing": "En préparation : les lecteurs ne peuvent pas encore l’acheter, et aucun argent ne circule. Les montants sont des calculs d’essai.",
+  "state": {
+   "invited": "Ta réponse est attendue",
+   "accepted": "Tu en fais partie",
+   "changed": "Règles changées, accord à redonner",
+   "declined": "Tu as refusé",
+   "left": "Tu l’as quitté"
+  },
+  "rulePrice": "Le lecteur paie {price} TTC par mois et lit tous les médias du pass.",
+  "ruleSplit": "{pct} du prix est partagé à égalité entre les médias. Le reste va à ceux que ce lecteur a lus, selon le nombre de jours.",
+  "ruleRead": "Tout le prix va aux médias que ce lecteur a lus, selon le nombre de jours.",
+  "ruleEqual": "Le prix est partagé à égalité entre les médias.",
+  "ruleNothing": "S’il n’a rien lu dans le mois, tout est partagé à égalité.",
+  "ruleKlubo": "Klubo garde {pct} de ta part, hors taxes.",
+  "example": "Ce qu’un lecteur te rapporte par mois",
+  "ex": {
+   "onlyMe": "s’il ne lit que toi",
+   "everyone": "s’il lit tout le monde autant",
+   "onlyOthers": "s’il ne lit que les autres"
+  },
+  "exampleHelp": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et ta TVA à {vat}. Les frais bancaires ne sont pas comptés.",
+  "exampleNoVat": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et une TVA à {vat}, car tu n’as pas encore choisi la tienne (onglet Offres). Les frais bancaires ne sont pas comptés.",
+  "shares": "Tes parts",
+  "col": {
+   "month": "Mois",
+   "readers": "Lu par",
+   "days": "Jours lus",
+   "gross": "Part TTC",
+   "vat": "TVA",
+   "klubo": "Klubo HT",
+   "due": "À toi HT"
+  },
+  "of": "{n} sur {total}",
+  "running": "en cours",
+  "sharesHelp": "Un mois fini ne bouge plus. Un jour compte une fois par lecteur, quel que soit le nombre d’articles ouverts.",
+  "yourAnswer": "Ta réponse",
+  "yourPlace": "Ta place dans le pass",
+  "others": "Déjà d’accord : {names}. D’autres peuvent rejoindre.",
+  "alone": "Aucun autre média n’a encore donné son accord.",
+  "site": "Adresse de ton site",
+  "siteHelp": "Une page où le script du paywall Klubo est installé : les lecteurs du pass y arriveront, déjà connectés.",
+  "accept": "Donner mon accord",
+  "decline": "Refuser",
+  "ownerOnly": "Seul le propriétaire du compte peut répondre.",
+  "since": "Accord donné le {date}.",
+  "leave": "Quitter à la fin du mois",
+  "leaveConfirm": "Quitter le pass à la fin du mois ? Pour revenir, il faudra une nouvelle invitation de Klubo.",
+  "ending": "Tu quittes le pass le {date}. Le mois en cours reste compté.",
+  "leftHelp": "Les lecteurs du pass n’ont plus accès à tes articles. Tes mois passés restent ici.",
+  "sees": "Qui voit quoi",
+  "see1": "Les autres médias du pass, et ceux qui sont invités, voient ton nom, jamais tes chiffres. À deux médias seulement, chacun peut déduire la part de l’autre.",
+  "see2": "Tu vois combien de lecteurs du pass te lisent. Tu ne vois l’e-mail d’un lecteur que s’il choisit de te le donner.",
+  "see3": "Ces lecteurs ne sont pas dans ta liste d’abonnés et ne comptent pas dans ta facture Klubo.",
+  "emails": "Lecteurs qui t’ont donné leur e-mail",
+  "emailsNone": "Aucun pour l’instant.",
+  "err": {
+   "changed": "Les règles viennent de changer. Relis-les avant de répondre.",
+   "vat": "Choisis d’abord ta TVA dans l’onglet Offres : ta part en dépend.",
+   "site": "Cette adresse n’est pas valide. Elle doit ressembler à www.lemedia.fr.",
+   "left": "Tu quittes ce pass. Il faut une nouvelle invitation de Klubo.",
+   "failed": "Ta réponse n’a pas été enregistrée. Recharge la page et réessaie."
+  }
+ },
+ "passr": {
+  "lead": "Un seul accès pour lire plusieurs médias indépendants.",
+  "test": "Version d’essai, sur invitation. Rien ne vous est facturé.",
+  "none": "Aucun média n’est encore ouvert. Revenez bientôt.",
+  "read": "Lire {name}",
+  "hidden": "{name} n’a pas votre e-mail.",
+  "shared": "{name} voit votre e-mail.",
+  "share": "Lui donner mon e-mail",
+  "unshare": "Ne plus lui donner",
+  "privacy": "Les médias voient qu’un lecteur du pass est venu, pas qui, sauf si vous leur donnez votre e-mail. Pour partager le prix entre eux, Klubo note les jours où vous lisez chacun, pas les articles."
+ },
+ "import": {
+  "open": "Reprendre mes abonnés d’un autre outil",
+  "lead": "Change d’outil sans perdre personne : tes abonnés gardent leur accès jusqu’à la date qu’ils ont déjà payée.",
+  "none": "Aucun",
+  "empty": "(vide)",
+  "column": "Colonne {n}",
+  "moves": {
+   "title": "Ce que Klubo reprend",
+   "who": "Adresse e-mail, prénom et nom",
+   "plan": "Formule, statut et date de début",
+   "end": "La date payée : l’accès se ferme le lendemain, sauf si la carte est enregistrée",
+   "address": "Adresse postale, à vérifier"
+  },
+  "redo": {
+   "title": "Ce que tes abonnés devront refaire",
+   "card": "Enregistrer leur carte dans leur espace abonné : aucun fichier ne peut la transmettre. Rien n’est prélevé avant la date déjà payée.",
+   "later": "Se réabonner une fois la date payée passée : avec Stancer, la carte ne s’enregistre pas à l’avance.",
+   "login": "Se connecter avec un code reçu par e-mail. Leur ancien mot de passe ne sert plus."
+  },
+  "lost": "Les anciens paiements et factures restent dans ton ancien outil : gardes-en une copie.",
+  "noStripe": "Tes abonnés ne peuvent pas encore enregistrer leur carte : Stripe n’est pas relié.",
+  "connect": "Relier Stripe",
+  "left": {
+   "title": "Encore à faire passer",
+   "body": "{n, plural, one {# abonné repris n’a pas encore enregistré sa carte.} other {# abonnés repris n’ont pas encore enregistré leur carte.}}",
+   "soon": "{n, plural, one {# perd son accès dans les 30 jours.} other {# perdent leur accès dans les 30 jours.}}"
+  },
+  "past": {
+   "title": "Reprises précédentes",
+   "line": "{created, plural, one {# ajouté} other {# ajoutés}}, {updated, plural, one {# mis à jour} other {# mis à jour}}"
+  },
+  "undo": {
+   "open": "Annuler cette reprise",
+   "ask": "Les personnes qu’elle a ajoutées sont retirées de Klubo et perdent leur accès. Celles qui paient déjà par Klubo restent.",
+   "yes": "Oui, les retirer",
+   "no": "Les garder",
+   "error": "Rien n’a été retiré. Recharge la page et réessaie."
+  },
+  "file": {
+   "title": "1. Ton fichier",
+   "lead": "Dans ton ancien outil, exporte tes abonnés en CSV. Depuis Excel : Fichier, Enregistrer sous, CSV.",
+   "label": "Fichier CSV",
+   "stays": "Le fichier est lu sur ton ordinateur. Rien ne part chez Klubo avant le contrôle.",
+   "sample": "Télécharger un modèle",
+   "err": {
+    "excel": "C’est un fichier Excel. Ouvre-le, puis choisis Fichier, Enregistrer sous, CSV.",
+    "empty": "Ce fichier ne contient aucun abonné.",
+    "tooBig": "Ce fichier dépasse 10 Mo. Coupe-le en deux.",
+    "tooMany": "Ce fichier dépasse 20 000 lignes. Coupe-le en plusieurs.",
+    "read": "Ce fichier est illisible. Exporte-le de nouveau en CSV."
+   }
+  },
+  "cols": {
+   "title": "2. Les colonnes",
+   "lead": "{n, plural, one {# ligne lue.} other {# lignes lues.}} Klubo a reconnu les colonnes : vérifie, et corrige si besoin.",
+   "none": "Pas dans mon fichier",
+   "sample": "Ex. {value}",
+   "noEmail": "Choisis la colonne de l’e-mail : c’est avec lui que chaque abonné se connecte.",
+   "noEnd": "Sans la date payée, l’accès reste ouvert tant que tu ne le fermes pas toi-même.",
+   "tooMany": "La colonne choisie pour « {field} » contient trop de valeurs différentes. Choisis-en une autre."
+  },
+  "field": {
+   "email": "E-mail",
+   "first": "Prénom",
+   "last": "Nom",
+   "name": "Nom complet, s’il est dans une seule colonne",
+   "end": "Payé jusqu’au",
+   "start": "Abonné depuis le",
+   "status": "Statut",
+   "plan": "Formule",
+   "line1": "Numéro et rue",
+   "line2": "Complément d’adresse",
+   "postcode": "Code postal",
+   "city": "Ville",
+   "country": "Pays"
+  },
+  "order": {
+   "label": "Comment lire les dates ? 05/06, c’est…",
+   "dmy": "le 5 juin (jour en premier)",
+   "mdy": "le 6 mai (mois en premier)"
+  },
+  "states": {
+   "title": "Que veulent dire tes statuts ?",
+   "choose": "À choisir…",
+   "active": "Actif",
+   "paused": "Suspendu",
+   "ended": "Résilié : accès jusqu’à la date payée",
+   "skip": "Ne pas reprendre",
+   "missing": "{n, plural, one {Il reste un statut à expliquer.} other {Il reste # statuts à expliquer.}}"
+  },
+  "plans": {
+   "title": "À quelle offre Klubo correspond chaque formule ?",
+   "none": "Sans offre"
+  },
+  "check": {
+   "title": "3. Le contrôle",
+   "open": "À reprendre",
+   "aside": "Lignes illisibles",
+   "over": "Terminés ou écartés",
+   "firsts": "Les premiers, tels que Klubo les lit",
+   "name": "Nom",
+   "leaving": "{n, plural, one {# abonné résilié garde son accès jusqu’à la date payée.} other {# abonnés résiliés gardent leur accès jusqu’à la date payée.}}",
+   "late": "{n, plural, one {# abonné actif a une date déjà passée : il n’est pas repris.} other {# abonnés actifs ont une date déjà passée : ils ne sont pas repris.}} Si c’est beaucoup, vérifie la colonne « Payé jusqu’au ».",
+   "noEnd": "{n, plural, one {# n’a pas de date payée : son accès reste ouvert tant que tu ne le fermes pas.} other {# n’ont pas de date payée : leur accès reste ouvert tant que tu ne le fermes pas.}}",
+   "noStart": "{n, plural, one {# n’a pas de date de début : Klubo note aujourd’hui, il compte donc dans les nouveaux du mois.} other {# n’ont pas de date de début : Klubo note aujourd’hui, ils comptent donc dans les nouveaux du mois.}}",
+   "noOffer": "{n, plural, one {# n’a pas d’offre Klubo : il la choisira en enregistrant sa carte.} other {# n’ont pas d’offre Klubo : ils la choisiront en enregistrant leur carte.}}",
+   "duplicates": "{n, plural, one {# ligne répète un e-mail : la date la plus tardive est gardée.} other {# lignes répètent un e-mail : la date la plus tardive est gardée.}}",
+   "noAddress": "{n, plural, one {# est repris sans adresse postale : incomplète, ou pays non reconnu.} other {# sont repris sans adresse postale : incomplète, ou pays non reconnu.}}",
+   "problems": "{n, plural, one {Voir la ligne illisible} other {Voir les # lignes illisibles}}",
+   "line": "Ligne {n}",
+   "more": "Et {n, plural, one {# autre} other {# autres}}.",
+   "go": "Contrôler avec Klubo",
+   "failed": "Le contrôle n’a pas abouti. Rien n’a changé. Réessaie."
+  },
+  "problem": {
+   "noEmail": "Pas d’adresse e-mail",
+   "badEmail": "E-mail incorrect : {value}",
+   "badEnd": "Date payée illisible : {value}",
+   "badStart": "Date de début illisible : {value}"
+  },
+  "sure": {
+   "new": "{n, plural, =0 {Aucun nouvel abonné.} one {# nouvel abonné va être ajouté.} other {# nouveaux abonnés vont être ajoutés.}}",
+   "known": "{n, plural, one {# déjà repris : sa date, sa formule et son nom sont mis à jour.} other {# déjà repris : leur date, leur formule et leur nom sont mis à jour.}}",
+   "kept": "{n, plural, one {# déjà dans Klubo autrement : on n’y touche pas.} other {# déjà dans Klubo autrement : on n’y touche pas.}}",
+   "bill": "Klubo se paie à l’abonné actif : de {now} à environ {then} HT par mois, hors options.",
+   "silent": "Aucun e-mail ne leur sera envoyé.",
+   "go": "{n, plural, one {Reprendre # personne} other {Reprendre # personnes}}"
+  },
+  "sending": "{n} sur {total} traités. Garde cette page ouverte.",
+  "stopped": "La reprise s’est arrêtée en route : {n, plural, one {# personne ajoutée} other {# personnes ajoutées}}. Continue : personne ne sera ajouté deux fois.",
+  "resume": "Continuer",
+  "done": {
+   "title": "{n, plural, =0 {Tes abonnés sont à jour.} one {# abonné repris.} other {# abonnés repris.}}",
+   "updated": "{n, plural, one {# mis à jour.} other {# mis à jour.}}",
+   "kept": "{n, plural, one {# déjà dans Klubo, ou résilié par ton équipe : laissé tel quel.} other {# déjà dans Klubo, ou résiliés par ton équipe : laissés tels quels.}}",
+   "refused": "{n, plural, one {# ligne refusée par Klubo.} other {# lignes refusées par Klubo.}}",
+   "silent": "Ils peuvent déjà lire. Klubo ne leur a rien envoyé : c’est toi qui choisis quand les prévenir.",
+   "see": "Voir mes abonnés"
+  },
+  "letter": {
+   "title": "Préviens tes abonnés, quand tu le décides",
+   "lead": "Un message prêt à envoyer avec ton outil habituel.",
+   "body": "Bonjour,\n\n{brand} change d’outil d’abonnement. Votre abonnement continue : vous gardez votre accès jusqu’à la date que vous avez déjà payée.\n\nPour vous connecter, indiquez cette adresse e-mail ici : {url}\nVous recevrez un code. Il n’y a plus de mot de passe.\n\nPour continuer à lire après cette date, enregistrez votre carte sur la même page. Rien ne sera prélevé avant.",
+   "bodyLater": "Bonjour,\n\n{brand} change d’outil d’abonnement. Votre abonnement continue : vous gardez votre accès jusqu’à la date que vous avez déjà payée.\n\nPour vous connecter, indiquez cette adresse e-mail ici : {url}\nVous recevrez un code. Il n’y a plus de mot de passe.\n\nPour continuer à lire après cette date, réabonnez-vous sur la même page une fois qu’elle est passée.",
+   "copy": "Copier le message",
+   "copied": "Copié"
+  },
+  "stopOld": "Avant de l’envoyer, coupe le renouvellement automatique dans ton ancien outil. Sinon, tes abonnés pourraient payer deux fois."
+ },
+ "retention": {
+  "title": "Quand un abonné résilie",
+  "lead": "Le bouton pour résilier reste en premier, comme la loi le demande. Dessous, ton lecteur peut dire pourquoi et voir ce que tu lui proposes.",
+  "enable": "Demander pourquoi et proposer un geste",
+  "reason": {
+   "price": "Trop cher",
+   "time": "Pas le temps de lire",
+   "content": "Contenu qui ne convient plus",
+   "other": "Autre raison"
+  },
+  "gesture": {
+   "none": "Ne rien proposer",
+   "pause": "Une pause de 1 à 3 mois",
+   "month": "Un mois offert",
+   "cheaper": "L’offre moins chère"
+  },
+  "offer": "Offre moins chère",
+  "choose": "Choisir une offre",
+  "offerHelp": "Pour ne pas la montrer sur ta page, prends une offre réservée à un lien. Elle n’apparaît que pour un lecteur qui paie plus cher par mois.",
+  "rules": "Pause ou mois offert : une fois par an et par abonné, jamais pendant un prix de bienvenue.",
+  "paypal": "Avec PayPal, seule l’offre moins chère peut être proposée.",
+  "needOffer": "Choisis l’offre moins chère, ou un autre geste pour chaque raison.",
+  "saved": "Enregistré.",
+  "results": "Ces 90 derniers jours",
+  "kept": "Restés",
+  "left": "Partis"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} à récupérer : rallume tes relances",
+   "unpaid": "{amount} à récupérer auprès de {n, plural, one {# abonné} other {# abonnés}}",
+   "cards": "{amount} à garder : {n, plural, one {une carte va expirer} other {# cartes vont expirer}}",
+   "leaving": "{amount} à garder : {n, plural, one {un abonné va partir} other {# abonnés vont partir}}",
+   "quiet": "{amount} à garder : {n, plural, one {un abonné ne te lit plus} other {# abonnés ne te lisent plus}}"
+  },
+  "title": "Jusqu’à {amount} cette semaine",
+  "why": {
+   "reminders": "{n, plural, one {Un paiement a été refusé} other {# abonnés ont un paiement refusé}}, et tes relances automatiques sont coupées.",
+   "unpaid": "{n, plural, one {Un abonné n’a pas payé} other {# abonnés n’ont pas payé}}, même après toutes les relances de Klubo.",
+   "cards": "{n, plural, one {La carte d’un abonné expire avant son prochain paiement} other {# abonnés ont une carte qui expire avant leur prochain paiement}}, prévu sous 30 jours. Les banques en renouvellent certaines toutes seules, pas toutes.",
+   "leaving": "{n, plural, one {Un abonné a résilié et perd son accès} other {# abonnés ont résilié et perdent leur accès}} d’ici 30 jours.",
+   "quiet": "{n, plural, one {Un abonné n’est pas venu depuis plus de 30 jours, et son abonnement se renouvelle} other {# abonnés ne sont pas venus depuis plus de 30 jours, et leur abonnement se renouvelle}} d’ici 30 jours."
+  },
+  "do": {
+   "reminders": "Ton action : rallume les relances. Klubo écrit à ta place.",
+   "unpaid": "Ton action : écris-leur toi-même. Un mot personnel peut passer là où un e-mail automatique n’est pas lu.",
+   "cards": "Ton action : demande-leur de mettre à jour leur carte dans leur espace abonné.",
+   "leaving": "Ton action : demande-leur pourquoi, et dis-leur qu’il est encore temps de changer d’avis.",
+   "quiet": "Ton action : envoie-leur ton meilleur article du moment."
+  },
+  "how": {
+   "due": "Ce montant est ce qui te reste dû. C’est un maximum, si tout le monde paie.",
+   "next": "Ce montant additionne leurs prochains paiements, d’après le dernier que tu as reçu. C’est un maximum, si tout le monde reste."
+  },
+  "cta": "Voir qui est concerné",
+  "footer": "Klubo t’envoie un conseil le lundi pour {brand}, seulement quand il y a quelque chose à faire.",
+  "stop": "Ne plus recevoir cet e-mail",
+  "card": {
+   "title": "Conseil du lundi",
+   "on": "Activé",
+   "off": "Coupé",
+   "lead": "Un e-mail le lundi : une seule action, et ce qu’elle peut rapporter. Rien ne part s’il n’y a rien à faire. Ce réglage ne vaut que pour toi.",
+   "turnOff": "Ne plus le recevoir",
+   "turnOn": "Le recevoir",
+   "see": "Voir le dernier"
+  },
+  "week": "Semaine du {date}",
+  "people": "{n, plural, =0 {Plus personne} one {# abonné concerné} other {# abonnés concernés}}",
+  "copy": "Copier les adresses",
+  "copied": "Copié",
+  "settled": "Tout est réglé depuis l’envoi de l’e-mail. Plus rien à faire.",
+  "more": "Et {n} de plus : « Copier les adresses » les comprend.",
+  "openReminders": "Ouvrir les relances",
+  "settings": "Recevoir ou non cet e-mail",
+  "none": "Pas encore de conseil. Le premier arrive un lundi, dès que les paiements de tes abonnés montrent quelque chose à faire.",
+  "off": {
+   "title": "Arrêter le conseil du lundi ?",
+   "lead": "Tu ne recevras plus cet e-mail. Tu pourras le rallumer dans Mon compte.",
+   "button": "Ne plus le recevoir",
+   "doneTitle": "C’est fait",
+   "done": "Tu ne recevras plus le conseil du lundi.",
+   "badTitle": "Ce lien ne marche pas",
+   "bad": "Coupe cet e-mail dans Mon compte, à « Conseil du lundi »."
   }
  }
 }
