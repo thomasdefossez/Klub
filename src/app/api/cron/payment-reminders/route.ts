@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { purgeActivity } from "@/lib/activity";
 import { purgeAssistant } from "@/lib/assistant";
 import { purgeDemos } from "@/lib/demos";
+import { endImports } from "@/lib/imports";
 import { purgeInstitutions } from "@/lib/institutions";
 import { purgeMailings } from "@/lib/mailings";
 import { purgeNewsletter } from "@/lib/newsletter";
@@ -16,6 +17,7 @@ export async function GET(request: Request) {
   await purgeAssistant().catch(() => console.error("assistant purge", "unavailable"));
   await purgeNewsletter().catch(() => console.error("newsletter purge", "unavailable"));
   await purgeInstitutions().catch(() => console.error("institutions purge", "unavailable"));
+  await endImports().catch(() => console.error("imports end", "unavailable"));
   await purgeMailings().catch(() => console.error("mailings purge", "unavailable"));
   await purgeDemos().catch(() => console.error("demos purge", "unavailable"));
   try {

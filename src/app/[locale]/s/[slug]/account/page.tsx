@@ -25,11 +25,12 @@ import { ReaderPrint } from "@/components/ReaderPrint";
 import { CancelRecap, planLabel, ReaderInvoices, SubCard, SwitchRecap } from "@/components/ReaderScreens";
 import { ReaderLogin } from "@/components/ReaderLogin";
 import { Submit } from "@/components/Submit";
+import { PrepaidCard } from "@/components/PrepaidCard";
 
 export const maxDuration = 60; // réponse de l’assistant IA comprise
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
-const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "switchPlanned", "cardWaiting", "settled", "refused", "review", "addressSaved", "pauseSaved", "pauseEnded", "reported", "error"] as const;
+const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "switchPlanned", "cardWaiting", "settled", "refused", "review", "addressSaved", "pauseSaved", "pauseEnded", "reported", "continued", "error"] as const;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -146,6 +147,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       {notice && <p className="msg" role={notice === "error" ? "alert" : "status"}>{t(`reader.notice.${notice}`)}</p>}
       {!loaded ? (
         <p className="msg" role="alert">{t("reader.loadError")}</p>
+      ) : loaded.subs.length === 0 && reader.imported && reader.status !== "paused" ? (
+        notice !== "continued" && <PrepaidCard site={site} reader={reader} locale={locale} home={urls.home} hidden={hidden()} />
       ) : loaded.subs.length === 0 ? (
         <div className="pub-card">
           <strong>{t(`reader.manual.${reader.status}`)}</strong>

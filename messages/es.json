@@ -313,7 +313,11 @@
    "label": "Tipo de suscriptor",
    "none": "Aún no hay suscriptores de este tipo."
   },
-  "paypalEnding": "Esta persona paga con PayPal: una cancelación no se puede deshacer. Para volver, se suscribe de nuevo en tu página."
+  "paypalEnding": "Esta persona paga con PayPal: una cancelación no se puede deshacer. Para volver, se suscribe de nuevo en tu página.",
+  "imported": {
+   "until": "Importado de tu antigua herramienta, pagado hasta el {date}. El acceso se cierra al día siguiente, salvo que esta persona guarde su tarjeta en Klubo.",
+   "noEnd": "Importado de tu antigua herramienta, sin fecha pagada. El acceso sigue abierto hasta que lo cierres."
+  }
  },
  "addr": {
   "title": "Dirección postal",
@@ -338,7 +342,8 @@
    "not_found": "Ninguna dirección parecida en la base nacional francesa. Revisa lo introducido.",
    "foreign": "Solo se pueden verificar direcciones en Francia.",
    "unavailable": "El servicio de direcciones no respondió. La dirección está guardada: vuelve a guardarla más tarde para verificarla.",
-   "returned": "Un ejemplar ha sido devuelto. Corrige la dirección o confírmala para reanudar los envíos."
+   "returned": "Un ejemplar ha sido devuelto. Corrige la dirección o confírmala para reanudar los envíos.",
+   "imported": "Importada de tu antigua herramienta, sin verificar. Guárdala para verificarla."
   },
   "useProposal": "Usar la dirección propuesta",
   "keepMine": "Confirmar la dirección introducida",
@@ -955,7 +960,8 @@
    "switchPlanned": "Su cambio de plan está programado.",
    "switchWaiting": "PayPal aún no ha confirmado su cambio de plan. Mientras tanto, su plan actual continúa.",
    "methodSaved": "Su medio de pago está actualizado.",
-   "cardWaiting": "Se está procesando un pago. Vuelva en unos minutos para ver el resultado."
+   "cardWaiting": "Se está procesando un pago. Vuelva en unos minutos para ver el resultado.",
+   "continued": "Gracias, su tarjeta está guardada. Hoy no se cobra nada."
   },
   "switch": {
    "year": "Pasar a la anual",
@@ -1029,7 +1035,17 @@
   "cardCheck": "Al cambiar de tarjeta, su banco comprueba 0,50 €, que nunca se cobran.",
   "cardNone": "Ninguna tarjeta guardada: añada una para que su suscripción continúe.",
   "lateStancer": "Su último pago no se ha realizado. Pague ahora para conservar su acceso: la tarjeta utilizada servirá también para los próximos pagos.",
-  "payLate": "Pagar ahora"
+  "payLate": "Pagar ahora",
+  "prepaid": {
+   "title": "Su suscripción está pagada hasta el {date}.",
+   "lead": "{brand} ha cambiado de herramienta de suscripción y su tarjeta no se ha transmitido. Guárdela para seguir leyendo después de esta fecha.",
+   "go": "Guardar mi tarjeta: {plan}, {price} {per}",
+   "note": "Nada que pagar hoy. Primer pago el {date}, luego renovación automática. Puede cancelar aquí en cualquier momento.",
+   "stripe": "Ya ha pagado hasta entonces: su primer pago será el {date}.",
+   "later": "No tiene que hacer nada por ahora. Para modificar o cancelar su suscripción, contacte con {brand}.",
+   "over": "El periodo que había pagado ha terminado. Vuelva a suscribirse para seguir leyendo.",
+   "again": "Volver a suscribirme"
+  }
  },
  "assist": {
   "open": "¿Una pregunta?",
@@ -1924,5 +1940,154 @@
    "running": "Aún hay suscriptores que pagan con Stancer: sin la clave, sus renovaciones se detendrían. Mejor deja de usarlo para las nuevas tarjetas.",
    "failed": "Stancer no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
   }
+ },
+ "import": {
+  "open": "Traer suscriptores de otra herramienta",
+  "lead": "Cambia de herramienta sin perder a nadie: tus suscriptores conservan el acceso hasta la fecha que ya han pagado.",
+  "none": "Ninguno",
+  "empty": "(vacío)",
+  "column": "Columna {n}",
+  "moves": {
+   "title": "Lo que Klubo trae",
+   "who": "Correo electrónico, nombre y apellidos",
+   "plan": "Plan, estado y fecha de inicio",
+   "end": "La fecha pagada: el acceso se cierra al día siguiente, salvo que hayan guardado su tarjeta",
+   "address": "Dirección postal, por verificar"
+  },
+  "redo": {
+   "title": "Lo que tus suscriptores tendrán que rehacer",
+   "card": "Guardar su tarjeta en su espacio de suscriptor: ningún archivo puede transmitirla. No se cobra nada antes de la fecha ya pagada.",
+   "later": "Volver a suscribirse una vez pasada la fecha pagada: con Stancer la tarjeta no se guarda por adelantado.",
+   "login": "Iniciar sesión con un código recibido por correo. Su antigua contraseña ya no sirve."
+  },
+  "lost": "Los pagos y facturas anteriores se quedan en tu antigua herramienta: guarda una copia.",
+  "noStripe": "Tus suscriptores aún no pueden guardar su tarjeta: Stripe no está conectado.",
+  "connect": "Conectar Stripe",
+  "left": {
+   "title": "Aún por pasar",
+   "body": "{n, plural, one {# suscriptor importado aún no ha guardado su tarjeta.} other {# suscriptores importados aún no han guardado su tarjeta.}}",
+   "soon": "{n, plural, one {# pierde el acceso en 30 días.} other {# pierden el acceso en 30 días.}}"
+  },
+  "past": {
+   "title": "Importaciones anteriores",
+   "line": "{created, plural, one {# añadido} other {# añadidos}}, {updated, plural, one {# actualizado} other {# actualizados}}"
+  },
+  "undo": {
+   "open": "Deshacer",
+   "ask": "Las personas añadidas se retiran de Klubo y pierden el acceso. Quienes ya pagan por Klubo se quedan.",
+   "yes": "Sí, retirarlas",
+   "no": "Conservarlas",
+   "error": "No se ha retirado nada. Recarga la página e inténtalo de nuevo."
+  },
+  "file": {
+   "title": "1. Tu archivo",
+   "lead": "En tu antigua herramienta, exporta tus suscriptores en CSV. Desde Excel: Archivo, Guardar como, CSV.",
+   "label": "Archivo CSV",
+   "stays": "El archivo se lee en tu ordenador. Nada llega a Klubo antes de la comprobación.",
+   "sample": "Descargar un modelo",
+   "err": {
+    "excel": "Es un archivo de Excel. Ábrelo y elige Archivo, Guardar como, CSV.",
+    "empty": "Este archivo no contiene suscriptores.",
+    "tooBig": "Este archivo supera los 10 MB. Divídelo en dos.",
+    "tooMany": "Este archivo supera las 20 000 filas. Divídelo en varios.",
+    "read": "Este archivo no se puede leer. Expórtalo de nuevo en CSV."
+   }
+  },
+  "cols": {
+   "title": "2. Las columnas",
+   "lead": "{n, plural, one {# fila leída.} other {# filas leídas.}} Klubo ha reconocido las columnas: compruébalas y corrige si hace falta.",
+   "none": "No está en mi archivo",
+   "sample": "Ej. {value}",
+   "noEmail": "Elige la columna del correo: con él se conecta cada suscriptor.",
+   "noEnd": "Sin la fecha pagada, el acceso sigue abierto hasta que lo cierres tú.",
+   "tooMany": "La columna elegida para «{field}» contiene demasiados valores distintos. Elige otra."
+  },
+  "field": {
+   "email": "Correo",
+   "first": "Nombre",
+   "last": "Apellidos",
+   "name": "Nombre completo, si está en una sola columna",
+   "end": "Pagado hasta",
+   "start": "Suscriptor desde",
+   "status": "Estado",
+   "plan": "Plan",
+   "line1": "Número y calle",
+   "line2": "Complemento de dirección",
+   "postcode": "Código postal",
+   "city": "Ciudad",
+   "country": "País"
+  },
+  "order": {
+   "label": "¿Cómo leer las fechas? 05/06 es…",
+   "dmy": "el 5 de junio (primero el día)",
+   "mdy": "el 6 de mayo (primero el mes)"
+  },
+  "states": {
+   "title": "¿Qué significan tus estados?",
+   "choose": "Elige…",
+   "active": "Activo",
+   "paused": "Pausado",
+   "ended": "Cancelado: acceso hasta la fecha pagada",
+   "skip": "No traer",
+   "missing": "{n, plural, one {Queda un estado por explicar.} other {Quedan # estados por explicar.}}"
+  },
+  "plans": {
+   "title": "¿A qué oferta de Klubo corresponde cada plan?",
+   "none": "Sin oferta"
+  },
+  "check": {
+   "title": "3. La comprobación",
+   "open": "Por traer",
+   "aside": "Filas ilegibles",
+   "over": "Terminados o excluidos",
+   "firsts": "Los primeros, tal como los lee Klubo",
+   "name": "Nombre",
+   "leaving": "{n, plural, one {# suscriptor cancelado conserva el acceso hasta la fecha pagada.} other {# suscriptores cancelados conservan el acceso hasta la fecha pagada.}}",
+   "late": "{n, plural, one {# suscriptor activo tiene una fecha ya pasada: no se trae.} other {# suscriptores activos tienen una fecha ya pasada: no se traen.}} Si son muchos, revisa la columna «Pagado hasta».",
+   "noEnd": "{n, plural, one {# no tiene fecha pagada: su acceso sigue abierto hasta que lo cierres.} other {# no tienen fecha pagada: su acceso sigue abierto hasta que lo cierres.}}",
+   "noStart": "{n, plural, one {# no tiene fecha de inicio: Klubo anota hoy, así que cuenta entre los nuevos del mes.} other {# no tienen fecha de inicio: Klubo anota hoy, así que cuentan entre los nuevos del mes.}}",
+   "noOffer": "{n, plural, one {# no tiene oferta de Klubo: la elegirá al guardar su tarjeta.} other {# no tienen oferta de Klubo: la elegirán al guardar su tarjeta.}}",
+   "duplicates": "{n, plural, one {# fila repite un correo: se conserva la fecha más tardía.} other {# filas repiten un correo: se conserva la fecha más tardía.}}",
+   "noAddress": "{n, plural, one {# se trae sin dirección postal: incompleta o país no reconocido.} other {# se traen sin dirección postal: incompleta o país no reconocido.}}",
+   "problems": "{n, plural, one {Ver la fila ilegible} other {Ver las # filas ilegibles}}",
+   "line": "Fila {n}",
+   "more": "Y {n, plural, one {# más} other {# más}}.",
+   "go": "Comprobar con Klubo",
+   "failed": "La comprobación no se ha completado. No ha cambiado nada. Inténtalo de nuevo."
+  },
+  "problem": {
+   "noEmail": "Sin correo electrónico",
+   "badEmail": "Correo no válido: {value}",
+   "badEnd": "Fecha pagada ilegible: {value}",
+   "badStart": "Fecha de inicio ilegible: {value}"
+  },
+  "sure": {
+   "new": "{n, plural, =0 {Ningún suscriptor nuevo.} one {Se añadirá # suscriptor nuevo.} other {Se añadirán # suscriptores nuevos.}}",
+   "known": "{n, plural, one {# ya importado: se actualizan su fecha, su plan y su nombre.} other {# ya importados: se actualizan su fecha, su plan y su nombre.}}",
+   "kept": "{n, plural, one {# ya está en Klubo por otra vía: no se toca.} other {# ya están en Klubo por otra vía: no se tocan.}}",
+   "bill": "Klubo se paga por suscriptor activo: de {now} a unos {then} al mes, sin IVA ni opciones.",
+   "silent": "No se les enviará ningún correo.",
+   "go": "{n, plural, one {Traer # persona} other {Traer # personas}}"
+  },
+  "sending": "{n} de {total} procesados. Deja esta página abierta.",
+  "stopped": "La importación se ha detenido a medias: {n, plural, one {# persona añadida} other {# personas añadidas}}. Continúa: nadie se añadirá dos veces.",
+  "resume": "Continuar",
+  "done": {
+   "title": "{n, plural, =0 {Tus suscriptores están al día.} one {# suscriptor importado.} other {# suscriptores importados.}}",
+   "updated": "{n, plural, one {# actualizado.} other {# actualizados.}}",
+   "kept": "{n, plural, one {# ya en Klubo o cancelado por tu equipo: sin cambios.} other {# ya en Klubo o cancelados por tu equipo: sin cambios.}}",
+   "refused": "{n, plural, one {# fila rechazada por Klubo.} other {# filas rechazadas por Klubo.}}",
+   "silent": "Ya pueden leer. Klubo no les ha escrito: tú eliges cuándo avisarles.",
+   "see": "Ver mis suscriptores"
+  },
+  "letter": {
+   "title": "Avisa a tus suscriptores, cuando tú decidas",
+   "lead": "Un mensaje listo para enviar con tu herramienta habitual.",
+   "body": "Hola:\n\n{brand} cambia de herramienta de suscripción. Su suscripción continúa: conserva el acceso hasta la fecha que ya ha pagado.\n\nPara conectarse, indique esta dirección de correo aquí: {url}\nRecibirá un código. Ya no hace falta contraseña.\n\nPara seguir leyendo después de esa fecha, guarde su tarjeta en la misma página. No se cobrará nada antes.",
+   "bodyLater": "Hola:\n\n{brand} cambia de herramienta de suscripción. Su suscripción continúa: conserva el acceso hasta la fecha que ya ha pagado.\n\nPara conectarse, indique esta dirección de correo aquí: {url}\nRecibirá un código. Ya no hace falta contraseña.\n\nPara seguir leyendo después de esa fecha, vuelva a suscribirse en la misma página una vez que haya pasado.",
+   "copy": "Copiar el mensaje",
+   "copied": "Copiado"
+  },
+  "stopOld": "Antes de enviarlo, desactiva la renovación automática en tu antigua herramienta. Si no, tus suscriptores podrían pagar dos veces."
  }
 }

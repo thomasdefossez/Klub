@@ -38,11 +38,11 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, import_id, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
-  const amount: number | undefined = s.price_cents ?? offer?.price_cents; // ce qu'il paie, même si le prix de l'offre a changé depuis
+  const amount: number | undefined = s.price_cents ?? (s.import_id ? undefined : offer?.price_cents); // ce qu'il paie, même si le prix de l'offre a changé depuis
   const name = subscriberName(s, t("subs.anon.name"));
   const eur = (c: number) => f.number(c / 100, { style: "currency", currency: "EUR" });
   const edit = canEditSubscribers(role);
@@ -76,6 +76,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
               <div className="fact"><span className="s">{t("subs.plan")}</span><b>{offer ? (offer.name ?? t(`offer.${offer.kind}`)) : "·"}</b></div>
               <div className="fact"><span className="s">{t("subs.amount")}</span><b>{amount === undefined ? "·" : eur(amount)}</b></div>
             </div>}
+            {s.import_id && s.status !== "cancelled" && <p className="note">{until ? t("subs.imported.until", { date: until }) : t("subs.imported.noEnd")}</p>}
             {org && !open && <p className="msg" style={{ margin: 0 }}>{t("inst.off")}</p>}
             {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
               <>

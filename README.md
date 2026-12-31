@@ -134,6 +134,20 @@ Les migrations `20261223000018_subscriber_activity.sql` et `20261230000051_activ
 
 L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscriber_lists` : **à risque** (actif, aucune visite depuis plus de 30 jours, compté au plus tôt depuis la première visite enregistrée chez ce média ; ni organisations, ni formules papier, qu’on ne peut pas juger à leurs visites), **paiement refusé** (relance ouverte) et **nouveaux** (arrivés depuis le 1er du mois, hors résiliés). La migration `20261227000042_subscriber_lists.sql` doit être appliquée **avant** de déployer le code.
 
+## Reprendre les abonnés d'un autre outil
+
+`/app/subscribers/import` (propriétaire et admins, bouton dans l'onglet Abonnés) : le média dépose l'export CSV de son ancien outil, vérifie ce que Klubo a compris, puis reprend ses abonnés avec leur échéance.
+
+- **Lecture** (`src/lib/import-rules.ts`) : dans le navigateur, le fichier lui-même n'est jamais envoyé. Colonnes, statuts, formules et dates sont devinés puis corrigeables ; un statut inconnu bloque la suite tant que le média n'a pas choisi. 20 000 lignes par fichier. Excel : enregistrer en CSV d'abord.
+- **Écriture** (`import_rows`) : par paquets, rejouable sans créer personne en double. Un abonné déjà présent dans Klubo et qui ne vient pas d'une reprise n'est jamais modifié. 50 reprises par jour, 50 000 abonnés repris par média.
+- **Une personne reprise** a `subscribers.import_id` et un dernier jour payé (`current_period_end`). Son accès se ferme le lendemain (`end_imports`, passage quotidien), sauf si elle enregistre sa carte dans son espace abonné : l'abonnement Stripe est alors créé avec `trial_end` à cette date, donc rien n'est payé deux fois (`src/lib/prepaid.ts`). Dès que la carte est enregistrée, `import_id` est effacé et l'ancienneté gardée.
+- **Aucun e-mail** ne part de Klubo aux personnes reprises. Le média reçoit un message prêt à copier, à envoyer lui-même.
+- **Annuler** : pendant 7 jours, `import_undo` retire les personnes créées par la reprise, sauf celles qui ont enregistré leur carte.
+- **Pas repris** : cartes, anciens paiements, factures, organisations. Le média doit arrêter les renouvellements dans son ancien outil, sinon l'abonné peut payer deux fois.
+- **Même compte Stripe que l'ancien outil** : `stripe-webhooks.ts` ignore les anciens abonnements d'une personne reprise, leur arrêt ne coupe pas son accès.
+- Limite : la carte s'enregistre à l'avance avec Stripe seulement. Avec Stancer ou PayPal, l'abonné se réabonne après son échéance.
+- La migration `20261231000065_subscriber_import.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
 ## Espace éditeur (`/fr/admin`)
 
 Réservé à l'éditeur de Klubo : clients, montants dus, suspension, invitations et grille tarifaire. Toute autre personne reçoit une page 404, et chaque fonction SQL `admin_*` revérifie le droit. La double authentification (application d'authentification) est obligatoire : l'activer dès l'attribution du droit. Téléphone perdu : supprimer le facteur dans Supabase, Authentication › Users. L'espace montre les chiffres et l'équipe de chaque client, jamais ses abonnés. Le droit se donne uniquement en SQL, à un compte existant :

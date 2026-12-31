@@ -41,22 +41,22 @@ export async function closeReaderSession(tenantId: string) {
   (await cookies()).delete(cookieName(tenantId));
 }
 
-export type Reader = { id: string; email: string; status: "active" | "paused" | "cancelled"; customerId: string | null; subscriptionId: string | null; kind: string | null };
+export type Reader = { id: string; email: string; status: "active" | "paused" | "cancelled"; customerId: string | null; subscriptionId: string | null; kind: string | null; offerId: string | null; /** repris d'un autre outil, et ne paie pas encore par Klubo */ imported: boolean; /** repris : dernier jour payé dans l'ancien outil */ paidUntil: string | null };
 
 export async function currentReader(tenantId: string): Promise<Reader | null> {
   const c = unseal(PURPOSE, (await cookies()).get(cookieName(tenantId))?.value);
   if (!c || c.t !== tenantId) return null;
   const { data } = await adminClient()
     .from("subscribers")
-    .select("id, email, status, stripe_customer_id, stripe_subscription_id, offers(kind)")
+    .select("id, email, status, stripe_customer_id, stripe_subscription_id, offer_id, import_id, current_period_end, offers(kind)")
     .eq("id", c.s)
     .eq("tenant_id", tenantId)
     .is("anonymized_at", null)
     .maybeSingle();
-  const r = data as { id: string; email: string; status: Reader["status"]; stripe_customer_id: string | null; stripe_subscription_id: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
+  const r = data as { id: string; email: string; status: Reader["status"]; stripe_customer_id: string | null; stripe_subscription_id: string | null; offer_id: string | null; import_id: string | null; current_period_end: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
   if (!r) return null;
   const offer = Array.isArray(r.offers) ? r.offers[0] : r.offers;
-  return { id: r.id, email: r.email, status: r.status, customerId: r.stripe_customer_id, subscriptionId: r.stripe_subscription_id, kind: offer?.kind ?? null };
+  return { id: r.id, email: r.email, status: r.status, customerId: r.stripe_customer_id, subscriptionId: r.stripe_subscription_id, kind: offer?.kind ?? null, offerId: r.offer_id, imported: !!r.import_id, paidUntil: r.import_id ? r.current_period_end : null };
 }
 
 export async function stripeAccountOf(tenantId: string): Promise<string | null> {
