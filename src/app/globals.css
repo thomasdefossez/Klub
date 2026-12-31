@@ -167,6 +167,21 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .pub-chip:disabled{opacity:.5}
 .pub textarea{min-height:48px;padding:11px 14px;border:1.5px solid color-mix(in srgb,var(--txt) 45%,transparent);border-radius:min(var(--r-btn),14px);background:#fff;color:#111;font:500 16px/1.45 var(--pf-b);resize:vertical}
 .pub textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+/* « Voir comme un lecteur » : barre de Klubo au-dessus des pages du client */
+.walk-full{display:flex;flex-direction:column;height:100dvh}
+.walk-bar{position:sticky;top:0;z-index:50;flex:none;border-bottom:var(--b);background:var(--cream)}
+.walk-in{display:flex;flex-direction:column;gap:8px;max-width:1180px;margin:0 auto;padding:10px 20px}.walk-in p{margin:0;font-size:15px;line-height:1.4}
+.walk-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.walk-row .ghost{flex:none;background:#fff}
+.walk-steps{display:flex;flex-wrap:wrap;gap:4px}
+.walk-steps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none}
+.walk-steps a:hover{background:#fff}.walk-steps a[aria-current]{background:var(--ink);color:var(--yel)}
+.walk-next{flex:none;min-height:44px;font-size:15px}
+.walk-frame{flex:1;width:100%;min-height:0;border:0;background:#fff}
+.walk-failed{margin:20px}
+.pub-offer .walk-second{margin-top:0}
+@media(max-width:860px){.walk-in{padding:8px 14px}.walk-steps{gap:0}.walk-steps a{min-width:36px;padding:0 6px;justify-content:center}.walk-steps a:not([aria-current]) .walk-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.walk-steps a[aria-current]{padding:0 12px}.walk-next{padding:6px 16px}}
+@media(max-width:480px){.walk-steps a{min-width:28px;padding:0 4px}.walk-steps a[aria-current] .walk-n{display:none}}
 /* Studio de marque (back-office) */
 .studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:1fr}}

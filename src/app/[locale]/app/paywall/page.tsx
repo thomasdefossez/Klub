@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale, intlLocale } from "@/i18n/routing";
@@ -58,9 +59,12 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <div className="stack" style={{ gap: 6 }}>
-        <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.paywall")}</h1>
-        <p className="lead">{t("paywall.title")}</p>
+      <div className="row between">
+        <div className="stack" style={{ gap: 6 }}>
+          <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.paywall")}</h1>
+          <p className="lead">{t("paywall.title")}</p>
+        </div>
+        <Link className="ghost" href={`/${locale}/reader`}>{t("walk.open")}</Link>
       </div>
       {issues.length > 0 && (
         <div className="msg">

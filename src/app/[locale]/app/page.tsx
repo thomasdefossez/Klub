@@ -65,7 +65,10 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
     <>
       <div className="row between">
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("dash.hello", { name: first, brand: tenant.name })}</h1>
-        {tenant.onboarding_step < 3 && <Link className="ghost" href={`/${locale}/onboarding`}>{t("dash.finish")}</Link>}
+        <div className="row">
+          <Link className="ghost" href={`/${locale}/reader`}>{t("walk.open")}</Link>
+          {tenant.onboarding_step < 3 && <Link className="ghost" href={`/${locale}/onboarding`}>{t("dash.finish")}</Link>}
+        </div>
       </div>
 
       <div className="kpis">

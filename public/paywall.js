@@ -43,7 +43,7 @@
     document.cookie = COOKIE + "=" + encodeURIComponent(v) + "; Path=/; Max-Age=" + (days ? days * 86400 : 0) + "; SameSite=Lax" + secure;
   }
   function post(path, body) {
-    if (PREVIEW) return Promise.resolve({ __status: 503 });
+    if (PREVIEW) return Promise.resolve(PREVIEW.answer ? PREVIEW.answer(path) : { __status: 503 });
     return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
       return r.json().then(function (j) { j.__status = r.status; return j; }, function () { return { __status: r.status }; });
     });
