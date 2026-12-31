@@ -8,6 +8,8 @@ import { initials } from "@/lib/initials";
 import { subscriberName } from "@/lib/subscriber-name";
 import { bounds, curveDates, type Figures } from "@/lib/dashboard";
 import { ActiveChart } from "@/components/ActiveChart";
+import { PlayWhenSeen } from "@/components/PlayWhenSeen";
+import { RollingNumber } from "@/components/RollingNumber";
 import { paypalStatus } from "@/lib/paypal";
 import { stancerStatus } from "@/lib/stancer";
 import { stripeLive } from "@/lib/server-env";
@@ -67,14 +69,14 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
       </div>
 
       <div className="kpis">
-        {tiles.map((x) => {
+        {tiles.map((x, i) => {
           const diff = x.now - x.prev;
           const pct = x.prev > 0 ? Math.round((diff / x.prev) * 100) : null;
           const good = diff === 0 ? null : (diff > 0) === x.upIsGood;
           return (
             <div className="kpi" key={x.key}>
               <span className="s">{t(`dash.k.${x.key}`)}</span>
-              <b>{x.fmt(x.now)}</b>
+              <b><RollingNumber text={x.fmt(x.now)} delay={i * 80} /></b>
               <span className={`trend ${good === null ? "" : good ? "up" : "down"}`}>
                 <span aria-hidden="true">{diff > 0 ? "▲" : diff < 0 ? "▼" : "="}</span>{" "}
                 {diff === 0 ? t("dash.same") : t("dash.vs", { d: pct !== null ? `${diff > 0 ? "+" : ""}${pct} %` : `${diff > 0 ? "+" : ""}${x.fmt(diff)}` })}
@@ -88,7 +90,9 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         <div className="main">
           <section className="box">
             <h2>{t("dash.curve")}</h2>
-            <ActiveChart points={points} label={t("dash.curve")} monthFmt={(d) => f.dateTime(d, { month: "short" })} numFmt={(n) => f.number(n)} />
+            <PlayWhenSeen>
+              <ActiveChart points={points} label={t("dash.curve")} monthFmt={(d) => f.dateTime(d, { month: "short" })} numFmt={(n) => f.number(n)} />
+            </PlayWhenSeen>
           </section>
           <section className="box">
             <h2>{t("dash.todoTitle")}</h2>
