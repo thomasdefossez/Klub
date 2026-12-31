@@ -487,7 +487,19 @@
    "frame": "Anteprima del tuo paywall",
    "shown": "Articolo mostrato: {title}",
    "note": "È una copia statica della tua pagina: pubblicità, video e alcuni caratteri possono mancare.",
-   "demoTitle": "Il titolo del tuo articolo",
+   "demo": {
+    "sections": "Attualità|Territorio|Cultura|Sport|Opinioni",
+    "subscribe": "Abbonati",
+    "kicker": "Territorio",
+    "title": "Dopo quarantadue anni, nel fiume si torna a nuotare",
+    "lead": "Acqua più pulita, zone delimitate e bagnini: la città punta sulle sue rive per l’estate.",
+    "body": "Stamattina presto alcune decine di abitanti aspettavano già sul pontile, con l’asciugamano sulla spalla. Alle otto in punto la corda è stata tolta.|«Ho imparato a nuotare qui da bambina, prima del divieto», racconta una maestra in pensione, ancora gocciolante. «Non pensavo di tornarci.»|Il bagno era vietato da quarantadue anni. L’inquinamento, il passaggio delle barche e un’estate di incidenti avevano convinto il Comune a mettere le barriere.|La svolta risale a sei anni fa, quando le vecchie fogne sono state finalmente separate dalle acque piovane. In due stagioni i dati sono migliorati.|Da allora l’acqua viene analizzata ogni mattina, da maggio a settembre. I risultati sono esposti all’ingresso e sul sito del Comune prima dell’apertura.|Le zone delimitate sono tre: una per i bambini, una per chi nuota e una per chi vuole solo rinfrescarsi. I bagnini restano fino alle venti.|Il progetto è costato meno di una piscina nuova, sottolinea il Comune. Gran parte dei fondi è andata ai pontili, alle docce e al verde delle rive.|Non tutti sono convinti. I pescatori temono per le zone di riproduzione dei pesci e alcuni residenti per il rumore nelle sere più calde.|Un comitato di abitanti, pescatori e commercianti si riunirà ogni mese per adattare gli orari.|I caffè del lungofiume vedono già la differenza. Uno di loro ha raddoppiato i tavoli e assunto due persone per la stagione.|Altre città lungo il fiume osservano con attenzione. Due hanno chiesto di visitare il sito prima della fine dell’estate.|Se il tempo lo permette, l’ultimo sabato di agosto si proverà il bagno notturno, alla luce delle lanterne.",
+    "more": "Da leggere anche",
+    "others": "Il treno notturno torna sulla linea costiera|Un paese riapre il suo cinema, poltrona dopo poltrona|I fornai riscoprono i grani dimenticati"
+   },
+   "try": "Vedi un esempio",
+   "tryTitle": "Il tuo paywall su un sito di esempio",
+   "tryNote": "L’articolo è inventato. Le impostazioni mostrate sono quelle della pagina, anche se non le hai ancora salvate.",
    "issue": {
     "badUrl": "Questo indirizzo non può essere letto. Controllalo: deve essere simile a www.miosito.it.",
     "notFound": "Nessuna pagina a questo indirizzo. Controlla l’ortografia.",

@@ -487,7 +487,19 @@
    "frame": "Vista previa de tu paywall",
    "shown": "Artículo mostrado: {title}",
    "note": "Es una copia fija de tu página: pueden faltar anuncios, vídeos y algunas fuentes.",
-   "demoTitle": "El título de tu artículo",
+   "demo": {
+    "sections": "Actualidad|Región|Cultura|Deportes|Opinión",
+    "subscribe": "Suscribirse",
+    "kicker": "Región",
+    "title": "Tras cuarenta y dos años, el río se abre de nuevo al baño",
+    "lead": "Agua más limpia, zonas delimitadas y socorristas: la ciudad apuesta por sus orillas para pasar el verano.",
+    "body": "Esta mañana temprano, varias decenas de vecinos esperaban ya en el embarcadero con la toalla al hombro. A las ocho en punto se retiró la cuerda.|«Aprendí a nadar aquí de niña, antes de la prohibición», cuenta una maestra jubilada, todavía empapada. «No pensaba volver nunca.»|El baño estaba prohibido desde hacía cuarenta y dos años. La contaminación, el paso de los barcos y un verano de accidentes convencieron al ayuntamiento de poner vallas.|El cambio llegó hace seis años, cuando por fin se separaron las viejas alcantarillas de las aguas pluviales. En dos temporadas, los datos mejoraron.|Desde entonces, el agua se analiza cada mañana, de mayo a septiembre. Los resultados se publican en la entrada y en la web municipal antes de abrir.|Hay tres zonas delimitadas: una para los niños, otra para los nadadores y otra para quienes solo quieren refrescarse. Los socorristas vigilan hasta las ocho de la tarde.|El proyecto ha costado menos que una piscina nueva, subraya el ayuntamiento. La mayor parte se destinó a los pontones, las duchas y la vegetación de las orillas.|No todos están convencidos. Los pescadores temen por las zonas de desove y algunos vecinos, por el ruido en las noches de calor.|Un comité de vecinos, pescadores y comerciantes se reunirá cada mes para ajustar los horarios.|Los cafés del muelle ya notan la diferencia. Uno de ellos ha duplicado sus mesas y ha contratado a dos personas para la temporada.|Otras ciudades de la ribera observan de cerca. Dos de ellas han pedido visitar el lugar antes de que acabe el verano.|Si el tiempo acompaña, el último sábado de agosto se probará el baño nocturno, a la luz de los farolillos.",
+    "more": "Lea también",
+    "others": "El tren nocturno vuelve a la línea de la costa|Un pueblo reabre su cine, butaca a butaca|Los panaderos recuperan trigos olvidados"
+   },
+   "try": "Ver un ejemplo",
+   "tryTitle": "Tu paywall en un sitio de ejemplo",
+   "tryNote": "El artículo es inventado. Los ajustes mostrados son los de la página, aunque aún no los hayas guardado.",
    "issue": {
     "badUrl": "Esta dirección no se puede leer. Compruébala: debe parecerse a www.miweb.es.",
     "notFound": "No hay ninguna página en esta dirección. Revisa la ortografía.",

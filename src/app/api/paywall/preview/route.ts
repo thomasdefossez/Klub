@@ -33,8 +33,10 @@ export async function GET(req: NextRequest) {
     const base = await paywallConfig({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale);
     const config = walk ? { ...base, walk, ask: (await paywallSettings(tenant.id)).mode === "newsletter" } : base;
     if (!url) {
-      const t = await getTranslations({ locale, namespace: "paywall.preview" });
-      return send(await demoPreview(nonce, config, locale, t("demoTitle")));
+      const t = await getTranslations({ locale, namespace: "paywall.preview.demo" });
+      const list = (k: "sections" | "body" | "others") => t(k).split("|");
+      const page = { site: tenant.name, sections: list("sections"), subscribe: t("subscribe"), kicker: t("kicker"), title: t("title"), lead: t("lead"), body: list("body"), more: t("more"), others: list("others") };
+      return send(await demoPreview(nonce, config, locale, page));
     }
     const since = new Date(Date.now() - 3600_000).toISOString();
     const { count, error } = await adminClient().from("audit_log").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("action", "paywall.preview").gte("at", since);
