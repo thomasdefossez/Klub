@@ -317,7 +317,10 @@
   "imported": {
    "until": "Repris de ton ancien outil, payé jusqu’au {date}. L’accès se ferme le lendemain, sauf si cette personne enregistre sa carte dans Klubo.",
    "noEnd": "Repris de ton ancien outil, sans date payée. L’accès reste ouvert tant que tu ne le fermes pas."
-  }
+  },
+  "restNow": "En pause, à sa demande. L’abonnement reprend tout seul le {until}, avec le prochain paiement.",
+  "restSoon": "À sa demande, une pause est prévue du {from} au {until}.",
+  "restHelp": "Seul cet abonné peut écourter la pause, depuis son espace : reprendre lui fait payer une nouvelle période."
  },
  "addr": {
   "title": "Adresse postale",
@@ -534,7 +537,12 @@
    "view": "Ce que voit ton lecteur",
    "viewEmail": "En arrivant",
    "viewAfter": "Articles offerts épuisés",
-   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}"
+   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}",
+   "gift": "Articles offerts par tes abonnés",
+   "giftOn": "Un abonné peut offrir un article à un ami",
+   "giftHint": "Un bouton apparaît sous l’article. Ton abonné envoie le lien, son ami lit contre son e-mail, et rejoint ton infolettre s’il confirme. Un lien ouvre un seul article, pendant {days} jours et pour {seats} personnes au plus.",
+   "giftMax": "Articles à offrir, par abonné et par mois",
+   "giftStats": "Sur 12 mois : {gifts, plural, one {# article offert} other {# articles offerts}}, {readers, plural, =0 {aucun ami n’a encore lu} one {# ami a lu} other {# amis ont lu}}, {subscribed, plural, =0 {aucun ne s’est encore abonné} one {# s’est abonné ensuite} other {# se sont abonnés ensuite}}."
   },
   "nl": {
    "title": "Les adresses de ton infolettre",
@@ -848,6 +856,22 @@
    "cutSubject": "Votre accès à {brand} est arrêté",
    "cutTitle": "Votre paiement n’est pas passé",
    "cut": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand} après plusieurs essais : votre accès est arrêté. Vous pouvez régler depuis votre espace abonné pour le retrouver aussitôt."
+  },
+  "stay": {
+   "monthSubject": "Votre mois offert à {brand}",
+   "monthTitle": "Votre mois offert est confirmé",
+   "month": "Votre abonnement à {brand} continue, avec un mois offert. Votre prochain paiement est le {date}.",
+   "pauseSubject": "Votre abonnement à {brand} sera en pause",
+   "pauseTitle": "Votre pause est confirmée",
+   "pause": "Votre accès à {brand} continue jusqu’au {from}, puis votre abonnement est en pause, sans rien à payer. Il reprend tout seul le {until}.",
+   "cheaperSubject": "Votre formule {brand} change",
+   "cheaperTitle": "Votre nouveau prix est confirmé",
+   "cheaper": "À partir du {date}, votre abonnement à {brand} coûte {price}. D’ici là, rien ne change. Il se renouvelle automatiquement jusqu’à votre résiliation.",
+   "price": "Ce paiement sera de {price}.",
+   "free": "Vous pouvez résilier à tout moment dans votre espace abonné.",
+   "soonSubject": "Votre abonnement à {brand} reprend bientôt",
+   "soonTitle": "Votre pause se termine",
+   "soon": "Votre abonnement à {brand} reprend le {date}, avec votre prochain paiement."
   }
  },
  "rem": {
@@ -890,6 +914,19 @@
   "nlButton": "Continuer la lecture",
   "nlConsent": "En continuant, vous acceptez de recevoir l’infolettre de {brand}. Vous pourrez vous désinscrire à tout moment.",
   "nlError": "Ça n’a pas fonctionné. Vérifiez votre e-mail et réessayez.",
+  "giftOffer": "Offrir cet article à un ami",
+  "giftReady": "{n, plural, one {Envoyez ce lien à un ami : il lira l’article en laissant son e-mail. Il marche jusqu’au {date}, pour une personne.} other {Envoyez ce lien à un ami : il lira l’article en laissant son e-mail. Il marche jusqu’au {date}, pour # personnes au plus.}}",
+  "giftLeft": "{n, plural, =0 {C’était votre dernier article à offrir ce mois-ci.} one {Vous pouvez encore offrir # article ce mois-ci.} other {Vous pouvez encore offrir # articles ce mois-ci.}}",
+  "giftLimit": "{n, plural, one {Vous avez déjà offert votre article du mois. Vous pourrez en offrir un autre le mois prochain.} other {Vous avez déjà offert vos # articles du mois. Vous pourrez en offrir d’autres le mois prochain.}}",
+  "giftLink": "Lien à envoyer",
+  "giftCopy": "Copier le lien",
+  "giftCopied": "Copié",
+  "giftSend": "Envoyer",
+  "giftHeadline": "Cet article vous est offert",
+  "giftSub": "Un abonné de {brand} vous l’offre. Laissez votre e-mail pour le lire.",
+  "giftButton": "Lire l’article",
+  "giftGone": "Ce lien cadeau n’est plus valable : il a expiré ou a déjà servi.",
+  "giftVia": "Cet article vous a été offert par un abonné de {brand}.",
   "instQ": "Votre université, bibliothèque ou entreprise est abonnée ?",
   "instLogin": "Lire avec mon établissement",
   "instEmail": "Votre e-mail d’étudiant ou de travail",
@@ -961,7 +998,9 @@
    "switchWaiting": "PayPal n’a pas encore confirmé votre changement de formule. D’ici là, votre formule actuelle continue.",
    "methodSaved": "Votre moyen de paiement est à jour.",
    "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat.",
-   "continued": "Merci, votre carte est enregistrée. Rien n’est prélevé aujourd’hui."
+   "continued": "Merci, votre carte est enregistrée. Rien n’est prélevé aujourd’hui.",
+   "monthGiven": "Votre mois offert est enregistré. Merci de rester avec nous.",
+   "pausePlanned": "Votre pause est enregistrée."
   },
   "switch": {
    "year": "Passer à l’annuel",
@@ -1045,6 +1084,35 @@
    "later": "Vous n’avez rien à faire pour l’instant. Pour modifier ou résilier votre abonnement, contactez {brand}.",
    "over": "La période que vous aviez payée est terminée. Réabonnez-vous pour continuer à lire.",
    "again": "Me réabonner"
+  },
+  "why": {
+   "title": "Pourquoi partez-vous ?",
+   "optional": "Facultatif : vous pouvez résilier ci-dessus sans répondre.",
+   "price": "C’est trop cher",
+   "time": "Je n’ai pas le temps de lire",
+   "content": "Le contenu ne me convient plus",
+   "other": "Une autre raison",
+   "thanks": "Merci. Votre réponse est transmise à {brand} quand vous confirmez la résiliation."
+  },
+  "stay": {
+   "monthTitle": "Un mois offert.",
+   "month": "{brand} vous offre un mois de plus à partir du {from}. Votre prochain paiement, {price}, est repoussé au {date}. Vous pouvez résilier d’ici là.",
+   "monthConfirm": "Accepter le mois offert",
+   "pauseTitle": "Faites une pause.",
+   "pause": "Vous gardez votre accès jusqu’au {date}. Ensuite, ni accès ni paiement pendant la pause. Votre abonnement reprend tout seul, avec un paiement de {price}. Un e-mail vous prévient une semaine avant.",
+   "pauseConfirm": "{n, plural, one {# mois} other {# mois}}, reprise le {date}",
+   "cheaperTitle": "{name}, à {price}.",
+   "cheaper": "Rien à payer aujourd’hui : le nouveau prix commence le {date}, puis se renouvelle automatiquement jusqu’à votre résiliation.",
+   "noPaper": "Vous ne recevrez plus l’édition papier.",
+   "paypal": "PayPal vous demandera d’accepter ce nouveau prix.",
+   "cheaperConfirm": "Passer à cette formule",
+   "planned": "À partir du {date}, vous paierez {price}."
+  },
+  "pause": {
+   "soon": "Actif jusqu’au {from}, puis en pause. Reprise le {until}, avec votre prochain paiement.",
+   "now": "En pause. Reprise le {until}, avec votre prochain paiement.",
+   "undo": "Annuler la pause",
+   "resume": "Reprendre maintenant et payer {price}"
   }
  },
  "assist": {
@@ -2089,5 +2157,90 @@
    "copied": "Copié"
   },
   "stopOld": "Avant de l’envoyer, coupe le renouvellement automatique dans ton ancien outil. Sinon, tes abonnés pourraient payer deux fois."
+ },
+ "retention": {
+  "title": "Quand un abonné résilie",
+  "lead": "Le bouton pour résilier reste en premier, comme la loi le demande. Dessous, ton lecteur peut dire pourquoi et voir ce que tu lui proposes.",
+  "enable": "Demander pourquoi et proposer un geste",
+  "reason": {
+   "price": "Trop cher",
+   "time": "Pas le temps de lire",
+   "content": "Contenu qui ne convient plus",
+   "other": "Autre raison"
+  },
+  "gesture": {
+   "none": "Ne rien proposer",
+   "pause": "Une pause de 1 à 3 mois",
+   "month": "Un mois offert",
+   "cheaper": "L’offre moins chère"
+  },
+  "offer": "Offre moins chère",
+  "choose": "Choisir une offre",
+  "offerHelp": "Pour ne pas la montrer sur ta page, prends une offre réservée à un lien. Elle n’apparaît que pour un lecteur qui paie plus cher par mois.",
+  "rules": "Pause ou mois offert : une fois par an et par abonné, jamais pendant un prix de bienvenue.",
+  "paypal": "Avec PayPal, seule l’offre moins chère peut être proposée.",
+  "needOffer": "Choisis l’offre moins chère, ou un autre geste pour chaque raison.",
+  "saved": "Enregistré.",
+  "results": "Ces 90 derniers jours",
+  "kept": "Restés",
+  "left": "Partis"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} à récupérer : rallume tes relances",
+   "unpaid": "{amount} à récupérer auprès de {n, plural, one {# abonné} other {# abonnés}}",
+   "cards": "{amount} à garder : {n, plural, one {une carte va expirer} other {# cartes vont expirer}}",
+   "leaving": "{amount} à garder : {n, plural, one {un abonné va partir} other {# abonnés vont partir}}",
+   "quiet": "{amount} à garder : {n, plural, one {un abonné ne te lit plus} other {# abonnés ne te lisent plus}}"
+  },
+  "title": "Jusqu’à {amount} cette semaine",
+  "why": {
+   "reminders": "{n, plural, one {Un paiement a été refusé} other {# abonnés ont un paiement refusé}}, et tes relances automatiques sont coupées.",
+   "unpaid": "{n, plural, one {Un abonné n’a pas payé} other {# abonnés n’ont pas payé}}, même après toutes les relances de Klubo.",
+   "cards": "{n, plural, one {La carte d’un abonné expire avant son prochain paiement} other {# abonnés ont une carte qui expire avant leur prochain paiement}}, prévu sous 30 jours. Les banques en renouvellent certaines toutes seules, pas toutes.",
+   "leaving": "{n, plural, one {Un abonné a résilié et perd son accès} other {# abonnés ont résilié et perdent leur accès}} d’ici 30 jours.",
+   "quiet": "{n, plural, one {Un abonné n’est pas venu depuis plus de 30 jours, et son abonnement se renouvelle} other {# abonnés ne sont pas venus depuis plus de 30 jours, et leur abonnement se renouvelle}} d’ici 30 jours."
+  },
+  "do": {
+   "reminders": "Ton action : rallume les relances. Klubo écrit à ta place.",
+   "unpaid": "Ton action : écris-leur toi-même. Un mot personnel peut passer là où un e-mail automatique n’est pas lu.",
+   "cards": "Ton action : demande-leur de mettre à jour leur carte dans leur espace abonné.",
+   "leaving": "Ton action : demande-leur pourquoi, et dis-leur qu’il est encore temps de changer d’avis.",
+   "quiet": "Ton action : envoie-leur ton meilleur article du moment."
+  },
+  "how": {
+   "due": "Ce montant est ce qui te reste dû. C’est un maximum, si tout le monde paie.",
+   "next": "Ce montant additionne leurs prochains paiements, d’après le dernier que tu as reçu. C’est un maximum, si tout le monde reste."
+  },
+  "cta": "Voir qui est concerné",
+  "footer": "Klubo t’envoie un conseil le lundi pour {brand}, seulement quand il y a quelque chose à faire.",
+  "stop": "Ne plus recevoir cet e-mail",
+  "card": {
+   "title": "Conseil du lundi",
+   "on": "Activé",
+   "off": "Coupé",
+   "lead": "Un e-mail le lundi : une seule action, et ce qu’elle peut rapporter. Rien ne part s’il n’y a rien à faire. Ce réglage ne vaut que pour toi.",
+   "turnOff": "Ne plus le recevoir",
+   "turnOn": "Le recevoir",
+   "see": "Voir le dernier"
+  },
+  "week": "Semaine du {date}",
+  "people": "{n, plural, =0 {Plus personne} one {# abonné concerné} other {# abonnés concernés}}",
+  "copy": "Copier les adresses",
+  "copied": "Copié",
+  "settled": "Tout est réglé depuis l’envoi de l’e-mail. Plus rien à faire.",
+  "more": "Et {n} de plus : « Copier les adresses » les comprend.",
+  "openReminders": "Ouvrir les relances",
+  "settings": "Recevoir ou non cet e-mail",
+  "none": "Pas encore de conseil. Le premier arrive un lundi, dès que les paiements de tes abonnés montrent quelque chose à faire.",
+  "off": {
+   "title": "Arrêter le conseil du lundi ?",
+   "lead": "Tu ne recevras plus cet e-mail. Tu pourras le rallumer dans Mon compte.",
+   "button": "Ne plus le recevoir",
+   "doneTitle": "C’est fait",
+   "done": "Tu ne recevras plus le conseil du lundi.",
+   "badTitle": "Ce lien ne marche pas",
+   "bad": "Coupe cet e-mail dans Mon compte, à « Conseil du lundi »."
+  }
  }
 }

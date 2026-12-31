@@ -1,7 +1,7 @@
 import "server-only";
-import { decide, monthOf, type Visitor } from "@/lib/meter";
+import { articleKey, decide, monthOf, withGift, type Visitor } from "@/lib/meter";
 import { openVisitor, signVisitor } from "@/lib/paywall";
-import type { PaywallSettings } from "@/lib/paywall-settings";
+import { GIFT_READ_DAYS, type PaywallSettings } from "@/lib/paywall-settings";
 
 export const VISITOR_DAYS = 365;
 
@@ -17,4 +17,9 @@ export function visitAfterSignup(tenantId: string, rules: PaywallSettings, body:
   const v: Visitor = { ...(old?.t === tenantId ? old : { t: tenantId, m: monthOf(new Date()), p: [] }), n: 1 };
   const d = decide(tenantId, rules, v, body);
   return { access: d.access, visitor: signVisitor(d.visitor ?? v) };
+}
+
+/** L'ami vient de laisser son e-mail contre un article offert : l'article s'ouvre pour lui, et rien d'autre. */
+export function visitorWithGift(tenantId: string, body: { visitor?: unknown; page?: unknown }) {
+  return signVisitor(withGift(tenantId, openVisitor(body.visitor), articleKey(body.page)!, GIFT_READ_DAYS));
 }

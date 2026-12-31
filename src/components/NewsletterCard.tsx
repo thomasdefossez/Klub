@@ -5,7 +5,7 @@ import { forgetSignup } from "@/lib/actions/paywall";
 import { Submit } from "@/components/Submit";
 
 // Adresses recueillies par l'infolettre : les récupérer, ou effacer celle d'un lecteur qui le demande.
-export function NewsletterCard({ count }: { count: number }) {
+export function NewsletterCard({ count, forget }: { count: number; forget: boolean }) {
   const t = useTranslations("paywall.nl");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -16,7 +16,7 @@ export function NewsletterCard({ count }: { count: number }) {
       <p style={{ margin: 0 }}>{t("count", { n: count })}</p>
       {count > 0 && <div><a className="ghost" href="/api/paywall/newsletter/export" download>{t("export")}</a></div>}
       <p className="hint">{t("hint")}</p>
-      {count > 0 && (
+      {forget && (
         <details>
           <summary>{t("forget")}</summary>
           <form action={action} className="pv-form" style={{ marginTop: 12 }}>
