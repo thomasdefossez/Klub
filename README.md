@@ -42,6 +42,13 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 - **Changement de formule par le lecteur** : entre mensuel et annuel seulement, vers la première offre publique de l'autre rythme qui a, comme la sienne, le papier ou non.
 - La migration `20261227000045_free_offers.sql` doit être appliquée **juste avant** de déployer le code : entre les deux, l'ancien écran Offres ne peut plus enregistrer. Le reste continue de marcher.
 
+## « Prêt à lancer ? »
+
+En haut du tableau de bord, pour le propriétaire et les admins, avant le lancement seulement. Rien n'est enregistré : chaque case est relue à l'affichage (`src/lib/launch.ts`, règles dans `src/lib/launch-rules.ts`).
+
+- **Paiement** : Stripe, Stancer ou PayPal encaisse. **Offre** : une offre payante visible sur la page. **Page** : « Ma page » enregistrée une fois. **Paywall** (médias seulement) : le site du média a chargé le script sur un article réservé au moins une fois (`api_usage`, appel `config`).
+- La liste disparaît quand tout est coché, ou dès le premier abonné venu de la page. Les abonnés importés ne comptent pas.
+
 ## Envoi des e-mails
 
 Un seul service à la fois, pour tous les médias : Brevo, ou Resend si `EMAIL_PROVIDER=resend`. Il n'y a pas de bascule automatique : après une réponse perdue, elle pourrait envoyer deux fois le même e-mail. Pour changer, modifier la variable dans Vercel puis redéployer.

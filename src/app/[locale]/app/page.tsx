@@ -2,23 +2,26 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
-import { getUser, requireTenant } from "@/lib/dal";
+import { canEditOffers, getUser, requireTenant } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { initials } from "@/lib/initials";
 import { subscriberName } from "@/lib/subscriber-name";
 import { bounds, curveDates, type Figures } from "@/lib/dashboard";
+import { launchList } from "@/lib/launch";
 import { ActiveChart } from "@/components/ActiveChart";
+import { LaunchList } from "@/components/LaunchList";
 import { PlayWhenSeen } from "@/components/PlayWhenSeen";
 import { RollingNumber } from "@/components/RollingNumber";
-import { paypalStatus } from "@/lib/paypal";
-import { stancerStatus } from "@/lib/stancer";
+import { paypalOpen, paypalStatus } from "@/lib/paypal";
+import { stancerOpen, stancerStatus } from "@/lib/stancer";
 import { stripeLive } from "@/lib/server-env";
 
 // Tableau de bord volontairement simple : 4 chiffres, 1 courbe, 3 alertes max, 5 derniers abonnés.
+// Avant le lancement seulement, « Prêt à lancer ? » passe devant.
 export default async function Dashboard({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { tenant } = await requireTenant(locale);
+  const { tenant, role } = await requireTenant(locale);
   const user = await getUser();
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
@@ -44,15 +47,22 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
   const first = (user?.user_metadata?.first_name as string | undefined) ?? "";
   const eur = (v: number) => f.number(v, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
+  const stripeOk = !!(stripeQ.data as { charges_enabled: boolean } | null)?.charges_enabled;
+  const canPay = !!paypal?.ready || !!stancer?.ready || stripeOk;
+  // Pour ceux qui peuvent agir : propriétaire et admins
+  const launch = canEditOffers(role) && !stripeQ.error && !brandQ.error ? await launchList(tenant, { payment: canPay, page: !!brandQ.data }) : null;
+  const others = launch ? [...((await stancerOpen()) ? [{ id: "stancer", name: "Stancer" }] : []), ...((await paypalOpen()) ? [{ id: "paypal", name: "PayPal" }] : [])] : [];
+
   // « À faire » : 3 alertes maximum, par ordre d'importance
   const todo: { text: string; href: string }[] = [];
   if (stancer?.broken) todo.push({ text: t("dash.todo.stancer"), href: `/${locale}/app/account#stancer` }); // plus aucune échéance ne part
   if (paypal?.broken) todo.push({ text: t("dash.todo.paypal"), href: `/${locale}/app/account#paypal` });
-  if (!paypal?.ready && !stancer?.ready && !(stripeQ.data as { charges_enabled: boolean } | null)?.charges_enabled) todo.push({ text: t("dash.todo.stripe"), href: `/${locale}/onboarding` });
+  if (!canPay && !launch) todo.push({ text: t("dash.todo.stripe"), href: `/${locale}/onboarding` });
   const failed = (listsQ.data as { failed: number } | null)?.failed ?? 0; // le même nombre que la liste ouverte par le lien
   if (failed > 0) todo.push({ text: t("dash.todo.failed", { n: failed }), href: `/${locale}/app/subscribers?list=failed` });
-  if (!brandQ.data) todo.push({ text: t("dash.todo.page"), href: `/${locale}/app/brand` });
-  else if (!(brandQ.data as { logo_path: string | null }).logo_path) todo.push({ text: t("dash.todo.logo"), href: `/${locale}/app/brand` });
+  if (!brandQ.data) {
+    if (!launch) todo.push({ text: t("dash.todo.page"), href: `/${locale}/app/brand` });
+  } else if (!(brandQ.data as { logo_path: string | null }).logo_path) todo.push({ text: t("dash.todo.logo"), href: `/${locale}/app/brand` });
 
   const tiles: { key: string; now: number; prev: number; fmt: (v: number) => string; upIsGood: boolean }[] = [
     { key: "active", now: k.active, prev: k.active_prev, fmt: (v) => f.number(v), upIsGood: true },
@@ -67,9 +77,11 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("dash.hello", { name: first, brand: tenant.name })}</h1>
         <div className="row">
           <Link className="ghost" href={`/${locale}/reader`}>{t("walk.open")}</Link>
-          {tenant.onboarding_step < 3 && <Link className="ghost" href={`/${locale}/onboarding`}>{t("dash.finish")}</Link>}
+          {!launch && tenant.onboarding_step < 3 && <Link className="ghost" href={`/${locale}/onboarding`}>{t("dash.finish")}</Link>}
         </div>
       </div>
+
+      {launch && <LaunchList locale={locale} steps={launch} payHref={canPay && !stripeOk ? `/${locale}/app/account` : `/${locale}/onboarding`} settingUp={tenant.onboarding_step < 3} others={others} />}
 
       <div className="kpis">
         {tiles.map((x, i) => {
@@ -97,7 +109,8 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
               <ActiveChart points={points} label={t("dash.curve")} monthFmt={(d) => f.dateTime(d, { month: "short" })} numFmt={(n) => f.number(n)} />
             </PlayWhenSeen>
           </section>
-          <section className="box">
+          {/* Rien à ajouter à « Prêt à lancer ? » : pas de « tout roule » juste en dessous */}
+          {(!launch || todo.length > 0) && <section className="box">
             <h2>{t("dash.todoTitle")}</h2>
             {todo.length ? (
               <div className="list">
@@ -106,7 +119,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
                 ))}
               </div>
             ) : <p className="note">{t("dash.todo.none")}</p>}
-          </section>
+          </section>}
         </div>
         <div className="side">
           <section className="box">
