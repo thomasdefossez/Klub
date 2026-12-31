@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
@@ -30,7 +31,10 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
           <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.brand")}</h1>
           <p className="lead">{t("brand.lead")}</p>
         </div>
-        <a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a>
+        <div className="row">
+          <Link className="ghost" href={`/${locale}/reader?step=offers`}>{t("walk.open")}</Link>
+          <a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a>
+        </div>
       </div>
       <BrandStudio
         initial={b}

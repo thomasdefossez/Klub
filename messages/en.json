@@ -184,6 +184,29 @@
   "over": "You’ve passed the free threshold.",
   "finish": "Finish setting up"
  },
+ "launch": {
+  "title": "Ready to launch?",
+  "count": "{n} of {total}",
+  "done": "done",
+  "todo": "to do",
+  "payment": {
+   "title": "Connect payments",
+   "how": "With Stripe, to take cards.",
+   "or": "Or with:"
+  },
+  "offer": {
+   "title": "Create a plan",
+   "how": "A price, monthly or yearly."
+  },
+  "page": {
+   "title": "Design your page",
+   "how": "Your colours, your logo, your words."
+  },
+  "paywall": {
+   "title": "Install the paywall",
+   "how": "Ticks when a locked article opens on your site."
+  }
+ },
  "subs": {
   "search": "Search subscribers",
   "total": "{n, plural, one {# subscriber} other {# subscribers}}",
@@ -1275,6 +1298,42 @@
    "note": "robots.txt is a request, not a lock: only a paywall that cuts the article on the server really protects it. List from December 2026.",
    "none": "Nothing to add: you let every AI robot in."
   }
+ },
+ "walk": {
+  "open": "See it as a reader",
+  "safe": "Reader view: nothing is paid or saved.",
+  "quit": "Exit",
+  "next": "Next →",
+  "end": "Finish",
+  "steps": "Steps of the visit",
+  "step": {
+   "article": "Paywall",
+   "offers": "Plans",
+   "pay": "Payment",
+   "welcome": "Welcome",
+   "read": "Article",
+   "account": "Reader account"
+  },
+  "hint": {
+   "article": "Your reader opens a locked article, on an example site. The paywall buttons work: try them.",
+   "offers": "They pick a plan on your subscription page.",
+   "pay": "Here, your reader enters their email and card on {provider}’s secure page. This visit skips it.",
+   "payPaypal": "Here, your reader signs in to PayPal and accepts the subscription. This visit skips it.",
+   "payPaper": "The delivery address is asked for too.",
+   "welcome": "Payment accepted: this is the page your reader comes back to.",
+   "read": "Your subscriber signs in with a code received by email, then reads the whole article.",
+   "account": "Your subscriber manages everything alone. Try changing plan or cancelling."
+  },
+  "assistant": "Your AI assistant also appears on this page.",
+  "examples": "You have no plan on sale yet: these are examples. <a>Create my plans</a>",
+  "closed": "Your real page doesn’t show plans yet: <a>connect a payment method</a> to open it.",
+  "today": "Due today",
+  "skip": "Continue without paying →",
+  "email": "reader@example.com",
+  "name": "Camille Martin",
+  "street": "12 rue des Lilas",
+  "invoice": "This is where your subscriber downloads the invoice as a PDF.",
+  "paypal": "This is where your subscriber goes to PayPal to change the payment method."
  },
  "sent": {
   "title": "Issues sent",

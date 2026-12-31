@@ -184,6 +184,29 @@
   "over": "Tu as dépassé le seuil gratuit.",
   "finish": "Terminer la configuration"
  },
+ "launch": {
+  "title": "Prêt à lancer ?",
+  "count": "{n} sur {total}",
+  "done": "fait",
+  "todo": "à faire",
+  "payment": {
+   "title": "Relier le paiement",
+   "how": "Avec Stripe, pour encaisser par carte.",
+   "or": "Ou avec :"
+  },
+  "offer": {
+   "title": "Créer une offre",
+   "how": "Un prix, au mois ou à l’année."
+  },
+  "page": {
+   "title": "Personnaliser ta page",
+   "how": "Tes couleurs, ton logo, tes mots."
+  },
+  "paywall": {
+   "title": "Installer le paywall",
+   "how": "Se coche quand un article réservé s’ouvre sur ton site."
+  }
+ },
  "subs": {
   "search": "Rechercher un abonné",
   "total": "{n, plural, one {# abonné} other {# abonnés}}",
@@ -1275,6 +1298,42 @@
    "note": "robots.txt est une demande, pas un verrou : seul un paywall qui coupe l’article côté serveur le protège vraiment. Liste de décembre 2026.",
    "none": "Rien à ajouter : tu laisses entrer tous les robots d’IA."
   }
+ },
+ "walk": {
+  "open": "Voir comme un lecteur",
+  "safe": "Vue lecteur : rien n’est payé ni enregistré.",
+  "quit": "Quitter",
+  "next": "Suivant →",
+  "end": "Terminer",
+  "steps": "Étapes de la visite",
+  "step": {
+   "article": "Paywall",
+   "offers": "Formules",
+   "pay": "Paiement",
+   "welcome": "Bienvenue",
+   "read": "Lecture",
+   "account": "Espace abonné"
+  },
+  "hint": {
+   "article": "Ton lecteur ouvre un article réservé, sur un site d’exemple. Les boutons du paywall marchent : essaie-les.",
+   "offers": "Ton lecteur choisit une formule sur ta page d’abonnement.",
+   "pay": "Ici, ton lecteur saisit son e-mail et sa carte sur la page sécurisée de {provider}. La visite saute cette page.",
+   "payPaypal": "Ici, ton lecteur se connecte à PayPal et accepte l’abonnement. La visite saute cette page.",
+   "payPaper": "L’adresse de livraison est demandée aussi.",
+   "welcome": "Paiement accepté : voici la page où ton lecteur revient.",
+   "read": "Ton abonné se connecte avec un code reçu par e-mail, puis lit l’article en entier.",
+   "account": "Ton abonné gère tout ici, sans toi. Essaie de changer de formule ou de résilier."
+  },
+  "assistant": "Ton assistant IA apparaît aussi sur cette page.",
+  "examples": "Tu n’as pas encore d’offre en vente : celles-ci sont des exemples. <a>Créer mes offres</a>",
+  "closed": "Ta vraie page n’affiche pas encore de formules : <a>relie un moyen de paiement</a> pour l’ouvrir.",
+  "today": "À payer aujourd’hui",
+  "skip": "Continuer sans payer →",
+  "email": "lecteur@exemple.fr",
+  "name": "Camille Martin",
+  "street": "12 rue des Lilas",
+  "invoice": "Ici, ton abonné télécharge sa facture en PDF.",
+  "paypal": "Ici, ton abonné va chez PayPal pour changer son moyen de paiement."
  },
  "sent": {
   "title": "Numéros envoyés",

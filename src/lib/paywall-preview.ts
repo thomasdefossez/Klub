@@ -10,9 +10,10 @@ import { FetchError, fetchPage, parseSite } from "@/lib/safe-fetch";
 const BUDGET_MS = 12_000;
 
 // Contenu venu d'un autre site : origine isolée (sandbox sans allow-same-origin), aucun script sauf le nôtre, aucun envoi.
-const csp = (nonce: string) =>
+// « forms » : le formulaire de connexion du paywall répond, mais form-action interdit toujours l'envoi.
+const csp = (nonce: string, forms: boolean) =>
   [
-    "sandbox allow-scripts",
+    `sandbox allow-scripts${forms ? " allow-forms" : ""}`,
     "default-src 'none'",
     `script-src 'nonce-${nonce}'`,
     "style-src https: 'unsafe-inline'",
@@ -25,8 +26,8 @@ const csp = (nonce: string) =>
 
 /** Uniquement dans un cadre d'une page de Klubo : l'adresse seule n'affiche jamais un autre site sous le nom de Klubo. */
 export const inOwnFrame = (h: Headers) => h.get("sec-fetch-dest") === "iframe" && h.get("sec-fetch-site") === "same-origin";
-export const previewResponse = (nonce: string, html: string) =>
-  new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp(nonce), "Cache-Control": "private, no-store" } });
+export const previewResponse = (nonce: string, html: string, forms = false) =>
+  new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp(nonce, forms), "Cache-Control": "private, no-store" } });
 
 /** Page d'article à montrer pour l'adresse saisie : l'article lui-même, ou le premier trouvé depuis l'accueil. */
 export async function findArticle(raw: string): Promise<{ url: URL; html: string }> {

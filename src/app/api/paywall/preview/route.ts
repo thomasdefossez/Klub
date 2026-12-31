@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale } from "@/i18n/routing";
 import { getMembership } from "@/lib/dal";
-import { paywallConfig } from "@/lib/paywall-config";
+import { paywallConfig, paywallSettings } from "@/lib/paywall-config";
 import { demoPreview, findArticle, inOwnFrame, issuePage, previewResponse, sitePreview } from "@/lib/paywall-preview";
 import { FetchError, parseSite } from "@/lib/safe-fetch";
 import { adminClient } from "@/lib/supabase/admin";
@@ -11,23 +11,27 @@ import { createClient } from "@/lib/supabase/server";
 
 export const maxDuration = 20;
 const PER_HOUR = 30;
+const WALK = ["paywall", "read"] as const;
 
 // GET /api/paywall/preview?lang=fr[&url=…] : page d'exemple ou page du média, avec son paywall. Réservé aux comptes connectés.
 export async function GET(req: NextRequest) {
   if (!inOwnFrame(req.headers)) return new Response("Not found", { status: 404 });
 
+  // Visite « comme un lecteur » : article bloqué (paywall), puis ouvert (read). Site d'exemple seulement.
+  const walk = WALK.find((w) => w === req.nextUrl.searchParams.get("walk"));
   const nonce = randomBytes(16).toString("base64");
-  const send = (html: string) => previewResponse(nonce, html);
+  const send = (html: string) => previewResponse(nonce, html, !!walk);
 
   const m = await getMembership();
   if (!m) return send(issuePage(nonce, "generic"));
   const l = req.nextUrl.searchParams.get("lang");
   const locale = isLocale(l) ? l : defaultLocale;
-  const url = req.nextUrl.searchParams.get("url");
+  const url = walk ? null : req.nextUrl.searchParams.get("url");
   const { tenant } = m;
 
   try {
-    const config = await paywallConfig({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale);
+    const base = await paywallConfig({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale);
+    const config = walk ? { ...base, walk, ask: (await paywallSettings(tenant.id)).mode === "newsletter" } : base;
     if (!url) {
       const t = await getTranslations({ locale, namespace: "paywall.preview" });
       return send(await demoPreview(nonce, config, locale, t("demoTitle")));

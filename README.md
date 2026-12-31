@@ -42,6 +42,13 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 - **Changement de formule par le lecteur** : entre mensuel et annuel seulement, vers la première offre publique de l'autre rythme qui a, comme la sienne, le papier ou non.
 - La migration `20261227000045_free_offers.sql` doit être appliquée **juste avant** de déployer le code : entre les deux, l'ancien écran Offres ne peut plus enregistrer. Le reste continue de marcher.
 
+## « Prêt à lancer ? »
+
+En haut du tableau de bord, pour le propriétaire et les admins, avant le lancement seulement. Rien n'est enregistré : chaque case est relue à l'affichage (`src/lib/launch.ts`, règles dans `src/lib/launch-rules.ts`).
+
+- **Paiement** : Stripe, Stancer ou PayPal encaisse. **Offre** : une offre payante visible sur la page. **Page** : « Ma page » enregistrée une fois. **Paywall** (médias seulement) : le site du média a chargé le script sur un article réservé au moins une fois (`api_usage`, appel `config`).
+- La liste disparaît quand tout est coché, ou dès le premier abonné venu de la page. Les abonnés importés ne comptent pas.
+
 ## Envoi des e-mails
 
 Un seul service à la fois, pour tous les médias : Brevo, ou Resend si `EMAIL_PROVIDER=resend`. Il n'y a pas de bascule automatique : après une réponse perdue, elle pourrait envoyer deux fois le même e-mail. Pour changer, modifier la variable dans Vercel puis redéployer.
@@ -104,6 +111,13 @@ Espace éditeur, onglet Démos (`/fr/admin/demos`) : l'adresse d'un média suffi
 - **Ouvertures** : un compteur et une date, rien sur la personne. Une visite par demi-heure, sans celles de l'éditeur.
 - Limite : un site qui bloque les robots ne peut pas être copié.
 - La migration `20261231000060_prospect_demos.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+
+## Voir comme un lecteur
+
+`/reader` (compte connecté) : tout le chemin du lecteur, du paywall à l'espace abonné, avec les offres et les couleurs du média. Lecture seule : l'avancement tient dans l'adresse, l'abonné d'exemple est fabriqué à l'affichage (`src/lib/reader-demo.ts`), et la page ne contient aucune action.
+
+- Les écrans de l'espace abonné sont partagés avec la vraie page (`src/components/ReaderScreens.tsx`) : `demo` y remplace chaque action par un lien. Toute nouvelle action doit passer par `Act`.
+- Le paywall est le vrai `paywall.js`, sur l'article d'exemple de l'aperçu ; `src/preview/frame.js` répond à sa place à Klubo.
 
 ## Activité d'un abonné
 
