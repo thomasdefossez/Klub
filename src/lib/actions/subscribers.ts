@@ -9,6 +9,7 @@ import { isLocale } from "@/i18n/routing";
 import { statusSchema, uuidSchema } from "@/lib/validation";
 import { z } from "zod";
 import { stripeAccountOf } from "@/lib/reader-account";
+import { endPause, readPause } from "@/lib/reader-pause";
 import { cancelAll, decide } from "@/lib/paypal-billing";
 import { forgetReader, setSubscription } from "@/lib/stancer-billing";
 import { applyToStripe } from "@/lib/subscription-status";
@@ -30,6 +31,18 @@ export async function setStatus(fd: FormData) {
   const supabase = await createClient();
   const { data: s } = await supabase.from("subscribers").select("stripe_subscription_id, paypal_subscription_id, stancer_subscription_id").eq("id", id.data).eq("tenant_id", m.tenant.id).is("anonymized_at", null).maybeSingle();
   if (!s) return;
+
+  // En pause à sa demande : le média peut seulement résilier. Réactiver ferait payer la personne avant la date annoncée.
+  const pause = await readPause(id.data);
+  if (pause && status.data !== "cancelled") redirect(path);
+  if (pause) {
+    try {
+      await endPause(pause, await stripeAccountOf(m.tenant.id), true);
+    } catch (e) {
+      console.error("subscriber status: pause failed", e instanceof Error ? e.message : "unknown");
+      redirect(`${path}?n=${pause.provider}`);
+    }
+  }
 
   let saved: string = status.data;
   let cancelAtEnd = false;

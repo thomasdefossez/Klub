@@ -10,6 +10,7 @@ import { subscribeUrl } from "@/lib/paywall-config";
 import { createClient } from "@/lib/supabase/server";
 import { CopyLink } from "@/components/CopyLink";
 import { Submit } from "@/components/Submit";
+import { RetentionCard } from "@/components/RetentionCard";
 import { VatForm } from "@/components/VatFields";
 
 export default async function Offers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ done?: string; paper?: string }> }) {
@@ -81,6 +82,7 @@ export default async function Offers({ params, searchParams }: { params: Promise
         </div>
         <div className="side">
           <VatForm vat={tax?.vat_bps ?? null} canEdit={edit} />
+          <RetentionCard tenantId={tenant.id} offers={offers} canEdit={edit} locale={locale} />
         </div>
       </div>
     </>

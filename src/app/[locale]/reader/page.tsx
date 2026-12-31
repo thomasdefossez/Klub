@@ -11,7 +11,8 @@ import { euros, OFFER_COLUMNS, PER, PERIODS, yearlySaving, type Offer } from "@/
 import { hasOption } from "@/lib/options";
 import { paypalOpen, paypalStatus } from "@/lib/paypal";
 import { paywallSettings } from "@/lib/paywall-config";
-import { addMonths, demoInvoices, demoRecap, demoSub, EXAMPLE_OFFERS, firstPayment, otherOffer, WALK, type DemoState, type WalkStep } from "@/lib/reader-demo";
+import { addMonths, demoInvoices, demoRecap, demoSub, DEMO_STATES, EXAMPLE_OFFERS, firstPayment, otherOffer, WALK, type DemoState, type WalkStep } from "@/lib/reader-demo";
+import { CHEAPER_COLUMNS, isReason, RETENTION_COLUMNS, stayFor, type CheaperOffer, type RetentionSettings } from "@/lib/retention-rules";
 import { stripeLive } from "@/lib/server-env";
 import { stancerOpen, stancerStatus } from "@/lib/stancer";
 import { createClient } from "@/lib/supabase/server";
@@ -23,7 +24,7 @@ import { CancelRecap, planLabel, ReaderInvoices, SubCard, SwitchRecap, type Demo
 import { WalkArticle } from "@/components/WalkArticle";
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
-const NOTICES = ["cancelled", "resumed", "switchedYear", "switchedMonth", "switchPlanned", "cardSaved"] as const;
+const NOTICES = ["cancelled", "resumed", "switchedYear", "switchedMonth", "switchPlanned", "cardSaved", "monthGiven", "pausePlanned"] as const;
 const HINTS = ["invoice", "paypal"] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -60,12 +61,12 @@ export default async function ReaderWalk({ params, searchParams }: Props) {
   const step: WalkStep = WALK.find((s) => s === q.step) ?? "article";
   const mine = offers.find((o) => o.id === q.offer) ?? offers[0]!;
   const provider = paypal && (q.pay === "paypal" || !card) ? "paypal" : stancer ? "stancer" : "stripe";
-  const state: DemoState = (["ending", "planned"] as const).find((s) => s === q.state) ?? "active";
+  const state: DemoState = DEMO_STATES.find((s) => s === q.state) ?? "active";
 
   // Un lien garde la formule et le moyen de paiement choisis
   const chosen = { offer: mine.id, ...(provider === "paypal" && { pay: "paypal" }) };
   const link = (to: WalkStep, extra: Record<string, string> = {}) => `/${locale}/reader?${new URLSearchParams({ step: to, ...chosen, ...extra })}`;
-  const demo: Demo = (to) => link("account", { ...(state !== "active" && to.n !== "resumed" && !to.offer && { state }), ...to });
+  const demo: Demo = (to) => link("account", { ...(state !== "active" && to.n !== "resumed" && !to.offer && { state, ...(typeof q.months === "string" && { months: q.months }) }), ...to });
 
   const at = WALK.indexOf(step);
   const next = WALK[at + 1];
@@ -168,10 +169,17 @@ export default async function ReaderWalk({ params, searchParams }: Props) {
 
   const now = new Date();
   const other = otherOffer(offers, mine);
-  const sub = demoSub(mine, provider, state, other, now);
+  // Ce que ce média propose à qui résilie, avec l'offre qu'il a choisie
+  const { data: ret } = await supabase.from("retention_settings").select(RETENTION_COLUMNS).eq("tenant_id", tenant.id).maybeSingle();
+  const retention = ret as RetentionSettings | null;
+  const { data: low } = retention?.offer_id ? await supabase.from("offers").select(CHEAPER_COLUMNS).eq("id", retention.offer_id).eq("tenant_id", tenant.id).eq("active", true).maybeSingle() : { data: null };
+  const cheaper = low as CheaperOffer | null;
+  const sub = demoSub(mine, provider, state, state === "cheaper" ? cheaper : other, now, [1, 2, 3].find((n) => String(n) === q.months));
   const plan = planLabel(t, locale, sub, mine.name);
   const common = { s: sub, locale, home: demo({}), plan, hidden: null, demo };
-  if (q.view === "cancel" && sub.state === "active") return shell(<CancelRecap {...common} brand={tenant.name} email={t("walk.email")} />);
+  const reason = isReason(q.why) ? q.why : null;
+  const asked = retention?.enabled ? { reason, stay: reason && stayFor({ settings: retention, reason, sub: { ...sub, stayable: sub.stayable && !(mine.intro_price_cents !== null && (mine.intro_periods ?? 0) > 1) }, offer: cheaper, paper: mine.print, used: [], now: now.getTime() / 1000 }) } : null;
+  if (q.view === "cancel" && sub.state === "active") return shell(<CancelRecap {...common} asked={asked} brand={tenant.name} email={t("walk.email")} />);
   if (q.view === "switch" && other && sub.switchable) return shell(<SwitchRecap {...common} offer={other} recap={demoRecap(sub, mine, other, now)} />);
 
   const notice = NOTICES.find((n) => n === q.n);

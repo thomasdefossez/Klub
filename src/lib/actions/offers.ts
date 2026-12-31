@@ -7,6 +7,7 @@ import { getMembership, requireUser, canEditOffers } from "@/lib/dal";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { hasOption } from "@/lib/options";
 import { isPeriod, isPrintBy, offerError, PERK_MAX, PERKS, type OfferError } from "@/lib/offers";
+import { isGesture, type RetentionSettings } from "@/lib/retention-rules";
 import { parsePriceCents, uuidSchema } from "@/lib/validation";
 import { parseVat } from "@/lib/vat-rules";
 
@@ -76,6 +77,24 @@ export async function saveVat(_: VatState, fd: FormData): Promise<VatState> {
   const { error } = await c.supabase.from("tenants").update({ vat_bps: vat }).eq("id", c.tid);
   if (error) return { error: true };
   await c.supabase.rpc("log_action", { tid: c.tid, act: "offers.vat", tgt: `vat:${vat ?? "none"}` });
+  revalidatePath(c.page);
+  return { ok: true };
+}
+
+export type RetentionState = { ok?: boolean; error?: "offer" | "failed" } | undefined;
+/** Ce qu'on propose à un abonné qui résilie, raison par raison. */
+export async function saveRetention(_: RetentionState, fd: FormData): Promise<RetentionState> {
+  const c = await context(fd);
+  if (!c) return { error: "failed" };
+  const [on_price, on_time, on_content, on_other] = ["on_price", "on_time", "on_content", "on_other"].map((k) => fd.get(k));
+  const offer = uuidSchema.safeParse(fd.get("offer_id"));
+  if (!isGesture(on_price) || !isGesture(on_time) || !isGesture(on_content) || !isGesture(on_other)) return { error: "failed" };
+  const values: RetentionSettings = { enabled: fd.get("enabled") === "on", on_price, on_time, on_content, on_other, offer_id: offer.success ? offer.data : null };
+  if (values.enabled && !values.offer_id && [on_price, on_time, on_content, on_other].includes("cheaper")) return { error: "offer" };
+  // La base refuse l'offre d'un autre média
+  const { error } = await c.supabase.from("retention_settings").upsert({ ...values, tenant_id: c.tid, updated_at: new Date().toISOString() });
+  if (error) return { error: "failed" };
+  await c.supabase.rpc("log_action", { tid: c.tid, act: values.enabled ? "retention.on" : "retention.off", tgt: null });
   revalidatePath(c.page);
   return { ok: true };
 }

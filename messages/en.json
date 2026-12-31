@@ -313,7 +313,10 @@
    "label": "Type of subscriber",
    "none": "No subscriber of this type yet."
   },
-  "paypalEnding": "This person pays with PayPal: a cancellation can’t be undone. To come back, they subscribe again on your page."
+  "paypalEnding": "This person pays with PayPal: a cancellation can’t be undone. To come back, they subscribe again on your page.",
+  "restNow": "On a break at their request. It restarts by itself on {until}, with the next payment.",
+  "restSoon": "At their request, a pause is planned from {from} to {until}.",
+  "restHelp": "Only this reader can shorten the pause, from their account: restarting charges a new period."
  },
  "addr": {
   "title": "Postal address",
@@ -848,6 +851,22 @@
    "cutSubject": "Your access to {brand} has stopped",
    "cutTitle": "Your payment didn’t go through",
    "cut": "PayPal couldn’t collect {amount} for your {brand} subscription after several attempts, so your access has stopped. You can pay from your account to get it back right away."
+  },
+  "stay": {
+   "monthSubject": "Your free month at {brand}",
+   "monthTitle": "Your free month is confirmed",
+   "month": "Your {brand} subscription continues, with one month free. Your next payment is on {date}.",
+   "pauseSubject": "Your {brand} subscription will be paused",
+   "pauseTitle": "Your pause is confirmed",
+   "pause": "Your access to {brand} continues until {from}, then your subscription is paused, with nothing to pay. It restarts by itself on {until}.",
+   "cheaperSubject": "Your {brand} plan is changing",
+   "cheaperTitle": "Your new price is confirmed",
+   "cheaper": "From {date}, your {brand} subscription costs {price}. Nothing changes until then. It renews automatically until you cancel.",
+   "price": "This payment will be {price}.",
+   "free": "You can cancel at any time in your account.",
+   "soonSubject": "Your {brand} subscription restarts soon",
+   "soonTitle": "Your pause is ending",
+   "soon": "Your {brand} subscription restarts on {date}, with your next payment."
   }
  },
  "rem": {
@@ -973,7 +992,9 @@
    "switchPlanned": "Your change of plan is scheduled.",
    "switchWaiting": "PayPal hasn’t confirmed your change of plan yet. Your current plan continues until then.",
    "methodSaved": "Your payment method is up to date.",
-   "cardWaiting": "A payment is being processed. Come back in a few minutes to see the result."
+   "cardWaiting": "A payment is being processed. Come back in a few minutes to see the result.",
+   "monthGiven": "Your free month is recorded. Thank you for staying.",
+   "pausePlanned": "Your pause is recorded."
   },
   "switch": {
    "year": "Switch to yearly",
@@ -1047,7 +1068,36 @@
   "cardCheck": "When you change your card, your bank checks €0.50, which is never charged.",
   "cardNone": "No saved card: add one so your subscription continues.",
   "lateStancer": "Your last payment didn’t go through. Pay now to keep your access: the card you use will also be used for the next payments.",
-  "payLate": "Pay now"
+  "payLate": "Pay now",
+  "why": {
+   "title": "Why are you leaving?",
+   "optional": "Optional: you can cancel above without answering.",
+   "price": "It’s too expensive",
+   "time": "I don’t have time to read",
+   "content": "The content no longer suits me",
+   "other": "Another reason",
+   "thanks": "Thank you. Your answer reaches {brand} when you confirm the cancellation."
+  },
+  "stay": {
+   "monthTitle": "One month free.",
+   "month": "{brand} gives you one more month from {from}. Your next payment, {price}, moves to {date}. You can cancel before then.",
+   "monthConfirm": "Accept the free month",
+   "pauseTitle": "Take a break.",
+   "pause": "You keep your access until {date}. Then no access and nothing to pay during the pause. Your subscription restarts by itself, with a payment of {price}. We’ll email you a week before.",
+   "pauseConfirm": "{n, plural, one {# month} other {# months}}, back on {date}",
+   "cheaperTitle": "{name}, at {price}.",
+   "cheaper": "Nothing to pay today: the new price starts on {date}, then renews automatically until you cancel.",
+   "noPaper": "You will no longer receive the print edition.",
+   "paypal": "PayPal will ask you to accept this new price.",
+   "cheaperConfirm": "Switch to this plan",
+   "planned": "From {date}, you will pay {price}."
+  },
+  "pause": {
+   "soon": "Active until {from}, then paused. It restarts on {until}, with your next payment.",
+   "now": "On a break. It restarts on {until}, with your next payment.",
+   "undo": "Drop the pause",
+   "resume": "Restart now and pay {price}"
+  }
  },
  "assist": {
   "open": "Any questions?",
@@ -1942,6 +1992,33 @@
    "running": "Subscribers still pay through Stancer: without the key, their renewals would stop. Stop using it for new cards instead.",
    "failed": "Stancer didn’t respond as expected, so nothing has changed. Try again in a few minutes."
   }
+ },
+ "retention": {
+  "title": "When a subscriber cancels",
+  "lead": "The cancel button stays first, as the law requires. Below it, your reader can say why and see what you offer.",
+  "enable": "Ask why and make an offer",
+  "reason": {
+   "price": "Too expensive",
+   "time": "No time to read",
+   "content": "Content no longer suits",
+   "other": "Another reason"
+  },
+  "gesture": {
+   "none": "Offer nothing",
+   "pause": "A pause of 1 to 3 months",
+   "month": "One month free",
+   "cheaper": "The cheaper offer"
+  },
+  "offer": "Cheaper offer",
+  "choose": "Choose an offer",
+  "offerHelp": "To keep it off your page, choose an offer reserved for a link. It only shows to readers who pay more per month.",
+  "rules": "A pause or a free month: once a year per subscriber, and never during a welcome price.",
+  "paypal": "With PayPal, only the cheaper offer can be shown.",
+  "needOffer": "Choose the cheaper offer, or another option for each reason.",
+  "saved": "Saved.",
+  "results": "Last 90 days",
+  "kept": "Stayed",
+  "left": "Left"
  },
  "advice": {
   "subject": {

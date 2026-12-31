@@ -313,7 +313,10 @@
    "label": "Tipo di abbonato",
    "none": "Ancora nessun abbonato di questo tipo."
   },
-  "paypalEnding": "Questa persona paga con PayPal: una disdetta non si può annullare. Per tornare, si abbona di nuovo dalla tua pagina."
+  "paypalEnding": "Questa persona paga con PayPal: una disdetta non si può annullare. Per tornare, si abbona di nuovo dalla tua pagina.",
+  "restNow": "In pausa, su sua richiesta. L’abbonamento riprende da solo il {until}, con il prossimo pagamento.",
+  "restSoon": "Su sua richiesta, è prevista una pausa dal {from} al {until}.",
+  "restHelp": "Solo questo abbonato può accorciare la pausa, dalla sua area: riprendere addebita un nuovo periodo."
  },
  "addr": {
   "title": "Indirizzo postale",
@@ -848,6 +851,22 @@
    "cutSubject": "Il tuo accesso a {brand} è interrotto",
    "cutTitle": "Il pagamento non è andato a buon fine",
    "cut": "PayPal non è riuscito ad addebitare {amount} per il tuo abbonamento a {brand} dopo vari tentativi: il tuo accesso è interrotto. Puoi pagare dal tuo account per ritrovarlo subito."
+  },
+  "stay": {
+   "monthSubject": "Il tuo mese gratis a {brand}",
+   "monthTitle": "Il tuo mese gratis è confermato",
+   "month": "Il tuo abbonamento a {brand} continua, con un mese gratis. Il prossimo pagamento è il {date}.",
+   "pauseSubject": "Il tuo abbonamento a {brand} andrà in pausa",
+   "pauseTitle": "La tua pausa è confermata",
+   "pause": "Il tuo accesso a {brand} continua fino al {from}, poi l’abbonamento è in pausa, senza nulla da pagare. Riprende da solo il {until}.",
+   "cheaperSubject": "Il tuo piano {brand} cambia",
+   "cheaperTitle": "Il tuo nuovo prezzo è confermato",
+   "cheaper": "Dal {date} il tuo abbonamento a {brand} costa {price}. Fino ad allora non cambia nulla. Si rinnova automaticamente fino alla disdetta.",
+   "price": "Questo pagamento sarà di {price}.",
+   "free": "Puoi disdire in qualsiasi momento nella tua area personale.",
+   "soonSubject": "Il tuo abbonamento a {brand} riprende presto",
+   "soonTitle": "La tua pausa sta per finire",
+   "soon": "Il tuo abbonamento a {brand} riprende il {date}, con il prossimo pagamento."
   }
  },
  "rem": {
@@ -973,7 +992,9 @@
    "switchPlanned": "Il cambio di piano è programmato.",
    "switchWaiting": "PayPal non ha ancora confermato il cambio di piano. Nel frattempo il piano attuale continua.",
    "methodSaved": "Il tuo metodo di pagamento è aggiornato.",
-   "cardWaiting": "Un pagamento è in elaborazione. Torna tra qualche minuto per vedere il risultato."
+   "cardWaiting": "Un pagamento è in elaborazione. Torna tra qualche minuto per vedere il risultato.",
+   "monthGiven": "Il tuo mese gratis è registrato. Grazie di restare con noi.",
+   "pausePlanned": "La tua pausa è registrata."
   },
   "switch": {
    "year": "Passa all’annuale",
@@ -1047,7 +1068,36 @@
   "cardCheck": "Quando cambi carta, la tua banca verifica 0,50 €, mai addebitati.",
   "cardNone": "Nessuna carta salvata: aggiungine una perché l’abbonamento continui.",
   "lateStancer": "L’ultimo pagamento non è andato a buon fine. Paga ora per mantenere l’accesso: la carta usata servirà anche per i prossimi pagamenti.",
-  "payLate": "Paga ora"
+  "payLate": "Paga ora",
+  "why": {
+   "title": "Perché te ne vai?",
+   "optional": "Facoltativo: puoi disdire qui sopra senza rispondere.",
+   "price": "Costa troppo",
+   "time": "Non ho tempo di leggere",
+   "content": "I contenuti non fanno più per me",
+   "other": "Un altro motivo",
+   "thanks": "Grazie. La tua risposta arriva a {brand} quando confermi la disdetta."
+  },
+  "stay": {
+   "monthTitle": "Un mese gratis.",
+   "month": "{brand} ti regala un mese in più dal {from}. Il prossimo pagamento, {price}, slitta al {date}. Puoi disdire prima.",
+   "monthConfirm": "Accetta il mese gratis",
+   "pauseTitle": "Prenditi una pausa.",
+   "pause": "Mantieni l’accesso fino al {date}. Poi, durante la pausa, nessun accesso e nessun pagamento. L’abbonamento riprende da solo, con un pagamento di {price}. Un’email ti avvisa una settimana prima.",
+   "pauseConfirm": "{n, plural, one {# mese} other {# mesi}}, ripresa il {date}",
+   "cheaperTitle": "{name}, a {price}.",
+   "cheaper": "Nulla da pagare oggi: il nuovo prezzo parte il {date}, poi si rinnova automaticamente fino alla disdetta.",
+   "noPaper": "Non riceverai più l’edizione cartacea.",
+   "paypal": "PayPal ti chiederà di accettare il nuovo prezzo.",
+   "cheaperConfirm": "Passa a questo piano",
+   "planned": "Dal {date} pagherai {price}."
+  },
+  "pause": {
+   "soon": "Attivo fino al {from}, poi in pausa. Riprende il {until}, con il prossimo pagamento.",
+   "now": "In pausa. Riprende il {until}, con il prossimo pagamento.",
+   "undo": "Annulla la pausa",
+   "resume": "Riprendi ora e paga {price}"
+  }
  },
  "assist": {
   "open": "Una domanda?",
@@ -1942,6 +1992,33 @@
    "running": "Alcuni abbonati pagano ancora con Stancer: senza la chiave i loro rinnovi si fermerebbero. Smetti piuttosto di usarlo per le nuove carte.",
    "failed": "Stancer non ha risposto come previsto, quindi non è cambiato nulla. Riprova tra qualche minuto."
   }
+ },
+ "retention": {
+  "title": "Quando un abbonato disdice",
+  "lead": "Il pulsante per disdire resta il primo, come chiede la legge. Sotto, il lettore può dire perché e vedere cosa gli proponi.",
+  "enable": "Chiedi perché e fai una proposta",
+  "reason": {
+   "price": "Troppo caro",
+   "time": "Non ha tempo di leggere",
+   "content": "Contenuti non più adatti",
+   "other": "Altro motivo"
+  },
+  "gesture": {
+   "none": "Non proporre nulla",
+   "pause": "Una pausa da 1 a 3 mesi",
+   "month": "Un mese gratis",
+   "cheaper": "L’offerta più economica"
+  },
+  "offer": "Offerta più economica",
+  "choose": "Scegli un’offerta",
+  "offerHelp": "Per non mostrarla sulla tua pagina, usa un’offerta riservata a un link. Appare solo a chi paga di più al mese.",
+  "rules": "Pausa o mese gratis: una volta l’anno per abbonato, mai durante un prezzo di benvenuto.",
+  "paypal": "Con PayPal si può proporre solo l’offerta più economica.",
+  "needOffer": "Scegli l’offerta più economica, o un’altra proposta per ogni motivo.",
+  "saved": "Salvato.",
+  "results": "Ultimi 90 giorni",
+  "kept": "Rimasti",
+  "left": "Andati via"
  },
  "advice": {
   "subject": {

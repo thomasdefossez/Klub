@@ -313,7 +313,10 @@
    "label": "Art des Abonnenten",
    "none": "Noch kein Abonnent dieser Art."
   },
-  "paypalEnding": "Diese Person zahlt mit PayPal: Eine Kündigung lässt sich nicht zurücknehmen. Um zurückzukehren, abonniert sie auf deiner Seite neu."
+  "paypalEnding": "Diese Person zahlt mit PayPal: Eine Kündigung lässt sich nicht zurücknehmen. Um zurückzukehren, abonniert sie auf deiner Seite neu.",
+  "restNow": "Auf eigenen Wunsch pausiert. Das Abo läuft am {until} von selbst weiter, mit der nächsten Zahlung.",
+  "restSoon": "Auf eigenen Wunsch ist eine Pause vom {from} bis {until} geplant.",
+  "restHelp": "Nur diese Person kann die Pause im eigenen Konto verkürzen: Beim Fortsetzen wird ein neuer Zeitraum berechnet."
  },
  "addr": {
   "title": "Postanschrift",
@@ -848,6 +851,22 @@
    "cutSubject": "Ihr Zugang zu {brand} ist gesperrt",
    "cutTitle": "Ihre Zahlung ist fehlgeschlagen",
    "cut": "PayPal konnte {amount} für Ihr Abonnement bei {brand} nach mehreren Versuchen nicht einziehen: Ihr Zugang ist gesperrt. Sie können in Ihrem Konto zahlen und erhalten ihn sofort zurück."
+  },
+  "stay": {
+   "monthSubject": "Ihr Gratismonat bei {brand}",
+   "monthTitle": "Ihr Gratismonat ist bestätigt",
+   "month": "Ihr Abo bei {brand} läuft weiter, mit einem Gratismonat. Ihre nächste Zahlung ist am {date}.",
+   "pauseSubject": "Ihr Abo bei {brand} wird pausiert",
+   "pauseTitle": "Ihre Pause ist bestätigt",
+   "pause": "Ihr Zugang zu {brand} bleibt bis zum {from} bestehen, danach ist Ihr Abo ohne Zahlung pausiert. Es läuft am {until} von selbst weiter.",
+   "cheaperSubject": "Ihr Tarif bei {brand} ändert sich",
+   "cheaperTitle": "Ihr neuer Preis ist bestätigt",
+   "cheaper": "Ab dem {date} kostet Ihr Abo bei {brand} {price}. Bis dahin ändert sich nichts. Es verlängert sich automatisch, bis Sie kündigen.",
+   "price": "Diese Zahlung beträgt {price}.",
+   "free": "Sie können jederzeit in Ihrem Kundenbereich kündigen.",
+   "soonSubject": "Ihr Abo bei {brand} geht bald weiter",
+   "soonTitle": "Ihre Pause endet",
+   "soon": "Ihr Abo bei {brand} geht am {date} weiter, mit Ihrer nächsten Zahlung."
   }
  },
  "rem": {
@@ -973,7 +992,9 @@
    "switchPlanned": "Ihr Tarifwechsel ist geplant.",
    "switchWaiting": "PayPal hat Ihren Tarifwechsel noch nicht bestätigt. Bis dahin läuft Ihr aktueller Tarif weiter.",
    "methodSaved": "Ihre Zahlungsart ist aktuell.",
-   "cardWaiting": "Eine Zahlung wird bearbeitet. Schauen Sie in einigen Minuten wieder vorbei."
+   "cardWaiting": "Eine Zahlung wird bearbeitet. Schauen Sie in einigen Minuten wieder vorbei.",
+   "monthGiven": "Ihr Gratismonat ist eingetragen. Danke, dass Sie bleiben.",
+   "pausePlanned": "Ihre Pause ist eingetragen."
   },
   "switch": {
    "year": "Zum Jahresabo wechseln",
@@ -1047,7 +1068,36 @@
   "cardCheck": "Beim Kartenwechsel prüft Ihre Bank 0,50 €, die nie abgebucht werden.",
   "cardNone": "Keine Karte gespeichert: Fügen Sie eine hinzu, damit Ihr Abo weiterläuft.",
   "lateStancer": "Ihre letzte Zahlung ist fehlgeschlagen. Zahlen Sie jetzt, um Ihren Zugang zu behalten: Die verwendete Karte gilt auch für die nächsten Zahlungen.",
-  "payLate": "Jetzt bezahlen"
+  "payLate": "Jetzt bezahlen",
+  "why": {
+   "title": "Warum gehen Sie?",
+   "optional": "Freiwillig: Sie können oben auch ohne Antwort kündigen.",
+   "price": "Es ist zu teuer",
+   "time": "Mir fehlt die Zeit zum Lesen",
+   "content": "Die Inhalte passen nicht mehr",
+   "other": "Ein anderer Grund",
+   "thanks": "Danke. Ihre Antwort geht an {brand}, sobald Sie die Kündigung bestätigen."
+  },
+  "stay": {
+   "monthTitle": "Ein Monat geschenkt.",
+   "month": "{brand} schenkt Ihnen ab dem {from} einen weiteren Monat. Ihre nächste Zahlung, {price}, verschiebt sich auf den {date}. Sie können vorher kündigen.",
+   "monthConfirm": "Gratismonat annehmen",
+   "pauseTitle": "Machen Sie eine Pause.",
+   "pause": "Sie behalten Ihren Zugang bis zum {date}. Während der Pause gibt es weder Zugang noch Zahlung. Ihr Abo läuft danach von selbst weiter, mit einer Zahlung von {price}. Eine Woche vorher erhalten Sie eine E-Mail.",
+   "pauseConfirm": "{n, plural, one {# Monat} other {# Monate}}, weiter ab {date}",
+   "cheaperTitle": "{name}, für {price}.",
+   "cheaper": "Heute ist nichts zu zahlen: Der neue Preis gilt ab dem {date} und verlängert sich automatisch, bis Sie kündigen.",
+   "noPaper": "Die gedruckte Ausgabe erhalten Sie dann nicht mehr.",
+   "paypal": "PayPal bittet Sie, dem neuen Preis zuzustimmen.",
+   "cheaperConfirm": "Zu diesem Tarif wechseln",
+   "planned": "Ab dem {date} zahlen Sie {price}."
+  },
+  "pause": {
+   "soon": "Aktiv bis zum {from}, danach pausiert. Weiter geht es am {until} mit Ihrer nächsten Zahlung.",
+   "now": "Pausiert. Weiter geht es am {until} mit Ihrer nächsten Zahlung.",
+   "undo": "Pause aufheben",
+   "resume": "Jetzt fortsetzen und {price} zahlen"
+  }
  },
  "assist": {
   "open": "Eine Frage?",
@@ -1942,6 +1992,33 @@
    "running": "Abonnenten zahlen noch über Stancer: Ohne den Schlüssel würden ihre Verlängerungen stoppen. Nutze es stattdessen nicht mehr für neue Karten.",
    "failed": "Stancer hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut."
   }
+ },
+ "retention": {
+  "title": "Wenn jemand kündigt",
+  "lead": "Der Kündigungsbutton bleibt an erster Stelle, wie gesetzlich verlangt. Darunter kann dein Leser den Grund nennen und dein Angebot sehen.",
+  "enable": "Nach dem Grund fragen und etwas anbieten",
+  "reason": {
+   "price": "Zu teuer",
+   "time": "Keine Zeit zum Lesen",
+   "content": "Inhalte passen nicht mehr",
+   "other": "Anderer Grund"
+  },
+  "gesture": {
+   "none": "Nichts anbieten",
+   "pause": "Eine Pause von 1 bis 3 Monaten",
+   "month": "Ein Gratismonat",
+   "cheaper": "Das günstigere Angebot"
+  },
+  "offer": "Günstigeres Angebot",
+  "choose": "Angebot wählen",
+  "offerHelp": "Damit es nicht auf deiner Seite steht, nimm ein Angebot nur per Link. Es erscheint nur, wenn jemand pro Monat mehr zahlt.",
+  "rules": "Pause oder Gratismonat: einmal pro Jahr und Person, nie während eines Willkommenspreises.",
+  "paypal": "Mit PayPal ist nur das günstigere Angebot möglich.",
+  "needOffer": "Wähle das günstigere Angebot oder für jeden Grund etwas anderes.",
+  "saved": "Gespeichert.",
+  "results": "Letzte 90 Tage",
+  "kept": "Geblieben",
+  "left": "Gegangen"
  },
  "advice": {
   "subject": {

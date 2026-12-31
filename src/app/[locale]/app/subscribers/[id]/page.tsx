@@ -41,6 +41,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
+  const { data: rest } = await supabase.from("subscriber_pauses").select("starts_at, ends_at").eq("subscriber_id", id).eq("replaced", false).gt("ends_at", new Date().toISOString()).maybeSingle();
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
   const amount: number | undefined = s.price_cents ?? offer?.price_cents; // ce qu'il paie, même si le prix de l'offre a changé depuis
   const name = subscriberName(s, t("subs.anon.name"));
@@ -56,7 +57,9 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const billed = !!(s.stripe_subscription_id || s.paypal_subscription_id || s.stancer_subscription_id);
   const undo = !!(s.stripe_subscription_id || s.stancer_subscription_id); // PayPal ne sait pas annuler une résiliation
   const planned = billed && s.cancel_at_period_end && s.status !== "cancelled";
-  const until = s.current_period_end ? f.dateTime(new Date(s.current_period_end), { dateStyle: "long", timeZone: "Europe/Paris" }) : null;
+  const long = (d: string) => f.dateTime(new Date(d), { dateStyle: "long", timeZone: "Europe/Paris" });
+  const end = rest?.starts_at ?? s.current_period_end; // en pause : la période payée finit quand la pause commence
+  const until = end ? long(end) : null;
   const later = billed && s.status === "active"; // résilier n'arrête l'accès qu'à la fin de la période
   return (
     <>
@@ -80,6 +83,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
             {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
               <>
                 {notice && <p className="msg err" role="alert">{t(`subs.n.${notice}`)}</p>}
+                {rest && <p className="msg" role="status">{t(s.status === "paused" ? "subs.restNow" : "subs.restSoon", { from: long(rest.starts_at), until: long(rest.ends_at) })}</p>}
                 {planned && <p className="msg" role="status">{until ? t("subs.endsOn", { date: until }) : t("subs.endsSoon")}</p>}
                 {s.status === "cancelled" ? (billed ? <p className="note">{t("subs.over")}</p> : !ended && <div><StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /></div>) : confirm === "1" && !planned ? (
                   <>
@@ -92,12 +96,12 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
                 ) : (
                   <>
                     <div className="row">
-                      {s.status === "paused" && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
+                      {s.status === "paused" && !rest && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} />}
                       {s.status === "active" && planned && undo && <StatusBtn id={s.id} locale={locale} to="active" label={t("subs.undoCancel")} />}
-                      {s.status === "active" && !planned && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
+                      {s.status === "active" && !planned && !rest && <StatusBtn id={s.id} locale={locale} to="paused" label={t("subs.pause")} />}
                       {!planned && <Link className="ghost danger" href="?confirm=1">{t("subs.cancel")}</Link>}
                     </div>
-                    <p className="note">{t(s.status === "paused" ? "subs.pausedHelp" : planned ? (undo ? "subs.undoHelp" : "subs.paypalEnding") : "subs.pauseHelp")}</p>
+                    <p className="note">{t(rest ? "subs.restHelp" : s.status === "paused" ? "subs.pausedHelp" : planned ? (undo ? "subs.undoHelp" : "subs.paypalEnding") : "subs.pauseHelp")}</p>
                   </>
                 )}
               </>

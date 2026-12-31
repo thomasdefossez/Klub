@@ -7,11 +7,13 @@ import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
 import { env } from "@/lib/env";
 import type { Site } from "@/lib/paywall";
 import type { Reader } from "@/lib/reader-account";
+import { PER, type Period } from "@/lib/offers";
+import type { Stay } from "@/lib/retention-rules";
 import { adminClient } from "@/lib/supabase/admin";
 
 // Confirmations écrites de ce que le lecteur décide dans son espace abonné.
 
-export type MailContext = { site: Site; reader: Reader; locale: Locale; urls: { absolute: string } };
+export type MailContext = { site: Site; reader: Pick<Reader, "id" | "email">; locale: Locale; urls: { absolute: string } };
 const dayIn = (l: Locale) => new Intl.DateTimeFormat(intlLocale[l], { dateStyle: "long", timeZone: "Europe/Paris" });
 
 /** Confirmation écrite de la résiliation, avec la date de fin. */
@@ -34,6 +36,34 @@ export async function sendSwitchEmail(c: MailContext, priceCents: number, on: Da
   const price = money(priceCents);
   await sendReaderEmail(c, "plan_changed", t("switched.subject", { brand }), t("switched.title"), [
     how === "month" ? t("switched.month", { brand, date, price }) : "paid" in how ? t("switched.year", { brand, date, amount: money(how.paid), price }) : t(`switched.paypal.${how.later}`, { brand, date, price }),
+  ]);
+}
+
+type Accepted = { kind: "month"; next: number } | { kind: "pause"; from: number; until: number } | { kind: "cheaper"; on: number; cents: number; period: Period };
+/** Confirmation écrite du geste accepté à la place d'une résiliation : dates et prix de la suite. `cents` : prix payé à la reprise. */
+export async function sendStayEmail(c: MailContext, s: Accepted, cents: number | null) {
+  const all = await getTranslations({ locale: c.locale });
+  const t = await getTranslations({ locale: c.locale, namespace: "mail" });
+  const fmt = dayIn(c.locale);
+  const day = (x: number) => fmt.format(new Date(x * 1000));
+  const money = (x: number) => new Intl.NumberFormat(intlLocale[c.locale], { style: "currency", currency: "EUR" }).format(x / 100);
+  const brand = c.site.name;
+  const kind: Stay["kind"] = s.kind;
+  const text = s.kind === "month" ? t("stay.month", { brand, date: day(s.next) })
+    : s.kind === "pause" ? t("stay.pause", { brand, from: day(s.from), until: day(s.until) })
+    : t("stay.cheaper", { brand, date: day(s.on), price: `${money(s.cents)} ${all(PER[s.period])}` });
+  await sendReaderEmail(c, "plan_changed", t(`stay.${kind}Subject`, { brand }), t(`stay.${kind}Title`), [
+    text, ...(s.kind !== "cheaper" && cents !== null ? [t("stay.price", { price: money(cents) })] : []), t("stay.free"),
+  ]);
+}
+
+/** Une semaine avant la reprise : personne ne doit être débité par surprise après une pause. */
+export async function sendPauseReminder(c: MailContext, until: Date, cents: number | null): Promise<boolean> {
+  const t = await getTranslations({ locale: c.locale, namespace: "mail" });
+  const brand = c.site.name;
+  const price = cents === null ? null : new Intl.NumberFormat(intlLocale[c.locale], { style: "currency", currency: "EUR" }).format(cents / 100);
+  return sendReaderEmail(c, "plan_changed", t("stay.soonSubject", { brand }), t("stay.soonTitle"), [
+    t("stay.soon", { brand, date: dayIn(c.locale).format(until) }), ...(price ? [t("stay.price", { price })] : []), t("stay.free"),
   ]);
 }
 

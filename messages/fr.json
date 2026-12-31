@@ -313,7 +313,10 @@
    "label": "Type d’abonné",
    "none": "Aucun abonné de ce type pour l’instant."
   },
-  "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page."
+  "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page.",
+  "restNow": "En pause, à sa demande. L’abonnement reprend tout seul le {until}, avec le prochain paiement.",
+  "restSoon": "À sa demande, une pause est prévue du {from} au {until}.",
+  "restHelp": "Seul cet abonné peut écourter la pause, depuis son espace : reprendre lui fait payer une nouvelle période."
  },
  "addr": {
   "title": "Adresse postale",
@@ -848,6 +851,22 @@
    "cutSubject": "Votre accès à {brand} est arrêté",
    "cutTitle": "Votre paiement n’est pas passé",
    "cut": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand} après plusieurs essais : votre accès est arrêté. Vous pouvez régler depuis votre espace abonné pour le retrouver aussitôt."
+  },
+  "stay": {
+   "monthSubject": "Votre mois offert à {brand}",
+   "monthTitle": "Votre mois offert est confirmé",
+   "month": "Votre abonnement à {brand} continue, avec un mois offert. Votre prochain paiement est le {date}.",
+   "pauseSubject": "Votre abonnement à {brand} sera en pause",
+   "pauseTitle": "Votre pause est confirmée",
+   "pause": "Votre accès à {brand} continue jusqu’au {from}, puis votre abonnement est en pause, sans rien à payer. Il reprend tout seul le {until}.",
+   "cheaperSubject": "Votre formule {brand} change",
+   "cheaperTitle": "Votre nouveau prix est confirmé",
+   "cheaper": "À partir du {date}, votre abonnement à {brand} coûte {price}. D’ici là, rien ne change. Il se renouvelle automatiquement jusqu’à votre résiliation.",
+   "price": "Ce paiement sera de {price}.",
+   "free": "Vous pouvez résilier à tout moment dans votre espace abonné.",
+   "soonSubject": "Votre abonnement à {brand} reprend bientôt",
+   "soonTitle": "Votre pause se termine",
+   "soon": "Votre abonnement à {brand} reprend le {date}, avec votre prochain paiement."
   }
  },
  "rem": {
@@ -973,7 +992,9 @@
    "switchPlanned": "Votre changement de formule est programmé.",
    "switchWaiting": "PayPal n’a pas encore confirmé votre changement de formule. D’ici là, votre formule actuelle continue.",
    "methodSaved": "Votre moyen de paiement est à jour.",
-   "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat."
+   "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat.",
+   "monthGiven": "Votre mois offert est enregistré. Merci de rester avec nous.",
+   "pausePlanned": "Votre pause est enregistrée."
   },
   "switch": {
    "year": "Passer à l’annuel",
@@ -1047,7 +1068,36 @@
   "cardCheck": "Quand vous changez de carte, votre banque vérifie 0,50 €, jamais débités.",
   "cardNone": "Aucune carte enregistrée : ajoutez-en une pour que votre abonnement continue.",
   "lateStancer": "Votre dernier paiement n’est pas passé. Réglez-le maintenant pour garder votre accès : la carte utilisée servira aussi pour les suivants.",
-  "payLate": "Régler maintenant"
+  "payLate": "Régler maintenant",
+  "why": {
+   "title": "Pourquoi partez-vous ?",
+   "optional": "Facultatif : vous pouvez résilier ci-dessus sans répondre.",
+   "price": "C’est trop cher",
+   "time": "Je n’ai pas le temps de lire",
+   "content": "Le contenu ne me convient plus",
+   "other": "Une autre raison",
+   "thanks": "Merci. Votre réponse est transmise à {brand} quand vous confirmez la résiliation."
+  },
+  "stay": {
+   "monthTitle": "Un mois offert.",
+   "month": "{brand} vous offre un mois de plus à partir du {from}. Votre prochain paiement, {price}, est repoussé au {date}. Vous pouvez résilier d’ici là.",
+   "monthConfirm": "Accepter le mois offert",
+   "pauseTitle": "Faites une pause.",
+   "pause": "Vous gardez votre accès jusqu’au {date}. Ensuite, ni accès ni paiement pendant la pause. Votre abonnement reprend tout seul, avec un paiement de {price}. Un e-mail vous prévient une semaine avant.",
+   "pauseConfirm": "{n, plural, one {# mois} other {# mois}}, reprise le {date}",
+   "cheaperTitle": "{name}, à {price}.",
+   "cheaper": "Rien à payer aujourd’hui : le nouveau prix commence le {date}, puis se renouvelle automatiquement jusqu’à votre résiliation.",
+   "noPaper": "Vous ne recevrez plus l’édition papier.",
+   "paypal": "PayPal vous demandera d’accepter ce nouveau prix.",
+   "cheaperConfirm": "Passer à cette formule",
+   "planned": "À partir du {date}, vous paierez {price}."
+  },
+  "pause": {
+   "soon": "Actif jusqu’au {from}, puis en pause. Reprise le {until}, avec votre prochain paiement.",
+   "now": "En pause. Reprise le {until}, avec votre prochain paiement.",
+   "undo": "Annuler la pause",
+   "resume": "Reprendre maintenant et payer {price}"
+  }
  },
  "assist": {
   "open": "Une question ?",
@@ -1942,6 +1992,33 @@
    "running": "Des abonnés paient encore par Stancer : sans la clé, leurs renouvellements s’arrêteraient. Arrête plutôt de l’utiliser pour les nouvelles cartes.",
    "failed": "Stancer n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
   }
+ },
+ "retention": {
+  "title": "Quand un abonné résilie",
+  "lead": "Le bouton pour résilier reste en premier, comme la loi le demande. Dessous, ton lecteur peut dire pourquoi et voir ce que tu lui proposes.",
+  "enable": "Demander pourquoi et proposer un geste",
+  "reason": {
+   "price": "Trop cher",
+   "time": "Pas le temps de lire",
+   "content": "Contenu qui ne convient plus",
+   "other": "Autre raison"
+  },
+  "gesture": {
+   "none": "Ne rien proposer",
+   "pause": "Une pause de 1 à 3 mois",
+   "month": "Un mois offert",
+   "cheaper": "L’offre moins chère"
+  },
+  "offer": "Offre moins chère",
+  "choose": "Choisir une offre",
+  "offerHelp": "Pour ne pas la montrer sur ta page, prends une offre réservée à un lien. Elle n’apparaît que pour un lecteur qui paie plus cher par mois.",
+  "rules": "Pause ou mois offert : une fois par an et par abonné, jamais pendant un prix de bienvenue.",
+  "paypal": "Avec PayPal, seule l’offre moins chère peut être proposée.",
+  "needOffer": "Choisis l’offre moins chère, ou un autre geste pour chaque raison.",
+  "saved": "Enregistré.",
+  "results": "Ces 90 derniers jours",
+  "kept": "Restés",
+  "left": "Partis"
  },
  "advice": {
   "subject": {

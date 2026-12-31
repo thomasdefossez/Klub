@@ -49,6 +49,8 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
   // Le prix en cours fait foi : il change avec la formule, la métadonnée de l'abonnement garde celle du départ.
   const current = await offerOf(db, tenantId, item?.price?.metadata?.klubo_offer_id);
   if (existing) {
+    // Suspendu depuis Stripe : la pause choisie par l'abonné ne doit pas rouvrir l'accès à sa fin
+    if (sub.pause_collection) await db.from("subscriber_pauses").delete().eq("subscriber_id", (existing as { id: string }).id).eq("subscription_id", sub.id);
     // La personne paie maintenant par PayPal ou Stancer : la fin de son ancien abonnement Stripe ne lui coupe pas l'accès
     const { paypal_subscription_id: paypal, stancer_subscription_id: stancer } = existing as { paypal_subscription_id: string | null; stancer_subscription_id: string | null };
     if ((paypal || stancer) && status === "cancelled") {
@@ -102,6 +104,7 @@ async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, stat
   if (!subId || !inv.id) return null;
   const { data: s } = await db.from("subscribers").select("id").eq("tenant_id", tenantId).eq("stripe_subscription_id", subId).maybeSingle();
   if (!s) return null;
+  if (status === "paid" && inv.amount_paid === 0 && inv.billing_reason === "subscription_update") return (s as { id: string }).id; // échéance déplacée (pause, mois offert) : rien n'a été payé
   await db.from("payments").upsert(
     {
       tenant_id: tenantId,
