@@ -9,7 +9,7 @@ import { NewDemo } from "@/components/DemoForms";
 export const maxDuration = 30;
 
 const day = (d: string) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
-const opened = (d: Demo) => (d.opens === 0 || !d.last_open_at ? "Pas encore ouverte" : `Ouverte ${d.opens} fois, la dernière le ${day(d.last_open_at)}`);
+const opened = (d: Demo) => (d.opens === 0 || !d.last_open_at ? "Pas encore ouverte" : `Ouverte ${d.opens === 1 ? "une fois," : `${d.opens} fois, la dernière`} le ${day(d.last_open_at)}`);
 
 export default async function DemosPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

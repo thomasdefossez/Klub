@@ -30,7 +30,7 @@ export default async function DemoSheet({ params }: { params: Promise<{ locale: 
             <code className="link">{url}</code>
             <ShareDemo url={url} title={`${d.name} avec son paywall`} />
             <span className="note">Toute personne qui a ce lien voit la démo, sans compte, jusqu&apos;au {when(d.expires_at)}.</span>
-            <b>{d.opens && d.last_open_at ? `Ouverte ${d.opens} fois, la dernière le ${when(d.last_open_at)}` : "Pas encore ouverte"}</b>
+            <b>{d.opens && d.last_open_at ? `Ouverte ${d.opens === 1 ? "une fois," : `${d.opens} fois, la dernière`} le ${when(d.last_open_at)}` : "Pas encore ouverte"}</b>
           </section>
           <DemoStyle key={version} locale={locale} demo={{ id: d.id, name: d.name, primary: d.primary_color, accent: d.accent_color, logo: d.show_logo, hasLogo: !!d.logo_url }} />
           <form action={removeDemo}>
