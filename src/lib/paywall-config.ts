@@ -71,6 +71,8 @@ export async function scriptConfig({ name, subscribeUrl, login, institution, set
     institution,
     // Le script ne demande le droit de lire à Klubo que si le média laisse passer certains visiteurs.
     gate: settings.mode !== "strict" || settings.open_social || settings.open_search,
+    // Un abonné peut offrir l'article qu'il lit
+    gift: settings.gift_per_month > 0,
     keep: settings.keep_paragraphs,
     layout: settings.layout,
     style: {
@@ -115,6 +117,16 @@ export async function scriptConfig({ name, subscribeUrl, login, institution, set
       nlButton: t("nlButton"),
       nlConsent: t("nlConsent", { brand: name }),
       nlError: t("nlError"),
+      giftOffer: t("giftOffer"),
+      giftLink: t("giftLink"),
+      giftCopy: t("giftCopy"),
+      giftCopied: t("giftCopied"),
+      giftSend: t("giftSend"),
+      giftHeadline: t("giftHeadline"),
+      giftSub: t("giftSub", { brand: name }),
+      giftButton: t("giftButton"),
+      giftGone: t("giftGone"),
+      giftVia: t("giftVia", { brand: name }),
     },
   };
 }

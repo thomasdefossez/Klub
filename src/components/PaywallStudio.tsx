@@ -3,7 +3,8 @@ import { startTransition, useActionState, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { savePaywallSettings } from "@/lib/actions/paywall";
-import { FREE_MAX, KEEP_MAX, LAYOUTS, MODES, type PaywallSettings } from "@/lib/paywall-settings";
+import type { GiftStats } from "@/lib/gifts";
+import { FREE_MAX, GIFT_DEFAULT, GIFT_LINK_DAYS, GIFT_MAX, GIFT_SEATS, KEEP_MAX, LAYOUTS, MODES, type PaywallSettings } from "@/lib/paywall-settings";
 import { PaywallPreview } from "@/components/PaywallPreview";
 
 type Texts = { headline: string; message: string; button: string; nl_headline: string };
@@ -20,7 +21,7 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
 }
 
 // Réglages à gauche, vrai rendu à droite. Rien n'est en ligne tant que le média n'a pas enregistré.
-export function PaywallStudio({ initial, defaults, canEdit }: { initial: PaywallSettings; defaults: Texts; canEdit: boolean }) {
+export function PaywallStudio({ initial, defaults, canEdit, gifts }: { initial: PaywallSettings; defaults: Texts; canEdit: boolean; gifts: GiftStats | null }) {
   const t = useTranslations("paywall.set");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -72,6 +73,17 @@ export function PaywallStudio({ initial, defaults, canEdit }: { initial: Paywall
           {(["open_social", "open_search"] as const).map((k) => (
             <label className="chk" key={k}><input type="checkbox" checked={s[k]} onChange={(e) => set({ [k]: e.target.checked })} />{t(k)}</label>
           ))}
+
+          <h2>{t("gift")}</h2>
+          <label className="chk"><input type="checkbox" checked={s.gift_per_month > 0} onChange={(e) => set({ gift_per_month: e.target.checked ? saved.gift_per_month || GIFT_DEFAULT : 0 })} />{t("giftOn")}</label>
+          {s.gift_per_month > 0 && (
+            <>
+              <p className="hint">{t("giftHint", { days: GIFT_LINK_DAYS, seats: GIFT_SEATS })}</p>
+              <strong>{t("giftMax")}</strong>
+              <Stepper label={t("giftMax")} value={s.gift_per_month} min={1} max={GIFT_MAX} onChange={(n) => set({ gift_per_month: n })} />
+            </>
+          )}
+          {!!gifts?.gifts && <p className="s">{t("giftStats", { ...gifts })}</p>}
 
           {s.mode === "newsletter" && (
             <>
