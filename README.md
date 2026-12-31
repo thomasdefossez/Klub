@@ -335,6 +335,16 @@ Un média colle la clé privée de son compte Stancer dans « Mon compte ». Les
 
 Mise en service : appliquer la migration `20261229000049_stancer.sql` **avant** le code. Sans `STANCER_LIVE=1`, tout est en mode test et visible par l'éditeur seul. Le jour du passage au réel, un média relié en test colle sa clé de production, et ses abonnements fictifs disparaissent.
 
+## Conseil du lundi
+
+Chaque lundi, `/api/cron/weekly-advice` (9 h UTC, `CRON_SECRET`) écrit aux propriétaires et admins de chaque média : une seule action, et ce qu'elle peut rapporter. Migration `20261231000073_weekly_advice.sql`, à appliquer **avant** le code.
+
+- **Cinq actions possibles**, la plus grosse somme en jeu l'emporte : rallumer les relances, écrire à ceux qui n'ont pas payé après toutes les relances, prévenir ceux dont la carte expire avant leur prochain paiement (date lue chez Stripe ou Stancer), rattraper ceux qui ont résilié et partent sous 30 jours, réveiller ceux qui ne viennent plus et se renouvellent sous 30 jours.
+- **Le montant** est ce qui reste dû, ou le dernier paiement encaissé de chaque abonné, plafonné au prix actuel de son offre. Un abonné sans paiement encaissé n'est pas compté. Rien de neuf : aucun e-mail.
+- **Pas de répétition** : un abonné n'est pas signalé deux fois pour la même raison en 4 semaines. Un seul conseil par média et par semaine (`weekly_advice`).
+- **Couper** : lien en bas de l'e-mail (sans connexion, signé avec `CRON_SECRET` : changer ce secret périme les anciens liens), ou Mon compte. Chacun pour soi.
+- **Plafond** : 100 e-mails par passage, pour laisser le quota Brevo aux abonnés. Au-delà, les journaux disent combien de médias n'ont rien reçu.
+
 ## Prochaines étapes
 
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.

@@ -7,6 +7,7 @@ import { hasOption } from "@/lib/options";
 import { superpdpOpen } from "@/lib/superpdp";
 import { getPricing } from "@/lib/pricing-server";
 import { removeMember, revokeInvite } from "@/lib/actions/team";
+import { AdviceCard } from "@/components/AdviceCard";
 import { AssistantCard } from "@/components/AssistantCard";
 import { CompanyForm } from "@/components/CompanyForm";
 import { EInvoicingCard } from "@/components/EInvoicingCard";
@@ -46,7 +47,7 @@ export default async function Account({ params, searchParams }: { params: Promis
   const manage = canManageTeam(role);
   const jumps: [string, string][] = [
     ["billing", t("acc.jumpBilling")], ...(stancer ? [["stancer", "Stancer"] as [string, string]] : []), ...(paypal ? [["paypal", "PayPal"] as [string, string]] : []), ...(einvoicing ? [["einvoicing", t("einv.title")] as [string, string]] : []),
-    ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["team", t("acc.team")], ...(manage ? [["company", t("acc.jumpCompany")] as [string, string]] : []), ["language", t("common.language")],
+    ...(assistant ? [["assistant", t("assistSet.title")] as [string, string]] : []), ["mcp", t("mcp.title")], ["team", t("acc.team")], ...(manage ? ([["company", t("acc.jumpCompany")], ["advice", t("advice.card.title")]] as [string, string][]) : []), ["language", t("common.language")],
   ];
   return (
     <>
@@ -103,6 +104,7 @@ export default async function Account({ params, searchParams }: { params: Promis
                 <CompanyForm initial={{ legal_name: tenantQ.data?.legal_name ?? "", siren: tenantQ.data?.siren ?? "", vat_number: tenantQ.data?.vat_number ?? "" }} />
               </section>
             )}
+            {manage && <AdviceCard tenantId={tenant.id} locale={locale} />}
             <LanguageCard locale={locale} />
           </>
         }
