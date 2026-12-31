@@ -16,12 +16,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // L'aperçu du paywall est la seule réponse affichée dans un cadre, et seulement par Klubo (sa CSP le redit).
-      { source: "/api/paywall/preview", headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "Referrer-Policy", value: "no-referrer" }] },
+      // Les aperçus du paywall sont les seules réponses affichées dans un cadre, et seulement par Klubo (leur CSP le redit).
+      ...["/api/paywall/preview", "/api/demo/:id"].map((source) => ({ source, headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "Referrer-Policy", value: "no-referrer" }] })),
+      // Le lien d'une démo suffit à l'ouvrir : il ne part vers aucun autre site.
+      { source: "/:locale/demo/:id", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
     ];
   },
   // Lus par le serveur pour construire l'aperçu : à embarquer avec la fonction.
-  outputFileTracingIncludes: { "/api/paywall/preview": ["./public/paywall.js", "./src/preview/frame.js"] },
+  outputFileTracingIncludes: Object.fromEntries(["/api/paywall/preview", "/api/demo/[[]id[]]"].map((route) => [route, ["./public/paywall.js", "./src/preview/frame.js"]])),
 };
 
 export default createNextIntlPlugin("./src/i18n/request.ts")(nextConfig);
