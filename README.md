@@ -92,6 +92,7 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 
 - **Lecture de l'adresse** (`src/lib/safe-fetch.ts`) : ports web et IPv4 publiques seulement ; l'IP contrôlée est celle utilisée pour la connexion, et chaque redirection est revérifiée. 12 secondes et 3 Mo au plus.
 - **Affichage** (`/api/paywall/preview`) : cadre isolé sans accès aux cookies de Klubo, scripts du site retirés et interdits par la CSP, aucun formulaire. La réponse ne s'ouvre pas en dehors de Klubo.
+- **Site d'exemple** (bouton « Voir un exemple ») : un article inventé, au nom du média, sans adresse à saisir. Textes dans `paywall.preview.demo.*` ; « | » sépare les paragraphes, les rubriques et les titres.
 - Limites : un site qui bloque les robots, ou dont le texte n'apparaît qu'avec du JavaScript, ne peut pas être montré. Le paywall s'affiche alors sur une page d'exemple.
 
 ## Activité d'un abonné

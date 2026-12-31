@@ -437,7 +437,19 @@
    "frame": "Vorschau deiner Paywall",
    "shown": "Gezeigter Artikel: {title}",
    "note": "Das ist eine starre Kopie deiner Seite: Werbung, Videos und manche Schriften können fehlen.",
-   "demoTitle": "Der Titel deines Artikels",
+   "demo": {
+    "sections": "Aktuelles|Region|Kultur|Sport|Meinung",
+    "subscribe": "Abonnieren",
+    "kicker": "Region",
+    "title": "Nach zweiundvierzig Jahren darf im Fluss wieder gebadet werden",
+    "lead": "Saubereres Wasser, markierte Bereiche und Rettungsschwimmer: Die Stadt setzt im Sommer auf ihre Ufer.",
+    "body": "Schon früh am Morgen warteten einige Dutzend Einwohner auf dem Steg, das Handtuch über der Schulter. Punkt acht Uhr wurde das Seil entfernt.|„Ich habe hier als Kind schwimmen gelernt, vor dem Verbot“, erzählt eine pensionierte Lehrerin, noch tropfnass. „Ich hätte nie gedacht, dass ich wiederkomme.“|Zweiundvierzig Jahre lang war das Baden verboten. Verschmutzung, Schiffsverkehr und ein Sommer mit vielen Unfällen hatten die Stadt dazu gebracht, Zäune aufzustellen.|Die Wende kam vor sechs Jahren, als die alte Kanalisation endlich vom Regenwasser getrennt wurde. Innerhalb von zwei Saisons wurden die Messwerte besser.|Seitdem wird das Wasser von Mai bis September jeden Morgen untersucht. Die Ergebnisse hängen vor der Öffnung am Eingang und stehen auf der Website der Stadt.|Drei Bereiche sind markiert: einer für Kinder, einer für Schwimmer und einer für alle, die sich nur abkühlen wollen. Rettungsschwimmer sind bis zwanzig Uhr im Dienst.|Das Projekt war günstiger als ein neues Schwimmbad, betont die Stadt. Der größte Teil floss in die Stege, die Duschen und die Bepflanzung der Ufer.|Nicht alle sind überzeugt. Angler sorgen sich um die Laichplätze, manche Anwohner fürchten den Lärm an heißen Abenden.|Ein Ausschuss aus Einwohnern, Anglern und Geschäftsleuten trifft sich jeden Monat, um die Öffnungszeiten anzupassen.|Die Cafés am Ufer spüren den Unterschied bereits. Eines hat die Zahl seiner Tische verdoppelt und zwei Personen für die Saison eingestellt.|Andere Städte am Fluss schauen genau hin. Zwei von ihnen möchten die Anlage noch vor Ende des Sommers besichtigen.|Wenn das Wetter mitspielt, wird am letzten Samstag im August das Nachtbaden im Laternenlicht erprobt.",
+    "more": "Auch interessant",
+    "others": "Der Nachtzug fährt wieder an der Küste|Ein Dorf eröffnet sein Kino neu, Sitz für Sitz|Bäcker entdecken vergessene Weizensorten"
+   },
+   "try": "Beispiel ansehen",
+   "tryTitle": "Deine Paywall auf einer Beispielseite",
+   "tryNote": "Der Artikel ist erfunden. Gezeigt werden die Einstellungen dieser Seite, auch wenn du sie noch nicht gespeichert hast.",
    "issue": {
     "badUrl": "Diese Adresse kann nicht gelesen werden. Prüfe sie: Sie sollte aussehen wie www.meineseite.de.",
     "notFound": "Unter dieser Adresse gibt es keine Seite. Prüfe die Schreibweise.",

@@ -64,14 +64,27 @@ async function frame({ nonce, html, base, data }: Frame) {
 export const sitePreview = (nonce: string, page: { url: URL; html: string }, config: unknown, lang: string) =>
   frame({ nonce, html: page.html, base: page.url, data: { config, lang, url: page.url.href } });
 
-/** Page d'exemple : ce que l'on montre avant qu'une adresse soit saisie, ou quand un site refuse la lecture. */
-export const demoPreview = (nonce: string, config: unknown, lang: string, title: string) => {
-  const p = (...w: number[]) => `<p>${w.map((n) => `<i style="width:${n}%"></i>`).join("")}</p>`;
-  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta name="viewport" content="width=device-width"><style>
-body{margin:0;background:#fff;color:#1a1a1a;font:17px/1.6 Georgia,serif}main{max-width:720px;margin:0 auto;padding:36px 24px}
-h1{font-size:36px;line-height:1.15;margin:0 0 22px}figure{margin:0 0 26px;height:220px;border-radius:6px;background:linear-gradient(135deg,#d9dde3,#b9c0ca)}
-p{margin:0 0 24px}i{display:block;height:11px;margin:0 0 12px;border-radius:6px;background:#d4d7dc}@media(max-width:600px){h1{font-size:28px}figure{height:160px}}
-</style></head><body><main><h1>${attr(title)}</h1><figure></figure><article data-klubo-locked>${p(100, 96, 99, 62)}${p(98, 100, 94, 97, 41)}${p(100, 97, 95, 99)}</article></main></body></html>`;
+export type DemoPage = { site: string; sections: string[]; subscribe: string; kicker: string; title: string; lead: string; body: string[]; more: string; others: string[] };
+
+// Dessin de l'article d'exemple : un fleuve, un ponton, des collines. Aucune image à charger, aucun droit à demander.
+const SCENE = `<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#F6D9B8" d="M0 0h800v300H0z"/><circle cx="600" cy="92" r="40" fill="#FFF3DC"/><path fill="#B9C6B4" d="M0 150q130-78 270-22t260-16 270 24v80H0z"/><path fill="#8FA68F" d="M0 172q160-50 330-8t470-10v60H0z"/><path fill="#5E8FA3" d="M0 188h800v112H0z"/><g fill="none" stroke="#8DB6C4" stroke-width="4" stroke-linecap="round"><path d="M60 218h90M230 244h130M520 214h110M650 256h90M420 280h100M90 276h70"/></g><path fill="#7A5A41" d="M0 236h250v14H0zM30 250h10v50H30zM120 250h10v50h-10zM210 250h10v50h-10z"/><g fill="#2F3E46"><circle cx="150" cy="184" r="9"/><path d="M141 195h18v41h-18z"/><circle cx="190" cy="190" r="8"/><path d="M182 200h16v36h-16zM440 228a9 9 0 0 1 18 0zM572 246a9 9 0 0 1 18 0z"/></g></svg>`;
+
+/** Site d'exemple au nom du média, avec un article inventé : avant qu'une adresse soit saisie, ou quand un site refuse la lecture. */
+export const demoPreview = (nonce: string, config: unknown, lang: string, d: DemoPage) => {
+  const all = (items: string[], tag: string) => items.map((x) => `<${tag}>${attr(x)}</${tag}>`).join("");
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta name="viewport" content="width=device-width"><title>${attr(d.title)}</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1a1a1a;font:18px/1.65 Georgia,serif}
+header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid #1a1a1a}.top{position:relative;max-width:1120px;margin:0 auto;padding:14px 24px;text-align:center;font-size:34px;line-height:1.15;font-weight:700;overflow-wrap:anywhere}
+.top b{position:absolute;right:24px;top:50%;transform:translateY(-50%);padding:9px 16px;background:#1a1a1a;color:#fff;font:700 14px/1.2 system-ui,sans-serif}
+nav{display:flex;justify-content:center;gap:32px;padding:11px 24px;border-top:1px solid #ddd;font:600 14px/1.3 system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.cols{display:grid;grid-template-columns:minmax(0,720px) 280px;gap:64px;justify-content:center;padding:30px 24px 60px}
+small{font:700 13px/1 system-ui,sans-serif;color:#a3341f;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:40px;line-height:1.14;margin:10px 0 14px}.lead{font-size:20px;line-height:1.5;color:#444;margin:0 0 22px}svg{display:block;width:100%;height:190px;margin:0 0 26px}p{margin:0 0 22px}
+aside{position:sticky;top:136px;border-top:3px solid #1a1a1a;align-self:start;padding-top:14px}aside strong{font:700 15px/1.3 system-ui,sans-serif}aside p{margin:0;padding:14px 0;border-bottom:1px solid #ddd;font-size:17px;line-height:1.35}
+@media(max-width:760px){.top{padding:14px 18px;font-size:26px}.top b{display:none}nav{justify-content:flex-start;gap:22px;padding:10px 18px}.cols{display:block;padding:22px 18px 40px}h1{font-size:29px}.lead{font-size:18px}svg{height:150px}aside{position:static;margin-top:36px}}
+</style></head><body><header><div class="top">${attr(d.site)}<b>${attr(d.subscribe)}</b></div><nav>${all(d.sections, "span")}</nav></header>
+<div class="cols"><main><small>${attr(d.kicker)}</small><h1>${attr(d.title)}</h1><div class="lead">${attr(d.lead)}</div>${SCENE}<article data-klubo-locked>${all(d.body, "p")}</article></main>
+<aside><strong>${attr(d.more)}</strong>${all(d.others, "p")}</aside></div></body></html>`;
   return frame({ nonce, html, data: { config, lang, demo: true } });
 };
 

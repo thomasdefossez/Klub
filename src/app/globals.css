@@ -224,6 +224,13 @@ details>summary{cursor:pointer;font-weight:700}
 .pv-stage[aria-busy=true] iframe{opacity:.25}
 .pv-device[aria-pressed=true]{background:var(--ink);color:var(--yel)}
 .pv-shown{overflow-wrap:anywhere}
+.pv-form .chip{height:52px;padding:0 20px}
+.pv-dialog{width:min(1360px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;border:var(--b);border-radius:24px;background:#fff;color:var(--ink)}
+.pv-dialog::backdrop{background:rgb(27 18 56/.6)}
+.pv-window{display:flex;flex-direction:column;gap:12px;height:100%;padding:18px 20px}.pv-window .chip{height:44px;padding:0 14px}.pv-window .hint{margin:0}
+.pv-head{flex-wrap:nowrap}.pv-head .chip{flex:none}
+.pv-window .pv-stage{flex:1;min-height:0}.pv-bar{flex-wrap:wrap;gap:10px 24px;align-items:center}
+@media(max-width:560px){.pv-dialog{width:100vw;height:100dvh;border:0;border-radius:0}.pv-window{padding:12px}.pv-head h2{font-size:18px}}
 /* Espace éditeur */
 .clients{width:100%;min-width:680px;border-collapse:collapse}
 .clients th,.clients td{padding:12px 10px;text-align:left;border-top:2px dashed #CFC4F5}

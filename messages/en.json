@@ -437,7 +437,19 @@
    "frame": "Preview of your paywall",
    "shown": "Article shown: {title}",
    "note": "This is a still copy of your page: ads, videos and some fonts may be missing.",
-   "demoTitle": "Your article’s title",
+   "demo": {
+    "sections": "News|Region|Culture|Sport|Opinion",
+    "subscribe": "Subscribe",
+    "kicker": "Region",
+    "title": "After forty-two years, the river opens to swimmers again",
+    "lead": "Cleaner water, marked areas and lifeguards: the town is betting on its banks to get through the summer.",
+    "body": "Early this morning, a few dozen residents were already waiting on the landing stage, towels over their shoulders. At eight o’clock sharp, the rope was lifted.|“I learned to swim here as a child, before the ban,” says a retired teacher, still dripping. “I never thought I would come back.”|The water had been closed to swimmers for forty-two years. Pollution, river traffic and one summer of repeated accidents had convinced the town to put up fences.|The turning point came six years ago, when the old sewers were finally separated from the rainwater network. Within two seasons, the readings improved.|Since then, samples have been taken every morning from May to September. Results are posted at the entrance and on the town’s website before opening.|Three areas are marked out: one for children, one for lane swimmers and one for those who simply want to cool off. Lifeguards are on duty until eight in the evening.|The project cost less than a new swimming pool, the town points out. Most of the budget went into the pontoons, the showers and the replanting of the banks.|Not everyone is convinced. Anglers fear for the spawning grounds, and some local residents worry about noise on hot evenings.|A committee bringing together residents, anglers and shopkeepers will meet each month to adjust the opening hours.|The cafés on the quay are already seeing the difference. One of them has doubled its number of tables and taken on two people for the season.|Other towns along the river are watching closely. Two of them have asked to visit the site before the end of the summer.|If the weather holds, night swimming will be tested on the last Saturday of August, by lantern light.",
+    "more": "Also worth reading",
+    "others": "The night train is back on the coast line|A village reopens its cinema, one seat at a time|Bakers turn to forgotten wheat"
+   },
+   "try": "See an example",
+   "tryTitle": "Your paywall on an example site",
+   "tryNote": "The article is made up. The settings shown are those on the page, even if you haven’t saved them yet.",
    "issue": {
     "badUrl": "This address can’t be read. Check it: it should look like www.mysite.com.",
     "notFound": "No page at this address. Check the spelling.",

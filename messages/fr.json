@@ -437,7 +437,19 @@
    "frame": "Aperçu de ton paywall",
    "shown": "Article affiché : {title}",
    "note": "C’est une copie figée de ta page : publicités, vidéos et certaines polices peuvent manquer.",
-   "demoTitle": "Le titre de ton article",
+   "demo": {
+    "sections": "Actualité|Région|Culture|Sport|Idées",
+    "subscribe": "S’abonner",
+    "kicker": "Région",
+    "title": "Après quarante-deux ans, le fleuve rouvre à la baignade",
+    "lead": "Eau plus propre, zones délimitées et sauveteurs : la ville mise sur ses berges pour passer l’été.",
+    "body": "Tôt ce matin, quelques dizaines d’habitants attendaient déjà sur le ponton, la serviette sur l’épaule. À huit heures précises, la corde a été levée.|« J’ai appris à nager ici, enfant, avant l’interdiction, raconte une institutrice à la retraite, encore ruisselante. Je ne pensais pas y revenir un jour. »|La baignade était interdite depuis quarante-deux ans. La pollution, le passage des bateaux et un été d’accidents à répétition avaient convaincu la ville de poser des barrières.|Le tournant date d’il y a six ans, quand les vieux égouts ont enfin été séparés des eaux de pluie. En deux saisons, les relevés se sont améliorés.|Depuis, l’eau est analysée chaque matin, de mai à septembre. Les résultats sont affichés à l’entrée et sur le site de la ville avant l’ouverture.|Trois zones sont délimitées : une pour les enfants, une pour les nageurs et une pour ceux qui veulent simplement se rafraîchir. Des sauveteurs veillent jusqu’à vingt heures.|Le projet a coûté moins cher qu’une piscine neuve, souligne la mairie. L’essentiel du budget est allé aux pontons, aux douches et à la végétation des berges.|Tout le monde n’est pas convaincu. Les pêcheurs craignent pour les frayères, et des riverains redoutent le bruit les soirs de forte chaleur.|Un comité réunissant habitants, pêcheurs et commerçants se retrouvera chaque mois pour ajuster les horaires.|Les cafés du quai voient déjà la différence. L’un d’eux a doublé son nombre de tables et embauché deux personnes pour la saison.|D’autres villes au bord du fleuve observent de près. Deux d’entre elles ont demandé à visiter le site avant la fin de l’été.|Si le temps le permet, une baignade nocturne sera testée le dernier samedi d’août, à la lueur des lampions.",
+    "more": "À lire aussi",
+    "others": "Le train de nuit revient sur la ligne de la côte|Un village rouvre son cinéma, fauteuil après fauteuil|Les boulangers reviennent aux blés oubliés"
+   },
+   "try": "Voir un exemple",
+   "tryTitle": "Ton paywall sur un site d’exemple",
+   "tryNote": "L’article est inventé. Les réglages montrés sont ceux de la page, même si tu ne les as pas encore enregistrés.",
    "issue": {
     "badUrl": "Cette adresse ne peut pas être lue. Vérifie-la : elle doit ressembler à www.monsite.fr.",
     "notFound": "Aucune page à cette adresse. Vérifie l’orthographe.",

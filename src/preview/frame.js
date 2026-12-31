@@ -99,7 +99,9 @@
     if (!box || moved) return;
     // Pas de scrollIntoView : il ferait aussi défiler la page Klubo autour du cadre.
     var r = box.getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top - Math.max(80, (innerHeight - r.height) / 2), behavior: "instant" });
+    // Site d'exemple : bloc en bas de l'écran, pour voir le plus de page possible au-dessus.
+    var gap = innerHeight - r.height;
+    scrollTo({ top: scrollY + r.top - Math.max(80, opts.demo ? gap - 24 : gap / 2), behavior: "instant" });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
