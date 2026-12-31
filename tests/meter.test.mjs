@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { csvCell } from "../src/lib/csv.ts";
-import { articleKey, decide, monthOf, origin } from "../src/lib/meter.ts";
+import { articleKey, decide, monthOf, origin, withGift } from "../src/lib/meter.ts";
 
 const T = "media-1";
 const rules = (o = {}) => ({ mode: "metered", free_articles: 2, open_social: false, open_search: false, ...o });
@@ -48,4 +48,24 @@ test("article : le suivi publicitaire ne compte pas, le numéro d'article si", (
 test("CSV : guillemets et formules neutralisés", () => {
   assert.equal(csvCell('a"b'), '"a""b"');
   assert.equal(csvCell("=cmd|x@y.fr"), `"'=cmd|x@y.fr"`);
+});
+
+test("article offert par un abonné : celui-là seulement, même en mode strict, puis expire", () => {
+  const now = new Date("2026-12-31T10:00:00Z");
+  const later = (d) => new Date(now.getTime() + d * 86400_000);
+  const strict = { mode: "strict", free_articles: 3, open_social: false, open_search: false };
+  const v = withGift("t1", null, articleKey("/budget"), 30, now);
+  assert.deepEqual(decide("t1", strict, v, { page: "/budget?utm_source=x" }, now), { access: true, reason: "gift" });
+  assert.equal(decide("t1", strict, v, { page: "/budget" }, later(30)).access, true);
+  assert.equal(decide("t1", strict, v, { page: "/budget" }, later(31)).access, false);
+  assert.equal(decide("t1", strict, v, { page: "/autre" }, now).access, false);
+  assert.equal(decide("t2", strict, v, { page: "/budget" }, now).access, false);
+  // Le compteur d'articles offerts par le média n'efface pas le cadeau, et le cadeau ne le consomme pas
+  const free = decide("t1", { ...strict, mode: "metered" }, v, { page: "/autre" }, now).visitor;
+  assert.equal(free.p.length, 1);
+  assert.equal(decide("t1", strict, free, { page: "/budget" }, now).reason, "gift");
+  // Le cookie reste petit
+  let many = v;
+  for (let i = 0; i < 30; i++) many = withGift("t1", many, articleKey(`/a${i}`), 30, now);
+  assert.equal(many.g.length, 10);
 });
