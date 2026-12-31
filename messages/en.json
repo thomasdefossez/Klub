@@ -166,6 +166,29 @@
   "over": "You’ve passed the free threshold.",
   "finish": "Finish setting up"
  },
+ "launch": {
+  "title": "Ready to launch?",
+  "count": "{n} of {total}",
+  "done": "done",
+  "todo": "to do",
+  "payment": {
+   "title": "Connect payments",
+   "how": "With Stripe, to take cards.",
+   "or": "Or with:"
+  },
+  "offer": {
+   "title": "Create a plan",
+   "how": "A price, monthly or yearly."
+  },
+  "page": {
+   "title": "Design your page",
+   "how": "Your colours, your logo, your words."
+  },
+  "paywall": {
+   "title": "Install the paywall",
+   "how": "Ticks when a locked article opens on your site."
+  }
+ },
  "subs": {
   "search": "Search subscribers",
   "total": "{n, plural, one {# subscriber} other {# subscribers}}",

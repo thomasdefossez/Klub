@@ -195,6 +195,13 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .trend{font-size:13px;font-weight:700;color:var(--mute)}.trend.up{color:#0B7A4B}.trend.down{color:var(--err)}
 @media(max-width:600px){.chart text{font-size:20px}}
 .chart .dot{transition:r .18s var(--out)}.chart .pt:hover .dot{r:7}
+/* « Prêt à lancer ? » : une étape par colonne, une par ligne sur téléphone */
+.launch ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.launch li{position:relative;display:flex;gap:10px;padding:12px;border:2px solid var(--ink);border-radius:18px}.launch li.next{background:var(--cream)}.launch li.ok{border-color:#CFC4F5}
+.launch li:not(.ok):hover{box-shadow:0 4px 0 var(--ink)}
+.launch li>div{flex:1}.launch li div>a{font-weight:700;text-decoration:none}.launch li div>a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.launch li p{margin-top:2px}.launch li p a{position:relative;font-weight:700}
+.tick{width:24px;height:24px;flex:none;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#fff}.ok>.tick{background:var(--mint)}
 /* Tableau de bord animé. Tout part de l'état final : sans animation (réglage de l'appareil, impression), rien ne manque. */
 .kpi b{clip-path:inset(-4px 0)}.roll{white-space:nowrap}.roll span{display:inline-block;animation:rise .6s var(--out) calc(var(--d) + var(--i)*45ms) both}
 .chart .line{stroke-dasharray:1;animation:draw var(--draw) cubic-bezier(.3333,.6667,.6667,1) both} /* = t(2 - t), pour rester calé sur les points */

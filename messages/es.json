@@ -166,6 +166,29 @@
   "over": "Has superado el umbral gratuito.",
   "finish": "Terminar la configuración"
  },
+ "launch": {
+  "title": "¿Todo listo para lanzar?",
+  "count": "{n} de {total}",
+  "done": "hecho",
+  "todo": "pendiente",
+  "payment": {
+   "title": "Conectar los pagos",
+   "how": "Con Stripe, para cobrar con tarjeta.",
+   "or": "O con:"
+  },
+  "offer": {
+   "title": "Crear una oferta",
+   "how": "Un precio, al mes o al año."
+  },
+  "page": {
+   "title": "Personalizar tu página",
+   "how": "Tus colores, tu logo, tus palabras."
+  },
+  "paywall": {
+   "title": "Instalar el paywall",
+   "how": "Se marca cuando un artículo reservado se abre en tu sitio."
+  }
+ },
  "subs": {
   "search": "Buscar un suscriptor",
   "total": "{n, plural, one {# suscriptor} other {# suscriptores}}",

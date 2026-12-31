@@ -166,6 +166,29 @@
   "over": "Du hast die Gratisgrenze überschritten.",
   "finish": "Einrichtung abschließen"
  },
+ "launch": {
+  "title": "Bereit zum Start?",
+  "count": "{n} von {total}",
+  "done": "erledigt",
+  "todo": "offen",
+  "payment": {
+   "title": "Zahlung verbinden",
+   "how": "Mit Stripe, für Kartenzahlungen.",
+   "or": "Oder mit:"
+  },
+  "offer": {
+   "title": "Ein Angebot erstellen",
+   "how": "Ein Preis, pro Monat oder Jahr."
+  },
+  "page": {
+   "title": "Deine Seite gestalten",
+   "how": "Deine Farben, dein Logo, deine Worte."
+  },
+  "paywall": {
+   "title": "Paywall einbauen",
+   "how": "Wird abgehakt, sobald ein gesperrter Artikel auf deiner Website geöffnet wird."
+  }
+ },
  "subs": {
   "search": "Abonnent suchen",
   "total": "{n, plural, one {# Abonnent} other {# Abonnenten}}",
