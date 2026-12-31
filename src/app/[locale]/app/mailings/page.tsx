@@ -30,6 +30,11 @@ export default async function Mailings({ params, searchParams }: { params: Promi
     supabase.from("offers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("print", true),
   ]);
   const carriers = (await canDeliver(tenant.id, role)) ? (await getCarriers(tenant.id)).filter((c) => c.active) : null;
+  // Portés par envoi ; le reste est posté
+  const rounds = carriers && data?.length ? await supabase.from("mailing_rounds").select("mailing_id, copies").in("mailing_id", data.map((m) => m.id)) : null;
+  if (rounds?.error) throw new Error(`mailing rounds: ${rounds.error.code}`);
+  const carried = new Map<string, number>();
+  for (const r of rounds?.data ?? []) carried.set(r.mailing_id, (carried.get(r.mailing_id) ?? 0) + r.copies);
   const reports = (open ?? []) as unknown as Report[];
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER));
@@ -82,7 +87,7 @@ export default async function Mailings({ params, searchParams }: { params: Promi
                 {data.map((m) => (
                   <Link key={m.id} className="li" href={`/${locale}/app/mailings/${m.id}`}>
                     <span className="ship-who"><b>{m.title}</b><br /><span className="s">{f.dateTime(new Date(`${m.ship_on}T12:00:00Z`), { dateStyle: "long", timeZone: "UTC" })}</span></span>
-                    {m.copies !== null && <span>{t("mailing.copies", { n: m.copies })}</span>}
+                    {m.copies !== null && <span>{carried.has(m.id) ? t("mailing.ways", { posted: m.copies - carried.get(m.id)!, carried: carried.get(m.id)! }) : t("mailing.copies", { n: m.copies })}</span>}
                     <span className={`tag ${m.status === "ready" ? "active" : "pending"}`}>{t(`mailing.status.${m.status}`)}</span>
                   </Link>
                 ))}

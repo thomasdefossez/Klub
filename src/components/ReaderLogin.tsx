@@ -6,10 +6,11 @@ import { Submit } from "@/components/Submit";
 
 const ERR = { invalidEmail: "reader.invalidEmail", tooMany: "pw.tooMany", unavailable: "pw.unavailable", badCode: "pw.badCode" } as const;
 
-export function ReaderLogin({ slug }: { slug: string }) {
+/** `login` : une autre connexion par code que celle de l'espace abonné (page du pass commun). `slug` lui est transmis tel quel. */
+export function ReaderLogin({ slug, login = readerLogin }: { slug: string; login?: (state: LoginState, fd: FormData) => Promise<LoginState> }) {
   const t = useTranslations();
   const locale = useLocale();
-  const [state, action] = useActionState<LoginState, FormData>(readerLogin, { step: "email" });
+  const [state, action] = useActionState<LoginState, FormData>(login, { step: "email" });
   const code = state.step === "code";
   return (
     <div className="pub-card pub-narrow">

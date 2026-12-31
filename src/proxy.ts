@@ -150,7 +150,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const section = pathname.split("/")[2];
-  if (isLocale(first) && (section === "app" || section === "admin" || section === "admin-code" || section === "onboarding" || section === "reset") && !userId) {
+  if (isLocale(first) && (section === "app" || section === "admin" || section === "admin-code" || section === "onboarding" || section === "reader" || section === "reset") && !userId) {
     const url = request.nextUrl.clone();
     url.pathname = section === "reset" ? `/${first}/forgot` : `/${first}/login`;
     url.search = "";

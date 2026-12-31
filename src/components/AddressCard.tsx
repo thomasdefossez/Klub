@@ -19,21 +19,26 @@ const TAG: Record<AddressStatus, string> = { ok: "active", review: "pending", no
 async function Delivery({ subscriberId, tenantId, locale }: { subscriberId: string; tenantId: string; locale: Locale }) {
   if (!(await canDeliver(tenantId, "manager"))) return null;
   const supabase = await createClient();
-  const [t, all, { data, error }] = await Promise.all([getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle()]);
+  const [t, all, { data, error }, offer] = await Promise.all([getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle(),
+    supabase.from("subscribers").select("offers(print_by)").eq("id", subscriberId).eq("tenant_id", tenantId).maybeSingle()]);
+  if (offer.error) throw new Error(`delivery offer: ${offer.error.code}`);
   if (error) throw new Error(`delivery of: ${error.code}`);
-  const d = data as { carrier_id: string | null; manual: boolean } | null;
+  const by = (offer.data?.offers as unknown as { print_by: string } | null)?.print_by;
+  const found = data as { carrier_id: string | null; manual: boolean } | null;
+  // Offre portée seulement, et aucun porteur ne passe : mis de côté à l'envoi
+  const d = found && { ...found, away: by === "carrier" && !found.manual && !found.carrier_id };
   const carriers = all.filter((c) => c.active);
   if (!d || !carriers.length) return null;
   const value = !d.manual ? "auto" : d.carrier_id ?? "post";
-  const now = d.carrier_id ? carriers.find((c) => c.id === d.carrier_id)?.name ?? "" : t("post");
+  const now = d.carrier_id ? carriers.find((c) => c.id === d.carrier_id)?.name ?? "" : d.away ? t("nobody") : t("post");
   return <ServedBy key={value} subscriber={subscriberId} value={value} auto={d.manual ? t("auto") : t("autoNow", { name: now })} carriers={carriers.map(({ id, name }) => ({ id, name }))} />;
 }
 
-// Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non.
+// Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non. Rien sans l'option « Envois papier ».
 export async function AddressCard({ subscriberId, tenantId, locale, edit, name }: { subscriberId: string; tenantId: string; locale: Locale; edit: boolean; /** prénom et nom, utilisés sur l'enveloppe à défaut d'un autre destinataire */ name: string }) {
+  if (!(await hasOption(tenantId, "print"))) return null;
   const t = await getTranslations({ locale, namespace: "addr" });
   const supabase = await createClient();
-  const print = await hasOption(tenantId, "print");
   const { data } = await supabase.from("subscriber_addresses")
     .select("recipient, line1, line2, postcode, city, country, status, reason, std_line1, std_postcode, std_city, insee")
     .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).maybeSingle();
@@ -54,7 +59,7 @@ export async function AddressCard({ subscriberId, tenantId, locale, edit, name }
           <div className="addr">
             <div className="addr-in">
               <span className="s">{t("entered")}</span>
-              <span>{print && a.recipient && <>{a.recipient}<br /></>}{a.line1}{a.line2 && <><br />{a.line2}</>}<br />{a.postcode} {a.city}{country && <><br />{country}</>}</span>
+              <span>{a.recipient && <>{a.recipient}<br /></>}{a.line1}{a.line2 && <><br />{a.line2}</>}<br />{a.postcode} {a.city}{country && <><br />{country}</>}</span>
             </div>
             {std && (
               <div className={`addr-std ${a.status}`}>
@@ -68,8 +73,8 @@ export async function AddressCard({ subscriberId, tenantId, locale, edit, name }
         </>
       ) : <p className="note" style={{ margin: 0 }}>{t("empty")}</p>}
       {/* La clé remet le formulaire à zéro après chaque enregistrement */}
-      {edit && <AddressForm key={a ? JSON.stringify(a) : "new"} id={subscriberId} address={a} print={print} name={name} />}
-      {edit && a && print && <Delivery subscriberId={subscriberId} tenantId={tenantId} locale={locale} />}
+      {edit && <AddressForm key={a ? JSON.stringify(a) : "new"} id={subscriberId} address={a} name={name} />}
+      {edit && a && <Delivery subscriberId={subscriberId} tenantId={tenantId} locale={locale} />}
     </section>
   );
 }

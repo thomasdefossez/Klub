@@ -9,6 +9,26 @@ import { FetchError, fetchPage, parseSite } from "@/lib/safe-fetch";
 
 const BUDGET_MS = 12_000;
 
+// Contenu venu d'un autre site : origine isolée (sandbox sans allow-same-origin), aucun script sauf le nôtre, aucun envoi.
+// « forms » : le formulaire de connexion du paywall répond, mais form-action interdit toujours l'envoi.
+const csp = (nonce: string, forms: boolean) =>
+  [
+    `sandbox allow-scripts${forms ? " allow-forms" : ""}`,
+    "default-src 'none'",
+    `script-src 'nonce-${nonce}'`,
+    "style-src https: 'unsafe-inline'",
+    "img-src https: data:",
+    "font-src https: data:",
+    "form-action 'none'",
+    "frame-ancestors 'self'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+
+/** Uniquement dans un cadre d'une page de Klubo : l'adresse seule n'affiche jamais un autre site sous le nom de Klubo. */
+export const inOwnFrame = (h: Headers) => h.get("sec-fetch-dest") === "iframe" && h.get("sec-fetch-site") === "same-origin";
+export const previewResponse = (nonce: string, html: string, forms = false) =>
+  new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp(nonce, forms), "Cache-Control": "private, no-store" } });
+
 /** Page d'article à montrer pour l'adresse saisie : l'article lui-même, ou le premier trouvé depuis l'accueil. */
 export async function findArticle(raw: string): Promise<{ url: URL; html: string }> {
   const start = parseSite(raw);
@@ -31,15 +51,31 @@ export async function findArticle(raw: string): Promise<{ url: URL; html: string
   return page;
 }
 
+// Une page piégée ne doit pas occuper le serveur : chaque expression ci-dessous lit la page une seule fois.
+const hasDoctype = (html: string) => /<!doctype/i.test(html.slice(0, 2000));
+function dropScripts(html: string) {
+  const open = /<script\b/gi, close = /<\/script\s*>/gi;
+  let out = "", at = 0;
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    out += html.slice(at, m.index);
+    close.lastIndex = m.index;
+    if (!close.exec(html)) return out; // jamais refermé : pour un navigateur aussi, tout le reste est du script
+    open.lastIndex = at = close.lastIndex;
+  }
+  return out + html.slice(at);
+}
+
 // Retire ce qui gênerait l'aperçu. Ce n'est pas le verrou de sécurité : c'est la CSP, qui n'exécute que notre script.
 function clean(html: string) {
-  return html
+  return dropScripts(html.slice(0, html.lastIndexOf(">") + 1))
     .replace(/<!doctype[^>]*>/i, "")
-    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, "")
-    .replace(/<meta\b[^>]*http-equiv[^>]*>/gi, "")
+    .replace(/<meta\b[^>]*>/gi, (tag) => (/http-equiv/i.test(tag) ? "" : tag))
     .replace(/<base\b[^>]*>/gi, "")
     .replace(/<link\b[^>]*>/gi, (tag) => tag.replace(/\s(crossorigin|integrity)(\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?/gi, ""));
 }
+
+/** Copie d'une page à garder : sans ses scripts, et sans le caractère nul que la base refuse. */
+export const snapshot = (html: string) => ((hasDoctype(html) ? "<!DOCTYPE html>" : "") + clean(html)).replace(/\u0000/g, "");
 
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // Dans une balise <script>, « < » est toujours écrit \u003c : rien ne peut la refermer.
@@ -53,7 +89,7 @@ type Frame = { nonce: string; html: string; base?: URL; data: Record<string, unk
 async function frame({ nonce, html, base, data }: Frame) {
   const [boot, paywall] = await Promise.all([bootFile(), paywallFile()]);
   return (
-    (/^\s*(<!--[\s\S]*?-->\s*)*<!doctype/i.test(html) ? "<!DOCTYPE html>" : "") +
+    (hasDoctype(html) ? "<!DOCTYPE html>" : "") +
     `<meta charset="utf-8">` +
     (base ? `<base href="${attr(base.href)}">` : "") +
     `<script nonce="${nonce}">${boot.trim()}(${inScript({ ...data, paywall, nonce })});</script>` +

@@ -39,20 +39,40 @@ export async function paywallConfig(site: Site, locale: Locale) {
   logEmailIssues();
   const settings = await paywallSettings(site.tenantId);
   const { data } = await adminClient().from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, logo_path").eq("tenant_id", site.tenantId).maybeSingle();
-  const b = { ...BRAND_DEFAULT, ...((data as Partial<Brand> | null) ?? {}) } as Brand;
+  const brand = { ...BRAND_DEFAULT, ...((data as Partial<Brand> | null) ?? {}) } as Brand;
+  return scriptConfig(
+    {
+      name: site.name,
+      subscribeUrl: await subscribeUrl(site, locale),
+      login: emailConfigured(),
+      // « Lire avec mon établissement » : seulement si le média a l'option et au moins une licence ouverte
+      institution: emailConfigured() && (await institutionOffered(site.tenantId)),
+      settings,
+      brand,
+      logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, brand.logo_path),
+    },
+    locale,
+  );
+}
+
+type ScriptInput = { name: string; subscribeUrl: string; login: boolean; institution: boolean; settings: PaywallSettings; brand: Brand; logo: string | null };
+
+/** Ce que reçoit paywall.js. Sert aussi aux démos des prospects, qui n'ont pas de compte. */
+export async function scriptConfig({ name, subscribeUrl, login, institution, settings, brand: b, logo }: ScriptInput, locale: Locale) {
   const safe = (v: string, d: string) => (HEX.test(v) ? v : d);
   const primary = safe(b.primary_color, BRAND_DEFAULT.primary_color);
   const bg = safe(b.bg_color, BRAND_DEFAULT.bg_color);
   const accent = safe(b.accent_color, BRAND_DEFAULT.accent_color);
   const t = await getTranslations({ locale, namespace: "pw" });
   return {
-    name: site.name,
-    subscribeUrl: await subscribeUrl(site, locale),
-    login: emailConfigured(),
-    // « Lire avec mon établissement » : seulement si le média a l'option et au moins une licence ouverte
-    institution: emailConfigured() && (await institutionOffered(site.tenantId)),
+    name,
+    subscribeUrl,
+    login,
+    institution,
     // Le script ne demande le droit de lire à Klubo que si le média laisse passer certains visiteurs.
     gate: settings.mode !== "strict" || settings.open_social || settings.open_search,
+    // Un abonné peut offrir l'article qu'il lit
+    gift: settings.gift_per_month > 0,
     keep: settings.keep_paragraphs,
     layout: settings.layout,
     style: {
@@ -64,12 +84,12 @@ export async function paywallConfig(site: Site, locale: Locale) {
       text: inkOn(bg),
       radius: RADIUS[b.corners] ?? RADIUS.round,
       font: FONTS[b.font] ?? FONTS.modern,
-      logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b.logo_path),
+      logo,
     },
     t: {
       locked: t("locked"),
       headline: settings.headline ?? t("headline"),
-      sub: settings.message ?? t("sub", { brand: site.name }),
+      sub: settings.message ?? t("sub", { brand: name }),
       subscribe: settings.button ?? t("subscribe"),
       haveSubQ: t("haveSubQ"),
       login: t("login"),
@@ -95,8 +115,18 @@ export async function paywallConfig(site: Site, locale: Locale) {
       nlHeadline: settings.nl_headline ?? t("nlHeadline"),
       nlSub: settings.nl_message ?? t("nlSub", { n: settings.free_articles }),
       nlButton: t("nlButton"),
-      nlConsent: t("nlConsent", { brand: site.name }),
+      nlConsent: t("nlConsent", { brand: name }),
       nlError: t("nlError"),
+      giftOffer: t("giftOffer"),
+      giftLink: t("giftLink"),
+      giftCopy: t("giftCopy"),
+      giftCopied: t("giftCopied"),
+      giftSend: t("giftSend"),
+      giftHeadline: t("giftHeadline"),
+      giftSub: t("giftSub", { brand: name }),
+      giftButton: t("giftButton"),
+      giftGone: t("giftGone"),
+      giftVia: t("giftVia", { brand: name }),
     },
   };
 }

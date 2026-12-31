@@ -109,6 +109,36 @@ do $$ declare k uuid := pg_temp.v('k'); l uuid := pg_temp.v('l'); da uuid := pg_
   begin insert into public.delivery_depots(tenant_id, address, lon, lat) values (pg_temp.v('db'), 'Gare', 2.3, 49.9); raise exception 'dépôt du voisin'; exception when insufficient_privilege then null; end;
 end $$;
 
+-- D2c. Posté ou porté selon l'offre : toujours posté, porté seulement (hors secteur mis de côté), et la fiche garde le dernier mot
+insert into public.mailings(tenant_id, title, ship_on) values (:'da', 'N2', current_setting('t.d')::date + 1) returning id as m2 \gset
+select set_config('t.m2', :'m2', false);
+create or replace function pg_temp.ways() returns text language sql as $$
+  select coalesce((select n from public.mailing_split(pg_temp.v('m2')) where carrier_id is null), 0) || ' postés, ' || coalesce((select sum(n) from public.mailing_split(pg_temp.v('m2')) where carrier_id is not null), 0) || ' portés, '
+    || coalesce((select string_agg(right(subscriber_id::text, 1), '' order by subscriber_id) from public.mailing_candidates(pg_temp.v('m2')) where reason = 'area'), '-') $$;
+do $$ declare k uuid := pg_temp.v('k'); da uuid := pg_temp.v('da'); o text := pg_temp.tour(k); begin
+  assert pg_temp.ways() = '1 postés, 5 portés, -', 'selon l''adresse : ' || pg_temp.ways();
+  update public.offers set print_by = 'post' where tenant_id = da;
+  assert pg_temp.ways() = '5 postés, 1 portés, -', 'postés, sauf le 5 confié à la main : ' || pg_temp.ways();
+  update public.offers set print_by = 'carrier' where tenant_id = da;
+  assert pg_temp.ways() = '0 postés, 5 portés, 6' and pg_temp.tour(k) = o, 'le 6 est hors secteur : ' || pg_temp.ways();
+  assert (select n from public.mailing_counts(pg_temp.v('m2')) where reason = 'area') = 1, 'compté';
+  perform public.delivery_place(pg_temp.sub(6), 'post');
+  assert pg_temp.ways() = '1 postés, 5 portés, -', 'posté par exception : ' || pg_temp.ways();
+  perform public.delivery_place(pg_temp.sub(6), 'auto');
+  begin update public.offers set print_by = 'pigeon' where tenant_id = da; raise exception 'inconnu'; exception when check_violation then null; end;
+end $$;
+reset role;
+-- Sans l'option Portage, une offre « portée seulement » part par la poste
+begin;
+delete from public.tenant_options where tenant_id = :'da' and option_key = 'delivery';
+select pg_temp.as_user('a1');
+do $$ begin assert (select count(*) from public.mailing_candidates(pg_temp.v('m2')) where reason is null) = 6, 'tout est posté'; end $$;
+rollback;
+reset role;
+select pg_temp.as_user('a1');
+update public.offers set print_by = 'auto' where tenant_id = :'da';
+delete from public.mailings where title = 'N2';
+
 -- D3. Répartition avant et après validation ; l'impayé n'a pas d'exemplaire et ne laisse pas de trou
 insert into public.mailings(tenant_id, title, ship_on) values (:'da', 'N1', (date_trunc('month', current_setting('t.d')::date) - interval '1 day')::date) returning id as m \gset
 select set_config('t.m', :'m', false), set_config('t.mo', date_trunc('month', date_trunc('month', current_setting('t.d')::date) - interval '1 day')::date::text, false);

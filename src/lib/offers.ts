@@ -12,6 +12,10 @@ export const PERKS = 3;
 /** Stripe refuse un paiement par carte plus petit */
 export const MIN_CENTS = 50;
 
+export const PRINT_BY = ["auto", "post", "carrier"] as const;
+export type PrintBy = (typeof PRINT_BY)[number];
+export const isPrintBy = (x: unknown): x is PrintBy => PRINT_BY.includes(x as PrintBy);
+
 export type Offer = {
   id: string;
   kind: Period;
@@ -23,9 +27,11 @@ export type Offer = {
   intro_periods: number | null;
   link_only: boolean;
   print: boolean;
+  /** avec l'option Portage : selon l'adresse, toujours posté, ou porté seulement */
+  print_by: PrintBy;
   active: boolean;
 };
-export const OFFER_COLUMNS = "id, kind, name, price_cents, perks, intro_price_cents, intro_periods, link_only, print, active";
+export const OFFER_COLUMNS = "id, kind, name, price_cents, perks, intro_price_cents, intro_periods, link_only, print, print_by, active";
 
 export type OfferError = "name" | "price" | "intro";
 type Draft = { kind: Period; name: string; price: number | null; intro: { price: number | null; periods: number } | null };

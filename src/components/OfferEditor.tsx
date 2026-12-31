@@ -20,10 +20,11 @@ export async function OfferEditor({ locale, id, from }: { locale: string; id?: s
   const t = await getTranslations({ locale });
   const supabase = await createClient();
   const wanted = uuidSchema.safeParse(id ?? from);
-  const [{ data }, { data: look }, print] = await Promise.all([
+  const [{ data }, { data: look }, print, delivery] = await Promise.all([
     wanted.success ? supabase.from("offers").select(OFFER_COLUMNS).eq("id", wanted.data).eq("tenant_id", tenant.id).maybeSingle() : { data: null },
     supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     hasOption(tenant.id, "print"),
+    hasOption(tenant.id, "delivery"),
   ]);
   const offer = data && isPeriod(data.kind) ? (data as Offer) : undefined;
   if (id && !offer) notFound();
@@ -32,7 +33,7 @@ export async function OfferEditor({ locale, id, from }: { locale: string; id?: s
     <>
       <div><Link className="ghost" href={page}>{t("offers.back")}</Link></div>
       <h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t(id ? "offers.editTitle" : "offers.newTitle")}</h1>
-      <OfferForm id={id && offer!.id} from={offer} print={print} brand={brand} brandName={tenant.name} logo={logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, brand.logo_path)} />
+      <OfferForm id={id && offer!.id} from={offer} print={print} delivery={delivery} brand={brand} brandName={tenant.name} logo={logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, brand.logo_path)} />
     </>
   );
 }

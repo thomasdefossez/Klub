@@ -31,7 +31,7 @@ export function ConfirmAddress({ id, proposal }: { id: string; proposal: boolean
   );
 }
 
-export function AddressForm({ id, address, print, name }: { id: string; address: AddressRow | null; print: boolean; name: string }) {
+export function AddressForm({ id, address, name }: { id: string; address: AddressRow | null; name: string }) {
   const t = useTranslations("addr");
   const locale = useLocale();
   const [state, action] = useActionState(saveAddress, undefined);
@@ -45,7 +45,7 @@ export function AddressForm({ id, address, print, name }: { id: string; address:
       <summary>{address ? t("edit") : t("add")}</summary>
       <form action={action} className="form" style={{ marginTop: 14 }} autoComplete="off">
         <Ids id={id} />
-        {print && <label className="f">{t("recipient")}<input type="text" name="recipient" maxLength={80} placeholder={name} value={v.recipient} onChange={on("recipient")} /></label>}
+        <label className="f">{t("recipient")}<input type="text" name="recipient" maxLength={80} placeholder={name} value={v.recipient} onChange={on("recipient")} /></label>
         <label className="f">{t("line1")}<input type="text" name="line1" required minLength={3} maxLength={100} value={v.line1} onChange={on("line1")} /></label>
         <label className="f">{t("line2")}<input type="text" name="line2" maxLength={100} value={v.line2} onChange={on("line2")} /></label>
         <div className="addr-city">

@@ -10,6 +10,6 @@ export async function POST(req: Request) {
   countApiCall(site.tenantId, "me");
   // read : page d'article, compte une lecture de l'établissement (`page` : paywall.js encore en cache chez le lecteur)
   const a = await accessFor(site.tenantId, body?.token, !!(body?.read || body?.page));
-  return json({ access: a.access, loggedIn: !("reason" in a), institution: a.institution });
+  return json({ access: a.access, loggedIn: !("reason" in a), institution: a.institution, pass: a.plan === "pass" || undefined });
 }
 export const OPTIONS = () => new Response(null, { status: 204, headers: CORS });
