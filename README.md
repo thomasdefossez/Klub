@@ -146,7 +146,7 @@ L'onglet Abonnés propose trois listes toutes prêtes, calculées par `subscribe
 - **Pas repris** : cartes, anciens paiements, factures, organisations. Le média doit arrêter les renouvellements dans son ancien outil, sinon l'abonné peut payer deux fois.
 - **Même compte Stripe que l'ancien outil** : `stripe-webhooks.ts` ignore les anciens abonnements d'une personne reprise, leur arrêt ne coupe pas son accès.
 - Limite : la carte s'enregistre à l'avance avec Stripe seulement. Avec Stancer ou PayPal, l'abonné se réabonne après son échéance.
-- La migration `20261231000065_subscriber_import.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+- La migration `20261231000070_subscriber_import.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
 
 ## Espace éditeur (`/fr/admin`)
 
