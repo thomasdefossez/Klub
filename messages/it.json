@@ -532,7 +532,12 @@
    "view": "Cosa vede il tuo lettore",
    "viewEmail": "All’arrivo",
    "viewAfter": "Articoli gratuiti finiti",
-   "meteredView": "{n, plural, one {Cosa vede il tuo lettore dopo # articolo gratuito.} other {Cosa vede il tuo lettore dopo # articoli gratuiti.}}"
+   "meteredView": "{n, plural, one {Cosa vede il tuo lettore dopo # articolo gratuito.} other {Cosa vede il tuo lettore dopo # articoli gratuiti.}}",
+   "gift": "Articoli regalati dai tuoi abbonati",
+   "giftOn": "Un abbonato può regalare un articolo a un amico",
+   "giftHint": "Un pulsante appare sotto l’articolo. Il tuo abbonato invia il link, il suo amico legge in cambio della sua email ed entra nella tua newsletter se conferma. Un link apre un solo articolo, per {days} giorni e per {seats} persone al massimo.",
+   "giftMax": "Articoli da regalare, per abbonato e al mese",
+   "giftStats": "In 12 mesi: {gifts, plural, one {# articolo regalato} other {# articoli regalati}}, {readers, plural, =0 {nessun amico ha ancora letto} one {# amico ha letto} other {# amici hanno letto}}, {subscribed, plural, =0 {nessuno si è ancora abbonato} one {# si è poi abbonato} other {# si sono poi abbonati}}."
   },
   "nl": {
    "title": "Gli indirizzi della tua newsletter",
@@ -904,6 +909,19 @@
   "nlButton": "Continua a leggere",
   "nlConsent": "Continuando, accetti di ricevere la newsletter di {brand}. Puoi annullare l’iscrizione in qualsiasi momento.",
   "nlError": "Non ha funzionato. Controlla l’email e riprova.",
+  "giftOffer": "Regala questo articolo a un amico",
+  "giftReady": "{n, plural, one {Invia questo link a un amico: leggerà l’articolo lasciando la sua email. Funziona fino al {date}, per una persona.} other {Invia questo link a un amico: leggerà l’articolo lasciando la sua email. Funziona fino al {date}, per # persone al massimo.}}",
+  "giftLeft": "{n, plural, =0 {Era il tuo ultimo articolo da regalare questo mese.} one {Puoi regalare ancora # articolo questo mese.} other {Puoi regalare ancora # articoli questo mese.}}",
+  "giftLimit": "{n, plural, one {Hai già regalato il tuo articolo del mese. Potrai regalarne un altro il mese prossimo.} other {Hai già regalato i tuoi # articoli del mese. Potrai regalarne altri il mese prossimo.}}",
+  "giftLink": "Link da inviare",
+  "giftCopy": "Copia il link",
+  "giftCopied": "Copiato",
+  "giftSend": "Invia",
+  "giftHeadline": "Questo articolo è un regalo per te",
+  "giftSub": "Te lo regala un abbonato di {brand}. Lascia la tua email per leggerlo.",
+  "giftButton": "Leggi l’articolo",
+  "giftGone": "Questo link regalo non è più valido: è scaduto o è già stato usato.",
+  "giftVia": "Questo articolo ti è stato regalato da un abbonato di {brand}.",
   "instQ": "La tua università, biblioteca o azienda è abbonata?",
   "instLogin": "Leggi con il mio istituto",
   "instEmail": "La tua email di studente o di lavoro",
@@ -2001,5 +2019,63 @@
   "results": "Ultimi 90 giorni",
   "kept": "Rimasti",
   "left": "Andati via"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} da recuperare: riattiva i solleciti",
+   "unpaid": "{amount} da recuperare da {n, plural, one {# abbonato} other {# abbonati}}",
+   "cards": "{amount} da non perdere: {n, plural, one {una carta sta per scadere} other {# carte stanno per scadere}}",
+   "leaving": "{amount} da non perdere: {n, plural, one {un abbonato sta per andarsene} other {# abbonati stanno per andarsene}}",
+   "quiet": "{amount} da non perdere: {n, plural, one {un abbonato non ti legge più} other {# abbonati non ti leggono più}}"
+  },
+  "title": "Fino a {amount} questa settimana",
+  "why": {
+   "reminders": "{n, plural, one {Un pagamento è stato rifiutato} other {# abbonati hanno un pagamento rifiutato}} e i tuoi solleciti automatici sono disattivati.",
+   "unpaid": "{n, plural, one {Un abbonato non ha pagato} other {# abbonati non hanno pagato}}, nemmeno dopo tutti i solleciti di Klubo.",
+   "cards": "{n, plural, one {La carta di un abbonato scade prima del prossimo pagamento} other {# abbonati hanno una carta che scade prima del prossimo pagamento}}, previsto entro 30 giorni. Le banche ne rinnovano alcune da sole, non tutte.",
+   "leaving": "{n, plural, one {Un abbonato ha disdetto e perde l’accesso} other {# abbonati hanno disdetto e perdono l’accesso}} entro 30 giorni.",
+   "quiet": "{n, plural, one {Un abbonato non viene da più di 30 giorni e il suo abbonamento si rinnova} other {# abbonati non vengono da più di 30 giorni e il loro abbonamento si rinnova}} entro 30 giorni."
+  },
+  "do": {
+   "reminders": "La tua azione: riattiva i solleciti. Klubo scrive al posto tuo.",
+   "unpaid": "La tua azione: scrivi tu stesso. Un messaggio personale può arrivare dove un’e-mail automatica non viene letta.",
+   "cards": "La tua azione: chiedi di aggiornare la carta nell’area abbonati.",
+   "leaving": "La tua azione: chiedi il motivo e ricorda che c’è ancora tempo per cambiare idea.",
+   "quiet": "La tua azione: invia il tuo miglior articolo del momento."
+  },
+  "how": {
+   "due": "Questo importo è quanto ti è ancora dovuto. È un massimo, se tutti pagano.",
+   "next": "Questo importo somma i prossimi pagamenti, in base all’ultimo ricevuto. È un massimo, se tutti restano."
+  },
+  "cta": "Vedi chi",
+  "footer": "Klubo ti invia un consiglio il lunedì per {brand}, solo quando c’è qualcosa da fare.",
+  "stop": "Non ricevere più questa e-mail",
+  "card": {
+   "title": "Consiglio del lunedì",
+   "on": "Attivo",
+   "off": "Disattivato",
+   "lead": "Un’e-mail il lunedì: una sola azione e quanto può rendere. Se non c’è nulla da fare, non parte nulla. L’impostazione vale solo per te.",
+   "turnOff": "Non riceverlo più",
+   "turnOn": "Ricevilo",
+   "see": "Vedi l’ultimo"
+  },
+  "week": "Settimana del {date}",
+  "people": "{n, plural, =0 {Più nessuno} one {# abbonato interessato} other {# abbonati interessati}}",
+  "copy": "Copia gli indirizzi",
+  "copied": "Copiato",
+  "settled": "Tutto risolto dopo l’invio dell’e-mail. Non resta nulla da fare.",
+  "more": "E altri {n}: «Copia gli indirizzi» li include.",
+  "openReminders": "Apri i solleciti",
+  "settings": "Ricevere o no questa e-mail",
+  "none": "Ancora nessun consiglio. Il primo arriva di lunedì, appena i pagamenti degli abbonati mostrano qualcosa da fare.",
+  "off": {
+   "title": "Interrompere il consiglio del lunedì?",
+   "lead": "Non riceverai più questa e-mail. Potrai riattivarla in Il mio account.",
+   "button": "Non riceverlo più",
+   "doneTitle": "Fatto",
+   "done": "Non riceverai più il consiglio del lunedì.",
+   "badTitle": "Questo link non funziona",
+   "bad": "Disattiva questa e-mail in Il mio account, alla voce «Consiglio del lunedì»."
+  }
  }
 }

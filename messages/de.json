@@ -532,7 +532,12 @@
    "view": "Was dein Leser sieht",
    "viewEmail": "Beim Ankommen",
    "viewAfter": "Gratisartikel aufgebraucht",
-   "meteredView": "{n, plural, one {Was dein Leser nach # Gratisartikel sieht.} other {Was dein Leser nach # Gratisartikeln sieht.}}"
+   "meteredView": "{n, plural, one {Was dein Leser nach # Gratisartikel sieht.} other {Was dein Leser nach # Gratisartikeln sieht.}}",
+   "gift": "Von deinen Abonnenten verschenkte Artikel",
+   "giftOn": "Ein Abonnent kann einem Freund einen Artikel schenken",
+   "giftHint": "Unter dem Artikel erscheint ein Button. Dein Abonnent verschickt den Link, sein Freund liest gegen seine E-Mail und kommt nach Bestätigung in deinen Newsletter. Ein Link öffnet einen einzigen Artikel, {days} Tage lang und für höchstens {seats} Personen.",
+   "giftMax": "Artikel zum Verschenken, pro Abonnent und Monat",
+   "giftStats": "In 12 Monaten: {gifts, plural, one {# Artikel verschenkt} other {# Artikel verschenkt}}, {readers, plural, =0 {noch kein Freund hat gelesen} one {# Freund hat gelesen} other {# Freunde haben gelesen}}, {subscribed, plural, =0 {noch keiner hat abonniert} one {# hat danach abonniert} other {# haben danach abonniert}}."
   },
   "nl": {
    "title": "Deine Newsletter-Adressen",
@@ -904,6 +909,19 @@
   "nlButton": "Weiterlesen",
   "nlConsent": "Mit dem Fortfahren stimmst du zu, den Newsletter von {brand} zu erhalten. Du kannst dich jederzeit abmelden.",
   "nlError": "Das hat nicht geklappt. Prüfe deine E-Mail und versuche es erneut.",
+  "giftOffer": "Diesen Artikel verschenken",
+  "giftReady": "{n, plural, one {Schick diesen Link an einen Freund: Gegen seine E-Mail liest er den Artikel. Er gilt bis {date}, für eine Person.} other {Schick diesen Link an einen Freund: Gegen seine E-Mail liest er den Artikel. Er gilt bis {date}, für höchstens # Personen.}}",
+  "giftLeft": "{n, plural, =0 {Das war dein letzter Artikel zum Verschenken in diesem Monat.} one {Du kannst diesen Monat noch # Artikel verschenken.} other {Du kannst diesen Monat noch # Artikel verschenken.}}",
+  "giftLimit": "{n, plural, one {Du hast deinen Artikel für diesen Monat schon verschenkt. Nächsten Monat kannst du wieder einen verschenken.} other {Du hast deine # Artikel für diesen Monat schon verschenkt. Nächsten Monat kannst du wieder welche verschenken.}}",
+  "giftLink": "Link zum Verschicken",
+  "giftCopy": "Link kopieren",
+  "giftCopied": "Kopiert",
+  "giftSend": "Senden",
+  "giftHeadline": "Dieser Artikel ist ein Geschenk für dich",
+  "giftSub": "Ein Abonnent von {brand} schenkt ihn dir. Hinterlasse deine E-Mail, um ihn zu lesen.",
+  "giftButton": "Artikel lesen",
+  "giftGone": "Dieser Geschenklink gilt nicht mehr: Er ist abgelaufen oder wurde schon benutzt.",
+  "giftVia": "Diesen Artikel hat dir ein Abonnent von {brand} geschenkt.",
   "instQ": "Ist deine Uni, Bibliothek oder Firma Abonnent?",
   "instLogin": "Über meine Einrichtung lesen",
   "instEmail": "Deine Uni- oder Arbeits-E-Mail",
@@ -2001,5 +2019,63 @@
   "results": "Letzte 90 Tage",
   "kept": "Geblieben",
   "left": "Gegangen"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} zurückholen: Schalte deine Erinnerungen wieder ein",
+   "unpaid": "{amount} von {n, plural, one {# Abonnenten} other {# Abonnenten}} zurückholen",
+   "cards": "{amount} sichern: {n, plural, one {Eine Karte läuft bald ab} other {# Karten laufen bald ab}}",
+   "leaving": "{amount} sichern: {n, plural, one {Ein Abonnent ist bald weg} other {# Abonnenten sind bald weg}}",
+   "quiet": "{amount} sichern: {n, plural, one {Ein Abonnent liest dich nicht mehr} other {# Abonnenten lesen dich nicht mehr}}"
+  },
+  "title": "Bis zu {amount} diese Woche",
+  "why": {
+   "reminders": "{n, plural, one {Eine Zahlung wurde abgelehnt} other {Bei # Abonnenten wurde die Zahlung abgelehnt}}, und deine automatischen Erinnerungen sind aus.",
+   "unpaid": "{n, plural, one {Ein Abonnent hat nicht bezahlt} other {# Abonnenten haben nicht bezahlt}}, auch nach allen Erinnerungen von Klubo.",
+   "cards": "{n, plural, one {Die Karte eines Abonnenten läuft vor der nächsten Zahlung ab} other {Bei # Abonnenten läuft die Karte vor der nächsten Zahlung ab}}, die in den nächsten 30 Tagen fällig ist. Banken erneuern manche Karten von selbst, aber nicht alle.",
+   "leaving": "{n, plural, one {Ein Abonnent hat gekündigt und verliert} other {# Abonnenten haben gekündigt und verlieren}} in den nächsten 30 Tagen den Zugang.",
+   "quiet": "{n, plural, one {Ein Abonnent war seit über 30 Tagen nicht da, und sein Abo verlängert sich} other {# Abonnenten waren seit über 30 Tagen nicht da, und ihre Abos verlängern sich}} in den nächsten 30 Tagen."
+  },
+  "do": {
+   "reminders": "Deine Aktion: Schalte die Erinnerungen wieder ein. Klubo schreibt für dich.",
+   "unpaid": "Deine Aktion: Schreib selbst. Eine persönliche Nachricht kann ankommen, wo eine automatische ungelesen bleibt.",
+   "cards": "Deine Aktion: Bitte darum, die Karte im Abo-Bereich zu aktualisieren.",
+   "leaving": "Deine Aktion: Frag nach dem Grund und sag, dass es für ein Umdenken noch nicht zu spät ist.",
+   "quiet": "Deine Aktion: Schick deinen besten aktuellen Artikel."
+  },
+  "how": {
+   "due": "Dieser Betrag steht noch aus. Es ist das Maximum, wenn alle zahlen.",
+   "next": "Dieser Betrag ist die Summe der nächsten Zahlungen, gemessen an der letzten erhaltenen. Es ist das Maximum, wenn alle bleiben."
+  },
+  "cta": "Ansehen, wer",
+  "footer": "Klubo schickt dir montags einen Tipp für {brand}, nur wenn es etwas zu tun gibt.",
+  "stop": "Diese E-Mail nicht mehr erhalten",
+  "card": {
+   "title": "Montagstipp",
+   "on": "An",
+   "off": "Aus",
+   "lead": "Eine E-Mail am Montag: eine einzige Aktion und was sie bringen kann. Gibt es nichts zu tun, kommt nichts. Die Einstellung gilt nur für dich.",
+   "turnOff": "Nicht mehr erhalten",
+   "turnOn": "Erhalten",
+   "see": "Letzten ansehen"
+  },
+  "week": "Woche vom {date}",
+  "people": "{n, plural, =0 {Niemand mehr} one {# Abonnent betroffen} other {# Abonnenten betroffen}}",
+  "copy": "Adressen kopieren",
+  "copied": "Kopiert",
+  "settled": "Seit dem Versand der E-Mail ist alles erledigt. Nichts mehr zu tun.",
+  "more": "Und {n} weitere: „Adressen kopieren“ schließt sie ein.",
+  "openReminders": "Erinnerungen öffnen",
+  "settings": "Diese E-Mail erhalten oder nicht",
+  "none": "Noch kein Tipp. Der erste kommt an einem Montag, sobald die Zahlungen deiner Abonnenten etwas zu tun zeigen.",
+  "off": {
+   "title": "Montagstipp abbestellen?",
+   "lead": "Du erhältst diese E-Mail nicht mehr. In „Mein Konto“ kannst du sie wieder einschalten.",
+   "button": "Nicht mehr erhalten",
+   "doneTitle": "Erledigt",
+   "done": "Du erhältst den Montagstipp nicht mehr.",
+   "badTitle": "Dieser Link funktioniert nicht",
+   "bad": "Schalte diese E-Mail in „Mein Konto“ unter „Montagstipp“ aus."
+  }
  }
 }

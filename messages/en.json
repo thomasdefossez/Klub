@@ -532,7 +532,12 @@
    "view": "What your reader sees",
    "viewEmail": "On arrival",
    "viewAfter": "Free articles used up",
-   "meteredView": "{n, plural, one {What your reader sees after # free article.} other {What your reader sees after # free articles.}}"
+   "meteredView": "{n, plural, one {What your reader sees after # free article.} other {What your reader sees after # free articles.}}",
+   "gift": "Articles given by your subscribers",
+   "giftOn": "A subscriber can give an article to a friend",
+   "giftHint": "A button appears under the article. Your subscriber sends the link, their friend reads in exchange for their email, and joins your newsletter once they confirm. A link opens one article, for {days} days and {seats} people at most.",
+   "giftMax": "Articles to give, per subscriber and per month",
+   "giftStats": "Over 12 months: {gifts, plural, one {# article given} other {# articles given}}, {readers, plural, =0 {no friend has read yet} one {# friend read} other {# friends read}}, {subscribed, plural, =0 {none has subscribed yet} one {# then subscribed} other {# then subscribed}}."
   },
   "nl": {
    "title": "Your newsletter addresses",
@@ -904,6 +909,19 @@
   "nlButton": "Keep reading",
   "nlConsent": "By continuing, you agree to receive the newsletter from {brand}. You can unsubscribe at any time.",
   "nlError": "That didn’t work. Check your email and try again.",
+  "giftOffer": "Give this article to a friend",
+  "giftReady": "{n, plural, one {Send this link to a friend: they read the article in exchange for their email. It works until {date}, for one person.} other {Send this link to a friend: they read the article in exchange for their email. It works until {date}, for up to # people.}}",
+  "giftLeft": "{n, plural, =0 {That was your last article to give this month.} one {You can give # more article this month.} other {You can give # more articles this month.}}",
+  "giftLimit": "{n, plural, one {You have already given your article this month. You can give another one next month.} other {You have already given your # articles this month. You can give more next month.}}",
+  "giftLink": "Link to send",
+  "giftCopy": "Copy the link",
+  "giftCopied": "Copied",
+  "giftSend": "Send",
+  "giftHeadline": "This article is a gift for you",
+  "giftSub": "A {brand} subscriber is giving it to you. Leave your email to read it.",
+  "giftButton": "Read the article",
+  "giftGone": "This gift link is no longer valid: it has expired or has already been used.",
+  "giftVia": "This article was given to you by a {brand} subscriber.",
   "instQ": "Is your university, library or company a subscriber?",
   "instLogin": "Read with my institution",
   "instEmail": "Your student or work email",
@@ -2001,5 +2019,63 @@
   "results": "Last 90 days",
   "kept": "Stayed",
   "left": "Left"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} to recover: turn your reminders back on",
+   "unpaid": "{amount} to recover from {n, plural, one {one subscriber} other {# subscribers}}",
+   "cards": "{amount} to keep: {n, plural, one {a card is about to expire} other {# cards are about to expire}}",
+   "leaving": "{amount} to keep: {n, plural, one {a subscriber is about to leave} other {# subscribers are about to leave}}",
+   "quiet": "{amount} to keep: {n, plural, one {a subscriber has stopped reading you} other {# subscribers have stopped reading you}}"
+  },
+  "title": "Up to {amount} this week",
+  "why": {
+   "reminders": "{n, plural, one {A payment was declined} other {# subscribers have a declined payment}}, and your automatic reminders are off.",
+   "unpaid": "{n, plural, one {A subscriber hasn’t paid} other {# subscribers haven’t paid}}, even after all of Klubo’s reminders.",
+   "cards": "{n, plural, one {A subscriber’s card expires before their next payment} other {# subscribers have a card that expires before their next payment}}, due within 30 days. Banks renew some cards on their own, not all of them.",
+   "leaving": "{n, plural, one {A subscriber has cancelled and loses} other {# subscribers have cancelled and lose}} access within 30 days.",
+   "quiet": "{n, plural, one {A subscriber hasn’t visited for over 30 days, and their subscription renews} other {# subscribers haven’t visited for over 30 days, and their subscriptions renew}} within 30 days."
+  },
+  "do": {
+   "reminders": "Your action: turn reminders back on. Klubo writes for you.",
+   "unpaid": "Your action: write to them yourself. A personal message works where an automatic one goes unread.",
+   "cards": "Your action: ask them to update their card in their subscriber area.",
+   "leaving": "Your action: ask them why they’re leaving, and tell them they can still change their mind.",
+   "quiet": "Your action: send them your best recent article."
+  },
+  "how": {
+   "due": "This amount is what they still owe you. It’s a maximum, if everyone pays.",
+   "next": "This amount adds up their next payments, based on the last one you received. It’s a maximum, if everyone stays."
+  },
+  "cta": "See who",
+  "footer": "Klubo sends you one piece of advice on Mondays for {brand}, only when there is something to do.",
+  "stop": "Stop receiving this email",
+  "card": {
+   "title": "Monday advice",
+   "on": "On",
+   "off": "Off",
+   "lead": "One email on Mondays: a single action, and what it can bring in. Nothing is sent if there’s nothing to do. This setting only applies to you.",
+   "turnOff": "Stop receiving it",
+   "turnOn": "Receive it",
+   "see": "See the latest"
+  },
+  "week": "Week of {date}",
+  "people": "{n, plural, =0 {Nobody left} one {# subscriber to contact} other {# subscribers to contact}}",
+  "copy": "Copy the addresses",
+  "copied": "Copied",
+  "settled": "It’s all settled since the email was sent. Nothing left to do.",
+  "more": "And {n} more: “Copy the addresses” includes them.",
+  "openReminders": "Open reminders",
+  "settings": "Receive this email or not",
+  "none": "No advice yet. The first one arrives on a Monday, as soon as your subscribers’ payments show something to do.",
+  "off": {
+   "title": "Stop the Monday advice?",
+   "lead": "You’ll stop receiving this email. You can turn it back on in My account.",
+   "button": "Stop receiving it",
+   "doneTitle": "Done",
+   "done": "You won’t receive the Monday advice any more.",
+   "badTitle": "This link doesn’t work",
+   "bad": "Turn this email off in My account, under “Monday advice”."
+  }
  }
 }

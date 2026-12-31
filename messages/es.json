@@ -532,7 +532,12 @@
    "view": "Lo que ve tu lector",
    "viewEmail": "Al llegar",
    "viewAfter": "Artículos gratis agotados",
-   "meteredView": "{n, plural, one {Lo que ve tu lector tras # artículo gratis.} other {Lo que ve tu lector tras # artículos gratis.}}"
+   "meteredView": "{n, plural, one {Lo que ve tu lector tras # artículo gratis.} other {Lo que ve tu lector tras # artículos gratis.}}",
+   "gift": "Artículos regalados por tus suscriptores",
+   "giftOn": "Un suscriptor puede regalar un artículo a un amigo",
+   "giftHint": "Aparece un botón debajo del artículo. Tu suscriptor envía el enlace, su amigo lee a cambio de su email y entra en tu boletín si lo confirma. Un enlace abre un solo artículo, durante {days} días y para {seats} personas como máximo.",
+   "giftMax": "Artículos para regalar, por suscriptor y mes",
+   "giftStats": "En 12 meses: {gifts, plural, one {# artículo regalado} other {# artículos regalados}}, {readers, plural, =0 {ningún amigo ha leído aún} one {# amigo ha leído} other {# amigos han leído}}, {subscribed, plural, =0 {ninguno se ha suscrito aún} one {# se ha suscrito después} other {# se han suscrito después}}."
   },
   "nl": {
    "title": "Las direcciones de tu boletín",
@@ -904,6 +909,19 @@
   "nlButton": "Seguir leyendo",
   "nlConsent": "Al continuar, aceptas recibir el boletín de {brand}. Puedes darte de baja en cualquier momento.",
   "nlError": "No ha funcionado. Revisa tu email e inténtalo de nuevo.",
+  "giftOffer": "Regala este artículo a un amigo",
+  "giftReady": "{n, plural, one {Envía este enlace a un amigo: leerá el artículo dejando su email. Funciona hasta el {date}, para una persona.} other {Envía este enlace a un amigo: leerá el artículo dejando su email. Funciona hasta el {date}, para # personas como máximo.}}",
+  "giftLeft": "{n, plural, =0 {Era tu último artículo para regalar este mes.} one {Puedes regalar # artículo más este mes.} other {Puedes regalar # artículos más este mes.}}",
+  "giftLimit": "{n, plural, one {Ya has regalado tu artículo del mes. Podrás regalar otro el mes que viene.} other {Ya has regalado tus # artículos del mes. Podrás regalar más el mes que viene.}}",
+  "giftLink": "Enlace para enviar",
+  "giftCopy": "Copiar el enlace",
+  "giftCopied": "Copiado",
+  "giftSend": "Enviar",
+  "giftHeadline": "Este artículo es un regalo para ti",
+  "giftSub": "Te lo regala un suscriptor de {brand}. Deja tu email para leerlo.",
+  "giftButton": "Leer el artículo",
+  "giftGone": "Este enlace de regalo ya no es válido: ha caducado o ya se ha usado.",
+  "giftVia": "Este artículo te lo ha regalado un suscriptor de {brand}.",
   "instQ": "¿Tu universidad, biblioteca o empresa está suscrita?",
   "instLogin": "Leer con mi institución",
   "instEmail": "Tu correo de estudiante o de trabajo",
@@ -2001,5 +2019,63 @@
   "results": "Últimos 90 días",
   "kept": "Se quedaron",
   "left": "Se fueron"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} por recuperar: vuelve a activar tus recordatorios",
+   "unpaid": "{amount} por recuperar de {n, plural, one {# suscriptor} other {# suscriptores}}",
+   "cards": "{amount} que conservar: {n, plural, one {una tarjeta está a punto de caducar} other {# tarjetas están a punto de caducar}}",
+   "leaving": "{amount} que conservar: {n, plural, one {un suscriptor está a punto de irse} other {# suscriptores están a punto de irse}}",
+   "quiet": "{amount} que conservar: {n, plural, one {un suscriptor ya no te lee} other {# suscriptores ya no te leen}}"
+  },
+  "title": "Hasta {amount} esta semana",
+  "why": {
+   "reminders": "{n, plural, one {Se ha rechazado un pago} other {# suscriptores tienen un pago rechazado}} y tus recordatorios automáticos están desactivados.",
+   "unpaid": "{n, plural, one {Un suscriptor no ha pagado} other {# suscriptores no han pagado}}, ni siquiera tras todos los recordatorios de Klubo.",
+   "cards": "{n, plural, one {La tarjeta de un suscriptor caduca antes de su próximo pago} other {# suscriptores tienen una tarjeta que caduca antes de su próximo pago}}, previsto en 30 días. Los bancos renuevan algunas por su cuenta, no todas.",
+   "leaving": "{n, plural, one {Un suscriptor se ha dado de baja y pierde su acceso} other {# suscriptores se han dado de baja y pierden su acceso}} en los próximos 30 días.",
+   "quiet": "{n, plural, one {Un suscriptor no viene desde hace más de 30 días y su suscripción se renueva} other {# suscriptores no vienen desde hace más de 30 días y su suscripción se renueva}} en los próximos 30 días."
+  },
+  "do": {
+   "reminders": "Tu acción: vuelve a activar los recordatorios. Klubo escribe por ti.",
+   "unpaid": "Tu acción: escríbeles tú. Un mensaje personal puede llegar donde un correo automático no se lee.",
+   "cards": "Tu acción: pídeles que actualicen su tarjeta en su espacio de suscriptor.",
+   "leaving": "Tu acción: pregúntales por qué y diles que aún están a tiempo de cambiar de opinión.",
+   "quiet": "Tu acción: envíales tu mejor artículo del momento."
+  },
+  "how": {
+   "due": "Este importe es lo que aún te deben. Es un máximo, si todos pagan.",
+   "next": "Este importe suma sus próximos pagos, según el último que recibiste. Es un máximo, si todos se quedan."
+  },
+  "cta": "Ver quiénes son",
+  "footer": "Klubo te envía un consejo los lunes para {brand}, solo cuando hay algo que hacer.",
+  "stop": "Dejar de recibir este correo",
+  "card": {
+   "title": "Consejo del lunes",
+   "on": "Activado",
+   "off": "Desactivado",
+   "lead": "Un correo los lunes: una sola acción y lo que puede aportar. Si no hay nada que hacer, no se envía nada. Este ajuste solo vale para ti.",
+   "turnOff": "Dejar de recibirlo",
+   "turnOn": "Recibirlo",
+   "see": "Ver el último"
+  },
+  "week": "Semana del {date}",
+  "people": "{n, plural, =0 {Ya nadie} one {# suscriptor afectado} other {# suscriptores afectados}}",
+  "copy": "Copiar las direcciones",
+  "copied": "Copiado",
+  "settled": "Todo está resuelto desde el envío del correo. No queda nada por hacer.",
+  "more": "Y {n} más: «Copiar las direcciones» los incluye.",
+  "openReminders": "Abrir los recordatorios",
+  "settings": "Recibir o no este correo",
+  "none": "Todavía no hay consejos. El primero llega un lunes, en cuanto los pagos de tus suscriptores muestren algo que hacer.",
+  "off": {
+   "title": "¿Dejar el consejo del lunes?",
+   "lead": "Dejarás de recibir este correo. Podrás volver a activarlo en Mi cuenta.",
+   "button": "Dejar de recibirlo",
+   "doneTitle": "Hecho",
+   "done": "Ya no recibirás el consejo del lunes.",
+   "badTitle": "Este enlace no funciona",
+   "bad": "Desactiva este correo en Mi cuenta, en «Consejo del lunes»."
+  }
  }
 }

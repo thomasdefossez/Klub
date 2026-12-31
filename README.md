@@ -85,6 +85,17 @@ Trois modes : tout le monde (par défaut), après des articles offerts, ou infol
 - Infolettre : `newsletter_signups` garde l'adresse, la phrase acceptée, la date et la page. Adresses non vérifiées, export CSV, effacement à la demande, à l'anonymisation de l'abonné et après 3 ans. Klubo n'envoie pas l'infolettre.
 - Migration `20261224000027_paywall_rules.sql`, à appliquer après la 26. Sans elles, tout le monde est bloqué, comme avant.
 
+### Offrir un article
+
+Un abonné en cours offre l'article qu'il lit ; son ami le lit contre son e-mail. Éteint au départ, réglé dans l'onglet Paywall (`paywall_settings.gift_per_month`, 1 à 20 articles par abonné et par mois).
+
+- **Klubo n'écrit pas à l'ami** : l'abonné copie ou partage le lien lui-même. L'ami ne reçoit un e-mail (confirmation de l'infolettre) que s'il a laissé son adresse.
+- **Le lien** (`<article>#klubo-gift=<id>`) ouvre un seul article, 14 jours et 5 amis au plus ; durées et places dans `src/lib/paywall-settings.ts`. Offrir deux fois le même article redonne le même lien. Le média qui éteint l'option coupe les liens en cours.
+- **L'accès de l'ami** (30 jours) est noté dans le cookie signé `klubo_visitor`, relu par `/api/paywall/access` : rien à changer sur le serveur du média, s'il envoie déjà `visitor` et `page`.
+- **Ce que voit le média** : des totaux sur 12 mois, sans savoir qui a offert ni qui a lu. La base garde une empreinte de l'e-mail de l'ami, jamais l'adresse (sauf dans l'infolettre).
+- Limites : l'adresse de l'ami n'est pas vérifiée avant la lecture ; un visiteur qui a encore des articles offerts lit sans voir la demande d'e-mail.
+- Migration `20261231000064_article_gifts.sql` à appliquer **avant** de déployer le code : sans elle, l'onglet Paywall ne peut plus enregistrer.
+
 ## Goodies & Tools
 
 Page publique `/fr/tools`, liée au pied de page de l'accueil. Les calculs (`src/lib/tools.ts`) se font dans le navigateur, rien n'est enregistré. Deux listes datées sont à relire de temps en temps : les tarifs de Stripe et les noms des robots d'IA.
@@ -335,6 +346,16 @@ Un média colle la clé privée de son compte Stancer dans « Mon compte ». Les
 - **Clé** : chiffrée avec une clé tirée de `SUPABASE_SECRET_KEY`. Changer cette clé oblige chaque média à recoller la sienne.
 
 Mise en service : appliquer la migration `20261229000049_stancer.sql` **avant** le code. Sans `STANCER_LIVE=1`, tout est en mode test et visible par l'éditeur seul. Le jour du passage au réel, un média relié en test colle sa clé de production, et ses abonnements fictifs disparaissent.
+
+## Conseil du lundi
+
+Chaque lundi, `/api/cron/weekly-advice` (9 h UTC, `CRON_SECRET`) écrit aux propriétaires et admins de chaque média : une seule action, et ce qu'elle peut rapporter. Migration `20261231000073_weekly_advice.sql`, à appliquer **avant** le code.
+
+- **Cinq actions possibles**, la plus grosse somme en jeu l'emporte : rallumer les relances, écrire à ceux qui n'ont pas payé après toutes les relances, prévenir ceux dont la carte expire avant leur prochain paiement (date lue chez Stripe ou Stancer), rattraper ceux qui ont résilié et partent sous 30 jours, réveiller ceux qui ne viennent plus et se renouvellent sous 30 jours.
+- **Le montant** est ce qui reste dû, ou le dernier paiement encaissé de chaque abonné, plafonné au prix actuel de son offre. Un abonné sans paiement encaissé n'est pas compté. Rien de neuf : aucun e-mail.
+- **Pas de répétition** : un abonné n'est pas signalé deux fois pour la même raison en 4 semaines. Un seul conseil par média et par semaine (`weekly_advice`).
+- **Couper** : lien en bas de l'e-mail (sans connexion, signé avec `CRON_SECRET` : changer ce secret périme les anciens liens), ou Mon compte. Chacun pour soi.
+- **Plafond** : 100 e-mails par passage, pour laisser le quota Brevo aux abonnés. Au-delà, les journaux disent combien de médias n'ont rien reçu.
 
 ## Prochaines étapes
 
