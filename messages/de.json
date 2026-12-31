@@ -1281,6 +1281,42 @@
    "none": "Nichts hinzuzufügen: Du lässt alle KI-Bots herein."
   }
  },
+ "walk": {
+  "open": "Als Leser ansehen",
+  "safe": "Leseransicht: Nichts wird bezahlt oder gespeichert.",
+  "quit": "Beenden",
+  "next": "Weiter →",
+  "end": "Fertig",
+  "steps": "Schritte des Rundgangs",
+  "step": {
+   "article": "Paywall",
+   "offers": "Tarife",
+   "pay": "Zahlung",
+   "welcome": "Willkommen",
+   "read": "Lesen",
+   "account": "Abobereich"
+  },
+  "hint": {
+   "article": "Dein Leser öffnet einen gesperrten Artikel auf einer Beispielseite. Die Knöpfe der Paywall funktionieren: Probiere sie aus.",
+   "offers": "Dein Leser wählt einen Tarif auf deiner Abo-Seite.",
+   "pay": "Hier gibt dein Leser E-Mail und Karte auf der sicheren Seite von {provider} ein. Der Rundgang überspringt sie.",
+   "payPaypal": "Hier meldet sich dein Leser bei PayPal an und stimmt dem Abo zu. Der Rundgang überspringt das.",
+   "payPaper": "Die Lieferadresse wird ebenfalls abgefragt.",
+   "welcome": "Zahlung angenommen: Auf diese Seite kommt dein Leser zurück.",
+   "read": "Dein Abonnent meldet sich mit einem Code aus der E-Mail an und liest den ganzen Artikel.",
+   "account": "Dein Abonnent regelt hier alles selbst. Probiere, den Tarif zu wechseln oder zu kündigen."
+  },
+  "assistant": "Dein KI-Assistent erscheint ebenfalls auf dieser Seite.",
+  "examples": "Du verkaufst noch kein Angebot: Das hier sind Beispiele. <a>Meine Angebote erstellen</a>",
+  "closed": "Deine echte Seite zeigt noch keine Tarife: <a>Verbinde eine Zahlungsart</a>, um sie zu öffnen.",
+  "today": "Heute zu zahlen",
+  "skip": "Weiter, ohne zu zahlen →",
+  "email": "leser@beispiel.de",
+  "name": "Camille Martin",
+  "street": "12 rue des Lilas",
+  "invoice": "Hier lädt dein Abonnent seine Rechnung als PDF herunter.",
+  "paypal": "Hier wechselt dein Abonnent bei PayPal seine Zahlungsart."
+ },
  "sent": {
   "title": "Verschickte Ausgaben",
   "none": "Noch keine Ausgabe verschickt.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { intlLocale, isLocale, type Locale } from "@/i18n/routing";
+import { isLocale } from "@/i18n/routing";
 import { adminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import { stripeConfigured } from "@/lib/server-env";
@@ -10,20 +10,19 @@ import { emailConfigured } from "@/lib/email";
 import { stripe } from "@/lib/stripe";
 import { applyNewCard } from "@/lib/reader-card";
 import { currentReader, loadAccount, readerUrls, siteBySlug, stripeAccountOf, type ReaderSub } from "@/lib/reader-account";
-import { paypalAutopayUrl } from "@/lib/paypal";
 import { switchResult } from "@/lib/paypal-billing";
 import { methodResult } from "@/lib/stancer-billing";
 import { sendSwitchEmail } from "@/lib/reader-mail";
 import { uuidSchema } from "@/lib/validation";
 import { nextOffer, previewYearly, type NextOffer } from "@/lib/reader-plan";
-import { cancelSubscription, changeCard, keepPlan, readerLogout, resumeSubscription, settle, switchPlan } from "@/lib/actions/reader";
+import { readerLogout } from "@/lib/actions/reader";
 import { assistantConfig, currentConversation } from "@/lib/assistant";
 import { hasOption } from "@/lib/options";
-import { PER } from "@/lib/offers";
 import { LangSwitch } from "@/components/LangSwitch";
 import { ReaderAssistant } from "@/components/ReaderAssistant";
 import { PubShell } from "@/components/PubShell";
 import { ReaderPrint } from "@/components/ReaderPrint";
+import { CancelRecap, planLabel, ReaderInvoices, SubCard, SwitchRecap } from "@/components/ReaderScreens";
 import { ReaderLogin } from "@/components/ReaderLogin";
 import { Submit } from "@/components/Submit";
 
@@ -108,8 +107,6 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   } catch (e) {
     console.error("reader account: stripe read failed", e instanceof Error ? e.name : "unknown");
   }
-  const day = (s: number) => new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long", timeZone: "Europe/Paris" }).format(new Date(s * 1000));
-  const money = (cents: number, currency: string) => new Intl.NumberFormat(intlLocale[locale], { style: "currency", currency: currency.toUpperCase() }).format(cents / 100);
   const hidden = (sub?: string) => (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -118,29 +115,12 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
     </>
   );
   const names = await offerNames(site.tenantId);
-  const plan = (s: ReaderSub) => [names.get(s.offerId ?? "") ?? (s.interval ? t(`offer.${s.interval}`) : null), s.amountCents !== null ? `${money(s.amountCents, s.currency)}${s.interval ? ` ${t(PER[s.interval])}` : ""}` : null].filter(Boolean).join(" · ");
+  const plan = (s: ReaderSub) => planLabel(t, locale, s, names.get(s.offerId ?? ""));
 
   // Étape 2 de la résiliation : récapitulatif, puis un seul bouton
   const leaving = loaded?.subs.find((s) => s.id === q.cancel && (s.state === "active" || s.state === "late" || s.state === "paused"));
   if (leaving) {
-    return shell(
-      <>
-        <h1>{t("reader.cancelTitle")}</h1>
-        <div className="pub-card pub-narrow">
-          <dl className="pub-dl">
-            <dt>{t("reader.subscription")}</dt><dd>{site.name}{plan(leaving) && ` · ${plan(leaving)}`}</dd>
-            <dt>{t("reader.email")}</dt><dd>{reader.email}</dd>
-            <dt>{t("reader.endDate")}</dt><dd>{leaving.until && !leaving.unpaid ? day(leaving.until) : t("reader.endNow")}</dd>
-          </dl>
-          <p>{t(leaving.unpaid ? "reader.cancelNow" : "reader.cancelKeep")}{leaving.provider === "paypal" && ` ${t("reader.paypal.final")}`}</p>
-          <form action={cancelSubscription}>
-            {hidden(leaving.id)}
-            <Submit className="pub-btn">{t("reader.cancelConfirm")}</Submit>
-          </form>
-          <a className="pub-link" href={urls.account}>{t("reader.cancelBack")}</a>
-        </div>
-      </>,
-    );
+    return shell(<CancelRecap s={leaving} locale={locale} brand={site.name} email={reader.email} home={urls.account} plan={plan(leaving)} hidden={hidden(leaving.id)} />);
   }
 
   // Récapitulatif du changement de formule : montant exact et date, puis un seul bouton
@@ -148,36 +128,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   const moving = loaded?.subs.find((s) => s.id === q.switch);
   const offer = moving && offers.get(moving.id);
   if (loaded && moving && offer) {
-    const paypal = moving.provider === "paypal";
-    const later = moving.provider !== "stripe" || offer.kind === "month"; // à la prochaine échéance, sinon tout de suite
     const recap = await switchRecap(loaded.account, moving, offer);
-    if (recap) {
-      const price = `${money(offer.price_cents, "eur")} ${t(PER[offer.kind])}`;
-      const amount = money(recap.amountCents, "eur");
-      return shell(
-        <>
-          <h1>{t(`reader.switch.${offer.kind}`)}</h1>
-          {notice === "review" && <p className="msg" role="alert">{t("reader.notice.review")}</p>}
-          <div className="pub-card pub-narrow">
-            <dl className="pub-dl">
-              <dt>{t("reader.switch.from")}</dt><dd>{plan(moving)}</dd>
-              <dt>{t("reader.switch.to")}</dt><dd>{offer.name ?? t(`offer.${offer.kind}`)} · {price}</dd>
-              <dt>{t(later ? "reader.switch.date" : "reader.switch.today")}</dt><dd>{later ? day(moving.until!) : amount}</dd>
-              <dt>{t("reader.switch.next")}</dt><dd>{money(offer.price_cents, "eur")} · {day(recap.next)}</dd>
-            </dl>
-            <p>{t(paypal ? "reader.switch.paypalHelp" : later && offer.kind === "year" ? "reader.switch.yearLaterHelp" : `reader.switch.${offer.kind}Help`)}</p>
-            <form action={switchPlan}>
-              {hidden(moving.id)}
-              <input type="hidden" name="offer" value={offer.id} />
-              <input type="hidden" name="at" value={recap.at} />
-              <input type="hidden" name="amount" value={recap.amountCents} />
-              <Submit className="pub-btn">{paypal ? t("reader.switch.paypalConfirm") : later && offer.kind === "year" ? t("reader.switch.yearLaterConfirm") : offer.kind === "year" ? t("reader.switch.yearConfirm", { amount }) : t("reader.switch.monthConfirm")}</Submit>
-            </form>
-            <a className="pub-link" href={urls.account}>{t("reader.switch.back")}</a>
-          </div>
-        </>,
-      );
-    }
+    if (recap) return shell(<SwitchRecap s={moving} offer={offer} recap={recap} locale={locale} home={urls.account} plan={plan(moving)} hidden={hidden(moving.id)} review={notice === "review"} />);
     notice = "error";
   }
 
@@ -200,32 +152,11 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
           <p>{t("reader.manualHelp", { brand: site.name })}</p>
         </div>
       ) : (
-        loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} day={day} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} planned={s.plannedCents === null ? null : money(s.plannedCents, s.currency)} />)
+        loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} />)
       )}
       <ReaderPrint site={site} reader={reader} locale={locale} />
       {talk && (assistant?.room || talk.messages.length > 0) && <ReaderAssistant slug={slug} brand={site.name} home={urls.home} canContact={emailConfigured()} tickets={tickets} initial={talk} />}
-      {loaded && loaded.invoices.length > 0 && (
-        <section className="pub-card">
-          <h2>{t(loaded.invoices.some((i) => i.pdf || i.payUrl) ? "reader.invoices" : "reader.payments")}</h2>
-          <ul className="pub-rows">
-            {loaded.invoices.map((i) => {
-              const url = i.paid ? i.pdf : i.payUrl;
-              return (
-                <li key={i.id}>
-                  <span>{day(i.date)}</span>
-                  <span>{money(i.amountCents, i.currency)}</span>
-                  <span className={i.paid ? "s" : "pub-badge"}>{t(i.paid ? "reader.paid" : "reader.due")}</span>
-                  {url && (
-                    <a className="pub-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${t(i.paid ? "reader.download" : "reader.pay")}, ${day(i.date)}`}>
-                      {t(i.paid ? "reader.download" : "reader.pay")}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      {loaded && <ReaderInvoices list={loaded.invoices} locale={locale} />}
     </>,
   );
 }
@@ -249,51 +180,4 @@ async function switchRecap(account: string | null, sub: ReaderSub, offer: NextOf
     console.error("reader switch: preview failed", e instanceof Error ? e.name : "unknown");
     return null;
   }
-}
-
-type SubCardProps = { s: ReaderSub; locale: Locale; home: string; plan: string; day: (s: number) => string; hidden: React.ReactNode; offer: NextOffer | null; planned: string | null };
-
-async function SubCard({ s, locale, home, plan, day, hidden, offer, planned }: SubCardProps) {
-  const t = await getTranslations({ locale });
-  const date = s.until ? day(s.until) : "";
-  const paypal = s.provider === "paypal", stancer = s.provider === "stancer";
-  return (
-    <section className="pub-card">
-      <h2>{t("reader.subscription")}{plan && ` · ${plan}`}</h2>
-      {planned && date && <p>{t(s.plannedTo === "year" ? "reader.switch.plannedYear" : "reader.switch.planned", { date, price: planned })}</p>}
-      {s.awaiting && <p>{t("reader.switch.awaiting")}</p>}
-      <p>{paypal && s.state === "late" ? t(s.settle ? "reader.paypal.cut" : "reader.paypal.late") : stancer && s.state === "late" ? t("reader.lateStancer") : s.state === "late" || s.state === "paused" || !date ? t(`reader.stateNoDate.${s.state}`) : t(`reader.state.${s.state}`, { date })}</p>
-      {s.state === "ended" ? (
-        <a className="pub-btn pub-auto" href={home}>{t("mail.ended.cta")}</a>
-      ) : (
-        <>
-          <p className="s">
-            {s.card
-              ? t("reader.card", { brand: s.card.brand.charAt(0).toUpperCase() + s.card.brand.slice(1), last4: s.card.last4, exp: `${String(s.card.month).padStart(2, "0")}/${s.card.year}` })
-              : t(paypal ? "reader.paypal.method" : stancer ? "reader.cardNone" : "reader.cardUnknown")}
-          </p>
-          <div className="pub-bar">
-            {s.state === "ending" ? (
-              s.resumable && <form action={resumeSubscription}>{hidden}<Submit className="pub-btn pub-auto">{t("reader.resume")}</Submit></form>
-            ) : (
-              <>
-                {!paypal ? (
-                  <form action={changeCard}>{hidden}<Submit className="pub-btn pub-auto">{t(stancer && s.state === "late" ? "reader.payLate" : "reader.changeCard")}</Submit></form>
-                ) : (
-                  <>
-                    {s.settle && <form action={settle}>{hidden}<Submit className="pub-btn pub-auto">{t("reader.paypal.settle")}</Submit></form>}
-                    <a className={s.settle ? "pub-link" : "pub-btn pub-auto"} href={paypalAutopayUrl()} target="_blank" rel="noopener noreferrer">{t("reader.paypal.manage")}</a>
-                  </>
-                )}
-                {offer && <a className="pub-link" href={`?switch=${encodeURIComponent(s.id)}`}>{t(`reader.switch.${offer.kind}`)}</a>}
-                {planned && !paypal && <form action={keepPlan}>{hidden}<Submit className="pub-link">{t(s.plannedTo === "year" ? "reader.switch.undoYear" : "reader.switch.undo")}</Submit></form>}
-                <a className="pub-link" href={`?cancel=${encodeURIComponent(s.id)}`}>{t("reader.cancel")}</a>
-              </>
-            )}
-          </div>
-          {stancer && (s.state === "active" || s.state === "paused") && <p className="s">{t("reader.cardCheck")}</p>}
-        </>
-      )}
-    </section>
-  );
 }

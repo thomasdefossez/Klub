@@ -101,6 +101,13 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 - **Affichage** (`/api/paywall/preview`) : cadre isolé sans accès aux cookies de Klubo, scripts du site retirés et interdits par la CSP, aucun formulaire. La réponse ne s'ouvre pas en dehors de Klubo.
 - Limites : un site qui bloque les robots, ou dont le texte n'apparaît qu'avec du JavaScript, ne peut pas être montré. Le paywall s'affiche alors sur une page d'exemple.
 
+## Voir comme un lecteur
+
+`/reader` (compte connecté) : tout le chemin du lecteur, du paywall à l'espace abonné, avec les offres et les couleurs du média. Lecture seule : l'avancement tient dans l'adresse, l'abonné d'exemple est fabriqué à l'affichage (`src/lib/reader-demo.ts`), et la page ne contient aucune action.
+
+- Les écrans de l'espace abonné sont partagés avec la vraie page (`src/components/ReaderScreens.tsx`) : `demo` y remplace chaque action par un lien. Toute nouvelle action doit passer par `Act`.
+- Le paywall est le vrai `paywall.js`, sur l'article d'exemple de l'aperçu ; `src/preview/frame.js` répond à sa place à Klubo.
+
 ## Activité d'un abonné
 
 La fiche d'un abonné montre ses paywalls affichés et cliqués, articles lus, origine, navigateur et appareil, connexions, étapes de paiement, e-mails envoyés et la vie de son abonnement (`subscriber_events`, `subscriber_emails`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés.

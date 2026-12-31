@@ -29,6 +29,24 @@
     each("input,button,select,textarea", function (n) { n.tabIndex = -1; });
   }
 
+  // « Voir comme un lecteur » (page /reader) : les boutons du paywall marchent. Ils font avancer la visite, sans aucun appel à Klubo.
+  function walk(config) {
+    var css = document.createElement("style");
+    css.textContent = "html [data-klubo-paywall]{pointer-events:auto!important}";
+    document.head.appendChild(css);
+    config.answer = function (path) {
+      if (path === "code") return { ok: true };
+      tell({ go: "read" });
+      return new Promise(function () {}); // la visite change d'étape : rien d'autre à dessiner
+    };
+    document.addEventListener("click", function (e) {
+      if (!e.composedPath().some(function (n) { return n.tagName === "A"; })) return;
+      e.preventDefault();
+      e.stopPropagation();
+      tell({ go: "offers" });
+    }, true);
+  }
+
   // Bandeaux de cookies et fenêtres posés par-dessus la page (l'en-tête du site, moins haut, reste).
   function clearOverlays() {
     each("body *", function (n) {
@@ -108,6 +126,8 @@
     if (!body) return tell({ issue: "noArticle", url: opts.url });
     body.setAttribute("data-klubo-locked", "");
     original = Array.prototype.slice.call(body.childNodes);
+    if (opts.config.walk === "read") return; // article ouvert : aucun paywall
+    if (opts.config.walk) walk(opts.config);
     var title = document.querySelector('meta[property="og:title"]');
     draw(opts.config).then(function () {
       clearOverlays();

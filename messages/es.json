@@ -1281,6 +1281,42 @@
    "none": "Nada que añadir: dejas entrar a todos los robots de IA."
   }
  },
+ "walk": {
+  "open": "Ver como un lector",
+  "safe": "Vista de lector: nada se paga ni se guarda.",
+  "quit": "Salir",
+  "next": "Siguiente →",
+  "end": "Terminar",
+  "steps": "Etapas de la visita",
+  "step": {
+   "article": "Paywall",
+   "offers": "Planes",
+   "pay": "Pago",
+   "welcome": "Bienvenida",
+   "read": "Lectura",
+   "account": "Área de suscriptor"
+  },
+  "hint": {
+   "article": "Tu lector abre un artículo reservado, en un sitio de ejemplo. Los botones del paywall funcionan: pruébalos.",
+   "offers": "Tu lector elige un plan en tu página de suscripción.",
+   "pay": "Aquí tu lector introduce su email y su tarjeta en la página segura de {provider}. La visita se salta esa página.",
+   "payPaypal": "Aquí tu lector entra en PayPal y acepta la suscripción. La visita se salta esa página.",
+   "payPaper": "También se pide la dirección de entrega.",
+   "welcome": "Pago aceptado: esta es la página a la que vuelve tu lector.",
+   "read": "Tu suscriptor entra con un código recibido por email y lee el artículo completo.",
+   "account": "Tu suscriptor lo gestiona todo solo. Prueba a cambiar de plan o a cancelar."
+  },
+  "assistant": "Tu asistente de IA también aparece en esta página.",
+  "examples": "Aún no tienes ofertas a la venta: estas son ejemplos. <a>Crear mis ofertas</a>",
+  "closed": "Tu página real aún no muestra los planes: <a>conecta un método de pago</a> para abrirla.",
+  "today": "A pagar hoy",
+  "skip": "Continuar sin pagar →",
+  "email": "lector@ejemplo.es",
+  "name": "Camille Martin",
+  "street": "12 rue des Lilas",
+  "invoice": "Aquí tu suscriptor descarga su factura en PDF.",
+  "paypal": "Aquí tu suscriptor va a PayPal para cambiar su método de pago."
+ },
  "sent": {
   "title": "Números enviados",
   "none": "Ningún número enviado por ahora.",
