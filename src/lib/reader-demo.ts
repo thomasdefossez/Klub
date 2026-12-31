@@ -7,7 +7,9 @@ import type { Offer, Period } from "@/lib/offers";
 
 export const WALK = ["article", "offers", "pay", "welcome", "read", "account"] as const;
 export type WalkStep = (typeof WALK)[number];
-export type DemoState = "active" | "ending" | "planned";
+export const DEMO_STATES = ["active", "ending", "planned", "given", "pausing", "cheaper"] as const;
+/** given : mois offert ; pausing : pause prévue ; cheaper : passage prévu à l'offre moins chère */
+export type DemoState = (typeof DEMO_STATES)[number];
 
 const base = { name: null, perks: [], intro_price_cents: null, intro_periods: null, link_only: false, print: false, print_by: "auto", active: true } as const;
 /** Montrées tant que le média n'a aucune offre en vente */
@@ -39,15 +41,16 @@ export function otherOffer(offers: Offer[], mine: Offer): NextOffer | null {
   return o ? { id: o.id, kind, name: o.name, price_cents: o.price_cents, stripe_price_id: null, stripe_price_cents: null } : null;
 }
 
-export function demoSub(o: Offer, provider: ReaderSub["provider"], state: DemoState, next: NextOffer | null, now: Date): ReaderSub {
-  const planned = state === "planned" && next;
+export function demoSub(o: Offer, provider: ReaderSub["provider"], state: DemoState, next: Pick<NextOffer, "price_cents"> & { kind: Period } | null, now: Date, pauseMonths = 1): ReaderSub {
+  const planned = (state === "planned" || state === "cheaper") && next;
+  const end = addMonths(now, MONTHS[o.kind]);
   return {
     id: "example", provider, customerId: "", state: state === "ending" ? "ending" : "active", unpaid: false, settle: false,
     resumable: provider !== "paypal", interval: o.kind, offerId: o.id, amountCents: o.price_cents, currency: "eur",
-    until: seconds(addMonths(now, MONTHS[o.kind])),
+    until: seconds(state === "given" ? addMonths(end, 1) : end),
     card: provider === "paypal" ? null : { brand: "visa", last4: "4242", month: 12, year: now.getUTCFullYear() + 3 },
     itemId: "", scheduleId: null, plannedCents: planned ? next.price_cents : null, plannedTo: planned ? next.kind : null, awaiting: false,
-    switchable: state === "active",
+    switchable: state === "active", stayable: state === "active", pause: state === "pausing" ? { from: seconds(end), until: seconds(addMonths(end, pauseMonths)) } : null,
   };
 }
 

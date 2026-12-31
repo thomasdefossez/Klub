@@ -105,7 +105,7 @@ export function codeEmailHtml(brand: string, intro: string, code: string, outro:
 }
 
 // Gabarit commun des e-mails aux abonnés : nom ou logo de la marque, titre, paragraphes, bouton facultatif.
-export function brandEmailHtml(o: { brand: string; logo: string | null; color: string; title: string; paragraphs: string[]; cta?: { label: string; url: string }; footer: string }) {
+export function brandEmailHtml(o: { brand: string; logo: string | null; color: string; title: string; paragraphs: string[]; cta?: { label: string; url: string }; footer: string; stop?: { label: string; url: string } }) {
   const color = /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : "#111111";
   const ink = (() => {
     const n = parseInt(color.slice(1), 16);
@@ -128,6 +128,6 @@ export function brandEmailHtml(o: { brand: string; logo: string | null; color: s
 ${o.paragraphs.map((p) => `<tr><td style="font-size:15px;line-height:1.55;padding-bottom:14px">${esc(p)}</td></tr>`).join("")}
 ${btn}
 </table></td></tr>
-<tr><td style="padding:16px 28px 24px;font-size:12px;color:#777;border-top:1px solid #eee">${esc(o.footer)}</td></tr>
+<tr><td style="padding:16px 28px 24px;font-size:12px;color:#777;border-top:1px solid #eee">${esc(o.footer)}${o.stop ? `<br><a href="${esc(o.stop.url)}" style="color:#777">${esc(o.stop.label)}</a>` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
 }

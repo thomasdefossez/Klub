@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
-import { canEditSubscribers, requireTenant } from "@/lib/dal";
+import { canEditSubscribers, canImport, requireTenant } from "@/lib/dal";
 import { bounds } from "@/lib/dashboard";
 import { createClient } from "@/lib/supabase/server";
 import { likeSafe } from "@/lib/validation";
@@ -112,12 +112,15 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
     <>
       <div className="row between">
         <div><h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.subs")}</h1>{counts && <span className="s">{t("subs.total", { n: counts.all })}</span>}</div>
-        {option && canEditSubscribers(role) && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
+        <div className="row">
+          {!none && canImport(role) && <Link className="ghost" href={`/${locale}/app/subscribers/import`}>{t("import.open")}</Link>}
+          {option && canEditSubscribers(role) && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
+        </div>
       </div>
       {none ? (
         <section className="box">
           <p>{t("subs.start")}</p>
-          <div className="row"><a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a></div>
+          <div className="row">{canImport(role) && <Link className="btn" href={`/${locale}/app/subscribers/import`}>{t("import.open")}</Link>}<a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a></div>
         </section>
       ) : <>
       <nav className="lists" aria-label={t("subs.list.nav")}>

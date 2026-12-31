@@ -12,7 +12,9 @@ import { applyNewCard } from "@/lib/reader-card";
 import { currentReader, loadAccount, readerUrls, siteBySlug, stripeAccountOf, type ReaderSub } from "@/lib/reader-account";
 import { switchResult } from "@/lib/paypal-billing";
 import { methodResult } from "@/lib/stancer-billing";
-import { sendSwitchEmail } from "@/lib/reader-mail";
+import { sendStayEmail, sendSwitchEmail } from "@/lib/reader-mail";
+import { confirmCheaper, findStay, retentionOf } from "@/lib/retention";
+import { isReason } from "@/lib/retention-rules";
 import { uuidSchema } from "@/lib/validation";
 import { nextOffer, previewYearly, type NextOffer } from "@/lib/reader-plan";
 import { readerLogout } from "@/lib/actions/reader";
@@ -25,11 +27,12 @@ import { ReaderPrint } from "@/components/ReaderPrint";
 import { CancelRecap, planLabel, ReaderInvoices, SubCard, SwitchRecap } from "@/components/ReaderScreens";
 import { ReaderLogin } from "@/components/ReaderLogin";
 import { Submit } from "@/components/Submit";
+import { PrepaidCard } from "@/components/PrepaidCard";
 
 export const maxDuration = 60; // réponse de l’assistant IA comprise
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
-const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "switchPlanned", "cardWaiting", "settled", "refused", "review", "addressSaved", "pauseSaved", "pauseEnded", "reported", "error"] as const;
+const NOTICES = ["cancelled", "cancelledNoMail", "resumed", "switchedYear", "switchedMonth", "switchPlanned", "monthGiven", "pausePlanned", "cardWaiting", "settled", "refused", "review", "addressSaved", "pauseSaved", "pauseEnded", "reported", "continued", "error"] as const;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -83,7 +86,9 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
     try {
       const r = await switchResult(site.tenantId, reader.id, switched.data);
       notice = r.ok ? "switchPlanned" : "switchWaiting";
-      if (r.tell && r.tell.kind !== "quarter") await sendSwitchEmail({ site, reader, locale, urls }, r.tell.cents, new Date(r.tell.on), { later: r.tell.kind });
+      // Une seule des deux confirmations : offre moins chère acceptée au lieu de résilier, ou simple changement de formule
+      if (r.tell && (await confirmCheaper(site.tenantId, reader.id))) await sendStayEmail({ site, reader, locale, urls }, { kind: "cheaper", on: Date.parse(r.tell.on) / 1000, cents: r.tell.cents, period: r.tell.kind }, null);
+      else if (r.tell && r.tell.kind !== "quarter") await sendSwitchEmail({ site, reader, locale, urls }, r.tell.cents, new Date(r.tell.on), { later: r.tell.kind });
     } catch (e) {
       console.error("reader switch: paypal result failed", e instanceof Error ? e.message : "unknown");
       notice = "switchWaiting";
@@ -120,7 +125,16 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
   // Étape 2 de la résiliation : récapitulatif, puis un seul bouton
   const leaving = loaded?.subs.find((s) => s.id === q.cancel && (s.state === "active" || s.state === "late" || s.state === "paused"));
   if (leaving) {
-    return shell(<CancelRecap s={leaving} locale={locale} brand={site.name} email={reader.email} home={urls.account} plan={plan(leaving)} hidden={hidden(leaving.id)} />);
+    // Une panne ici ne doit jamais empêcher de résilier : la page s'affiche alors sans la question
+    const asked = await (async () => {
+      if (!(await retentionOf(site.tenantId))) return null;
+      const reason = isReason(q.why) ? q.why : null;
+      return { reason, stay: reason && (await findStay(site, reader, leaving, reason)) };
+    })().catch((e) => {
+      console.error("reader account: retention unavailable", e instanceof Error ? e.message : "unknown");
+      return null;
+    });
+    return shell(<CancelRecap asked={asked} s={leaving} locale={locale} brand={site.name} email={reader.email} home={urls.account} plan={plan(leaving)} hidden={hidden(leaving.id)} />);
   }
 
   // Récapitulatif du changement de formule : montant exact et date, puis un seul bouton
@@ -146,6 +160,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
       {notice && <p className="msg" role={notice === "error" ? "alert" : "status"}>{t(`reader.notice.${notice}`)}</p>}
       {!loaded ? (
         <p className="msg" role="alert">{t("reader.loadError")}</p>
+      ) : loaded.subs.length === 0 && reader.imported && reader.status !== "paused" ? (
+        notice !== "continued" && <PrepaidCard site={site} reader={reader} locale={locale} home={urls.home} hidden={hidden()} />
       ) : loaded.subs.length === 0 ? (
         <div className="pub-card">
           <strong>{t(`reader.manual.${reader.status}`)}</strong>
