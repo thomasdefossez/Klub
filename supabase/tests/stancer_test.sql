@@ -24,9 +24,9 @@ end $$;
 create function pg_temp.pay(p_charge uuid, p_ok boolean) returns jsonb language sql as $$
   select public.stancer_settle(pg_temp.t(), p_charge, payment_id, p_ok, now(), '{"first":"true","card":"card_1","label":"visa","last4":"4242","expires":"12/2030"}') from public.stancer_charges where id = p_charge $$;
 create function pg_temp.first(p_sub uuid, p_ok boolean default true) returns jsonb language sql as $$ select pg_temp.pay(id, p_ok) from public.stancer_charges where subscription_id = p_sub and kind = 'first' $$;
--- Le temps passe : la période payée finit aujourd'hui
+-- Le temps passe : la période payée finit aujourd'hui (ancre au jour même : reculer d'un mois perdrait le 31)
 create function pg_temp.at_term(p_sub uuid) returns void language sql as $$
-  update public.stancer_subscriptions set anchor_on = (public.paris_today() - make_interval(months => anchor_months))::date, paid_until = public.paris_today(), next_charge_on = public.paris_today() where id = p_sub $$;
+  update public.stancer_subscriptions set anchor_on = public.paris_today(), anchor_months = 0, paid_until = public.paris_today(), next_charge_on = public.paris_today() where id = p_sub $$;
 create function pg_temp.ask(p_sub uuid, p_ref text) returns uuid language plpgsql as $$
 declare c uuid; begin
   select id into c from public.stancer_due(p_sub);
