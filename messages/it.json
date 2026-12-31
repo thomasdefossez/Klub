@@ -149,7 +149,8 @@
   "brand": "La mia pagina",
   "paywall": "Paywall",
   "requests": "Richieste",
-  "mailings": "Spedizioni"
+  "mailings": "Spedizioni",
+  "pass": "Pass"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -1924,5 +1925,83 @@
    "running": "Alcuni abbonati pagano ancora con Stancer: senza la chiave i loro rinnovi si fermerebbero. Smetti piuttosto di usarlo per le nuove carte.",
    "failed": "Stancer non ha risposto come previsto, quindi non è cambiato nulla. Riprova tra qualche minuto."
   }
+ },
+ "pass": {
+  "count": "{n, plural, one {# risposta attesa} other {# risposte attese}}",
+  "title": "Pass comune",
+  "lead": "Un solo abbonamento per più media indipendenti, e una quota per ciascuno.",
+  "preparing": "In preparazione: i lettori non possono ancora acquistarlo e non circola denaro. Gli importi sono calcoli di prova.",
+  "state": {
+   "invited": "La tua risposta è attesa",
+   "accepted": "Ne fai parte",
+   "changed": "Regole cambiate, nuovo accordo necessario",
+   "declined": "Hai rifiutato",
+   "left": "Ne sei uscito"
+  },
+  "rulePrice": "Il lettore paga {price} al mese, IVA inclusa, e legge tutti i media del pass.",
+  "ruleSplit": "Il {pct} del prezzo è diviso in parti uguali tra i media. Il resto va a quelli che questo lettore ha letto, in base al numero di giorni.",
+  "ruleRead": "L’intero prezzo va ai media che questo lettore ha letto, in base al numero di giorni.",
+  "ruleEqual": "Il prezzo è diviso in parti uguali tra i media.",
+  "ruleNothing": "Se nel mese non ha letto nulla, tutto è diviso in parti uguali.",
+  "ruleKlubo": "Klubo trattiene il {pct} della tua quota, IVA esclusa.",
+  "example": "Quanto ti porta un lettore al mese",
+  "ex": {
+   "onlyMe": "se legge solo te",
+   "everyone": "se legge tutti allo stesso modo",
+   "onlyOthers": "se legge solo gli altri"
+  },
+  "exampleHelp": "IVA esclusa, tolta la quota di Klubo, con {n} media nel pass e la tua IVA al {vat}. Le spese bancarie non sono incluse.",
+  "exampleNoVat": "IVA esclusa, tolta la quota di Klubo, con {n} media nel pass e IVA al {vat}, perché non hai ancora scelto la tua (scheda Offerte). Le spese bancarie non sono incluse.",
+  "shares": "Le tue quote",
+  "col": {
+   "month": "Mese",
+   "readers": "Letto da",
+   "days": "Giorni letti",
+   "gross": "Quota IVA incl.",
+   "vat": "IVA",
+   "klubo": "Klubo",
+   "due": "A te IVA escl."
+  },
+  "of": "{n} su {total}",
+  "running": "in corso",
+  "sharesHelp": "Un mese concluso non cambia più. Un giorno conta una volta per lettore, qualunque sia il numero di articoli aperti.",
+  "yourAnswer": "La tua risposta",
+  "yourPlace": "Il tuo posto nel pass",
+  "others": "Già d’accordo: {names}. Altri possono unirsi.",
+  "alone": "Nessun altro media ha ancora dato il suo accordo.",
+  "site": "Indirizzo del tuo sito",
+  "siteHelp": "Una pagina in cui è installato lo script del paywall Klubo: i lettori del pass arriveranno lì, già connessi.",
+  "accept": "Do il mio accordo",
+  "decline": "Rifiuta",
+  "ownerOnly": "Solo il proprietario dell’account può rispondere.",
+  "since": "Accordo dato il {date}.",
+  "leave": "Uscire a fine mese",
+  "leaveConfirm": "Uscire dal pass a fine mese? Per tornare servirà un nuovo invito di Klubo.",
+  "ending": "Esci dal pass il {date}. Il mese in corso resta conteggiato.",
+  "leftHelp": "I lettori del pass non hanno più accesso ai tuoi articoli. I tuoi mesi passati restano qui.",
+  "sees": "Chi vede cosa",
+  "see1": "Gli altri media del pass, e quelli invitati, vedono il tuo nome, mai le tue cifre. Con solo due media, ciascuno può dedurre la quota dell’altro.",
+  "see2": "Vedi quanti lettori del pass ti leggono. Vedi l’email di un lettore solo se sceglie di dartela.",
+  "see3": "Questi lettori non sono nel tuo elenco abbonati e non contano nella tua fattura Klubo.",
+  "emails": "Lettori che ti hanno dato la loro email",
+  "emailsNone": "Nessuno per ora.",
+  "err": {
+   "changed": "Le regole sono appena cambiate. Rileggile prima di rispondere.",
+   "vat": "Scegli prima la tua IVA nella scheda Offerte: la tua quota ne dipende.",
+   "site": "Questo indirizzo non è valido. Deve somigliare a www.ilmedia.it.",
+   "left": "Stai uscendo da questo pass. Serve un nuovo invito di Klubo.",
+   "failed": "La tua risposta non è stata salvata. Ricarica la pagina e riprova."
+  }
+ },
+ "passr": {
+  "lead": "Un solo accesso per leggere più media indipendenti.",
+  "test": "Versione di prova, su invito. Non ti viene addebitato nulla.",
+  "none": "Nessun media è ancora aperto. Torna presto.",
+  "read": "Leggi {name}",
+  "hidden": "{name} non ha la tua email.",
+  "shared": "{name} vede la tua email.",
+  "share": "Dagli la mia email",
+  "unshare": "Non dargliela più",
+  "privacy": "I media vedono che un lettore del pass è venuto, non chi, a meno che tu non dia loro la tua email. Per dividere il prezzo tra loro, Klubo annota i giorni in cui leggi ciascuno, non gli articoli."
  }
 }

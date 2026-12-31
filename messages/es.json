@@ -149,7 +149,8 @@
   "brand": "Mi página",
   "paywall": "Paywall",
   "requests": "Solicitudes",
-  "mailings": "Envíos"
+  "mailings": "Envíos",
+  "pass": "Pase"
  },
  "dash": {
   "hello": "¡Hola {name}! Aquí está {brand}.",
@@ -1924,5 +1925,83 @@
    "running": "Aún hay suscriptores que pagan con Stancer: sin la clave, sus renovaciones se detendrían. Mejor deja de usarlo para las nuevas tarjetas.",
    "failed": "Stancer no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
   }
+ },
+ "pass": {
+  "count": "{n, plural, one {# respuesta pendiente} other {# respuestas pendientes}}",
+  "title": "Pase común",
+  "lead": "Una sola suscripción para varios medios independientes, y una parte para cada uno.",
+  "preparing": "En preparación: los lectores aún no pueden comprarlo y no circula dinero. Los importes son cálculos de prueba.",
+  "state": {
+   "invited": "Falta tu respuesta",
+   "accepted": "Formas parte",
+   "changed": "Reglas cambiadas, nuevo acuerdo necesario",
+   "declined": "Lo has rechazado",
+   "left": "Lo has dejado"
+  },
+  "rulePrice": "El lector paga {price} al mes, IVA incluido, y lee todos los medios del pase.",
+  "ruleSplit": "El {pct} del precio se reparte a partes iguales entre los medios. El resto va a los que este lector ha leído, según el número de días.",
+  "ruleRead": "Todo el precio va a los medios que este lector ha leído, según el número de días.",
+  "ruleEqual": "El precio se reparte a partes iguales entre los medios.",
+  "ruleNothing": "Si no ha leído nada en el mes, todo se reparte a partes iguales.",
+  "ruleKlubo": "Klubo se queda con el {pct} de tu parte, sin IVA.",
+  "example": "Lo que te aporta un lector al mes",
+  "ex": {
+   "onlyMe": "si solo te lee a ti",
+   "everyone": "si lee a todos por igual",
+   "onlyOthers": "si solo lee a los demás"
+  },
+  "exampleHelp": "Sin IVA, descontada la parte de Klubo, con {n} medios en el pase y tu IVA del {vat}. Las comisiones bancarias no están incluidas.",
+  "exampleNoVat": "Sin IVA, descontada la parte de Klubo, con {n} medios en el pase y un IVA del {vat}, porque aún no has elegido el tuyo (pestaña Ofertas). Las comisiones bancarias no están incluidas.",
+  "shares": "Tus partes",
+  "col": {
+   "month": "Mes",
+   "readers": "Leído por",
+   "days": "Días leídos",
+   "gross": "Parte con IVA",
+   "vat": "IVA",
+   "klubo": "Klubo",
+   "due": "Para ti sin IVA"
+  },
+  "of": "{n} de {total}",
+  "running": "en curso",
+  "sharesHelp": "Un mes terminado ya no cambia. Un día cuenta una vez por lector, sin importar cuántos artículos abra.",
+  "yourAnswer": "Tu respuesta",
+  "yourPlace": "Tu lugar en el pase",
+  "others": "Ya de acuerdo: {names}. Pueden unirse otros.",
+  "alone": "Ningún otro medio ha dado aún su acuerdo.",
+  "site": "Dirección de tu sitio",
+  "siteHelp": "Una página donde esté instalado el script del paywall de Klubo: allí llegarán los lectores del pase, ya conectados.",
+  "accept": "Dar mi acuerdo",
+  "decline": "Rechazar",
+  "ownerOnly": "Solo el propietario de la cuenta puede responder.",
+  "since": "Acuerdo dado el {date}.",
+  "leave": "Dejarlo a fin de mes",
+  "leaveConfirm": "¿Dejar el pase a fin de mes? Para volver, Klubo tendrá que invitarte de nuevo.",
+  "ending": "Dejas el pase el {date}. El mes en curso sigue contando.",
+  "leftHelp": "Los lectores del pase ya no tienen acceso a tus artículos. Tus meses anteriores siguen aquí.",
+  "sees": "Quién ve qué",
+  "see1": "Los demás medios del pase, y los invitados, ven tu nombre, nunca tus cifras. Con solo dos medios, cada uno puede deducir la parte del otro.",
+  "see2": "Ves cuántos lectores del pase te leen. Solo ves el email de un lector si decide dártelo.",
+  "see3": "Estos lectores no están en tu lista de suscriptores ni cuentan en tu factura de Klubo.",
+  "emails": "Lectores que te han dado su email",
+  "emailsNone": "Ninguno por ahora.",
+  "err": {
+   "changed": "Las reglas acaban de cambiar. Vuelve a leerlas antes de responder.",
+   "vat": "Elige primero tu IVA en la pestaña Ofertas: tu parte depende de ello.",
+   "site": "Esta dirección no es válida. Debe parecerse a www.elmedio.es.",
+   "left": "Estás dejando este pase. Klubo tiene que invitarte de nuevo.",
+   "failed": "Tu respuesta no se ha guardado. Recarga la página e inténtalo de nuevo."
+  }
+ },
+ "passr": {
+  "lead": "Un solo acceso para leer varios medios independientes.",
+  "test": "Versión de prueba, por invitación. No se le cobra nada.",
+  "none": "Aún no hay ningún medio abierto. Vuelva pronto.",
+  "read": "Leer {name}",
+  "hidden": "{name} no tiene su email.",
+  "shared": "{name} ve su email.",
+  "share": "Darle mi email",
+  "unshare": "Dejar de dárselo",
+  "privacy": "Los medios ven que ha venido un lector del pase, pero no quién, salvo que les dé su email. Para repartir el precio entre ellos, Klubo anota los días en que lee cada uno, no los artículos."
  }
 }

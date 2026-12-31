@@ -149,7 +149,8 @@
   "brand": "Ma page",
   "paywall": "Paywall",
   "requests": "Demandes",
-  "mailings": "Envois"
+  "mailings": "Envois",
+  "pass": "Pass"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -1924,5 +1925,83 @@
    "running": "Des abonnés paient encore par Stancer : sans la clé, leurs renouvellements s’arrêteraient. Arrête plutôt de l’utiliser pour les nouvelles cartes.",
    "failed": "Stancer n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
   }
+ },
+ "pass": {
+  "count": "{n, plural, one {# réponse attendue} other {# réponses attendues}}",
+  "title": "Pass commun",
+  "lead": "Un seul abonnement pour plusieurs médias indépendants, et une part pour chacun.",
+  "preparing": "En préparation : les lecteurs ne peuvent pas encore l’acheter, et aucun argent ne circule. Les montants sont des calculs d’essai.",
+  "state": {
+   "invited": "Ta réponse est attendue",
+   "accepted": "Tu en fais partie",
+   "changed": "Règles changées, accord à redonner",
+   "declined": "Tu as refusé",
+   "left": "Tu l’as quitté"
+  },
+  "rulePrice": "Le lecteur paie {price} TTC par mois et lit tous les médias du pass.",
+  "ruleSplit": "{pct} du prix est partagé à égalité entre les médias. Le reste va à ceux que ce lecteur a lus, selon le nombre de jours.",
+  "ruleRead": "Tout le prix va aux médias que ce lecteur a lus, selon le nombre de jours.",
+  "ruleEqual": "Le prix est partagé à égalité entre les médias.",
+  "ruleNothing": "S’il n’a rien lu dans le mois, tout est partagé à égalité.",
+  "ruleKlubo": "Klubo garde {pct} de ta part, hors taxes.",
+  "example": "Ce qu’un lecteur te rapporte par mois",
+  "ex": {
+   "onlyMe": "s’il ne lit que toi",
+   "everyone": "s’il lit tout le monde autant",
+   "onlyOthers": "s’il ne lit que les autres"
+  },
+  "exampleHelp": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et ta TVA à {vat}. Les frais bancaires ne sont pas comptés.",
+  "exampleNoVat": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et une TVA à {vat}, car tu n’as pas encore choisi la tienne (onglet Offres). Les frais bancaires ne sont pas comptés.",
+  "shares": "Tes parts",
+  "col": {
+   "month": "Mois",
+   "readers": "Lu par",
+   "days": "Jours lus",
+   "gross": "Part TTC",
+   "vat": "TVA",
+   "klubo": "Klubo HT",
+   "due": "À toi HT"
+  },
+  "of": "{n} sur {total}",
+  "running": "en cours",
+  "sharesHelp": "Un mois fini ne bouge plus. Un jour compte une fois par lecteur, quel que soit le nombre d’articles ouverts.",
+  "yourAnswer": "Ta réponse",
+  "yourPlace": "Ta place dans le pass",
+  "others": "Déjà d’accord : {names}. D’autres peuvent rejoindre.",
+  "alone": "Aucun autre média n’a encore donné son accord.",
+  "site": "Adresse de ton site",
+  "siteHelp": "Une page où le script du paywall Klubo est installé : les lecteurs du pass y arriveront, déjà connectés.",
+  "accept": "Donner mon accord",
+  "decline": "Refuser",
+  "ownerOnly": "Seul le propriétaire du compte peut répondre.",
+  "since": "Accord donné le {date}.",
+  "leave": "Quitter à la fin du mois",
+  "leaveConfirm": "Quitter le pass à la fin du mois ? Pour revenir, il faudra une nouvelle invitation de Klubo.",
+  "ending": "Tu quittes le pass le {date}. Le mois en cours reste compté.",
+  "leftHelp": "Les lecteurs du pass n’ont plus accès à tes articles. Tes mois passés restent ici.",
+  "sees": "Qui voit quoi",
+  "see1": "Les autres médias du pass, et ceux qui sont invités, voient ton nom, jamais tes chiffres. À deux médias seulement, chacun peut déduire la part de l’autre.",
+  "see2": "Tu vois combien de lecteurs du pass te lisent. Tu ne vois l’e-mail d’un lecteur que s’il choisit de te le donner.",
+  "see3": "Ces lecteurs ne sont pas dans ta liste d’abonnés et ne comptent pas dans ta facture Klubo.",
+  "emails": "Lecteurs qui t’ont donné leur e-mail",
+  "emailsNone": "Aucun pour l’instant.",
+  "err": {
+   "changed": "Les règles viennent de changer. Relis-les avant de répondre.",
+   "vat": "Choisis d’abord ta TVA dans l’onglet Offres : ta part en dépend.",
+   "site": "Cette adresse n’est pas valide. Elle doit ressembler à www.lemedia.fr.",
+   "left": "Tu quittes ce pass. Il faut une nouvelle invitation de Klubo.",
+   "failed": "Ta réponse n’a pas été enregistrée. Recharge la page et réessaie."
+  }
+ },
+ "passr": {
+  "lead": "Un seul accès pour lire plusieurs médias indépendants.",
+  "test": "Version d’essai, sur invitation. Rien ne vous est facturé.",
+  "none": "Aucun média n’est encore ouvert. Revenez bientôt.",
+  "read": "Lire {name}",
+  "hidden": "{name} n’a pas votre e-mail.",
+  "shared": "{name} voit votre e-mail.",
+  "share": "Lui donner mon e-mail",
+  "unshare": "Ne plus lui donner",
+  "privacy": "Les médias voient qu’un lecteur du pass est venu, pas qui, sauf si vous leur donnez votre e-mail. Pour partager le prix entre eux, Klubo note les jours où vous lisez chacun, pas les articles."
  }
 }

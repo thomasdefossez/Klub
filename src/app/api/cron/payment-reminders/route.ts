@@ -5,6 +5,7 @@ import { purgeDemos } from "@/lib/demos";
 import { purgeInstitutions } from "@/lib/institutions";
 import { purgeMailings } from "@/lib/mailings";
 import { purgeNewsletter } from "@/lib/newsletter";
+import { passDaily } from "@/lib/pass";
 import { isCronRequest, runReminders } from "@/lib/payment-reminders";
 
 export const maxDuration = 300;
@@ -18,6 +19,7 @@ export async function GET(request: Request) {
   await purgeInstitutions().catch(() => console.error("institutions purge", "unavailable"));
   await purgeMailings().catch(() => console.error("mailings purge", "unavailable"));
   await purgeDemos().catch(() => console.error("demos purge", "unavailable"));
+  await passDaily().catch((e) => console.error("pass daily", e instanceof Error ? e.message : "unavailable"));
   try {
     const stats = await runReminders();
     console.info("payment reminders", stats);
