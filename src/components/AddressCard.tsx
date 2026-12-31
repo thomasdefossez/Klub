@@ -34,11 +34,11 @@ async function Delivery({ subscriberId, tenantId, locale }: { subscriberId: stri
   return <ServedBy key={value} subscriber={subscriberId} value={value} auto={d.manual ? t("auto") : t("autoNow", { name: now })} carriers={carriers.map(({ id, name }) => ({ id, name }))} />;
 }
 
-// Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non.
+// Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non. Rien sans l'option « Envois papier ».
 export async function AddressCard({ subscriberId, tenantId, locale, edit, name }: { subscriberId: string; tenantId: string; locale: Locale; edit: boolean; /** prénom et nom, utilisés sur l'enveloppe à défaut d'un autre destinataire */ name: string }) {
+  if (!(await hasOption(tenantId, "print"))) return null;
   const t = await getTranslations({ locale, namespace: "addr" });
   const supabase = await createClient();
-  const print = await hasOption(tenantId, "print");
   const { data } = await supabase.from("subscriber_addresses")
     .select("recipient, line1, line2, postcode, city, country, status, reason, std_line1, std_postcode, std_city, insee")
     .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).maybeSingle();
@@ -59,7 +59,7 @@ export async function AddressCard({ subscriberId, tenantId, locale, edit, name }
           <div className="addr">
             <div className="addr-in">
               <span className="s">{t("entered")}</span>
-              <span>{print && a.recipient && <>{a.recipient}<br /></>}{a.line1}{a.line2 && <><br />{a.line2}</>}<br />{a.postcode} {a.city}{country && <><br />{country}</>}</span>
+              <span>{a.recipient && <>{a.recipient}<br /></>}{a.line1}{a.line2 && <><br />{a.line2}</>}<br />{a.postcode} {a.city}{country && <><br />{country}</>}</span>
             </div>
             {std && (
               <div className={`addr-std ${a.status}`}>
@@ -73,8 +73,8 @@ export async function AddressCard({ subscriberId, tenantId, locale, edit, name }
         </>
       ) : <p className="note" style={{ margin: 0 }}>{t("empty")}</p>}
       {/* La clé remet le formulaire à zéro après chaque enregistrement */}
-      {edit && <AddressForm key={a ? JSON.stringify(a) : "new"} id={subscriberId} address={a} print={print} name={name} />}
-      {edit && a && print && <Delivery subscriberId={subscriberId} tenantId={tenantId} locale={locale} />}
+      {edit && <AddressForm key={a ? JSON.stringify(a) : "new"} id={subscriberId} address={a} name={name} />}
+      {edit && a && <Delivery subscriberId={subscriberId} tenantId={tenantId} locale={locale} />}
     </section>
   );
 }
