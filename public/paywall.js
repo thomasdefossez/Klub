@@ -110,7 +110,7 @@
     if (!cfg) return;
     if (state.access) { 
       if (state.institution) via(targets[targets.length - 1], cfg, state.institution);
-      else if (cfg.gift) offerGift(targets[targets.length - 1], cfg);
+      else if (cfg.gift && !state.pass) offerGift(targets[targets.length - 1], cfg);
       return;
     }
     function block(ask) {
