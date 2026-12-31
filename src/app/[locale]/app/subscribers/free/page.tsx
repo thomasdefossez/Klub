@@ -25,14 +25,14 @@ export default async function OfferAccess({ params }: { params: Promise<{ locale
         <p className="hint">{t("free.lead")}</p>
       </div>
       {!emailConfigured() && <p className="msg" style={{ margin: 0 }}>{t("paywall.emailMissing")}</p>}
-      <div className="duo">
-        <section className="box"><OfferAccessForm until={end.toISOString().slice(0, 10)} /></section>
-        <section className="box">
+      <div className="cols">
+        <div className="main"><section className="box"><OfferAccessForm until={end.toISOString().slice(0, 10)} /></section></div>
+        <div className="side"><section className="box">
           <h2>{t("free.how")}</h2>
           <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8 }}>
             {(["how1", "how2", "how3"] as const).map((k) => <li key={k}>{t(`free.${k}`)}</li>)}
           </ul>
-        </section>
+        </section></div>
       </div>
     </>
   );

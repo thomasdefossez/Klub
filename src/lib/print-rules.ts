@@ -17,3 +17,15 @@ export function copyState(c: Copy, today: string): CopyState {
   if (!c.carried && today < addDays(c.ship_on, 7)) return "onway";
   return today <= addDays(c.ship_on, 60) ? "canReport" : "sent";
 }
+
+export type SentState = "planned" | "sent" | "returned" | "missed" | "reported" | "resent" | "closed";
+
+/** Le même exemplaire vu par le média, sur la fiche de l'abonné : ce qui reste à traiter passe avant ce qui est réglé. */
+export function sentState(c: Pick<Copy, "ship_on" | "returned_at" | "reported_at" | "resent"> & { missed_at: string | null }, today: string): SentState {
+  if (c.returned_at) return "returned";
+  if (c.reported_at && c.resent === null) return "reported";
+  if (c.resent) return "resent";
+  if (c.missed_at) return "missed";
+  if (c.reported_at) return "closed";
+  return c.ship_on > today ? "planned" : "sent";
+}

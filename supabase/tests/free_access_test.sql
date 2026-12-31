@@ -90,12 +90,12 @@ end $$;
 reset role;
 -- F4 bis. Dans les listes : reconnu, et jamais « à risque » même sans visite depuis longtemps
 insert into public.subscriber_events(tenant_id, subscriber_id, type, at) select :'ta', id, 'login', now() - interval '90 days' from public.subscribers where tenant_id = :'ta';
-update public.subscribers set started_at = now() - interval '100 days' where tenant_id = :'ta';
+update public.subscribers set tracking = true, started_at = now() - interval '100 days' where tenant_id = :'ta';
 update public.subscriber_events set at = now() - interval '100 days' where tenant_id = :'ta' and type <> 'login';
 select pg_temp.as_user('00000000-0000-0000-0000-0000000042a1');
 do $$ begin
-  assert (select free and not at_risk from public.subscriber_lists(current_setting('t.ta')::uuid, now()) where email = 'presse@fa.fr'), 'offert, pas à risque';
-  assert (select not free and at_risk from public.subscriber_lists(current_setting('t.ta')::uuid, now()) where email = 'paie@fa.fr'), 'payant, à risque';
+  assert (select offer_kind = 'free' and not at_risk from public.subscriber_lists(current_setting('t.ta')::uuid, now()) where email = 'presse@fa.fr'), 'offert, pas à risque';
+  assert (select offer_kind = 'month' and at_risk from public.subscriber_lists(current_setting('t.ta')::uuid, now()) where email = 'paie@fa.fr'), 'payant, à risque';
 end $$;
 reset role;
 -- F5. Il s'abonne pour de bon : l'accès offert s'efface. Anonymiser aussi l'efface.
@@ -104,6 +104,38 @@ select public.anonymize_subscriber(:'ta', :'old', '00000000-0000-0000-0000-00000
 do $$ begin
   assert (select not free and free_until is null and stripe_subscription_id = 'sub_42new' from public.subscribers where id = current_setting('t.n')::uuid), 'devenu payant';
   assert (select not free and free_until is null and status = 'cancelled' from public.subscribers where id = current_setting('t.old')::uuid), 'anonymisé';
+end $$;
+-- F5 bis. PayPal, Stancer et reprise : un ancien abonnement qui se termine tard ne ferme rien ; un paiement convertit
+insert into public.offers(tenant_id, kind, price_cents) values (:'tb', 'month', 900) returning id as ob \gset
+insert into public.subscriber_imports(tenant_id) values (:'tb') returning id as imp \gset
+insert into public.subscribers(tenant_id, email, status, import_id, source, current_period_end, cancel_at_period_end) values (:'tb', 'repris@fb.fr', 'cancelled', :'imp', 'import', now() - interval '3 days', true);
+insert into public.subscribers(tenant_id, email, status, offer_id) values (:'tb', 'pp@fb.fr', 'cancelled', :'ob') returning id as pp \gset
+insert into public.subscribers(tenant_id, email, status, offer_id) values (:'tb', 'st@fb.fr', 'cancelled', :'ob') returning id as st \gset
+update public.subscribers set paypal_subscription_id = gen_random_uuid() where id = :'pp';
+update public.subscribers set stancer_subscription_id = gen_random_uuid() where id = :'st';
+select set_config('t.tb', :'tb', false), set_config('t.ob', :'ob', false);
+select pg_temp.as_user('00000000-0000-0000-0000-0000000042b1');
+select public.free_access_offer(:'tb', e, '', '', :'today'::date + 5) from unnest(array['repris@fb.fr', 'pp@fb.fr', 'st@fb.fr']) e;
+reset role;
+select public.end_imports();
+do $$ begin
+  assert (select count(*) from public.subscribers where tenant_id = current_setting('t.tb')::uuid and free and status = 'active' and import_id is null and current_period_end is null
+    and coalesce(stripe_subscription_id, paypal_subscription_id::text, stancer_subscription_id::text) is null) = 3, 'trois anciens abonnés repris, rien de l''ancien';
+end $$;
+create function pg_temp.late(col text, st text) returns void language plpgsql as $$
+begin
+  execute format('update public.subscribers set status = %L, offer_id = %L, price_cents = 900, %I = %L, current_period_end = now(), cancel_at_period_end = true where tenant_id = %L and email = %L',
+    st, current_setting('t.ob'), col, gen_random_uuid(), current_setting('t.tb'), case col when 'paypal_subscription_id' then 'pp@fb.fr' when 'stancer_subscription_id' then 'st@fb.fr' else 'repris@fb.fr' end);
+end $$;
+select pg_temp.late(c, s) from unnest(array['paypal_subscription_id', 'stancer_subscription_id', 'stripe_subscription_id']) c, unnest(array['cancelled', 'paused']) s;
+do $$ begin
+  assert (select count(*) from public.subscribers where tenant_id = current_setting('t.tb')::uuid and free and status = 'active' and free_until is not null and cancelled_at is null and offer_id is null
+    and price_cents is null and current_period_end is null and not cancel_at_period_end and coalesce(stripe_subscription_id, paypal_subscription_id::text, stancer_subscription_id::text) is null) = 3, 'fin tardive : accès gardé';
+end $$;
+select pg_temp.late(c, 'active') from unnest(array['paypal_subscription_id', 'stancer_subscription_id', 'stripe_subscription_id']) c;
+do $$ begin
+  assert (select count(*) from public.subscribers where tenant_id = current_setting('t.tb')::uuid and not free and free_until is null and status = 'active' and offer_id is not null and price_cents = 900
+    and coalesce(stripe_subscription_id, paypal_subscription_id::text, stancer_subscription_id::text) is not null) = 3, 'payés : devenus abonnés ordinaires';
 end $$;
 -- F6. 100 accès par jour au plus
 insert into public.audit_log(tenant_id, action) select :'ta', 'subscriber.offered' from generate_series(1, 97);

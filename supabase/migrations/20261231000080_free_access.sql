@@ -7,19 +7,30 @@ alter table public.subscribers
   add constraint subscribers_free_kind check (not free or kind = 'individual');
 create index subscribers_free on public.subscribers(tenant_id) where free;
 
-alter table public.subscriber_emails drop constraint subscriber_emails_kind_check;
-alter table public.subscriber_emails add constraint subscriber_emails_kind_check
-  check (kind in ('welcome', 'payment_failed', 'payment_reminder', 'ended', 'offered'));
-
--- Une personne à qui l'accès était offert s'abonne pour de bon : elle devient un abonné payant ordinaire
+-- Une personne à qui l'accès était offert s'abonne pour de bon, par Stripe, PayPal ou Stancer : elle devient un abonné payant ordinaire.
+-- Tout autre événement (ancien abonnement qui se termine, essai non payé) laisse l'accès offert tel quel.
 create function public.end_free_on_payment() returns trigger language plpgsql set search_path = '' as $$
 begin
-  if new.stripe_subscription_id is not null then new.free := false; new.free_until := null; end if;
+  if new.status = 'active' then
+    new.free := false;
+    new.free_until := null;
+  else
+    new.status := old.status;
+    new.offer_id := old.offer_id;
+    new.price_cents := old.price_cents;
+    new.current_period_end := old.current_period_end;
+    new.cancel_at_period_end := old.cancel_at_period_end;
+    new.stripe_subscription_id := old.stripe_subscription_id;
+    new.paypal_subscription_id := old.paypal_subscription_id;
+    new.stancer_subscription_id := old.stancer_subscription_id;
+  end if;
   return new;
 end;
 $$;
-create trigger subscribers_free_paid before update of stripe_subscription_id on public.subscribers
-  for each row when (new.free) execute function public.end_free_on_payment();
+-- « a_f » : passe avant les autres triggers BEFORE, qui lisent le statut (cancelled_at, pause)
+create trigger subscribers_a_free before update on public.subscribers
+  for each row when (old.free and new.free and coalesce(new.stripe_subscription_id, new.paypal_subscription_id::text, new.stancer_subscription_id::text) is not null)
+  execute function public.end_free_on_payment();
 
 create function public.check_free_until(p_until date) returns void language plpgsql stable set search_path = '' as $$
 begin
@@ -48,10 +59,11 @@ begin
   select id, payer_id into v_id, v_payer from public.subscribers
     where tenant_id = p_tenant and email = v_mail and kind = 'individual' and status = 'cancelled' for update;
   if found then
-    -- L'ancien abonnement Stripe est détaché : un événement tardif ne doit pas refermer l'accès, ni une relance repartir
+    -- L'ancien abonnement (Stripe, PayPal, Stancer ou repris d'un autre outil) est détaché : un événement tardif ne doit pas refermer l'accès, ni une relance repartir
     update public.subscribers set status = 'active', free = true, free_until = p_until, started_at = now(), offer_id = null, price_cents = null, payer_id = null,
         first_name = coalesce(nullif(btrim(p_first), ''), first_name), last_name = coalesce(nullif(btrim(p_last), ''), last_name),
-        stripe_subscription_id = null, cancel_at_period_end = false, current_period_end = null
+        stripe_subscription_id = null, paypal_subscription_id = null, stancer_subscription_id = null, import_id = null,
+        cancel_at_period_end = false, current_period_end = null
       where id = v_id;
     update public.payment_reminders set status = 'stopped', next_on = null, closed_at = now() where subscriber_id = v_id and status = 'open';
     perform public.payer_sweep(v_payer);
@@ -96,13 +108,12 @@ do $$ begin
   end if;
 end $$;
 
--- Listes de l'onglet Abonnés (même fonction que la migration 42) : un accès offert s'y reconnaît, et n'est jamais « à risque »
-drop function public.subscriber_lists(uuid, timestamptz);
-create function public.subscriber_lists(p_tenant uuid, p_month timestamptz)
+-- Listes de l'onglet Abonnés (même calcul que la migration 73) : un accès offert a « free » pour formule, et n'est jamais « à risque »
+create or replace function public.subscriber_lists_raw(p_tenant uuid, p_month timestamptz)
 returns table (
   id uuid, kind text, org_name text, email text, first_name text, last_name text, status public.subscriber_status, started_at timestamptz, anonymized_at timestamptz,
   offer_kind text, last_visit timestamptz, quiet_since timestamptz, failed_at timestamptz, next_on date,
-  at_risk boolean, failed boolean, fresh boolean, free boolean
+  at_risk boolean, failed boolean, fresh boolean
 )
 language sql stable security definer set search_path = '' as $$
   with tracking as (
@@ -120,17 +131,15 @@ language sql stable security definer set search_path = '' as $$
     group by e.subscriber_id
   )
   select s.id, s.kind, s.org_name, s.email, s.first_name, s.last_name, s.status, s.started_at, s.anonymized_at,
-    o.kind::text, v.last_visit, q.since, u.failed_at, u.next_on,
-    coalesce(s.status = 'active' and s.kind = 'individual' and not s.free and o.print is not true and q.since < now() - interval '30 days', false),
+    case when s.free then 'free' else o.kind::text end, v.last_visit, q.since, u.failed_at, u.next_on,
+    coalesce(s.tracking and s.status = 'active' and s.kind = 'individual' and not s.free and o.print is not true and q.since < now() - interval '30 days', false),
     u.subscriber_id is not null and s.status <> 'cancelled',
-    s.status <> 'cancelled' and s.started_at >= p_month, s.free
+    s.status <> 'cancelled' and s.started_at >= p_month
   from public.subscribers s
   cross join tracking t
   left join seen v on v.subscriber_id = s.id
   left join unpaid u on u.subscriber_id = s.id
   left join public.offers o on o.id = s.offer_id
   cross join lateral (select case when t.since is not null then greatest(t.since, s.started_at, v.last_sign) end as since) q
-  where s.tenant_id = p_tenant and public.is_member(p_tenant);
+  where s.tenant_id = p_tenant;
 $$;
-revoke all on function public.subscriber_lists(uuid, timestamptz) from public, anon, authenticated;
-grant execute on function public.subscriber_lists(uuid, timestamptz) to authenticated;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
-import { canEditSubscribers, requireTenant } from "@/lib/dal";
+import { canEditSubscribers, canImport, requireTenant } from "@/lib/dal";
 import { bounds } from "@/lib/dashboard";
 import { createClient } from "@/lib/supabase/server";
 import { likeSafe } from "@/lib/validation";
@@ -15,12 +15,12 @@ import { hasOption } from "@/lib/options";
 import { parisDay } from "@/lib/options-rules";
 import { RemindersCard } from "@/components/RemindersCard";
 
-// Une ligne de la fonction SQL subscriber_lists (migration 46)
+// Une ligne de la fonction SQL subscriber_lists (migration 80)
 type Row = {
   id: string; kind: "individual" | "organization"; org_name: string | null; email: string; first_name: string | null; last_name: string | null; anonymized_at: string | null;
-  status: "active" | "paused" | "cancelled"; started_at: string; offer_kind: string | null;
+  status: "active" | "paused" | "cancelled"; started_at: string; offer_kind: string | null; // « free » : accès offert
   last_visit: string | null; quiet_since: string | null; failed_at: string | null; next_on: string | null;
-  at_risk: boolean; failed: boolean; fresh: boolean; free: boolean;
+  at_risk: boolean; failed: boolean; fresh: boolean;
 };
 
 const LISTS = ["all", "risk", "failed", "new"] as const;
@@ -54,7 +54,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const args = { p_tenant: tenant.id, p_month: monthStart.toISOString() };
   let query = supabase.rpc("subscriber_lists", args, { count: "exact" });
   if (list !== "all") query = query.eq(FILTER[list], true);
-  if (type === "free") query = query.eq("free", true);
+  if (type === "free") query = query.eq("offer_kind", "free");
   else if (type !== "all") query = query.eq("kind", type);
   const term = likeSafe(q).replace(/[,()]/g, "");
   if (term) query = query.or(`email.ilike.%${term}%,last_name.ilike.%${term}%,first_name.ilike.%${term}%,org_name.ilike.%${term}%`);
@@ -115,15 +115,16 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
     <>
       <div className="row between">
         <div><h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.subs")}</h1>{counts && <span className="s">{t("subs.total", { n: counts.all })}</span>}</div>
-        {canEditSubscribers(role) && <div className="row">
-          <Link className="ghost" href={`/${locale}/app/subscribers/free`}>{t("free.add")}</Link>
-          {option && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
-        </div>}
+        <div className="row">
+          {!none && canImport(role) && <Link className="ghost" href={`/${locale}/app/subscribers/import`}>{t("import.open")}</Link>}
+          {canEditSubscribers(role) && <Link className="ghost" href={`/${locale}/app/subscribers/free`}>{t("free.add")}</Link>}
+          {option && canEditSubscribers(role) && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
+        </div>
       </div>
       {none ? (
         <section className="box">
           <p>{t("subs.start")}</p>
-          <div className="row"><a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a></div>
+          <div className="row">{canImport(role) && <Link className="btn" href={`/${locale}/app/subscribers/import`}>{t("import.open")}</Link>}<a className="ghost" href={`/${locale}/s/${tenant.slug}`} target="_blank" rel="noopener">{t("brand.open")}</a></div>
         </section>
       ) : <>
       <nav className="lists" aria-label={t("subs.list.nav")}>
@@ -154,22 +155,25 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
           </form>
         </div>
         {rows.length ? (
-          <div className="list">
+          <div className="list sub-list">
             {rows.map((s) => {
               const name = subscriberName(s, t("subs.anon.name"));
               const d = detail(s);
               const { payer, offer } = extra.get(s.id) ?? {};
               const licence = s.status === "active" ? licences.get(s.id) : undefined;
               const state = licence && institutionState(licence, today);
-              const sub = [s.anonymized_at ? "" : s.email, s.free ? t("free.name") : offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
+              const plan = [s.offer_kind === "free" ? t("free.name") : offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
               return (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
                   <span className="av">{initials(name)}</span>
-                  <span className="who"><b>{name}</b><br /><span className="s">{sub}</span></span>
-                  {s.kind === "organization" && <span className="tag">{t("subs.type.one")}</span>}
-                  {state && state !== "active" && <InstitutionTag state={state} />}
-                  {d.info && <span className="s">{d.info}</span>}
-                  <span className={`tag ${d.tone}`}>{d.tag}</span>
+                  <span className="who"><b>{name}</b>{!s.anonymized_at && <><br /><span className="s">{s.email}</span></>}</span>
+                  <span className="s sub-plan">{plan}</span>
+                  <span className="s sub-info">{d.info}</span>
+                  <span className="sub-tags">
+                    {s.kind === "organization" && <span className="tag">{t("subs.type.one")}</span>}
+                    {state && state !== "active" && <InstitutionTag state={state} />}
+                    <span className={`tag ${d.tone}`}>{d.tag}</span>
+                  </span>
                 </Link>
               );
             })}

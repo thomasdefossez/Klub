@@ -5,22 +5,26 @@ import { intlLocale, isLocale } from "@/i18n/routing";
 import { setOfferActive } from "@/lib/actions/offers";
 import { canEditOffers, requireTenant } from "@/lib/dal";
 import { euros, OFFER_COLUMNS, PER, PERIODS, type Offer } from "@/lib/offers";
+import { hasOption } from "@/lib/options";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { createClient } from "@/lib/supabase/server";
 import { CopyLink } from "@/components/CopyLink";
 import { Submit } from "@/components/Submit";
+import { RetentionCard } from "@/components/RetentionCard";
 import { VatForm } from "@/components/VatFields";
 
-export default async function Offers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ done?: string }> }) {
+export default async function Offers({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ done?: string; paper?: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { done } = await searchParams;
+  const { done, paper } = await searchParams;
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const supabase = await createClient();
-  const [{ data }, { data: tax }] = await Promise.all([
+  const [{ data }, { data: tax }, print, delivery] = await Promise.all([
     supabase.from("offers").select(OFFER_COLUMNS).eq("tenant_id", tenant.id).in("kind", PERIODS).order("active", { ascending: false }).order("created_at").order("kind"),
     supabase.from("tenants").select("vat_bps").eq("id", tenant.id).maybeSingle(),
+    hasOption(tenant.id, "print"),
+    hasOption(tenant.id, "delivery"),
   ]);
   const offers = (data ?? []) as Offer[];
   const edit = canEditOffers(role);
@@ -43,36 +47,44 @@ export default async function Offers({ params, searchParams }: { params: Promise
         {edit && <Link className="btn" href={`${page}/new`}>{t("offers.create")}</Link>}
       </div>
       {done && <p className="msg" role="status" style={{ margin: 0 }}>{t("offers.done")}</p>}
+      {paper && edit && <p className="msg" style={{ margin: 0 }}>{t("offers.paper")}</p>}
       {!offers.some((o) => o.active && !o.link_only) && <p className="msg" style={{ margin: 0 }}>{t("offers.none")}</p>}
-      {offers.map((o) => {
-        const name = o.name ?? t(`offer.${o.kind}`);
-        const tag = !o.active ? "off" : o.link_only ? "link" : "on";
-        return (
-          <section className={`offer-row ${tag}`} key={o.id} aria-label={name}>
-            <div>
-              <div className="row"><h2>{name}</h2><span className={`tag ${tag === "on" ? "active" : tag === "link" ? "pending" : ""}`}>{t(`offers.tag.${tag}`)}</span>{o.print && <span className="tag">{t("offer.print")}</span>}</div>
-              <p>{priceLine(o)}</p>
-              {!o.active && <p className="s">{t("offers.offHelp")}</p>}
-            </div>
-            <div className="row">
-              {o.active && o.link_only && <CopyLink url={`${base}?offer=${o.id}`} label={t("offers.copyLink")} done={t("offers.copied")} />}
-              {edit && (
-                <>
-                  <Link className="ghost" href={`${page}/${o.id}`} aria-label={`${t("offers.edit")}, ${name}`}>{t("offers.edit")}</Link>
-                  <Link className="ghost" href={`${page}/new?from=${o.id}`} aria-label={`${t("offers.copy")}, ${name}`}>{t("offers.copy")}</Link>
-                  <form action={setOfferActive}>
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="id" value={o.id} />
-                    <input type="hidden" name="active" value={o.active ? "0" : "1"} />
-                    <Submit className="ghost">{t(o.active ? "offers.withdraw" : "offers.restore")}</Submit>
-                  </form>
-                </>
-              )}
-            </div>
-          </section>
-        );
-      })}
-      <VatForm vat={tax?.vat_bps ?? null} canEdit={edit} />
+      <div className="cols">
+        <div className="main">
+          {offers.map((o) => {
+            const name = o.name ?? t(`offer.${o.kind}`);
+            const tag = !o.active ? "off" : o.link_only ? "link" : "on";
+            return (
+              <section className={`offer-row ${tag}`} key={o.id} aria-label={name}>
+                <div>
+                  <div className="row"><h2>{name}</h2><span className={`tag ${tag === "on" ? "active" : tag === "link" ? "pending" : ""}`}>{t(`offers.tag.${tag}`)}</span>{print && o.print && <span className="tag">{t("offer.print")}</span>}{print && o.print && delivery && o.print_by !== "auto" && <span className="tag">{t(`offers.by.${o.print_by}`)}</span>}</div>
+                  <p>{priceLine(o)}</p>
+                  {!o.active && <p className="s">{t("offers.offHelp")}</p>}
+                </div>
+                <div className="row">
+                  {o.active && o.link_only && <CopyLink url={`${base}?offer=${o.id}`} label={t("offers.copyLink")} done={t("offers.copied")} />}
+                  {edit && (
+                    <>
+                      <Link className="ghost" href={`${page}/${o.id}`} aria-label={`${t("offers.edit")}, ${name}`}>{t("offers.edit")}</Link>
+                      <Link className="ghost" href={`${page}/new?from=${o.id}`} aria-label={`${t("offers.copy")}, ${name}`}>{t("offers.copy")}</Link>
+                      <form action={setOfferActive}>
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="id" value={o.id} />
+                        <input type="hidden" name="active" value={o.active ? "0" : "1"} />
+                        <Submit className="ghost">{t(o.active ? "offers.withdraw" : "offers.restore")}</Submit>
+                      </form>
+                    </>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+        <div className="side">
+          <VatForm vat={tax?.vat_bps ?? null} canEdit={edit} />
+          <RetentionCard tenantId={tenant.id} offers={offers} canEdit={edit} locale={locale} />
+        </div>
+      </div>
     </>
   );
 }

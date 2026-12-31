@@ -78,7 +78,8 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
           </form>
         )}
 
-        <form action={action} className="box">
+        {/* onReset bloqué : après l'envoi, React remettrait typographie et angles à leur valeur d'arrivée sur la page */}
+        <form action={action} className="box" onReset={(e) => e.preventDefault()}>
           <input type="hidden" name="locale" value={locale} />
           <fieldset disabled={!canEdit} className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
             <h2>{t("brand.colors")}</h2>

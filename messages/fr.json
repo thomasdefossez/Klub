@@ -2,6 +2,24 @@
  "meta": {
   "title": "Klubo, lance tes abonnements"
  },
+ "demo": {
+  "meta": "{name} avec son paywall, par Klubo",
+  "kicker": "Démo préparée pour {name}",
+  "title": "Transforme les lecteurs de {name} en abonnés.",
+  "lead": "Voici un de tes articles, avec un paywall à tes couleurs. Fais-le défiler : tes lecteurs lisent le début, puis sont invités à s’abonner.",
+  "frame": "Article avec le paywall",
+  "loading": "Ton article se charge…",
+  "failed": "L’article ne peut pas s’afficher pour le moment. Recharge la page.",
+  "note": "Copie figée d’une page de {host}, faite par Klubo pour cette démo : publicités et vidéos peuvent manquer. Rien n’a été installé sur ton site. Ce lien marche jusqu’au {date}.",
+  "next": "Pour le mettre en ligne",
+  "step1": "Relie tes paiements : l’argent arrive directement chez toi.",
+  "step2": "Choisis tes offres et tes prix.",
+  "step3": "Fais installer le paywall sur ton site, avec le mode d’emploi fourni.",
+  "free": "Gratuit jusqu’à {free} abonnés actifs.",
+  "goneTitle": "Cette démo n’est plus disponible.",
+  "goneLead": "Le lien a expiré ou a été retiré. Demande-en un nouveau à la personne qui te l’a envoyé.",
+  "discover": "Découvrir Klubo"
+ },
  "common": {
   "back": "← Retour",
   "save": "Enregistrer",
@@ -131,7 +149,8 @@
   "brand": "Ma page",
   "paywall": "Paywall",
   "requests": "Demandes",
-  "mailings": "Envois"
+  "mailings": "Envois",
+  "pass": "Pass"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -153,7 +172,9 @@
    "failed": "{n, plural, one {# paiement échoué à relancer} other {# paiements échoués à relancer}}",
    "page": "Personnalise ta page d’abonnement",
    "logo": "Ajoute ton logo sur ta page",
-   "none": "Rien à faire, tout roule ✓"
+   "none": "Rien à faire, tout roule ✓",
+   "paypal": "PayPal n’accepte plus tes clés : colle-les de nouveau",
+   "stancer": "Stancer n’accepte plus ta clé : colle-la de nouveau"
   },
   "latest": "Derniers abonnés",
   "seeAll": "Tout voir",
@@ -163,6 +184,29 @@
   "left": "Encore {n} abonnés avant la première facture.",
   "over": "Tu as dépassé le seuil gratuit.",
   "finish": "Terminer la configuration"
+ },
+ "launch": {
+  "title": "Prêt à lancer ?",
+  "count": "{n} sur {total}",
+  "done": "fait",
+  "todo": "à faire",
+  "payment": {
+   "title": "Relier le paiement",
+   "how": "Avec Stripe, pour encaisser par carte.",
+   "or": "Ou avec :"
+  },
+  "offer": {
+   "title": "Créer une offre",
+   "how": "Un prix, au mois ou à l’année."
+  },
+  "page": {
+   "title": "Personnaliser ta page",
+   "how": "Tes couleurs, ton logo, tes mots."
+  },
+  "paywall": {
+   "title": "Installer le paywall",
+   "how": "Se coche quand un article réservé s’ouvre sur ton site."
+  }
  },
  "subs": {
   "search": "Rechercher un abonné",
@@ -183,7 +227,7 @@
    "title": "Tous les abonnés",
    "hint": {
     "all": "Du plus récent au plus ancien.",
-    "risk": "Abonnés actifs, pas venus sur ton site depuis plus de 30 jours.",
+    "risk": "Abonnés actifs, pas venus sur ton site depuis plus de 30 jours, parmi ceux qui acceptent le suivi.",
     "failed": "Leur carte a été refusée. Klubo leur envoie des rappels automatiques.",
     "failedOff": "Leur carte a été refusée. Les rappels automatiques sont coupés.",
     "new": "Abonnés arrivés depuis le {date}."
@@ -231,9 +275,11 @@
   "over": "Cet abonnement est terminé. Pour revenir, cette personne se réabonne depuis ta page.",
   "n": {
    "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes.",
-   "ended": "Cet abonnement était déjà arrêté chez Stripe : il ne peut pas être rouvert d’ici.",
+   "ended": "Cet abonnement était déjà arrêté : il ne peut pas être rouvert d’ici.",
    "offered": "L’accès est ouvert. Un e-mail vient de partir à {email}.",
-   "offeredNoMail": "L’accès est ouvert, mais l’e-mail n’est pas parti. Préviens cette personne : elle se connecte sur ton site avec {email}."
+   "offeredNoMail": "L’accès est ouvert, mais l’e-mail n’est pas parti. Préviens cette personne : elle se connecte sur ton site avec {email}.",
+   "paypal": "PayPal n’a pas confirmé le changement. Recharge la page dans quelques minutes pour vérifier le statut, puis réessaie si besoin.",
+   "stancer": "Le changement n’a pas pu être enregistré, donc rien n’a changé. Réessaie dans quelques minutes."
   },
   "payments": "Historique des paiements",
   "noPayments": "Aucun paiement pour l’instant.",
@@ -255,8 +301,12 @@
    "err": {
     "generic": "Rien n’a été effacé dans Klubo. Recharge la page et réessaie.",
     "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Réessaie dans quelques minutes.",
-    "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie."
-   }
+    "other": "Cette personne a un autre abonnement en cours dans ton compte Stripe. Arrête-le d’abord dans Stripe, puis réessaie.",
+    "paypal": "PayPal n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Vérifie tes clés PayPal dans Mon compte, puis réessaie.",
+    "stancer": "Stancer n’a pas répondu comme prévu, donc rien n’a été effacé dans Klubo. Vérifie ta clé Stancer dans Mon compte, puis réessaie."
+   },
+   "paypal": "Si son abonnement PayPal est en cours, il s’arrête tout de suite, sans remboursement. Les paiements déjà faits restent dans ton compte PayPal avec son nom, pour ta comptabilité.",
+   "stancer": "Si son abonnement est en cours, il s’arrête tout de suite, sans remboursement, et sa carte et sa fiche client sont supprimées de ton compte Stancer. Les paiements déjà faits restent chez Stancer, pour ta comptabilité."
   },
   "type": {
    "all": "Tous",
@@ -266,7 +316,15 @@
    "label": "Type d’abonné",
    "none": "Aucun abonné de ce type pour l’instant.",
    "free": "Accès offerts"
-  }
+  },
+  "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page.",
+  "imported": {
+   "until": "Repris de ton ancien outil, payé jusqu’au {date}. L’accès se ferme le lendemain, sauf si cette personne enregistre sa carte dans Klubo.",
+   "noEnd": "Repris de ton ancien outil, sans date payée. L’accès reste ouvert tant que tu ne le fermes pas."
+  },
+  "restNow": "En pause, à sa demande. L’abonnement reprend tout seul le {until}, avec le prochain paiement.",
+  "restSoon": "À sa demande, une pause est prévue du {from} au {until}.",
+  "restHelp": "Seul cet abonné peut écourter la pause, depuis son espace : reprendre lui fait payer une nouvelle période."
  },
  "addr": {
   "title": "Adresse postale",
@@ -291,7 +349,8 @@
    "not_found": "Aucune adresse proche dans la Base Adresse Nationale. Vérifie la saisie.",
    "foreign": "Seules les adresses en France peuvent être vérifiées.",
    "unavailable": "Le service d’adresses n’a pas répondu. L’adresse est gardée : enregistre-la à nouveau plus tard pour la vérifier.",
-   "returned": "Un exemplaire est revenu. Corrige l’adresse, ou confirme-la pour reprendre les envois."
+   "returned": "Un exemplaire est revenu. Corrige l’adresse, ou confirme-la pour reprendre les envois.",
+   "imported": "Reprise de ton ancien outil, pas encore vérifiée. Enregistre-la pour la vérifier."
   },
   "useProposal": "Utiliser l’adresse proposée",
   "keepMine": "Confirmer l’adresse saisie",
@@ -317,7 +376,10 @@
    "paywall_view": "Vues du paywall",
    "article_view": "Articles lus",
    "login": "Connexions",
-   "checkout_start": "Paiements commencés"
+   "checkout_start": "Paiements commencés",
+   "paywall_click": "Clics sur le paywall",
+   "emails": "E-mails envoyés",
+   "lost": "E-mails non reçus"
   },
   "funnel": "Parcours d’abonnement",
   "pages": "Pages visitées",
@@ -329,8 +391,28 @@
   "more": "Voir plus",
   "empty": "Rien sur cette période.",
   "unavailable": "L’activité est indisponible pour le moment.",
-  "hint": "Clique sur un chiffre, une étape ou une page pour filtrer le fil. La navigation est enregistrée quand le lecteur est connecté, puis effacée après 12 mois.",
+  "hint": "Clique sur un chiffre, une étape ou une page pour filtrer le fil. Pages, clics, origine et appareil ne sont enregistrés que pour un lecteur connecté qui l’a accepté, puis effacés après 12 mois.",
+  "sources": "Origine des visites",
+  "devices": "Navigateur et appareil",
+  "unknown": "Inconnu sur cette période.",
+  "device": {
+   "mobile": "téléphone",
+   "tablet": "tablette",
+   "desktop": "ordinateur"
+  },
+  "lost": "{n, plural, one {# e-mail n’est pas arrivé sur cette période.} other {# e-mails ne sont pas arrivés sur cette période.}}",
+  "lostSee": "Voir le détail",
+  "trackOn": "Suivi de navigation accepté le {date}",
+  "trackOff": "Suivi de navigation refusé le {date}",
+  "trackNone": "Suivi de navigation : aucun choix reçu de ton bandeau cookies",
   "type": {
+   "paywall_click": "Clic sur le paywall",
+   "email_sent": "E-mail envoyé",
+   "email_delivered": "E-mail reçu",
+   "email_soft_bounced": "E-mail refusé pour l’instant",
+   "email_bounced": "Adresse e-mail invalide",
+   "email_blocked": "E-mail bloqué",
+   "email_spam": "E-mail signalé comme indésirable",
    "paywall_view": "Paywall affiché",
    "article_view": "Article lu",
    "offer_view": "Offres vues",
@@ -343,6 +425,151 @@
    "payment_paid": "Paiement reçu",
    "payment_failed": "Paiement refusé",
    "payment_refunded": "Paiement remboursé"
+  },
+  "mail": {
+   "welcome": "Bienvenue",
+   "payment_failed": "Paiement refusé",
+   "payment_reminder": "Rappel de paiement",
+   "ended": "Fin de l’abonnement",
+   "offered": "Accès offert",
+   "cancel_confirmed": "Confirmation de résiliation",
+   "plan_changed": "Confirmation du changement de formule"
+  }
+ },
+ "paywall": {
+  "step5Title": "5. Relie ton bandeau cookies",
+  "step5Lead": "Klubo n’enregistre les pages lues, l’appareil et l’origine d’un abonné que s’il l’accepte dans ton bandeau. À chaque page, et à chaque changement de choix, appelle kluboChoice(true) s’il accepte, kluboChoice(false) s’il refuse, et rien tant qu’il n’a pas choisi. Sans cela, le paywall marche, mais la navigation n’est pas enregistrée.",
+  "step5Hint": "Ajoute cette finalité au texte de ton bandeau : suivi de la lecture par ton service d’abonnement.",
+  "title": "Réserve tes articles à tes abonnés.",
+  "lead": "Deux choses pour le développeur de ton site : un script à coller sur les pages d’articles, et une vérification sur ton serveur. Tout est prêt à copier ci-dessous.",
+  "install": "Installer sur ton site",
+  "installToggle": "Clés et mode d’emploi",
+  "siteKey": "Clé publique (pour le script)",
+  "secretKey": "Clé secrète (pour ton serveur uniquement)",
+  "secretNone": "Pas encore de clé secrète.",
+  "secretHint": "Créée le {date}, se termine par …{hint}",
+  "generate": "Générer la clé secrète",
+  "regenerate": "Remplacer la clé secrète",
+  "regenConfirm": "La clé actuelle cessera de fonctionner tout de suite : ton développeur devra mettre la nouvelle.",
+  "secretOnce": "Copie-la maintenant et transmets-la à ton développeur de façon sûre : par sécurité, elle ne sera plus jamais affichée.",
+  "step1Title": "1. Colle ce script sur tes pages d’articles",
+  "step1Lead": "Place-le juste avant '</body>', et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les paragraphes choisis plus haut (data-klubo-keep le change pour une page précise), estompe le texte et affiche le bloc aux couleurs de ta page.",
+  "step2Title": "2. Recommandé : vérifie l’accès sur ton serveur",
+  "step2Lead": "Avant d’envoyer un article, ton serveur lit les cookies klubo_token et klubo_visitor et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
+  "step3Title": "3. Teste",
+  "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’e-mail d’un abonné actif : l’article complet s’affiche.",
+  "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
+  "emailMissing": "L’envoi d’e-mails n’est pas encore actif : la connexion des abonnés et les e-mails automatiques sont coupés. À corriger :",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY est absente dans Vercel (Production), ou le site n’a pas été redéployé depuis.",
+   "brevo_smtp_key": "BREVO_API_KEY est une clé SMTP (xsmtpsib-…). Il faut une clé API (xkeysib-…, Brevo › SMTP & API › Clés API).",
+   "brevo_format": "BREVO_API_KEY ne ressemble pas à une clé API Brevo (elle doit commencer par xkeysib-).",
+   "provider_unknown": "EMAIL_PROVIDER doit valoir brevo ou resend dans Vercel (Production).",
+   "resend_missing": "RESEND_API_KEY est absente dans Vercel (Production), ou le site n’a pas été redéployé depuis.",
+   "resend_format": "RESEND_API_KEY ne ressemble pas à une clé API Resend (elle doit commencer par re_).",
+   "from_missing": "EMAIL_FROM est absente dans Vercel (Production).",
+   "from_format": "EMAIL_FROM n’est pas une adresse e-mail valide."
+  },
+  "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
+  },
+  "step4Title": "4. Ajoute le lien « Mon abonnement »",
+  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls.",
+  "preview": {
+   "title": "Vois ton paywall sur ton site",
+   "lead": "Mets l’adresse de ton site : on prend un de tes articles et on y pose ton paywall. Rien à installer, et rien ne change sur ton site.",
+   "label": "Adresse de ton site ou d’un article",
+   "placeholder": "www.monsite.fr",
+   "go": "Voir l’aperçu",
+   "loading": "Lecture de ton site…",
+   "device": "Taille d’écran",
+   "desktop": "Ordinateur",
+   "mobile": "Téléphone",
+   "example": "Page d’exemple",
+   "frame": "Aperçu de ton paywall",
+   "shown": "Article affiché : {title}",
+   "note": "C’est une copie figée de ta page : publicités, vidéos et certaines polices peuvent manquer.",
+   "demo": {
+    "sections": "Actualité|Région|Culture|Sport|Idées",
+    "subscribe": "S’abonner",
+    "kicker": "Région",
+    "title": "Après quarante-deux ans, le fleuve rouvre à la baignade",
+    "lead": "Eau plus propre, zones délimitées et sauveteurs : la ville mise sur ses berges pour passer l’été.",
+    "body": "Tôt ce matin, quelques dizaines d’habitants attendaient déjà sur le ponton, la serviette sur l’épaule. À huit heures précises, la corde a été levée.|« J’ai appris à nager ici, enfant, avant l’interdiction, raconte une institutrice à la retraite, encore ruisselante. Je ne pensais pas y revenir un jour. »|La baignade était interdite depuis quarante-deux ans. La pollution, le passage des bateaux et un été d’accidents à répétition avaient convaincu la ville de poser des barrières.|Le tournant date d’il y a six ans, quand les vieux égouts ont enfin été séparés des eaux de pluie. En deux saisons, les relevés se sont améliorés.|Depuis, l’eau est analysée chaque matin, de mai à septembre. Les résultats sont affichés à l’entrée et sur le site de la ville avant l’ouverture.|Trois zones sont délimitées : une pour les enfants, une pour les nageurs et une pour ceux qui veulent simplement se rafraîchir. Des sauveteurs veillent jusqu’à vingt heures.|Le projet a coûté moins cher qu’une piscine neuve, souligne la mairie. L’essentiel du budget est allé aux pontons, aux douches et à la végétation des berges.|Tout le monde n’est pas convaincu. Les pêcheurs craignent pour les frayères, et des riverains redoutent le bruit les soirs de forte chaleur.|Un comité réunissant habitants, pêcheurs et commerçants se retrouvera chaque mois pour ajuster les horaires.|Les cafés du quai voient déjà la différence. L’un d’eux a doublé son nombre de tables et embauché deux personnes pour la saison.|D’autres villes au bord du fleuve observent de près. Deux d’entre elles ont demandé à visiter le site avant la fin de l’été.|Si le temps le permet, une baignade nocturne sera testée le dernier samedi d’août, à la lueur des lampions.",
+    "more": "À lire aussi",
+    "others": "Le train de nuit revient sur la ligne de la côte|Un village rouvre son cinéma, fauteuil après fauteuil|Les boulangers reviennent aux blés oubliés"
+   },
+   "try": "Voir un exemple",
+   "tryTitle": "Ton paywall sur un site d’exemple",
+   "tryNote": "L’article est inventé. Les réglages montrés sont ceux de la page, même si tu ne les as pas encore enregistrés.",
+   "issue": {
+    "badUrl": "Cette adresse ne peut pas être lue. Vérifie-la : elle doit ressembler à www.monsite.fr.",
+    "notFound": "Aucune page à cette adresse. Vérifie l’orthographe.",
+    "refused": "Ce site ne nous laisse pas lire ses pages (protection contre les robots, ou page privée). Ton paywall s’affiche sur la page d’exemple.",
+    "timeout": "Le site a mis trop de temps à répondre. Réessaie, ou colle l’adresse d’un article.",
+    "notPage": "Cette adresse n’est pas une page web. Colle l’adresse d’un article.",
+    "tooBig": "Cette page est trop lourde pour l’aperçu. Essaie un autre article.",
+    "noArticle": "On n’a pas trouvé de texte d’article sur cette page. Colle l’adresse d’un article.",
+    "tooMany": "Ça fait beaucoup d’aperçus en une heure. Réessaie un peu plus tard.",
+    "generic": "L’aperçu n’a pas marché. Réessaie."
+   }
+  },
+  "set": {
+   "texts": "Tes textes",
+   "headline": "Titre",
+   "message": "Texte",
+   "button": "Bouton",
+   "textsHint": "Laisse un champ vide pour garder le texte de Klubo, traduit dans la langue de ton site.",
+   "layout": "Où il s’affiche",
+   "layouts": {
+    "inline": "Dans l’article",
+    "modal": "En fenêtre par-dessus"
+   },
+   "modalHint": "Le lecteur peut fermer la fenêtre, mais l’article reste bloqué : le bloc se remet à la fin du texte visible.",
+   "keep": "Paragraphes visibles",
+   "less": "Un de moins",
+   "more": "Un de plus",
+   "look": "Couleurs, police et logo : <a>Ma page</a>.",
+   "saved": "C’est enregistré. Ton site suit dans la minute.",
+   "readonly": "Seuls le propriétaire et les admins peuvent modifier le paywall.",
+   "mode": "Qui est bloqué",
+   "modes": {
+    "strict": "Tout le monde",
+    "metered": "Après des articles offerts",
+    "newsletter": "Infolettre"
+   },
+   "modeHint": {
+    "strict": "Seuls tes abonnés lisent l’article en entier.",
+    "metered": "Chaque visiteur lit quelques articles par mois, puis doit s’abonner.",
+    "newsletter": "Le visiteur laisse son e-mail pour lire quelques articles par mois, puis doit s’abonner. Tu récupères les adresses pour ton infolettre."
+   },
+   "free": "Articles offerts par mois",
+   "open": "Toujours laisser lire les visiteurs venus :",
+   "open_social": "des réseaux sociaux",
+   "open_search": "d’un moteur de recherche",
+   "nlTexts": "Pour demander l’e-mail",
+   "subTexts": "Ensuite, pour s’abonner",
+   "view": "Ce que voit ton lecteur",
+   "viewEmail": "En arrivant",
+   "viewAfter": "Articles offerts épuisés",
+   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}",
+   "gift": "Articles offerts par tes abonnés",
+   "giftOn": "Un abonné peut offrir un article à un ami",
+   "giftHint": "Un bouton apparaît sous l’article. Ton abonné envoie le lien, son ami lit contre son e-mail, et rejoint ton infolettre s’il confirme. Un lien ouvre un seul article, pendant {days} jours et pour {seats} personnes au plus.",
+   "giftMax": "Articles à offrir, par abonné et par mois",
+   "giftStats": "Sur 12 mois : {gifts, plural, one {# article offert} other {# articles offerts}}, {readers, plural, =0 {aucun ami n’a encore lu} one {# ami a lu} other {# amis ont lu}}, {subscribed, plural, =0 {aucun ne s’est encore abonné} one {# s’est abonné ensuite} other {# se sont abonnés ensuite}}."
+  },
+  "nl": {
+   "title": "Les adresses de ton infolettre",
+   "count": "{n, plural, =0 {Aucune adresse pour l’instant.} one {# adresse confirmée.} other {# adresses confirmées.}}",
+   "export": "Télécharger (CSV)",
+   "hint": "Importe le fichier dans l’outil qui envoie ton infolettre : Klubo ne l’envoie pas. Seules les adresses confirmées par leur propriétaire (lien dans un e-mail) y figurent. Elles sont effacées après 3 ans. Les désinscriptions se gèrent dans ton outil.",
+   "forget": "Un lecteur demande à être effacé",
+   "forgetEmail": "Son e-mail",
+   "forgetGo": "Effacer",
+   "forgotten": "Cette adresse est effacée. Retire-la aussi de ton outil d’infolettre.",
+   "unknown": "Cette adresse n’est pas dans la liste."
   }
  },
  "pay": {
@@ -423,7 +650,44 @@
   },
   "then": "puis {price}",
   "offerGone": "Cette offre n’est plus disponible.",
-  "allOffers": "Voir toutes les formules"
+  "allOffers": "Voir toutes les formules",
+  "paypal": {
+   "button": "Payer avec PayPal",
+   "card": "Payer par carte →",
+   "secure": "Paiement sécurisé par PayPal.",
+   "secureBoth": "Paiement sécurisé par Stripe ou PayPal.",
+   "paid": "Votre abonnement est actif. Pour lire, connectez-vous avec l’adresse e-mail de votre compte PayPal.",
+   "waitingTitle": "Paiement en cours",
+   "waiting": "PayPal n’a pas encore confirmé votre paiement. Vous recevrez un e-mail à l’adresse de votre compte PayPal dès que votre abonnement sera actif.",
+   "failed": "L’abonnement par PayPal n’a pas été mis en place. Vous pouvez réessayer."
+  },
+  "secureStancer": "Paiement sécurisé par Stancer.",
+  "secureStancerPayPal": "Paiement sécurisé par Stancer ou PayPal.",
+  "buy": {
+   "check": "Pour enregistrer votre carte, votre banque vérifie 0,50 €, jamais débités.",
+   "title": "Vos coordonnées",
+   "first": "Prénom",
+   "last": "Nom",
+   "email": "Adresse e-mail",
+   "emailHelp": "Elle vous servira à vous connecter pour lire.",
+   "address": "Adresse de livraison",
+   "pay": "S’abonner et payer {amount} →",
+   "free": "S’abonner et enregistrer ma carte →",
+   "renew": "Votre abonnement se renouvelle ensuite automatiquement à {price} {per}, avec la même carte, jusqu’à ce que vous le résiliiez. Vous pouvez résilier à tout moment depuis votre espace abonné.",
+   "back": "← Revenir aux formules",
+   "err": {
+    "name": "Indiquez votre prénom et votre nom.",
+    "email": "Cette adresse e-mail n’est pas valide.",
+    "address": "Vérifiez l’adresse : il faut le numéro et la rue, le code postal et la ville.",
+    "tooMany": "Trop d’essais avec cette adresse. Réessayez dans une heure."
+   }
+  },
+  "paid": {
+   "lead": "Votre abonnement est actif. Un e-mail vous le confirme.",
+   "waitingTitle": "Paiement en cours",
+   "waiting": "Nous attendons la confirmation de votre paiement. Vous recevrez un e-mail dès que votre abonnement sera actif.",
+   "failed": "Le paiement n’est pas passé et rien n’a été débité. Vous pouvez réessayer."
+  }
  },
  "brand": {
   "lead": "Tes abonnés ne voient que ta marque. Les changements sont en ligne dès que tu enregistres.",
@@ -573,7 +837,11 @@
    "subject": "Votre formule {brand} change",
    "title": "Votre changement de formule est confirmé",
    "year": "Votre abonnement à {brand} est passé à l’annuel le {date}. Vous avez payé {amount} aujourd’hui ; il se renouvelle ensuite chaque année à {price}.",
-   "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là rien ne change, et vous pouvez revenir sur ce choix dans votre espace abonné."
+   "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là rien ne change, et vous pouvez revenir sur ce choix dans votre espace abonné.",
+   "paypal": {
+    "year": "Votre abonnement à {brand} passera à l’annuel le {date}, à {price} par an. D’ici là, rien ne change.",
+    "month": "Votre abonnement à {brand} passera au mensuel le {date}, à {price} par mois. D’ici là, rien ne change."
+   }
   },
   "handover": {
    "subject": "Demande d’un abonné : {email}",
@@ -604,6 +872,28 @@
    "title": "Votre accès est ouvert",
    "body": "{brand} vous offre l’accès à ses articles réservés aux abonnés. Vous n’avez rien à payer.",
    "until": "{brand} vous offre l’accès à ses articles réservés aux abonnés jusqu’au {date}. Vous n’avez rien à payer."
+  },
+  "paypal": {
+   "late": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand}. Un nouvel essai aura lieu dans quelques jours. Pour garder votre accès, vérifiez que votre compte PayPal a un moyen de paiement valide.",
+   "cutSubject": "Votre accès à {brand} est arrêté",
+   "cutTitle": "Votre paiement n’est pas passé",
+   "cut": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand} après plusieurs essais : votre accès est arrêté. Vous pouvez régler depuis votre espace abonné pour le retrouver aussitôt."
+  },
+  "stay": {
+   "monthSubject": "Votre mois offert à {brand}",
+   "monthTitle": "Votre mois offert est confirmé",
+   "month": "Votre abonnement à {brand} continue, avec un mois offert. Votre prochain paiement est le {date}.",
+   "pauseSubject": "Votre abonnement à {brand} sera en pause",
+   "pauseTitle": "Votre pause est confirmée",
+   "pause": "Votre accès à {brand} continue jusqu’au {from}, puis votre abonnement est en pause, sans rien à payer. Il reprend tout seul le {until}.",
+   "cheaperSubject": "Votre formule {brand} change",
+   "cheaperTitle": "Votre nouveau prix est confirmé",
+   "cheaper": "À partir du {date}, votre abonnement à {brand} coûte {price}. D’ici là, rien ne change. Il se renouvelle automatiquement jusqu’à votre résiliation.",
+   "price": "Ce paiement sera de {price}.",
+   "free": "Vous pouvez résilier à tout moment dans votre espace abonné.",
+   "soonSubject": "Votre abonnement à {brand} reprend bientôt",
+   "soonTitle": "Votre pause se termine",
+   "soon": "Votre abonnement à {brand} reprend le {date}, avec votre prochain paiement."
   }
  },
  "rem": {
@@ -646,6 +936,19 @@
   "nlButton": "Continuer la lecture",
   "nlConsent": "En continuant, vous acceptez de recevoir l’infolettre de {brand}. Vous pourrez vous désinscrire à tout moment.",
   "nlError": "Ça n’a pas fonctionné. Vérifiez votre e-mail et réessayez.",
+  "giftOffer": "Offrir cet article à un ami",
+  "giftReady": "{n, plural, one {Envoyez ce lien à un ami : il lira l’article en laissant son e-mail. Il marche jusqu’au {date}, pour une personne.} other {Envoyez ce lien à un ami : il lira l’article en laissant son e-mail. Il marche jusqu’au {date}, pour # personnes au plus.}}",
+  "giftLeft": "{n, plural, =0 {C’était votre dernier article à offrir ce mois-ci.} one {Vous pouvez encore offrir # article ce mois-ci.} other {Vous pouvez encore offrir # articles ce mois-ci.}}",
+  "giftLimit": "{n, plural, one {Vous avez déjà offert votre article du mois. Vous pourrez en offrir un autre le mois prochain.} other {Vous avez déjà offert vos # articles du mois. Vous pourrez en offrir d’autres le mois prochain.}}",
+  "giftLink": "Lien à envoyer",
+  "giftCopy": "Copier le lien",
+  "giftCopied": "Copié",
+  "giftSend": "Envoyer",
+  "giftHeadline": "Cet article vous est offert",
+  "giftSub": "Un abonné de {brand} vous l’offre. Laissez votre e-mail pour le lire.",
+  "giftButton": "Lire l’article",
+  "giftGone": "Ce lien cadeau n’est plus valable : il a expiré ou a déjà servi.",
+  "giftVia": "Cet article vous a été offert par un abonné de {brand}.",
   "instQ": "Votre université, bibliothèque ou entreprise est abonnée ?",
   "instLogin": "Lire avec mon établissement",
   "instEmail": "Votre e-mail d’étudiant ou de travail",
@@ -653,119 +956,6 @@
   "instFull": "Votre établissement n’a plus de place pour le moment. Signalez-le à la personne qui gère ses abonnements.",
   "instNoAccess": "L’accès de votre établissement ({name}) est fermé en ce moment.",
   "instVia": "Vous lisez grâce à votre établissement : {name}"
- },
- "paywall": {
-  "title": "Réserve tes articles à tes abonnés.",
-  "lead": "Deux choses pour le développeur de ton site : un script à coller sur les pages d’articles, et une vérification sur ton serveur. Tout est prêt à copier ci-dessous.",
-  "install": "Installer sur ton site",
-  "installToggle": "Clés et mode d’emploi",
-  "siteKey": "Clé publique (pour le script)",
-  "secretKey": "Clé secrète (pour ton serveur uniquement)",
-  "secretNone": "Pas encore de clé secrète.",
-  "secretHint": "Créée le {date}, se termine par …{hint}",
-  "generate": "Générer la clé secrète",
-  "regenerate": "Remplacer la clé secrète",
-  "regenConfirm": "La clé actuelle cessera de fonctionner tout de suite : ton développeur devra mettre la nouvelle.",
-  "secretOnce": "Copie-la maintenant et transmets-la à ton développeur de façon sûre : par sécurité, elle ne sera plus jamais affichée.",
-  "step1Title": "1. Colle ce script sur tes pages d’articles",
-  "step1Lead": "Place-le juste avant '</body>', et ajoute data-klubo-locked sur l’élément qui contient l’article. Le script garde les paragraphes choisis plus haut (data-klubo-keep le change pour une page précise), estompe le texte et affiche le bloc aux couleurs de ta page.",
-  "step2Title": "2. Recommandé : vérifie l’accès sur ton serveur",
-  "step2Lead": "Avant d’envoyer un article, ton serveur lit les cookies klubo_token et klubo_visitor et interroge Klubo. Si access vaut false, il n’envoie que le début de l’article.",
-  "step3Title": "3. Teste",
-  "step3Lead": "Ouvre un article en navigation privée : le bandeau s’affiche. Connecte-toi avec l’e-mail d’un abonné actif : l’article complet s’affiche.",
-  "whyServer": "Pourquoi côté serveur ? Un texte seulement caché dans le navigateur peut être lu par n’importe qui de curieux. Ici, l’article complet ne sort de ton serveur que pour les vrais abonnés.",
-  "emailMissing": "L’envoi d’e-mails n’est pas encore actif : la connexion des abonnés et les e-mails automatiques sont coupés. À corriger :",
-  "issue": {
-   "brevo_missing": "BREVO_API_KEY est absente dans Vercel (Production), ou le site n’a pas été redéployé depuis.",
-   "brevo_smtp_key": "BREVO_API_KEY est une clé SMTP (xsmtpsib-…). Il faut une clé API (xkeysib-…, Brevo › SMTP & API › Clés API).",
-   "brevo_format": "BREVO_API_KEY ne ressemble pas à une clé API Brevo (elle doit commencer par xkeysib-).",
-   "from_missing": "EMAIL_FROM est absente dans Vercel (Production).",
-   "from_format": "EMAIL_FROM n’est pas une adresse e-mail valide."
-  },
-  "readonly": "Seuls le propriétaire et les admins peuvent gérer les clés.",
-  "err": {
-   "forbidden": "Seuls le propriétaire et les admins peuvent gérer les clés."
-  },
-  "step4Title": "4. Ajoute le lien « Mon abonnement »",
-  "step4Lead": "Mets-le en bas de ton site. Tes abonnés changent leur carte, retrouvent leurs factures ou résilient tout seuls.",
-  "preview": {
-   "title": "Vois ton paywall sur ton site",
-   "lead": "Mets l’adresse de ton site : on prend un de tes articles et on y pose ton paywall. Rien à installer, et rien ne change sur ton site.",
-   "label": "Adresse de ton site ou d’un article",
-   "placeholder": "www.monsite.fr",
-   "go": "Voir l’aperçu",
-   "loading": "Lecture de ton site…",
-   "device": "Taille d’écran",
-   "desktop": "Ordinateur",
-   "mobile": "Téléphone",
-   "example": "Page d’exemple",
-   "frame": "Aperçu de ton paywall",
-   "shown": "Article affiché : {title}",
-   "note": "C’est une copie figée de ta page : publicités, vidéos et certaines polices peuvent manquer.",
-   "demoTitle": "Le titre de ton article",
-   "issue": {
-    "badUrl": "Cette adresse ne peut pas être lue. Vérifie-la : elle doit ressembler à www.monsite.fr.",
-    "notFound": "Aucune page à cette adresse. Vérifie l’orthographe.",
-    "refused": "Ce site ne nous laisse pas lire ses pages (protection contre les robots, ou page privée). Ton paywall s’affiche sur la page d’exemple.",
-    "timeout": "Le site a mis trop de temps à répondre. Réessaie, ou colle l’adresse d’un article.",
-    "notPage": "Cette adresse n’est pas une page web. Colle l’adresse d’un article.",
-    "tooBig": "Cette page est trop lourde pour l’aperçu. Essaie un autre article.",
-    "noArticle": "On n’a pas trouvé de texte d’article sur cette page. Colle l’adresse d’un article.",
-    "tooMany": "Ça fait beaucoup d’aperçus en une heure. Réessaie un peu plus tard.",
-    "generic": "L’aperçu n’a pas marché. Réessaie."
-   }
-  },
-  "set": {
-   "texts": "Tes textes",
-   "headline": "Titre",
-   "message": "Texte",
-   "button": "Bouton",
-   "textsHint": "Laisse un champ vide pour garder le texte de Klubo, traduit dans la langue de ton site.",
-   "layout": "Où il s’affiche",
-   "layouts": {
-    "inline": "Dans l’article",
-    "modal": "En fenêtre par-dessus"
-   },
-   "modalHint": "Le lecteur peut fermer la fenêtre, mais l’article reste bloqué : le bloc se remet à la fin du texte visible.",
-   "keep": "Paragraphes visibles",
-   "less": "Un de moins",
-   "more": "Un de plus",
-   "look": "Couleurs, police et logo : <a>Ma page</a>.",
-   "saved": "C’est enregistré. Ton site suit dans la minute.",
-   "readonly": "Seuls le propriétaire et les admins peuvent modifier le paywall.",
-   "mode": "Qui est bloqué",
-   "modes": {
-    "strict": "Tout le monde",
-    "metered": "Après des articles offerts",
-    "newsletter": "Infolettre"
-   },
-   "modeHint": {
-    "strict": "Seuls tes abonnés lisent l’article en entier.",
-    "metered": "Chaque visiteur lit quelques articles par mois, puis doit s’abonner.",
-    "newsletter": "Le visiteur laisse son e-mail pour lire quelques articles par mois, puis doit s’abonner. Tu récupères les adresses pour ton infolettre."
-   },
-   "free": "Articles offerts par mois",
-   "open": "Toujours laisser lire les visiteurs venus :",
-   "open_social": "des réseaux sociaux",
-   "open_search": "d’un moteur de recherche",
-   "nlTexts": "Pour demander l’e-mail",
-   "subTexts": "Ensuite, pour s’abonner",
-   "view": "Ce que voit ton lecteur",
-   "viewEmail": "En arrivant",
-   "viewAfter": "Articles offerts épuisés",
-   "meteredView": "{n, plural, one {Ce que voit ton lecteur après # article offert.} other {Ce que voit ton lecteur après # articles offerts.}}"
-  },
-  "nl": {
-   "title": "Les adresses de ton infolettre",
-   "count": "{n, plural, =0 {Aucune adresse pour l’instant.} one {# adresse confirmée.} other {# adresses confirmées.}}",
-   "export": "Télécharger (CSV)",
-   "hint": "Importe le fichier dans l’outil qui envoie ton infolettre : Klubo ne l’envoie pas. Seules les adresses confirmées par leur propriétaire (lien dans un e-mail) y figurent. Elles sont effacées après 3 ans. Les désinscriptions se gèrent dans ton outil.",
-   "forget": "Un lecteur demande à être effacé",
-   "forgetEmail": "Son e-mail",
-   "forgetGo": "Effacer",
-   "forgotten": "Cette adresse est effacée. Retire-la aussi de ton outil d’infolettre.",
-   "unknown": "Cette adresse n’est pas dans la liste."
-  }
  },
  "reader": {
   "link": "Gérer ou résilier mon abonnement",
@@ -823,7 +1013,16 @@
    "addressSaved": "Votre adresse est enregistrée. Elle servira au prochain envoi.",
    "pauseSaved": "Vos envois sont suspendus à ces dates.",
    "pauseEnded": "Vos envois reprennent.",
-   "reported": "Merci, votre signalement est transmis."
+   "reported": "Merci, votre signalement est transmis.",
+   "settled": "Merci, votre paiement est passé et votre accès est rétabli.",
+   "refused": "PayPal a encore refusé le paiement. Vérifiez votre moyen de paiement chez PayPal, puis réessayez.",
+   "switchPlanned": "Votre changement de formule est programmé.",
+   "switchWaiting": "PayPal n’a pas encore confirmé votre changement de formule. D’ici là, votre formule actuelle continue.",
+   "methodSaved": "Votre moyen de paiement est à jour.",
+   "cardWaiting": "Un paiement est en cours de traitement. Revenez dans quelques minutes pour voir le résultat.",
+   "continued": "Merci, votre carte est enregistrée. Rien n’est prélevé aujourd’hui.",
+   "monthGiven": "Votre mois offert est enregistré. Merci de rester avec nous.",
+   "pausePlanned": "Votre pause est enregistrée."
   },
   "switch": {
    "year": "Passer à l’annuel",
@@ -840,7 +1039,13 @@
    "back": "Garder ma formule actuelle",
    "planned": "Vous passerez au mensuel le {date}, à {price} par mois.",
    "awaiting": "Votre passage à l’annuel attend votre paiement : réglez la facture ci-dessous pour le terminer. Sinon, il est abandonné sous 24 heures et votre formule actuelle continue.",
-   "undo": "Rester à l’annuel"
+   "undo": "Rester à l’annuel",
+   "paypalHelp": "Rien à payer aujourd’hui. PayPal vous demande d’accepter la nouvelle formule ; elle commence à cette date, et votre formule actuelle continue jusque-là. Elle se renouvelle ensuite automatiquement jusqu’à votre résiliation.",
+   "paypalConfirm": "Continuer vers PayPal",
+   "plannedYear": "Vous passerez à l’annuel le {date}, à {price} par an.",
+   "yearLaterHelp": "Rien à payer aujourd’hui. Vous gardez votre formule actuelle jusqu’à cette date, puis la formule annuelle est débitée.",
+   "yearLaterConfirm": "Confirmer le passage à l’annuel",
+   "undoYear": "Rester au mensuel"
   },
   "print": {
    "title": "Édition papier",
@@ -881,7 +1086,59 @@
   },
   "gift": "{brand} vous offre votre accès.",
   "giftUntil": "Il est ouvert jusqu’au {date}. Vous n’avez rien à payer.",
-  "giftHelp": "Vous n’avez rien à payer."
+  "giftHelp": "Vous n’avez rien à payer.",
+  "payments": "Mes paiements",
+  "paypal": {
+   "method": "Payé par PayPal. Vos reçus sont dans votre compte PayPal.",
+   "manage": "Changer mon moyen de paiement chez PayPal",
+   "late": "Votre dernier paiement n’est pas passé. PayPal réessaiera dans quelques jours : vérifiez que votre compte PayPal a un moyen de paiement valide pour garder votre accès.",
+   "cut": "PayPal n’a pas pu prélever votre paiement après plusieurs essais : votre accès est arrêté. Vérifiez votre moyen de paiement chez PayPal, puis réglez pour retrouver votre accès.",
+   "settle": "Régler maintenant par PayPal",
+   "final": "Avec PayPal, une résiliation ne s’annule pas : pour revenir, il faudra vous réabonner."
+  },
+  "cardCheck": "Quand vous changez de carte, votre banque vérifie 0,50 €, jamais débités.",
+  "cardNone": "Aucune carte enregistrée : ajoutez-en une pour que votre abonnement continue.",
+  "lateStancer": "Votre dernier paiement n’est pas passé. Réglez-le maintenant pour garder votre accès : la carte utilisée servira aussi pour les suivants.",
+  "payLate": "Régler maintenant",
+  "prepaid": {
+   "title": "Votre abonnement est payé jusqu’au {date}.",
+   "lead": "{brand} a changé d’outil d’abonnement, et votre carte n’a pas été transmise. Enregistrez-la pour continuer à lire après cette date.",
+   "go": "Enregistrer ma carte : {plan}, {price} {per}",
+   "note": "Rien à payer aujourd’hui. Premier paiement le {date}, puis renouvellement automatique. Vous pouvez résilier ici à tout moment.",
+   "stripe": "Vous avez déjà payé jusque-là : votre premier paiement aura lieu le {date}.",
+   "later": "Vous n’avez rien à faire pour l’instant. Pour modifier ou résilier votre abonnement, contactez {brand}.",
+   "over": "La période que vous aviez payée est terminée. Réabonnez-vous pour continuer à lire.",
+   "again": "Me réabonner"
+  },
+  "why": {
+   "title": "Pourquoi partez-vous ?",
+   "optional": "Facultatif : vous pouvez résilier ci-dessus sans répondre.",
+   "price": "C’est trop cher",
+   "time": "Je n’ai pas le temps de lire",
+   "content": "Le contenu ne me convient plus",
+   "other": "Une autre raison",
+   "thanks": "Merci. Votre réponse est transmise à {brand} quand vous confirmez la résiliation."
+  },
+  "stay": {
+   "monthTitle": "Un mois offert.",
+   "month": "{brand} vous offre un mois de plus à partir du {from}. Votre prochain paiement, {price}, est repoussé au {date}. Vous pouvez résilier d’ici là.",
+   "monthConfirm": "Accepter le mois offert",
+   "pauseTitle": "Faites une pause.",
+   "pause": "Vous gardez votre accès jusqu’au {date}. Ensuite, ni accès ni paiement pendant la pause. Votre abonnement reprend tout seul, avec un paiement de {price}. Un e-mail vous prévient une semaine avant.",
+   "pauseConfirm": "{n, plural, one {# mois} other {# mois}}, reprise le {date}",
+   "cheaperTitle": "{name}, à {price}.",
+   "cheaper": "Rien à payer aujourd’hui : le nouveau prix commence le {date}, puis se renouvelle automatiquement jusqu’à votre résiliation.",
+   "noPaper": "Vous ne recevrez plus l’édition papier.",
+   "paypal": "PayPal vous demandera d’accepter ce nouveau prix.",
+   "cheaperConfirm": "Passer à cette formule",
+   "planned": "À partir du {date}, vous paierez {price}."
+  },
+  "pause": {
+   "soon": "Actif jusqu’au {from}, puis en pause. Reprise le {until}, avec votre prochain paiement.",
+   "now": "En pause. Reprise le {until}, avec votre prochain paiement.",
+   "undo": "Annuler la pause",
+   "resume": "Reprendre maintenant et payer {price}"
+  }
  },
  "assist": {
   "open": "Une question ?",
@@ -1151,6 +1408,60 @@
    "none": "Rien à ajouter : tu laisses entrer tous les robots d’IA."
   }
  },
+ "walk": {
+  "open": "Voir comme un lecteur",
+  "safe": "Vue lecteur : rien n’est payé ni enregistré.",
+  "quit": "Quitter",
+  "next": "Suivant →",
+  "end": "Terminer",
+  "steps": "Étapes de la visite",
+  "step": {
+   "article": "Paywall",
+   "offers": "Formules",
+   "pay": "Paiement",
+   "welcome": "Bienvenue",
+   "read": "Lecture",
+   "account": "Espace abonné"
+  },
+  "hint": {
+   "article": "Ton lecteur ouvre un article réservé, sur un site d’exemple. Les boutons du paywall marchent : essaie-les.",
+   "offers": "Ton lecteur choisit une formule sur ta page d’abonnement.",
+   "pay": "Ici, ton lecteur saisit son e-mail et sa carte sur la page sécurisée de {provider}. La visite saute cette page.",
+   "payPaypal": "Ici, ton lecteur se connecte à PayPal et accepte l’abonnement. La visite saute cette page.",
+   "payPaper": "L’adresse de livraison est demandée aussi.",
+   "welcome": "Paiement accepté : voici la page où ton lecteur revient.",
+   "read": "Ton abonné se connecte avec un code reçu par e-mail, puis lit l’article en entier.",
+   "account": "Ton abonné gère tout ici, sans toi. Essaie de changer de formule ou de résilier."
+  },
+  "assistant": "Ton assistant IA apparaît aussi sur cette page.",
+  "examples": "Tu n’as pas encore d’offre en vente : celles-ci sont des exemples. <a>Créer mes offres</a>",
+  "closed": "Ta vraie page n’affiche pas encore de formules : <a>relie un moyen de paiement</a> pour l’ouvrir.",
+  "today": "À payer aujourd’hui",
+  "skip": "Continuer sans payer →",
+  "email": "lecteur@exemple.fr",
+  "name": "Camille Martin",
+  "street": "12 rue des Lilas",
+  "invoice": "Ici, ton abonné télécharge sa facture en PDF.",
+  "paypal": "Ici, ton abonné va chez PayPal pour changer son moyen de paiement."
+ },
+ "sent": {
+  "title": "Numéros envoyés",
+  "none": "Aucun numéro envoyé pour l’instant.",
+  "post": "Par la poste",
+  "carrier": "Porteur : {name}",
+  "carried": "Par un porteur",
+  "more": "{n, plural, one {Voir # numéro plus ancien} other {Voir # numéros plus anciens}}",
+  "kept": "Gardés 12 mois après chaque envoi.",
+  "state": {
+   "planned": "Prévu",
+   "sent": "Envoyé",
+   "returned": "Revenu",
+   "missed": "Non livré",
+   "reported": "Signalé non reçu",
+   "resent": "Renvoyé",
+   "closed": "Signalement classé"
+  }
+ },
  "mailing": {
   "count": "{n, plural, one {# numéro non reçu à traiter} other {# numéros non reçus à traiter}}",
   "lead": "Prépare un numéro : Klubo trouve qui doit le recevoir et te donne le fichier pour ton imprimeur.",
@@ -1185,6 +1496,7 @@
   "asideHelp": "Ces abonnés ne recevront pas ce numéro. Corrige ce que tu peux : la liste se met à jour jusqu’à la validation.",
   "reason": {
    "address": "{n, plural, one {# adresse à corriger} other {# adresses à corriger}}",
+   "area": "{n, plural, one {# hors des secteurs} other {# hors des secteurs}}",
    "missing": "{n, plural, one {# sans adresse ou sans nom} other {# sans adresse ou sans nom}}",
    "unpaid": "{n, plural, one {# impayé} other {# impayés}}",
    "holiday": "{n, plural, one {# en vacances} other {# en vacances}}",
@@ -1192,6 +1504,7 @@
   },
   "fix": {
    "address": "Ouvre la fiche pour corriger ou confirmer l’adresse.",
+   "area": "Leur offre est portée seulement. Ajoute leur code postal à un porteur, ou choisis « La poste » sur leur fiche.",
    "missing": "Ajoute l’adresse et le nom sur l’enveloppe. L’abonné peut aussi le faire dans son espace.",
    "unpaid": "Ils reviennent dans la liste dès qu’ils ont payé.",
    "holiday": "Ils ont demandé à suspendre leurs envois à cette date.",
@@ -1221,9 +1534,14 @@
    "copies": "Exemplaires"
   },
   "part": "{name} : {n}",
-  "byPost": "Par la poste",
   "lockedAll": "{n, plural, one {exemplaire à distribuer} other {exemplaires à distribuer}}",
-  "posted": "{n, plural, one {# exemplaire part par la poste.} other {# exemplaires partent par la poste.}}",
+  "ways": "{posted, plural, one {# posté} other {# postés}} · {carried, plural, one {# porté} other {# portés}}",
+  "way": {
+   "post": "{n, plural, one {Posté} other {Postés}}",
+   "postHelp": "Dans le fichier de l’imprimeur",
+   "carrier": "{n, plural, one {Porté} other {Portés}}",
+   "nobody": "Aucun porteur pour ce numéro"
+  },
   "rounds": "Tournées",
   "roundsHelp": "Ouvre une tournée pour imprimer sa feuille de route et noter les exemplaires non livrés.",
   "missed": "{n, plural, one {# non livré} other {# non livrés}}"
@@ -1335,8 +1653,9 @@
    }
   },
   "servedBy": "Livré par",
-  "auto": "Selon son code postal",
-  "autoNow": "Selon son code postal : {name}",
+  "auto": "Selon son offre et son adresse",
+  "autoNow": "Selon son offre et son adresse : {name}",
+  "nobody": "aucun porteur",
   "post": "La poste",
   "round": "Tournée de {name}",
   "copies": "{n, plural, one {# exemplaire} other {# exemplaires}}",
@@ -1635,6 +1954,17 @@
   "optional": "Facultatif",
   "link": "Réservée à ceux qui ont le lien",
   "linkHelp": "Pour des étudiants, un salon, un partenaire. Elle n’apparaît pas sur ta page.",
+  "printBy": "Comment le papier arrive",
+  "by": {
+   "auto": "Selon l’adresse",
+   "post": "Toujours posté",
+   "carrier": "Porté seulement"
+  },
+  "byHelp": {
+   "auto": "Porté si un porteur dessert l’adresse, sinon posté.",
+   "post": "Même si un porteur dessert l’adresse.",
+   "carrier": "Hors des secteurs de tes porteurs, l’exemplaire est mis de côté et tu décides."
+  },
   "preview": "Ce que voit ton lecteur",
   "sell": "Mettre en vente",
   "edit": "Modifier",
@@ -1650,6 +1980,7 @@
    "off": "Retirée"
   },
   "offHelp": "Plus en vente. Les abonnés actuels continuent normalement.",
+  "paper": "Clique sur « Modifier » pour l’offre qui comprend le papier, coche « Comprend le papier », puis enregistre.",
   "none": "Aucune offre n’est en vente sur ta page : personne ne peut s’y abonner pour l’instant.",
   "done": "Ton offre est enregistrée.",
   "vatSaved": "Taux de TVA enregistré.",
@@ -1657,6 +1988,422 @@
    "name": "Donne un nom à ton offre.",
    "price": "Écris un prix entre 0,50 et 10 000 €.",
    "intro": "Le prix de départ est de 0 € (gratuit) ou d’au moins 0,50 €, et plus bas que le prix normal."
+  }
+ },
+ "paypal": {
+  "lead": "Ajoute un bouton PayPal à côté du paiement par carte sur ta page. L’argent arrive directement sur ton compte PayPal, et Klubo ne prend pas de commission.",
+  "test": "Test",
+  "testHelp": "Mode test : aucun vrai paiement. Toi seul vois le bouton, quand tu es connecté à Klubo.",
+  "step1": "Il te faut un compte PayPal professionnel. Le créer est gratuit.",
+  "step2": "Avec ce compte, ouvre la page « Apps & Credentials » de PayPal et crée une application nommée Klubo.",
+  "open": "Ouvrir PayPal",
+  "step3": "Copie ici les deux clés de cette application : « Client ID » et « Secret ».",
+  "client": "Client ID",
+  "secret": "Secret",
+  "secretHelp": "Le secret est gardé chiffré et n’est plus jamais affiché.",
+  "connect": "Connecter PayPal",
+  "replace": "Remplacer les clés",
+  "ok": "PayPal est connecté.",
+  "on": "Sur ta page",
+  "hidden": "Caché",
+  "broken": "Clés refusées",
+  "brokenHelp": "PayPal n’accepte plus ces clés. Tes abonnés continuent de payer chez PayPal, mais Klubo ne voit plus leurs paiements ni leurs résiliations tant que tu n’as pas collé des clés valides.",
+  "hide": "Cacher le bouton",
+  "show": "Afficher le bouton",
+  "remove": "Retirer les clés",
+  "stay": "Cacher le bouton ne change rien pour les abonnés qui paient déjà par PayPal.",
+  "err": {
+   "ownerOnly": "Seul le propriétaire peut changer ce réglage.",
+   "verify": "Confirme d’abord ton adresse e-mail.",
+   "format": "Ça ne ressemble pas à des clés PayPal. Copie chacune en entier.",
+   "refused": "PayPal a refusé ces clés. Vérifie qu’elles viennent bien de la page ouverte ci-dessus, puis copie-les de nouveau.",
+   "noSubscriptions": "Ce compte PayPal ne peut pas encore vendre d’abonnements. Vérifie qu’il est professionnel et que « Subscriptions » est coché dans les fonctions de l’application.",
+   "other": "Des abonnés paient déjà par un autre compte PayPal. Utilise des clés de ce même compte : rien n’a changé.",
+   "running": "Des abonnés paient encore par PayPal : sans les clés, Klubo ne pourrait plus suivre ni arrêter leurs abonnements. Cache plutôt le bouton.",
+   "failed": "PayPal n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
+  }
+ },
+ "stancer": {
+  "lead": "Fais passer les cartes de tes nouveaux abonnés par Stancer, à la place de Stripe. L’argent arrive directement sur ton compte Stancer, et Klubo ne prend pas de commission.",
+  "test": "Test",
+  "testHelp": "Mode test : aucun vrai paiement. Toi seul vois Stancer, quand tu es connecté à Klubo.",
+  "step1": "Crée un compte Stancer : c’est gratuit, et aucun document n’est demandé pour tester.",
+  "step1Live": "Il te faut un compte Stancer validé pour les vrais paiements.",
+  "open": "Ouvrir Stancer",
+  "step2": "Dans ton espace Stancer, ouvre la page « Développeurs ».",
+  "step3": "Copie ici la clé privée de test : elle commence par stest_.",
+  "step3Live": "Copie ici la clé privée de production : elle commence par sprod_.",
+  "key": "Clé privée",
+  "keyHelp": "La clé est gardée chiffrée et n’est plus jamais affichée.",
+  "connect": "Connecter Stancer",
+  "replace": "Remplacer la clé",
+  "ok": "Stancer est connecté.",
+  "on": "Reçoit les nouvelles cartes",
+  "off": "Pas utilisé",
+  "broken": "Clé refusée",
+  "brokenHelp": "Stancer n’accepte plus cette clé. Les renouvellements attendent que tu colles une clé valide ; tes abonnés gardent leur accès.",
+  "stop": "Ne plus utiliser Stancer pour les nouvelles cartes",
+  "use": "Utiliser Stancer pour les nouvelles cartes",
+  "remove": "Retirer la clé",
+  "stay": "Ce choix ne concerne que les nouveaux abonnés. Les actuels continuent de payer comme ils ont commencé.",
+  "err": {
+   "ownerOnly": "Seul le propriétaire peut changer ce réglage.",
+   "verify": "Confirme d’abord ton adresse e-mail.",
+   "format": "Ça ne ressemble pas à une clé Stancer. Copie-la en entier.",
+   "public": "C’est la clé publique. Copie la clé privée : elle commence par un s.",
+   "modeTest": "C’est une clé pour de vrais paiements, et Stancer est encore en mode test ici. Copie la clé qui commence par stest_.",
+   "modeLive": "C’est une clé de test. Copie la clé de production : elle commence par sprod_.",
+   "refused": "Stancer a refusé cette clé. Copie-la de nouveau depuis la page « Développeurs ».",
+   "other": "Des abonnés paient déjà par un autre compte Stancer. Utilise une clé de ce même compte : rien n’a changé.",
+   "running": "Des abonnés paient encore par Stancer : sans la clé, leurs renouvellements s’arrêteraient. Arrête plutôt de l’utiliser pour les nouvelles cartes.",
+   "failed": "Stancer n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
+  }
+ },
+ "mails": {
+  "title": "Les e-mails de tes abonnés",
+  "lead": "Exactement ce qu’ils reçoivent, avec ton logo et ta couleur principale enregistrés. Chaque abonné le reçoit dans sa langue.",
+  "kind": {
+   "welcome": "Bienvenue",
+   "failed": "Paiement refusé",
+   "reminder1": "Rappel 1",
+   "reminder2": "Rappel 2",
+   "reminder3": "Rappel 3",
+   "cancelled": "Résiliation",
+   "ended": "Fin d’abonnement",
+   "offered": "Accès offert"
+  },
+  "when": {
+   "offered": "Envoyé quand tu offres un accès à une personne.",
+   "welcome": "Envoyé dès que l’abonnement est actif.",
+   "failed": "Envoyé dès qu’un paiement est refusé.",
+   "reminder1": "Envoyé 3 jours après le refus, si rien n’est réglé.",
+   "reminder2": "Envoyé 7 jours après le refus, si rien n’est réglé.",
+   "reminder3": "Envoyé 12 jours après le refus, si rien n’est réglé.",
+   "cancelled": "Envoyé quand un abonné résilie depuis son espace.",
+   "ended": "Envoyé quand l’abonnement prend fin."
+  },
+  "remindersOff": "Tes relances sont coupées : cet e-mail ne part pas. Tu peux les activer dans Abonnés.",
+  "send": "M’envoyer un test",
+  "sendTo": "À {email} uniquement. Aucun abonné ne le reçoit.",
+  "sent": "« {mail} » envoyé à {email}. Regarde dans les indésirables si tu ne le vois pas.",
+  "frame": "Aperçu : {mail}",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent envoyer un test.",
+   "unavailable": "L’envoi d’e-mails n’est pas disponible pour le moment.",
+   "tooMany": "La limite d’e-mails de test est atteinte. Réessaie demain.",
+   "failed": "Le test n’est pas parti. Réessaie dans un instant."
+  }
+ },
+ "pass": {
+  "count": "{n, plural, one {# réponse attendue} other {# réponses attendues}}",
+  "title": "Pass commun",
+  "lead": "Un seul abonnement pour plusieurs médias indépendants, et une part pour chacun.",
+  "preparing": "En préparation : les lecteurs ne peuvent pas encore l’acheter, et aucun argent ne circule. Les montants sont des calculs d’essai.",
+  "state": {
+   "invited": "Ta réponse est attendue",
+   "accepted": "Tu en fais partie",
+   "changed": "Règles changées, accord à redonner",
+   "declined": "Tu as refusé",
+   "left": "Tu l’as quitté"
+  },
+  "rulePrice": "Le lecteur paie {price} TTC par mois et lit tous les médias du pass.",
+  "ruleSplit": "{pct} du prix est partagé à égalité entre les médias. Le reste va à ceux que ce lecteur a lus, selon le nombre de jours.",
+  "ruleRead": "Tout le prix va aux médias que ce lecteur a lus, selon le nombre de jours.",
+  "ruleEqual": "Le prix est partagé à égalité entre les médias.",
+  "ruleNothing": "S’il n’a rien lu dans le mois, tout est partagé à égalité.",
+  "ruleKlubo": "Klubo garde {pct} de ta part, hors taxes.",
+  "example": "Ce qu’un lecteur te rapporte par mois",
+  "ex": {
+   "onlyMe": "s’il ne lit que toi",
+   "everyone": "s’il lit tout le monde autant",
+   "onlyOthers": "s’il ne lit que les autres"
+  },
+  "exampleHelp": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et ta TVA à {vat}. Les frais bancaires ne sont pas comptés.",
+  "exampleNoVat": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et une TVA à {vat}, car tu n’as pas encore choisi la tienne (onglet Offres). Les frais bancaires ne sont pas comptés.",
+  "shares": "Tes parts",
+  "col": {
+   "month": "Mois",
+   "readers": "Lu par",
+   "days": "Jours lus",
+   "gross": "Part TTC",
+   "vat": "TVA",
+   "klubo": "Klubo HT",
+   "due": "À toi HT"
+  },
+  "of": "{n} sur {total}",
+  "running": "en cours",
+  "sharesHelp": "Un mois fini ne bouge plus. Un jour compte une fois par lecteur, quel que soit le nombre d’articles ouverts.",
+  "yourAnswer": "Ta réponse",
+  "yourPlace": "Ta place dans le pass",
+  "others": "Déjà d’accord : {names}. D’autres peuvent rejoindre.",
+  "alone": "Aucun autre média n’a encore donné son accord.",
+  "site": "Adresse de ton site",
+  "siteHelp": "Une page où le script du paywall Klubo est installé : les lecteurs du pass y arriveront, déjà connectés.",
+  "accept": "Donner mon accord",
+  "decline": "Refuser",
+  "ownerOnly": "Seul le propriétaire du compte peut répondre.",
+  "since": "Accord donné le {date}.",
+  "leave": "Quitter à la fin du mois",
+  "leaveConfirm": "Quitter le pass à la fin du mois ? Pour revenir, il faudra une nouvelle invitation de Klubo.",
+  "ending": "Tu quittes le pass le {date}. Le mois en cours reste compté.",
+  "leftHelp": "Les lecteurs du pass n’ont plus accès à tes articles. Tes mois passés restent ici.",
+  "sees": "Qui voit quoi",
+  "see1": "Les autres médias du pass, et ceux qui sont invités, voient ton nom, jamais tes chiffres. À deux médias seulement, chacun peut déduire la part de l’autre.",
+  "see2": "Tu vois combien de lecteurs du pass te lisent. Tu ne vois l’e-mail d’un lecteur que s’il choisit de te le donner.",
+  "see3": "Ces lecteurs ne sont pas dans ta liste d’abonnés et ne comptent pas dans ta facture Klubo.",
+  "emails": "Lecteurs qui t’ont donné leur e-mail",
+  "emailsNone": "Aucun pour l’instant.",
+  "err": {
+   "changed": "Les règles viennent de changer. Relis-les avant de répondre.",
+   "vat": "Choisis d’abord ta TVA dans l’onglet Offres : ta part en dépend.",
+   "site": "Cette adresse n’est pas valide. Elle doit ressembler à www.lemedia.fr.",
+   "left": "Tu quittes ce pass. Il faut une nouvelle invitation de Klubo.",
+   "failed": "Ta réponse n’a pas été enregistrée. Recharge la page et réessaie."
+  }
+ },
+ "passr": {
+  "lead": "Un seul accès pour lire plusieurs médias indépendants.",
+  "test": "Version d’essai, sur invitation. Rien ne vous est facturé.",
+  "none": "Aucun média n’est encore ouvert. Revenez bientôt.",
+  "read": "Lire {name}",
+  "hidden": "{name} n’a pas votre e-mail.",
+  "shared": "{name} voit votre e-mail.",
+  "share": "Lui donner mon e-mail",
+  "unshare": "Ne plus lui donner",
+  "privacy": "Les médias voient qu’un lecteur du pass est venu, pas qui, sauf si vous leur donnez votre e-mail. Pour partager le prix entre eux, Klubo note les jours où vous lisez chacun, pas les articles."
+ },
+ "import": {
+  "open": "Reprendre mes abonnés d’un autre outil",
+  "lead": "Change d’outil sans perdre personne : tes abonnés gardent leur accès jusqu’à la date qu’ils ont déjà payée.",
+  "none": "Aucun",
+  "empty": "(vide)",
+  "column": "Colonne {n}",
+  "moves": {
+   "title": "Ce que Klubo reprend",
+   "who": "Adresse e-mail, prénom et nom",
+   "plan": "Formule, statut et date de début",
+   "end": "La date payée : l’accès se ferme le lendemain, sauf si la carte est enregistrée",
+   "address": "Adresse postale, à vérifier"
+  },
+  "redo": {
+   "title": "Ce que tes abonnés devront refaire",
+   "card": "Enregistrer leur carte dans leur espace abonné : aucun fichier ne peut la transmettre. Rien n’est prélevé avant la date déjà payée.",
+   "later": "Se réabonner une fois la date payée passée : avec Stancer, la carte ne s’enregistre pas à l’avance.",
+   "login": "Se connecter avec un code reçu par e-mail. Leur ancien mot de passe ne sert plus."
+  },
+  "lost": "Les anciens paiements et factures restent dans ton ancien outil : gardes-en une copie.",
+  "noStripe": "Tes abonnés ne peuvent pas encore enregistrer leur carte : Stripe n’est pas relié.",
+  "connect": "Relier Stripe",
+  "left": {
+   "title": "Encore à faire passer",
+   "body": "{n, plural, one {# abonné repris n’a pas encore enregistré sa carte.} other {# abonnés repris n’ont pas encore enregistré leur carte.}}",
+   "soon": "{n, plural, one {# perd son accès dans les 30 jours.} other {# perdent leur accès dans les 30 jours.}}"
+  },
+  "past": {
+   "title": "Reprises précédentes",
+   "line": "{created, plural, one {# ajouté} other {# ajoutés}}, {updated, plural, one {# mis à jour} other {# mis à jour}}"
+  },
+  "undo": {
+   "open": "Annuler cette reprise",
+   "ask": "Les personnes qu’elle a ajoutées sont retirées de Klubo et perdent leur accès. Celles qui paient déjà par Klubo restent.",
+   "yes": "Oui, les retirer",
+   "no": "Les garder",
+   "error": "Rien n’a été retiré. Recharge la page et réessaie."
+  },
+  "file": {
+   "title": "1. Ton fichier",
+   "lead": "Dans ton ancien outil, exporte tes abonnés en CSV. Depuis Excel : Fichier, Enregistrer sous, CSV.",
+   "label": "Fichier CSV",
+   "stays": "Le fichier est lu sur ton ordinateur. Rien ne part chez Klubo avant le contrôle.",
+   "sample": "Télécharger un modèle",
+   "err": {
+    "excel": "C’est un fichier Excel. Ouvre-le, puis choisis Fichier, Enregistrer sous, CSV.",
+    "empty": "Ce fichier ne contient aucun abonné.",
+    "tooBig": "Ce fichier dépasse 10 Mo. Coupe-le en deux.",
+    "tooMany": "Ce fichier dépasse 20 000 lignes. Coupe-le en plusieurs.",
+    "read": "Ce fichier est illisible. Exporte-le de nouveau en CSV."
+   }
+  },
+  "cols": {
+   "title": "2. Les colonnes",
+   "lead": "{n, plural, one {# ligne lue.} other {# lignes lues.}} Klubo a reconnu les colonnes : vérifie, et corrige si besoin.",
+   "none": "Pas dans mon fichier",
+   "sample": "Ex. {value}",
+   "noEmail": "Choisis la colonne de l’e-mail : c’est avec lui que chaque abonné se connecte.",
+   "noEnd": "Sans la date payée, l’accès reste ouvert tant que tu ne le fermes pas toi-même.",
+   "tooMany": "La colonne choisie pour « {field} » contient trop de valeurs différentes. Choisis-en une autre."
+  },
+  "field": {
+   "email": "E-mail",
+   "first": "Prénom",
+   "last": "Nom",
+   "name": "Nom complet, s’il est dans une seule colonne",
+   "end": "Payé jusqu’au",
+   "start": "Abonné depuis le",
+   "status": "Statut",
+   "plan": "Formule",
+   "line1": "Numéro et rue",
+   "line2": "Complément d’adresse",
+   "postcode": "Code postal",
+   "city": "Ville",
+   "country": "Pays"
+  },
+  "order": {
+   "label": "Comment lire les dates ? 05/06, c’est…",
+   "dmy": "le 5 juin (jour en premier)",
+   "mdy": "le 6 mai (mois en premier)"
+  },
+  "states": {
+   "title": "Que veulent dire tes statuts ?",
+   "choose": "À choisir…",
+   "active": "Actif",
+   "paused": "Suspendu",
+   "ended": "Résilié : accès jusqu’à la date payée",
+   "skip": "Ne pas reprendre",
+   "missing": "{n, plural, one {Il reste un statut à expliquer.} other {Il reste # statuts à expliquer.}}"
+  },
+  "plans": {
+   "title": "À quelle offre Klubo correspond chaque formule ?",
+   "none": "Sans offre"
+  },
+  "check": {
+   "title": "3. Le contrôle",
+   "open": "À reprendre",
+   "aside": "Lignes illisibles",
+   "over": "Terminés ou écartés",
+   "firsts": "Les premiers, tels que Klubo les lit",
+   "name": "Nom",
+   "leaving": "{n, plural, one {# abonné résilié garde son accès jusqu’à la date payée.} other {# abonnés résiliés gardent leur accès jusqu’à la date payée.}}",
+   "late": "{n, plural, one {# abonné actif a une date déjà passée : il n’est pas repris.} other {# abonnés actifs ont une date déjà passée : ils ne sont pas repris.}} Si c’est beaucoup, vérifie la colonne « Payé jusqu’au ».",
+   "noEnd": "{n, plural, one {# n’a pas de date payée : son accès reste ouvert tant que tu ne le fermes pas.} other {# n’ont pas de date payée : leur accès reste ouvert tant que tu ne le fermes pas.}}",
+   "noStart": "{n, plural, one {# n’a pas de date de début : Klubo note aujourd’hui, il compte donc dans les nouveaux du mois.} other {# n’ont pas de date de début : Klubo note aujourd’hui, ils comptent donc dans les nouveaux du mois.}}",
+   "noOffer": "{n, plural, one {# n’a pas d’offre Klubo : il la choisira en enregistrant sa carte.} other {# n’ont pas d’offre Klubo : ils la choisiront en enregistrant leur carte.}}",
+   "duplicates": "{n, plural, one {# ligne répète un e-mail : la date la plus tardive est gardée.} other {# lignes répètent un e-mail : la date la plus tardive est gardée.}}",
+   "noAddress": "{n, plural, one {# est repris sans adresse postale : incomplète, ou pays non reconnu.} other {# sont repris sans adresse postale : incomplète, ou pays non reconnu.}}",
+   "problems": "{n, plural, one {Voir la ligne illisible} other {Voir les # lignes illisibles}}",
+   "line": "Ligne {n}",
+   "more": "Et {n, plural, one {# autre} other {# autres}}.",
+   "go": "Contrôler avec Klubo",
+   "failed": "Le contrôle n’a pas abouti. Rien n’a changé. Réessaie."
+  },
+  "problem": {
+   "noEmail": "Pas d’adresse e-mail",
+   "badEmail": "E-mail incorrect : {value}",
+   "badEnd": "Date payée illisible : {value}",
+   "badStart": "Date de début illisible : {value}"
+  },
+  "sure": {
+   "new": "{n, plural, =0 {Aucun nouvel abonné.} one {# nouvel abonné va être ajouté.} other {# nouveaux abonnés vont être ajoutés.}}",
+   "known": "{n, plural, one {# déjà repris : sa date, sa formule et son nom sont mis à jour.} other {# déjà repris : leur date, leur formule et leur nom sont mis à jour.}}",
+   "kept": "{n, plural, one {# déjà dans Klubo autrement : on n’y touche pas.} other {# déjà dans Klubo autrement : on n’y touche pas.}}",
+   "bill": "Klubo se paie à l’abonné actif : de {now} à environ {then} HT par mois, hors options.",
+   "silent": "Aucun e-mail ne leur sera envoyé.",
+   "go": "{n, plural, one {Reprendre # personne} other {Reprendre # personnes}}"
+  },
+  "sending": "{n} sur {total} traités. Garde cette page ouverte.",
+  "stopped": "La reprise s’est arrêtée en route : {n, plural, one {# personne ajoutée} other {# personnes ajoutées}}. Continue : personne ne sera ajouté deux fois.",
+  "resume": "Continuer",
+  "done": {
+   "title": "{n, plural, =0 {Tes abonnés sont à jour.} one {# abonné repris.} other {# abonnés repris.}}",
+   "updated": "{n, plural, one {# mis à jour.} other {# mis à jour.}}",
+   "kept": "{n, plural, one {# déjà dans Klubo, ou résilié par ton équipe : laissé tel quel.} other {# déjà dans Klubo, ou résiliés par ton équipe : laissés tels quels.}}",
+   "refused": "{n, plural, one {# ligne refusée par Klubo.} other {# lignes refusées par Klubo.}}",
+   "silent": "Ils peuvent déjà lire. Klubo ne leur a rien envoyé : c’est toi qui choisis quand les prévenir.",
+   "see": "Voir mes abonnés"
+  },
+  "letter": {
+   "title": "Préviens tes abonnés, quand tu le décides",
+   "lead": "Un message prêt à envoyer avec ton outil habituel.",
+   "body": "Bonjour,\n\n{brand} change d’outil d’abonnement. Votre abonnement continue : vous gardez votre accès jusqu’à la date que vous avez déjà payée.\n\nPour vous connecter, indiquez cette adresse e-mail ici : {url}\nVous recevrez un code. Il n’y a plus de mot de passe.\n\nPour continuer à lire après cette date, enregistrez votre carte sur la même page. Rien ne sera prélevé avant.",
+   "bodyLater": "Bonjour,\n\n{brand} change d’outil d’abonnement. Votre abonnement continue : vous gardez votre accès jusqu’à la date que vous avez déjà payée.\n\nPour vous connecter, indiquez cette adresse e-mail ici : {url}\nVous recevrez un code. Il n’y a plus de mot de passe.\n\nPour continuer à lire après cette date, réabonnez-vous sur la même page une fois qu’elle est passée.",
+   "copy": "Copier le message",
+   "copied": "Copié"
+  },
+  "stopOld": "Avant de l’envoyer, coupe le renouvellement automatique dans ton ancien outil. Sinon, tes abonnés pourraient payer deux fois."
+ },
+ "retention": {
+  "title": "Quand un abonné résilie",
+  "lead": "Le bouton pour résilier reste en premier, comme la loi le demande. Dessous, ton lecteur peut dire pourquoi et voir ce que tu lui proposes.",
+  "enable": "Demander pourquoi et proposer un geste",
+  "reason": {
+   "price": "Trop cher",
+   "time": "Pas le temps de lire",
+   "content": "Contenu qui ne convient plus",
+   "other": "Autre raison"
+  },
+  "gesture": {
+   "none": "Ne rien proposer",
+   "pause": "Une pause de 1 à 3 mois",
+   "month": "Un mois offert",
+   "cheaper": "L’offre moins chère"
+  },
+  "offer": "Offre moins chère",
+  "choose": "Choisir une offre",
+  "offerHelp": "Pour ne pas la montrer sur ta page, prends une offre réservée à un lien. Elle n’apparaît que pour un lecteur qui paie plus cher par mois.",
+  "rules": "Pause ou mois offert : une fois par an et par abonné, jamais pendant un prix de bienvenue.",
+  "paypal": "Avec PayPal, seule l’offre moins chère peut être proposée.",
+  "needOffer": "Choisis l’offre moins chère, ou un autre geste pour chaque raison.",
+  "saved": "Enregistré.",
+  "results": "Ces 90 derniers jours",
+  "kept": "Restés",
+  "left": "Partis"
+ },
+ "advice": {
+  "subject": {
+   "reminders": "{amount} à récupérer : rallume tes relances",
+   "unpaid": "{amount} à récupérer auprès de {n, plural, one {# abonné} other {# abonnés}}",
+   "cards": "{amount} à garder : {n, plural, one {une carte va expirer} other {# cartes vont expirer}}",
+   "leaving": "{amount} à garder : {n, plural, one {un abonné va partir} other {# abonnés vont partir}}",
+   "quiet": "{amount} à garder : {n, plural, one {un abonné ne te lit plus} other {# abonnés ne te lisent plus}}"
+  },
+  "title": "Jusqu’à {amount} cette semaine",
+  "why": {
+   "reminders": "{n, plural, one {Un paiement a été refusé} other {# abonnés ont un paiement refusé}}, et tes relances automatiques sont coupées.",
+   "unpaid": "{n, plural, one {Un abonné n’a pas payé} other {# abonnés n’ont pas payé}}, même après toutes les relances de Klubo.",
+   "cards": "{n, plural, one {La carte d’un abonné expire avant son prochain paiement} other {# abonnés ont une carte qui expire avant leur prochain paiement}}, prévu sous 30 jours. Les banques en renouvellent certaines toutes seules, pas toutes.",
+   "leaving": "{n, plural, one {Un abonné a résilié et perd son accès} other {# abonnés ont résilié et perdent leur accès}} d’ici 30 jours.",
+   "quiet": "{n, plural, one {Un abonné n’est pas venu depuis plus de 30 jours, et son abonnement se renouvelle} other {# abonnés ne sont pas venus depuis plus de 30 jours, et leur abonnement se renouvelle}} d’ici 30 jours."
+  },
+  "do": {
+   "reminders": "Ton action : rallume les relances. Klubo écrit à ta place.",
+   "unpaid": "Ton action : écris-leur toi-même. Un mot personnel peut passer là où un e-mail automatique n’est pas lu.",
+   "cards": "Ton action : demande-leur de mettre à jour leur carte dans leur espace abonné.",
+   "leaving": "Ton action : demande-leur pourquoi, et dis-leur qu’il est encore temps de changer d’avis.",
+   "quiet": "Ton action : envoie-leur ton meilleur article du moment."
+  },
+  "how": {
+   "due": "Ce montant est ce qui te reste dû. C’est un maximum, si tout le monde paie.",
+   "next": "Ce montant additionne leurs prochains paiements, d’après le dernier que tu as reçu. C’est un maximum, si tout le monde reste."
+  },
+  "cta": "Voir qui est concerné",
+  "footer": "Klubo t’envoie un conseil le lundi pour {brand}, seulement quand il y a quelque chose à faire.",
+  "stop": "Ne plus recevoir cet e-mail",
+  "card": {
+   "title": "Conseil du lundi",
+   "on": "Activé",
+   "off": "Coupé",
+   "lead": "Un e-mail le lundi : une seule action, et ce qu’elle peut rapporter. Rien ne part s’il n’y a rien à faire. Ce réglage ne vaut que pour toi.",
+   "turnOff": "Ne plus le recevoir",
+   "turnOn": "Le recevoir",
+   "see": "Voir le dernier"
+  },
+  "week": "Semaine du {date}",
+  "people": "{n, plural, =0 {Plus personne} one {# abonné concerné} other {# abonnés concernés}}",
+  "copy": "Copier les adresses",
+  "copied": "Copié",
+  "settled": "Tout est réglé depuis l’envoi de l’e-mail. Plus rien à faire.",
+  "more": "Et {n} de plus : « Copier les adresses » les comprend.",
+  "openReminders": "Ouvrir les relances",
+  "settings": "Recevoir ou non cet e-mail",
+  "none": "Pas encore de conseil. Le premier arrive un lundi, dès que les paiements de tes abonnés montrent quelque chose à faire.",
+  "off": {
+   "title": "Arrêter le conseil du lundi ?",
+   "lead": "Tu ne recevras plus cet e-mail. Tu pourras le rallumer dans Mon compte.",
+   "button": "Ne plus le recevoir",
+   "doneTitle": "C’est fait",
+   "done": "Tu ne recevras plus le conseil du lundi.",
+   "badTitle": "Ce lien ne marche pas",
+   "bad": "Coupe cet e-mail dans Mon compte, à « Conseil du lundi »."
   }
  }
 }

@@ -46,5 +46,7 @@ export async function requireTenant(locale: Locale) {
 export const canManageTeam = (r: Role) => r === "owner" || r === "admin";
 export const canEditOffers = (r: Role) => r === "owner" || r === "admin";
 export const canEditSubscribers = (r: Role) => r !== "viewer";
+// Reprise de tout un fichier d'abonnés : elle change la facture Klubo du média
+export const canImport = (r: Role) => r === "owner" || r === "admin";
 // Effacement définitif : réservé au propriétaire et aux admins
 export const canAnonymize = (r: Role) => r === "owner" || r === "admin";

@@ -3,7 +3,7 @@ import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
 import { applyNewCard } from "@/lib/reader-card";
-import { journeyEvents, recordEvents } from "@/lib/activity";
+import { recordJourney } from "@/lib/activity";
 import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
 import { saveShipping } from "@/lib/mailings";
 import { sendSubscriberEmail } from "@/lib/subscriber-emails";
@@ -45,10 +45,26 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
     stripe_customer_id: idOf(sub.customer),
     price_cents: item?.price?.unit_amount ?? null,
   };
-  const { data: existing } = await db.from("subscribers").select("id").eq("stripe_subscription_id", sub.id).maybeSingle();
+  const { data: existing } = await db.from("subscribers").select("id, paypal_subscription_id, stancer_subscription_id").eq("stripe_subscription_id", sub.id).maybeSingle();
   // Le prix en cours fait foi : il change avec la formule, la métadonnée de l'abonnement garde celle du départ.
   const current = await offerOf(db, tenantId, item?.price?.metadata?.klubo_offer_id);
   if (existing) {
+    // Suspendu depuis Stripe : la pause choisie par l'abonné ne doit pas rouvrir l'accès à sa fin
+    if (sub.pause_collection) await db.from("subscriber_pauses").delete().eq("subscriber_id", (existing as { id: string }).id).eq("subscription_id", sub.id);
+    // La personne paie maintenant par PayPal ou Stancer : la fin de son ancien abonnement Stripe ne lui coupe pas l'accès
+    const { paypal_subscription_id: paypal, stancer_subscription_id: stancer } = existing as { paypal_subscription_id: string | null; stancer_subscription_id: string | null };
+    if ((paypal || stancer) && status === "cancelled") {
+      const running = async (table: "paypal_subscriptions" | "stancer_subscriptions", id: string | null) => {
+        if (!id) return false;
+        const { data, error } = await db.from(table).select("id").eq("id", id).in("status", ["active", "late"]).maybeSingle();
+        if (error) throw new Error(error.message);
+        return !!data;
+      };
+      if ((await running("paypal_subscriptions", paypal)) || (await running("stancer_subscriptions", stancer))) {
+        await db.from("subscribers").update({ stripe_subscription_id: null } as never).eq("id", (existing as { id: string }).id);
+        return null;
+      }
+    }
     await db.from("subscribers").update({ ...fields, ...(current && { offer_id: current }) } as never).eq("id", (existing as { id: string }).id);
     return (existing as { id: string }).id;
   }
@@ -61,10 +77,11 @@ async function upsertFromSubscription(db: Db, tenantId: string, sub: Stripe.Subs
   // Deux abonnements avec le même email : un événement sur l'ancien, ou sur un essai non payé, ne doit pas remplacer
   // celui qui est actif (sinon résilier le doublon couperait l'accès).
   if (!fromCheckout) {
-    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, status, started_at, free").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
-    const o = other as { stripe_subscription_id: string | null; status: Status; started_at: string; free: boolean } | null;
-    if (o?.free && status !== "active") return null; // accès offert : seul un abonnement qui marche le remplace
-    if (o?.stripe_subscription_id && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
+    const { data: other } = await db.from("subscribers").select("stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, status, started_at, import_id, free").eq("tenant_id", tenantId).eq("kind", "individual").eq("email", email.toLowerCase().slice(0, 120)).maybeSingle();
+    const o = other as { stripe_subscription_id: string | null; paypal_subscription_id: string | null; stancer_subscription_id: string | null; status: Status; started_at: string; import_id: string | null; free: boolean } | null;
+    // Repris d'un autre outil, ou accès offert : ni la fin de son ancien abonnement dans ce même compte Stripe, ni un essai non payé ne lui coupent l'accès ou ne lui écrivent
+    if ((o?.import_id || o?.free) && (status !== "active" || sub.metadata?.klubo_tenant_id !== tenantId)) return null;
+    if (o && (o.stripe_subscription_id || o.paypal_subscription_id || o.stancer_subscription_id) && o.status === "active" && (status !== "active" || sub.start_date * 1000 <= new Date(o.started_at).getTime())) return null;
   }
   const offer = current ?? (await offerOf(db, tenantId, offerId ?? sub.metadata?.klubo_offer_id));
   // Un abonné existant (même email dans le même compte) est rattaché plutôt que dupliqué.
@@ -89,6 +106,7 @@ async function recordInvoice(db: Db, tenantId: string, inv: Stripe.Invoice, stat
   if (!subId || !inv.id) return null;
   const { data: s } = await db.from("subscribers").select("id").eq("tenant_id", tenantId).eq("stripe_subscription_id", subId).maybeSingle();
   if (!s) return null;
+  if (status === "paid" && inv.amount_paid === 0 && inv.billing_reason === "subscription_update") return (s as { id: string }).id; // échéance déplacée (pause, mois offert) : rien n'a été payé
   await db.from("payments").upsert(
     {
       tenant_id: tenantId,
@@ -137,8 +155,14 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
           if (s.mode === "subscription" && s.subscription) {
             const sub = await stripe().subscriptions.retrieve(idOf(s.subscription)!, {}, { stripeAccount: account });
             const subscriberId = await upsertFromSubscription(db, tenantId, sub, account, s.customer_details?.email ?? s.customer_email, s.metadata?.klubo_offer_id);
+            // Stripe envoie souvent « invoice.paid » avant cet événement : l'abonné n'existait pas encore, le paiement n'a pas pu être noté
+            const first = idOf(sub.latest_invoice);
+            if (subscriberId && first) {
+              const inv = await stripe().invoices.retrieve(first, {}, { stripeAccount: account });
+              if (inv.status === "paid") await recordInvoice(db, tenantId, inv, "paid");
+            }
             if (subscriberId) await saveShipping(tenantId, subscriberId, s.collected_information?.shipping_details);
-            if (subscriberId) await recordEvents(tenantId, subscriberId, journeyEvents(s.metadata));
+            if (subscriberId) await recordJourney(tenantId, subscriberId, s.metadata);
             if (subscriberId) await sendSubscriberEmail({ tenantId, subscriberId, kind: "welcome", ref: sub.id, locale: sub.metadata?.klubo_locale ?? s.locale });
             outcome = "processed";
           } else if (s.mode === "setup") {

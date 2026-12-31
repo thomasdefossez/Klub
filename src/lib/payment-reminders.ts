@@ -14,7 +14,13 @@ const GIVE_UP_DAYS = 30;
 const DAY = 864e5;
 
 type Db = ReturnType<typeof adminClient>;
-type Row = { id: string; tenant_id: string; subscriber_id: string; invoice_id: string; step: number; failed_at: string };
+/** Un impayé PayPal est désigné par son abonnement dans Klubo et sa date ; une facture Stripe par « in_… ». */
+const paypalSub = (invoiceId: string) => /^([0-9a-f-]{36}):\d{14}$/.exec(invoiceId)?.[1];
+
+/** Une échéance Stancer est désignée par « stancer:<numéro> ». */
+const stancerCharge = (invoiceId: string) => /^stancer:([0-9a-f-]{36})$/.exec(invoiceId)?.[1];
+
+type Row = { id: string; tenant_id: string; subscriber_id: string; invoice_id: string; amount_cents: number; step: number; failed_at: string };
 
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const cronSecret = () => (process.env.CRON_SECRET ?? "").trim();
@@ -52,12 +58,42 @@ export async function stopReminders(db: Db, tenantId: string, subscriberId: stri
   check(await db.from("payment_reminders").update(closed("stopped")).eq("tenant_id", tenantId).eq("subscriber_id", subscriberId).eq("status", "open"));
 }
 
-async function remind(db: Db, r: Row, account: string, now: number): Promise<"sent" | "closed" | "retry"> {
+async function remind(db: Db, r: Row, account: string | undefined, now: number): Promise<"sent" | "closed" | "retry"> {
   const close = async (status: "recovered" | "stopped") => {
     check(await db.from("payment_reminders").update(closed(status)).eq("id", r.id).eq("status", "open"));
     return "closed" as const;
   };
   if (now - Date.parse(r.failed_at) > GIVE_UP_DAYS * DAY) return close("stopped");
+
+  const sendStep = async (mail: { locale?: string | null; amountCents: number; currency?: string; payUrl?: string | null; paypal?: "late" }) => {
+    const step = r.step + 1;
+    const outcome = await sendSubscriberEmail({ tenantId: r.tenant_id, subscriberId: r.subscriber_id, kind: "payment_reminder", step, ref: `${r.invoice_id}:${step}`, ...mail });
+    if (outcome === "failed") return "retry" as const; // nouvel essai demain
+    if (outcome === "skipped") return close("stopped"); // aucune adresse à qui écrire
+    const gap = GAPS[step];
+    check(await db.from("payment_reminders").update({ step, next_on: gap ? day(now + gap * DAY) : null } as never).eq("id", r.id).eq("status", "open"));
+    return "sent" as const;
+  };
+
+  // PayPal : l'état en base vient d'être relu par le passage de 3 h
+  const paypal = paypalSub(r.invoice_id);
+  if (paypal) {
+    const { data, error } = await db.from("paypal_subscriptions").select("status, locale").eq("id", paypal).eq("tenant_id", r.tenant_id).maybeSingle();
+    if (error) throw new Error(error.message);
+    const s = data as { status: string; locale: string } | null;
+    if (s?.status !== "late") return close(s?.status === "active" ? "recovered" : "stopped");
+    return sendStep({ locale: s.locale, amountCents: r.amount_cents, paypal: "late" });
+  }
+
+  const charge = stancerCharge(r.invoice_id);
+  if (charge) {
+    const { data, error } = await db.from("stancer_charges").select("status, amount_cents, stancer_subscriptions(locale)").eq("id", charge).eq("tenant_id", r.tenant_id).maybeSingle();
+    if (error) throw new Error(error.message);
+    const c = data as unknown as { status: string; amount_cents: number; stancer_subscriptions: { locale: string } | null } | null;
+    if (c?.status === "open") return "retry"; // un nouvel essai est en route : on n'écrit pas aujourd'hui
+    if (c?.status !== "failed") return close(c?.status === "paid" ? "recovered" : "stopped");
+    return sendStep({ locale: c.stancer_subscriptions?.locale, amountCents: c.amount_cents });
+  }
 
   let inv: Stripe.Invoice;
   try {
@@ -69,23 +105,7 @@ async function remind(db: Db, r: Row, account: string, now: number): Promise<"se
   if (inv.status === "paid") return close("recovered");
   if (inv.status !== "open") return close("stopped");
 
-  const step = r.step + 1;
-  const outcome = await sendSubscriberEmail({
-    tenantId: r.tenant_id,
-    subscriberId: r.subscriber_id,
-    kind: "payment_reminder",
-    step,
-    ref: `${r.invoice_id}:${step}`,
-    locale: inv.parent?.subscription_details?.metadata?.klubo_locale,
-    amountCents: inv.amount_remaining,
-    currency: inv.currency,
-    payUrl: inv.hosted_invoice_url,
-  });
-  if (outcome === "failed") return "retry"; // nouvel essai demain
-  if (outcome === "skipped") return close("stopped"); // aucune adresse à qui écrire
-  const gap = GAPS[step];
-  check(await db.from("payment_reminders").update({ step, next_on: gap ? day(now + gap * DAY) : null } as never).eq("id", r.id).eq("status", "open"));
-  return "sent";
+  return sendStep({ locale: inv.parent?.subscription_details?.metadata?.klubo_locale, amountCents: inv.amount_remaining, currency: inv.currency, payUrl: inv.hosted_invoice_url });
 }
 
 /** Passage quotidien : envoie les rappels du jour. Ce qui n'a pas pu partir reste programmé pour le lendemain. */
@@ -97,7 +117,7 @@ export async function runReminders(now = Date.now(), budgetMs = 240_000) {
   // On ne relance que les abonnés encore actifs, dans les comptes où l'option est allumée.
   const { data, error } = await db
     .from("payment_reminders")
-    .select("id, tenant_id, subscriber_id, invoice_id, step, failed_at, tenants!inner(reminders_enabled), subscribers!inner(status)")
+    .select("id, tenant_id, subscriber_id, invoice_id, amount_cents, step, failed_at, tenants!inner(reminders_enabled), subscribers!inner(status)")
     .eq("status", "open")
     .lte("next_on", day(now))
     .eq("tenants.reminders_enabled", true)
@@ -115,7 +135,7 @@ export async function runReminders(now = Date.now(), budgetMs = 240_000) {
   for (const r of rows) {
     if (Date.now() - start > budgetMs) break;
     const account = accounts.get(r.tenant_id);
-    if (!account) continue;
+    if (!account && !paypalSub(r.invoice_id) && !stancerCharge(r.invoice_id)) continue;
     try {
       stats[await remind(db, r, account, now)]++;
     } catch (e) {

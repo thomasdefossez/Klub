@@ -1,17 +1,19 @@
 "use server";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import { defaultLocale, intlLocale, isLocale, type Locale } from "@/i18n/routing";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/routing";
 import { recordLater } from "@/lib/activity";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
 import { checkCode, normEmail, type Site } from "@/lib/paywall";
 import { sendReaderCode } from "@/lib/reader-code";
 import { closeReaderSession, currentReader, loadAccount, openReaderSession, readerUrls, siteBySlug, type Reader } from "@/lib/reader-account";
-import { nextOffer, planMonthly, previewYearly, releaseSchedule, switchToYearly } from "@/lib/reader-plan";
-import { brandEmailHtml, emailConfigured, sendEmail } from "@/lib/email";
-import { env } from "@/lib/env";
-import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
+import { nextOffer, planOffer, previewYearly, releaseSchedule, switchToYearly } from "@/lib/reader-plan";
+import { sendCancelEmail, sendStayEmail, sendSwitchEmail } from "@/lib/reader-mail";
+import { endPause, readPause } from "@/lib/reader-pause";
+import { acceptPostpone, claimCheaper, findStay, forgetLeft, recordLeft, release } from "@/lib/retention";
+import { isReason } from "@/lib/retention-rules";
+import { decide, settleBalance, switchUrl } from "@/lib/paypal-billing";
+import { changeMethod, setSubscription } from "@/lib/stancer-billing";
 
 // Actions de l'espace abonné. Chacune relit la session du lecteur et vérifie que l'abonnement visé est bien le sien.
 
@@ -59,6 +61,7 @@ async function target(fd: FormData) {
   try {
     const { account, subs } = await loadAccount(site, reader);
     const sub = subs.find((s) => s.id === fd.get("sub") && s.state !== "ended");
+    if (sub && sub.provider !== "stripe") return { locale, site, urls, reader, account: null, sub };
     return account && sub ? { locale, site, urls, reader, account, sub } : null;
   } catch (e) {
     console.error("reader account: stripe read failed", e instanceof Error ? e.name : "unknown");
@@ -69,6 +72,18 @@ async function target(fd: FormData) {
 export async function changeCard(fd: FormData) {
   const c = await target(fd);
   if (!c) return;
+  if (c.sub.provider === "stancer") {
+    let to: string;
+    try {
+      // `null` : un paiement est déjà en route, un second ferait payer deux fois
+      to = (await changeMethod(c.site.tenantId, c.sub.id, c.locale, c.urls.absolute)) ?? `${c.urls.account}?n=cardWaiting`;
+    } catch (e) {
+      console.error("reader card: stancer failed", e instanceof Error ? e.message : "unknown");
+      to = `${c.urls.account}?n=error`;
+    }
+    redirect(to);
+  }
+  if (c.account === null) return; // payé par PayPal : ça se change chez PayPal
   let url: string | null = null;
   try {
     const session = await stripe().checkout.sessions.create(
@@ -90,6 +105,20 @@ export async function changeCard(fd: FormData) {
   redirect(url ?? `${c.urls.account}?n=error`);
 }
 
+/** Règle ce que PayPal n'a pas pu prélever, et rouvre l'accès. */
+export async function settle(fd: FormData) {
+  const c = await target(fd);
+  if (!c) return;
+  if (!c.sub.settle) redirect(c.urls.account);
+  let n = "error";
+  try {
+    n = (await settleBalance(c.site.tenantId, c.sub.id)) ? "settled" : "refused";
+  } catch (e) {
+    console.error("reader settle failed", e instanceof Error ? e.message : "unknown");
+  }
+  redirect(`${c.urls.account}?n=${n}`);
+}
+
 async function log(c: { site: Site; reader: Reader }, action: string) {
   await adminClient().from("audit_log").insert({ tenant_id: c.site.tenantId, action, target: c.reader.id } as never);
 }
@@ -99,13 +128,23 @@ export async function cancelSubscription(fd: FormData) {
   if (!c) return;
   if (c.sub.state === "ending") redirect(c.urls.account);
   let until: number | null = null;
+  let unpaid = c.sub.unpaid;
   try {
-    const opt = { stripeAccount: c.account };
+    // En pause : l'échéance d'origine revient, ou tout s'arrête si la pause a commencé
+    const pause = c.sub.pause && (await readPause(c.reader.id));
+    if (pause) unpaid = (await endPause(pause, c.account, true)) === "ended";
     // Période déjà payée : l'accès continue jusqu'à son terme. Accès déjà coupé pour impayé : arrêt immédiat.
-    if (c.sub.unpaid) await stripe().subscriptions.cancel(c.sub.id, {}, opt);
+    if (pause && unpaid) until = null;
+    else if (c.sub.provider === "stancer") {
+      const r = await setSubscription(c.site.tenantId, c.sub.id, "cancelled");
+      until = r === "active" ? c.sub.until : null;
+    } else if (c.account === null) {
+      const r = await decide(c.site.tenantId, c.sub.id, "cancelled");
+      until = r !== "ended" && r.cancelAtEnd ? c.sub.until : null;
+    } else if (c.sub.unpaid) await stripe().subscriptions.cancel(c.sub.id, {}, { stripeAccount: c.account });
     else {
       await releaseSchedule(c.account, c.sub); // un changement de formule programmé est abandonné
-      await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: true }, opt);
+      await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: true }, { stripeAccount: c.account });
       until = c.sub.until;
     }
   } catch (e) {
@@ -113,8 +152,9 @@ export async function cancelSubscription(fd: FormData) {
     redirect(`${c.urls.account}?n=error`);
   }
   // Mise à jour immédiate ; le webhook Stripe confirmera.
-  if (!c.sub.unpaid) await adminClient().from("subscribers").update({ cancel_at_period_end: true } as never).eq("tenant_id", c.site.tenantId).eq("stripe_subscription_id", c.sub.id);
+  if (c.account !== null && !unpaid) await adminClient().from("subscribers").update({ cancel_at_period_end: true } as never).eq("tenant_id", c.site.tenantId).eq("stripe_subscription_id", c.sub.id);
   await log(c, "subscriber.self_cancel");
+  await recordLeft(c.site.tenantId, c.reader.id, fd.get("why"));
   const mailed = await sendCancelEmail(c, until);
   redirect(`${c.urls.account}?n=${mailed ? "cancelled" : "cancelledNoMail"}`);
 }
@@ -124,13 +164,16 @@ export async function resumeSubscription(fd: FormData) {
   if (!c) return;
   if (!c.sub.resumable) redirect(c.urls.account);
   try {
-    await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: false }, { stripeAccount: c.account });
+    if (c.account === null) {
+      if (c.sub.provider !== "stancer" || !(await setSubscription(c.site.tenantId, c.sub.id, "active"))) throw new Error("ended");
+    } else await stripe().subscriptions.update(c.sub.id, { cancel_at_period_end: false }, { stripeAccount: c.account });
   } catch (e) {
     console.error("reader resume failed", e instanceof Error ? e.name : "unknown");
     redirect(`${c.urls.account}?n=error`);
   }
-  await adminClient().from("subscribers").update({ cancel_at_period_end: false } as never).eq("tenant_id", c.site.tenantId).eq("stripe_subscription_id", c.sub.id);
+  if (c.account !== null) await adminClient().from("subscribers").update({ cancel_at_period_end: false } as never).eq("tenant_id", c.site.tenantId).eq("stripe_subscription_id", c.sub.id);
   await log(c, "subscriber.self_resume");
+  await forgetLeft(c.site.tenantId, c.reader.id);
   redirect(`${c.urls.account}?n=resumed`);
 }
 
@@ -146,12 +189,28 @@ export async function switchPlan(fd: FormData) {
   try {
     const offer = await nextOffer(c.site, c.sub);
     if (!offer || offer.id !== fd.get("offer")) to = c.urls.account; // déjà changé, ou formule retirée
-    else if (offer.kind === "month") {
+    else if (c.sub.provider === "stancer") {
+      // La nouvelle formule commence à la prochaine échéance, rien n'est débité aujourd'hui
       if (offer.price_cents !== shown) to = recap;
       else {
-        await planMonthly(c.account, c.sub, offer);
+        const { data, error } = await adminClient().from("stancer_subscriptions").update({ next_offer_id: offer.id, next_period: offer.kind, next_cents: offer.price_cents } as never)
+          .eq("id", c.sub.id).eq("tenant_id", c.site.tenantId).eq("status", "active").eq("cancel_at_end", false).is("next_cents", null).select("id");
+        if (error) throw new Error(error.message);
+        if (data?.length) {
+          await log(c, "subscriber.self_switch");
+          await sendSwitchEmail(c, offer.price_cents, c.sub.until ? new Date(c.sub.until * 1000) : new Date(), { later: offer.kind });
+        }
+        to = `${c.urls.account}?n=switchPlanned`;
+      }
+    } else if (c.account === null) {
+      // PayPal : le lecteur accepte la nouvelle formule chez PayPal, elle commence à la prochaine échéance
+      to = offer.price_cents === shown ? await switchUrl(c.site.tenantId, c.sub.id, offer, c.locale, c.urls.absolute) : recap;
+    } else if (offer.kind === "month") {
+      if (offer.price_cents !== shown) to = recap;
+      else {
+        await planOffer(c.account, c.sub, offer);
         await log(c, "subscriber.self_switch");
-        await sendSwitchEmail(c, offer.price_cents, null);
+        await sendSwitchEmail(c, offer.price_cents, c.sub.until ? new Date(c.sub.until * 1000) : new Date(), "month");
         to = `${c.urls.account}?n=switchedMonth`;
       }
     } else if (!Number.isInteger(at) || at > now || at < now - 1800) to = recap;
@@ -162,7 +221,7 @@ export async function switchPlan(fd: FormData) {
         const { payUrl } = await switchToYearly(c.account, c.sub, price, at);
         if (!payUrl) {
           await log(c, "subscriber.self_switch");
-          await sendSwitchEmail(c, offer.price_cents, amountCents);
+          await sendSwitchEmail(c, offer.price_cents, new Date(), { paid: amountCents });
         }
         to = payUrl ?? `${c.urls.account}?n=switchedYear`;
       }
@@ -174,13 +233,17 @@ export async function switchPlan(fd: FormData) {
   redirect(to);
 }
 
-/** Annule un passage au mensuel programmé : la formule annuelle continue. */
+/** Annule un changement de formule programmé : la formule en cours continue. */
 export async function keepPlan(fd: FormData) {
   const c = await target(fd);
-  if (!c) return;
+  if (!c || c.sub.provider === "paypal") return;
   if (c.sub.plannedCents === null) redirect(c.urls.account);
   try {
-    await releaseSchedule(c.account, c.sub);
+    if (c.account !== null) await releaseSchedule(c.account, c.sub);
+    else {
+      const { error } = await adminClient().from("stancer_subscriptions").update({ next_offer_id: null, next_period: null, next_cents: null } as never).eq("id", c.sub.id).eq("tenant_id", c.site.tenantId);
+      if (error) throw new Error(error.message);
+    }
   } catch (e) {
     console.error("reader keep plan failed", e instanceof Error ? e.name : "unknown");
     redirect(`${c.urls.account}?n=error`);
@@ -189,51 +252,67 @@ export async function keepPlan(fd: FormData) {
   redirect(`${c.urls.account}?n=resumed`);
 }
 
-type MailContext = { site: Site; reader: Reader; locale: Locale; urls: { absolute: string } };
-const dayIn = (l: Locale) => new Intl.DateTimeFormat(intlLocale[l], { dateStyle: "long", timeZone: "Europe/Paris" });
-
-/** Confirmation écrite de la résiliation, avec la date de fin. */
-async function sendCancelEmail(c: MailContext, until: number | null): Promise<boolean> {
-  const t = await getTranslations({ locale: c.locale, namespace: "mail" });
-  const fmt = dayIn(c.locale);
-  const brand = c.site.name;
-  return sendReaderEmail(c, t("cancelled.subject", { brand }), t("cancelled.title"), [
-    t("cancelled.body", { brand, date: fmt.format(new Date()) }),
-    until ? t("cancelled.until", { date: fmt.format(new Date(until * 1000)) }) : t("cancelled.now"),
-  ]);
-}
-
-/** Confirmation écrite du changement de formule. `paid` : montant débité pour l'annuel ; sinon passage au mensuel à venir. */
-async function sendSwitchEmail(c: MailContext & { sub: { until: number | null } }, priceCents: number, paid: number | null) {
-  const t = await getTranslations({ locale: c.locale, namespace: "mail" });
-  const brand = c.site.name;
-  const money = (cents: number) => new Intl.NumberFormat(intlLocale[c.locale], { style: "currency", currency: "EUR" }).format(cents / 100);
-  const date = dayIn(c.locale).format(paid === null && c.sub.until ? new Date(c.sub.until * 1000) : new Date());
-  await sendReaderEmail(c, t("switched.subject", { brand }), t("switched.title"), [
-    paid === null ? t("switched.month", { brand, date, price: money(priceCents) }) : t("switched.year", { brand, date, amount: money(paid), price: money(priceCents) }),
-  ]);
-}
-
-/** Email aux couleurs du client. Un échec d'envoi n'annule pas l'action du lecteur. */
-async function sendReaderEmail(c: MailContext, subject: string, title: string, paragraphs: string[]): Promise<boolean> {
-  if (!emailConfigured() || c.reader.email.endsWith("@example.com")) return false;
+/** Accepte le geste proposé à la place de la résiliation. Tout est recalculé ici : le formulaire ne dit que la raison et la durée. */
+export async function acceptStay(fd: FormData) {
+  const c = await target(fd);
+  if (!c) return;
+  const reason = fd.get("why");
+  if (!isReason(reason)) redirect(c.urls.account);
+  const again = `${c.urls.account}?cancel=${encodeURIComponent(c.sub.id)}&why=${reason}`;
+  let to = again;
+  let claim: string | null = null;
   try {
-    const { data } = await adminClient().from("brand_settings").select("primary_color, logo_path").eq("tenant_id", c.site.tenantId).maybeSingle();
-    const b = data as { primary_color: string; logo_path: string | null } | null;
-    const t = await getTranslations({ locale: c.locale, namespace: "mail" });
-    const brand = c.site.name;
-    const cta = { label: t("cancelled.cta"), url: c.urls.absolute };
-    const footer = t("footer", { brand });
-    await sendEmail({
-      to: c.reader.email,
-      fromName: brand,
-      subject,
-      text: [title, "", ...paragraphs, "", `${cta.label} : ${cta.url}`, "", footer].join("\n"),
-      html: brandEmailHtml({ brand, logo: logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, b?.logo_path ?? null), color: b?.primary_color && HEX.test(b.primary_color) ? b.primary_color : BRAND_DEFAULT.primary_color, title, paragraphs, cta, footer }),
-    });
-    return true;
+    const stay = await findStay(c.site, c.reader, c.sub, reason);
+    if (!stay || stay.kind !== fd.get("stay")) to = again; // plus proposé : on remontre la page, à jour
+    else if (stay.kind === "cheaper") {
+      const { offer } = stay;
+      if (offer.id === fd.get("offer") && offer.price_cents === Number(fd.get("amount"))) {
+        claim = await claimCheaper(c.site.tenantId, c.reader.id, reason, c.sub.provider !== "paypal");
+        if (!claim) throw new Error("claim");
+        if (c.sub.provider === "paypal") to = await switchUrl(c.site.tenantId, c.sub.id, offer, c.locale, c.urls.absolute);
+        else {
+          if (c.account !== null) await planOffer(c.account, c.sub, offer);
+          else {
+            const { data, error } = await adminClient().from("stancer_subscriptions").update({ next_offer_id: offer.id, next_period: offer.kind, next_cents: offer.price_cents } as never)
+              .eq("id", c.sub.id).eq("tenant_id", c.site.tenantId).eq("status", "active").eq("cancel_at_end", false).is("next_cents", null).select("id");
+            if (error || !data?.length) throw new Error(error?.message ?? "not planned");
+          }
+          await sendStayEmail(c, { kind: "cheaper", on: stay.on, cents: offer.price_cents, period: offer.kind }, null);
+          to = `${c.urls.account}?n=switchPlanned`;
+        }
+      }
+    } else {
+      const until = stay.kind === "month" ? stay.next : stay.choices.find((x) => String(x.months) === fd.get("months"))?.until;
+      if (until) {
+        const done = await acceptPostpone(c, stay.kind, reason, until);
+        if (done) {
+          await sendStayEmail(c, stay.kind === "month" ? { kind: "month", next: until } : { kind: "pause", from: stay.from, until }, c.sub.amountCents);
+          to = `${c.urls.account}?n=${stay.kind === "month" ? "monthGiven" : "pausePlanned"}`;
+        }
+      }
+    }
+    if (to !== again) await log(c, `subscriber.self_stay_${stay!.kind}`);
   } catch (e) {
-    console.error("reader email failed", e instanceof Error ? e.message : "unknown");
-    return false;
+    console.error("reader stay failed", e instanceof Error ? e.message : "unknown");
+    if (claim) await release(claim);
+    to = `${c.urls.account}?n=error`;
   }
+  redirect(to);
+}
+
+/** Annule la pause à venir, ou reprend tout de suite : la période repart alors d'aujourd'hui. */
+export async function resumePause(fd: FormData) {
+  const c = await target(fd);
+  if (!c) return;
+  // Le lecteur a vu « annuler » ou « reprendre et payer » : si la pause a commencé entre-temps, on lui remontre avant de débiter
+  if (!c.sub.pause || (fd.get("begun") === "1") !== c.sub.unpaid) redirect(c.urls.account);
+  try {
+    const pause = await readPause(c.reader.id);
+    if (pause) await endPause(pause, c.account, false);
+  } catch (e) {
+    console.error("reader pause: resume failed", e instanceof Error ? e.message : "unknown");
+    redirect(`${c.urls.account}?n=error`);
+  }
+  await log(c, "subscriber.self_unpause");
+  redirect(`${c.urls.account}?n=resumed`);
 }
