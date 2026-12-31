@@ -25,6 +25,7 @@ insert into public.subscribers(tenant_id, email, status, started_at) values
 insert into public.subscribers(tenant_id, kind, org_name, email, started_at) values (:'tl', 'organization', 'Bibliothèque', 'biblio@x.fr', now() - interval '90 days');
 insert into public.offers(tenant_id, kind, price_cents, print) values (:'tl', 'month', 799, true);
 insert into public.subscribers(tenant_id, email, started_at, offer_id) select :'tl', 'papier@x.fr', now() - interval '90 days', id from public.offers where tenant_id = :'tl' and kind = 'month';
+update public.subscribers set tracking = true where tenant_id = :'tl';
 create function pg_temp.sid(m text) returns uuid language sql as $$ select id from public.subscribers where email = m and tenant_id = current_setting('l.tl')::uuid $$;
 create function pg_temp.members(flag text) returns text[] language plpgsql as $$
 declare r text[];
@@ -68,6 +69,13 @@ begin
   assert pg_temp.members('fresh') = array['nouveau@x.fr'], 'nouveaux, sans les paiements abandonnés';
   assert public.subscriber_list_counts(tl, now() - interval '5 days') = '{"all": 10, "risk": 2, "failed": 1, "new": 1}'::jsonb, 'compteurs';
 end $$;
+reset role;
+
+-- L3 bis. Un lecteur qui refuse le suivi, ou dont l'accord n'a jamais été transmis, n'est pas signalé
+update public.subscribers set tracking = false where email = 'absent@x.fr' and tenant_id = :'tl';
+update public.subscribers set tracking = null where email = 'jamais@x.fr' and tenant_id = :'tl';
+select pg_temp.as_user('00000000-0000-0000-0000-000000000ea9');
+do $$ begin assert pg_temp.members('at_risk') = '{}', 'à risque sans accord'; end $$;
 reset role;
 
 -- L4. Marc et les anonymes ne voient rien de Léa

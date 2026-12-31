@@ -1,9 +1,13 @@
 import "server-only";
+import { MAIL_TAG, sender } from "@/lib/resend-rules";
 
-// Emails transactionnels via Brevo (UE). BREVO_API_KEY (type Secret dans Vercel) + EMAIL_FROM (adresse validée dans Brevo).
+// Emails transactionnels, par un seul service à la fois : Brevo, ou Resend si EMAIL_PROVIDER vaut « resend ».
+// Il faut la clé du service choisi (BREVO_API_KEY ou RESEND_API_KEY, type Secret dans Vercel) et EMAIL_FROM (adresse validée chez lui).
 // Sans ces variables, emailConfigured() renvoie false et les fonctions qui en dépendent s'affichent comme indisponibles.
 // Diagnostic sans jamais exposer les valeurs : on ne renvoie que le nom du problème.
-export type EmailIssue = "brevo_missing" | "brevo_smtp_key" | "brevo_format" | "from_missing" | "from_format";
+export type EmailIssue = "provider_unknown" | "brevo_missing" | "brevo_smtp_key" | "brevo_format" | "resend_missing" | "resend_format" | "from_missing" | "from_format";
+const provider = () => (process.env.EMAIL_PROVIDER ?? "").trim().toLowerCase() || "brevo";
+const resendKey = () => (process.env.RESEND_API_KEY ?? "").trim();
 const brevoKey = () => (process.env.BREVO_API_KEY ?? "").trim();
 // Accepte « adresse@domaine.fr » ou « Nom <adresse@domaine.fr> » ; on garde l'adresse seule.
 const fromAddress = () => {
@@ -13,10 +17,16 @@ const fromAddress = () => {
 };
 export function emailIssues(): EmailIssue[] {
   const out: EmailIssue[] = [];
-  const k = brevoKey();
-  if (!k) out.push("brevo_missing");
-  else if (k.startsWith("xsmtpsib-")) out.push("brevo_smtp_key");
-  else if (!/^xkeysib-[A-Za-z0-9-]{20,}$/.test(k)) out.push("brevo_format");
+  if (provider() === "resend") {
+    const k = resendKey();
+    if (!k) out.push("resend_missing");
+    else if (!/^re_[A-Za-z0-9_]{16,}$/.test(k)) out.push("resend_format");
+  } else if (provider() === "brevo") {
+    const k = brevoKey();
+    if (!k) out.push("brevo_missing");
+    else if (k.startsWith("xsmtpsib-")) out.push("brevo_smtp_key");
+    else if (!/^xkeysib-[A-Za-z0-9-]{20,}$/.test(k)) out.push("brevo_format");
+  } else out.push("provider_unknown"); // une faute de frappe ne doit pas envoyer par l'autre service
   const f = fromAddress();
   if (!f) out.push("from_missing");
   else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f)) out.push("from_format");
@@ -26,8 +36,41 @@ export const emailConfigured = () => emailIssues().length === 0;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export async function sendEmail(opts: { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string }) {
+type Mail = { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string; /** ligne de subscriber_emails, rendue par le service avec la remise */ id?: string };
+
+export async function sendEmail(opts: Mail) {
   if (!emailConfigured()) throw new Error("email not configured");
+  return provider() === "resend" ? viaResend(opts) : viaBrevo(opts);
+}
+
+async function viaResend(opts: Mail) {
+  const send = () => fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${resendKey()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: sender(opts.fromName, fromAddress()),
+      to: [opts.to],
+      ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
+      ...(opts.id ? { tags: [{ name: MAIL_TAG, value: opts.id }] } : {}),
+      subject: opts.subject,
+      text: opts.text,
+      html: opts.html,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  // Seul le nom de l'erreur est noté : le message peut contenir une adresse
+  const why = async (r: Response) => String(((await r.json().catch(() => null)) as { name?: unknown } | null)?.name ?? "").replace(/[^a-z_]/g, "").slice(0, 40);
+  let res = await send();
+  let name = res.ok ? "" : await why(res);
+  if (name === "rate_limit_exceeded") { // trop d'envois dans la même seconde : rien n'est parti, un seul nouvel essai
+    await new Promise((r) => setTimeout(r, 1200));
+    res = await send();
+    name = res.ok ? "" : await why(res);
+  }
+  if (!res.ok) throw new Error(`resend ${res.status} ${name}`.trim());
+}
+
+async function viaBrevo(opts: Mail) {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": brevoKey(), "Content-Type": "application/json", Accept: "application/json" },
@@ -36,6 +79,7 @@ export async function sendEmail(opts: { to: string; replyTo?: string; fromName: 
       sender: { name: opts.fromName.slice(0, 70), email: fromAddress() },
       to: [{ email: opts.to }],
       ...(opts.replyTo ? { replyTo: { email: opts.replyTo } } : {}),
+      ...(opts.id ? { headers: { "X-Mailin-custom": opts.id } } : {}),
       subject: opts.subject,
       textContent: opts.text,
       htmlContent: opts.html,

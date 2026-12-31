@@ -42,6 +42,21 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 - **Changement de formule par le lecteur** : entre mensuel et annuel seulement, vers la première offre publique de l'autre rythme qui a, comme la sienne, le papier ou non.
 - La migration `20261227000045_free_offers.sql` doit être appliquée **juste avant** de déployer le code : entre les deux, l'ancien écran Offres ne peut plus enregistrer. Le reste continue de marcher.
 
+## Envoi des e-mails
+
+Un seul service à la fois, pour tous les médias : Brevo, ou Resend si `EMAIL_PROVIDER=resend`. Il n'y a pas de bascule automatique : après une réponse perdue, elle pourrait envoyer deux fois le même e-mail. Pour changer, modifier la variable dans Vercel puis redéployer.
+
+| | Brevo | Resend |
+| --- | --- | --- |
+| Clé (type Secret) | `BREVO_API_KEY` (`xkeysib-…`) | `RESEND_API_KEY` (`re_…`, droit d'envoi suffisant) |
+| Remise (type Secret) | `BREVO_WEBHOOK_SECRET` | `RESEND_WEBHOOK_SECRET` (`whsec_…`) |
+
+`EMAIL_FROM` sert aux deux : son domaine doit être validé dans le service choisi.
+
+Mise en service de Resend : valider le domaine (région Irlande, `eu-west-1`), créer la clé, puis un webhook vers `https://<app>/api/webhooks/resend` avec les événements `email.delivered`, `email.delivery_delayed`, `email.bounced`, `email.failed`, `email.suppressed`, `email.complained`. Laisser coupé le suivi des ouvertures et des clics du domaine. Resend garde ses données aux États-Unis, quelle que soit la région : à reporter dans les contrats (`src/content/legal.ts`).
+
+Les e-mails de compte (inscription, mot de passe) partent de Supabase : ils ne suivent pas ce réglage, mais le SMTP choisi dans Supabase.
+
 ## Relances de paiement
 
 Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J+3, J+7 et J+12 tant que la facture Stripe reste ouverte. Le passage quotidien (`/api/cron/payment-reminders`, 8 h UTC, déclaré dans `vercel.json`) exige `CRON_SECRET`. Chaque client peut couper les relances dans l'onglet Abonnés.
@@ -81,7 +96,14 @@ Onglet Paywall : le média saisit l'adresse de son site, Klubo trouve un article
 
 ## Activité d'un abonné
 
-La fiche d'un abonné montre ses paywalls affichés, articles lus, connexions, étapes de paiement et la vie de son abonnement (`subscriber_events`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés. Le parcours avant l'abonnement voyage dans le lien « S'abonner » puis dans la session Stripe : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas. On ne garde que le chemin de la page et le domaine d'origine. La navigation est effacée après 12 mois par le passage quotidien. La migration `20261223000018_subscriber_activity.sql` doit être appliquée **avant** de déployer le code.
+La fiche d'un abonné montre ses paywalls affichés et cliqués, articles lus, origine, navigateur et appareil, connexions, étapes de paiement, e-mails envoyés et la vie de son abonnement (`subscriber_events`, `subscriber_emails`, plus les paiements). Seuls les lecteurs identifiés sont enregistrés.
+
+- **Accord du lecteur.** `paywall.js` n'envoie la navigation que si le site du média a transmis un accord : `Klubo.consent(true)` ou `Klubo.consent(false)`, à chaque page et à chaque changement (ou `window.kluboConsent` avant le chargement du script). Le dernier choix est gardé sur l'abonné (`tracking`). Sans accord, l'accès marche, rien n'est suivi, et le lecteur n'entre jamais dans la liste « À risque ».
+- **Avant l'abonnement.** Avec l'accord, le parcours voyage dans le lien « S'abonner » puis dans la session de paiement : pas de cookie en plus, et rien n'est gardé si la personne ne s'abonne pas.
+- **Ce qu'on garde.** Le chemin de la page, le domaine d'origine (ou `utm_source`), la famille de navigateur et d'appareil (`src/lib/origin.ts`). Effacé après 12 mois par le passage quotidien.
+- **E-mails.** Avec Resend, voir « Envoi des e-mails ». Brevo annonce la remise sur `/api/webhooks/brevo`. À régler une fois : une valeur au hasard (24 caractères minimum) dans `BREVO_WEBHOOK_SECRET` sur Vercel (Production, type Secret), puis dans Brevo un webhook transactionnel vers `https://<app>/api/webhooks/brevo`, authentification par jeton (`bearer`) avec la même valeur, événements `delivered`, `softBounce`, `hardBounce`, `blocked`, `invalid`, `spam`. Sans ce réglage, les e-mails restent « envoyés ». L'ouverture n'est pas suivie : la CNIL demande l'accord du lecteur.
+
+Les migrations `20261223000018_subscriber_activity.sql` et `20261230000051_activity_plus.sql` doivent être appliquées **avant** de déployer le code.
 
 ## Listes d'abonnés
 
@@ -117,7 +139,7 @@ Voir le cahier des charges sécurité pour la liste complète des exigences.
 
 ## Espace abonné
 
-`/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite `BREVO_API_KEY` et `EMAIL_FROM`.
+`/<langue>/s/<slug>/account` (ou `/account` sur le domaine du client) : le lecteur se connecte par code email, change sa carte (Stripe Checkout, mode « setup »), télécharge ses factures, résilie en fin de période ou revient sur sa résiliation. Il peut aussi changer de formule si l’autre est en vente : vers l’annuel tout de suite (temps restant déduit, changement seulement si le paiement passe), vers le mensuel à la fin de l’année payée (programmation Stripe). Tout est lu en direct chez Stripe ; aucune table en plus. Nécessite l’envoi des e-mails.
 
 ## Assistant IA de l’espace abonné
 
@@ -129,7 +151,7 @@ Option payante `assistant` (voir `has_option`). Le lecteur connecté pose une qu
 - Échanges lisibles par le serveur seulement, effacés après 30 jours et à l’anonymisation.
 - Le lecteur peut envoyer la conversation à l’équipe du média (une fois par conversation) : voir « Demandes ».
 
-Nécessite `ANTHROPIC_API_KEY`, `BREVO_API_KEY` et `EMAIL_FROM`. La migration `20261223000023_assistant.sql` doit être appliquée après celle des options et **avant** de déployer le code.
+Nécessite `ANTHROPIC_API_KEY` et l’envoi des e-mails. La migration `20261223000023_assistant.sql` doit être appliquée après celle des options et **avant** de déployer le code.
 
 ## Demandes des abonnés
 

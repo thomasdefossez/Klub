@@ -14,10 +14,16 @@
   var LANG = (me.getAttribute("data-lang") || document.documentElement.lang || "en").slice(0, 2).toLowerCase();
   var COOKIE = "klubo_token";
 
-  // Page et site d'origine, sans paramètres : pour l'activité des abonnés connectés, et l'article qui a mené à l'abonnement.
+  // Page et site d'origine : pour l'activité des abonnés connectés, et l'article qui a mené à l'abonnement.
+  // Envoyés seulement si le lecteur a accepté le suivi dans le bandeau cookies du site : voir Klubo.consent plus bas.
   var PAGE = location.pathname;
-  var REF = (document.referrer.match(/^https?:\/\/([^/:]+)/) || [])[1] || "";
+  var REF = (document.referrer.match(/^(?:https?|android-app):\/\/([^/:]+)/) || [])[1] || "";
   if (REF === location.hostname) REF = "";
+  REF = (location.search.match(/[?&]utm_source=([\w.-]{1,60})(?:&|$)/) || [])[1] || REF;
+  var SEEN = Date.now();
+  var consent = null; // true ou false une fois le choix connu
+  var known = false; // lecteur connecté, devant un article réservé
+  var viewed = false;
 
   function getToken() {
     if (PREVIEW) return "";
@@ -49,19 +55,44 @@
     return n;
   }
 
+  // sendBeacon : part même si le clic change de page.
+  function track(type) {
+    if (PREVIEW || !getToken()) return;
+    var body = { site: SITE, token: getToken(), consent: consent };
+    if (type && consent) { body.type = type; body.page = PAGE; body.ref = REF; }
+    navigator.sendBeacon(API + "track", JSON.stringify(body));
+  }
+  // Choix du lecteur, à transmettre à chaque page et à chaque changement : Klubo.consent(true) ou Klubo.consent(false).
+  function setConsent(yes) {
+    if (typeof yes !== "boolean" || (yes === consent && known)) return;
+    consent = yes;
+    if (!known) return; // sera traité à la réponse de « me »
+    if (!yes) return track();
+    track(viewed ? "" : "view");
+    viewed = true;
+  }
+
   window.Klubo = {
+    consent: setConsent,
     logout: function () { setToken("", 0); location.reload(); },
     token: getToken,
   };
+
+  // Bandeau chargé avant ce script : il laisse son choix dans window.kluboConsent.
+  setConsent(window.kluboConsent);
 
   var targets = document.querySelectorAll("[data-klubo-locked]");
   if (!SITE || !targets.length) return;
 
   Promise.all([
     PREVIEW || fetch(API + "config?site=" + encodeURIComponent(SITE) + "&lang=" + encodeURIComponent(LANG)).then(function (r) { return r.ok ? r.json() : null; }),
-    getToken() ? post("me", { site: SITE, token: getToken(), page: PAGE, ref: REF }) : Promise.resolve({ access: false, loggedIn: false }),
+    getToken() ? post("me", { site: SITE, token: getToken(), read: true }) : Promise.resolve({ access: false, loggedIn: false }),
   ]).then(function (res) {
     var cfg = res[0], state = res[1];
+    if (state.loggedIn) {
+      known = true;
+      if (consent !== null) { var choice = consent; consent = null; setConsent(choice); }
+    }
     if (!cfg) return;
     if (state.access) { if (state.institution) via(targets[targets.length - 1], cfg, state.institution); return; }
     function block(ask) {
@@ -76,13 +107,21 @@
     }, function () { block(false); });
   }).catch(function () { /* hors ligne : le serveur a déjà limité le contenu */ });
 
-  // Aucun cookie : le parcours voyage dans le lien, et n'est enregistré que si la personne s'abonne.
-  function subscribeHref(url) {
-    var u = new URL(url);
-    u.searchParams.set("kp", PAGE);
-    if (REF) u.searchParams.set("kr", REF);
-    u.searchParams.set("kt", String(Date.now()));
-    return u.toString();
+  // Aucun cookie : si le lecteur accepte le suivi, le parcours voyage dans le lien, et n'est enregistré que s'il s'abonne.
+  function subscribeLink(cls, url, text) {
+    var a = el("a", { class: cls, href: url, target: "_top" }, text);
+    function aim() {
+      var u = new URL(url);
+      if (consent) {
+        u.searchParams.set("kp", PAGE);
+        if (REF) u.searchParams.set("kr", REF);
+        u.searchParams.set("kt", String(SEEN));
+      }
+      a.href = u.toString();
+    }
+    a.addEventListener("mousedown", aim); // clic du milieu, clic droit
+    a.addEventListener("click", function () { aim(); if (consent && known) track("click"); });
+    return a;
   }
 
   // Nombre d'éléments à garder pour montrer « max » paragraphes : images, boutons et intertitres ne comptent pas.
@@ -203,7 +242,7 @@
       ask = false;
       box.appendChild(el("h2", null, t.headline));
       box.appendChild(el("p", null, institution ? t.instNoAccess.replace("{name}", function () { return institution; }) : loggedIn ? t.noAccess : t.sub));
-      box.appendChild(el("a", { class: "btn", href: subscribeHref(cfg.subscribeUrl), target: "_top" }, t.subscribe));
+      box.appendChild(subscribeLink("btn", cfg.subscribeUrl, t.subscribe));
     }
     var zone = el("div", { class: "have" });
     box.appendChild(zone);
@@ -215,7 +254,7 @@
       return;
     }
     if (ask) {
-      zone.appendChild(el("a", { class: "link", href: subscribeHref(cfg.subscribeUrl), target: "_top" }, t.subscribe));
+      zone.appendChild(subscribeLink("link", cfg.subscribeUrl, t.subscribe));
       if (!cfg.login) return;
       zone.appendChild(document.createTextNode(" \u00b7 "));
     } else if (!cfg.login) return;
@@ -278,7 +317,7 @@
       f.onsubmit = function (e) {
         e.preventDefault();
         b.disabled = true;
-        post("verify", { site: SITE, email: email, code: inp.value.trim(), page: PAGE }).then(function (r) {
+        post("verify", { site: SITE, email: email, code: inp.value.trim(), consent: consent === true, page: consent ? PAGE : "" }).then(function (r) {
           if (r.token) { setToken(r.token, r.days || 30); location.reload(); return; }
           b.disabled = false;
           var old = zone.querySelectorAll(".err"); for (var i = 0; i < old.length; i++) old[i].remove();

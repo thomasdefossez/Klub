@@ -140,7 +140,7 @@ export const TERMS: LegalDoc = {
             ["Objet", "Gérer les abonnements du Client et l’accès à ses contenus."],
             ["Opérations", "Collecte, enregistrement, consultation, envoi d’e-mails, anonymisation, effacement."],
             ["Personnes", "Abonnés du Client, lecteurs inscrits à son infolettre."],
-            ["Données", "Identité, e-mail, adresse postale, abonnement, paiements (sans numéro de carte), activité de lecture, échanges avec l’assistant et l’équipe du Client."],
+            ["Données", "Identité, e-mail, adresse postale, abonnement, paiements (sans numéro de carte), activité de lecture si le lecteur l’accepte (pages, clics, origine, appareil, navigateur), remise des e-mails, échanges avec l’assistant et l’équipe du Client."],
             ["Durée", "Celle du contrat, avec les durées plus courtes indiquées dans la politique de confidentialité."],
           ],
         },
@@ -245,6 +245,7 @@ export const PRIVACY: LegalDoc = {
             ["Stancer", "Paiements par carte, si l’organisation l’a choisi à la place de Stripe", "[[à vérifier]]"],
             ["PayPal", "Paiements, si l’organisation le propose et que vous le choisissez", "[[à vérifier]]"],
             ["Brevo", "Envoi des e-mails", "[[à vérifier]]"],
+            ["Resend", "Envoi des e-mails, si Klubo l’utilise à la place de Brevo", "Envoi possible depuis l’Irlande, données conservées aux États-Unis"],
             ["Anthropic", "Assistant et création de page par IA", "Traitement non garanti dans l’Union européenne"],
             ["Google", "Connexion avec un compte Google, si vous la choisissez", "[[à vérifier]]"],
             ["IGN (Géoplateforme)", "Vérification d’une adresse postale. Pour les tournées de portage : position des adresses, trajet et fond de carte. Tout est envoyé sans nom ni e-mail ; pour le fond de carte, l’IGN reçoit l’adresse IP du membre de l’équipe qui regarde la carte", "France"],
@@ -261,7 +262,8 @@ export const PRIVACY: LegalDoc = {
         {
           head: ["Données", "Durée"],
           rows: [
-            ["Navigation des abonnés (articles, paywalls, connexions)", "12 mois"],
+            ["Navigation des abonnés qui l’ont acceptée (articles, paywalls, clics, origine, type d’appareil, navigateur) et connexions", "12 mois"],
+            ["Suivi des e-mails envoyés aux abonnés (type, date, reçu ou en erreur ; jamais l’ouverture)", "Durée du contrat, puis [[durée à fixer]]"],
             ["Échanges avec l’assistant", "30 jours chez Klubo"],
             ["Données reçues par Anthropic", "30 jours"],
             ["Demandes envoyées à l’équipe d’un client", "12 mois"],
