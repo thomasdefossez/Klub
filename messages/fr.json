@@ -1847,5 +1847,38 @@
    "running": "Des abonnés paient encore par Stancer : sans la clé, leurs renouvellements s’arrêteraient. Arrête plutôt de l’utiliser pour les nouvelles cartes.",
    "failed": "Stancer n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes."
   }
+ },
+ "mails": {
+  "title": "Les e-mails de tes abonnés",
+  "lead": "Exactement ce qu’ils reçoivent, avec ton logo et ta couleur principale enregistrés. Chaque abonné le reçoit dans sa langue.",
+  "kind": {
+   "welcome": "Bienvenue",
+   "failed": "Paiement refusé",
+   "reminder1": "Rappel 1",
+   "reminder2": "Rappel 2",
+   "reminder3": "Rappel 3",
+   "cancelled": "Résiliation",
+   "ended": "Fin d’abonnement"
+  },
+  "when": {
+   "welcome": "Envoyé dès que l’abonnement est actif.",
+   "failed": "Envoyé dès qu’un paiement est refusé.",
+   "reminder1": "Envoyé 3 jours après le refus, si rien n’est réglé.",
+   "reminder2": "Envoyé 7 jours après le refus, si rien n’est réglé.",
+   "reminder3": "Envoyé 12 jours après le refus, si rien n’est réglé.",
+   "cancelled": "Envoyé quand un abonné résilie depuis son espace.",
+   "ended": "Envoyé quand l’abonnement prend fin."
+  },
+  "remindersOff": "Tes relances sont coupées : cet e-mail ne part pas. Tu peux les activer dans Abonnés.",
+  "send": "M’envoyer un test",
+  "sendTo": "À {email} uniquement. Aucun abonné ne le reçoit.",
+  "sent": "« {mail} » envoyé à {email}. Regarde dans les indésirables si tu ne le vois pas.",
+  "frame": "Aperçu : {mail}",
+  "err": {
+   "forbidden": "Seuls le propriétaire et les admins peuvent envoyer un test.",
+   "unavailable": "L’envoi d’e-mails n’est pas disponible pour le moment.",
+   "tooMany": "La limite d’e-mails de test est atteinte. Réessaie demain.",
+   "failed": "Le test n’est pas parti. Réessaie dans un instant."
+  }
  }
 }

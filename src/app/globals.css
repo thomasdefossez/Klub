@@ -171,6 +171,10 @@ code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14p
 .studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:1fr}}
 .studio .preview{position:sticky;top:16px}
+/* Aperçu des e-mails aux abonnés */
+.mail-shown{border:var(--b);border-radius:28px;overflow:hidden;background:#f4f4f5}
+.mail-shown iframe{display:block;width:100%;border:0}
+.mail-head{display:flex;flex-direction:column;gap:2px;padding:14px 20px;border-bottom:var(--b);background:#fff;overflow-wrap:anywhere}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .swatch{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px}
 .swatch input[type=color]{width:100%;height:48px;border:var(--b);border-radius:14px;padding:3px;background:#fff;cursor:pointer}

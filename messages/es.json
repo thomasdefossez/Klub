@@ -1847,5 +1847,38 @@
    "running": "Aún hay suscriptores que pagan con Stancer: sin la clave, sus renovaciones se detendrían. Mejor deja de usarlo para las nuevas tarjetas.",
    "failed": "Stancer no ha respondido como se esperaba, así que no ha cambiado nada. Inténtalo de nuevo en unos minutos."
   }
+ },
+ "mails": {
+  "title": "Los emails de tus suscriptores",
+  "lead": "Exactamente lo que reciben, con tu logo y tu color principal guardados. Cada suscriptor lo recibe en su idioma.",
+  "kind": {
+   "welcome": "Bienvenida",
+   "failed": "Pago rechazado",
+   "reminder1": "Recordatorio 1",
+   "reminder2": "Recordatorio 2",
+   "reminder3": "Recordatorio 3",
+   "cancelled": "Baja",
+   "ended": "Fin de la suscripción"
+  },
+  "when": {
+   "welcome": "Se envía en cuanto la suscripción está activa.",
+   "failed": "Se envía en cuanto se rechaza un pago.",
+   "reminder1": "Se envía 3 días después del rechazo, si sigue sin pagar.",
+   "reminder2": "Se envía 7 días después del rechazo, si sigue sin pagar.",
+   "reminder3": "Se envía 12 días después del rechazo, si sigue sin pagar.",
+   "cancelled": "Se envía cuando un suscriptor se da de baja desde su área.",
+   "ended": "Se envía cuando termina la suscripción."
+  },
+  "remindersOff": "Tus recordatorios están desactivados: este email no se envía. Puedes activarlos en Suscriptores.",
+  "send": "Enviarme una prueba",
+  "sendTo": "Solo a {email}. Ningún suscriptor lo recibe.",
+  "sent": "«{mail}» enviado a {email}. Mira en el correo no deseado si no lo ves.",
+  "frame": "Vista previa: {mail}",
+  "err": {
+   "forbidden": "Solo el propietario y los admins pueden enviar una prueba.",
+   "unavailable": "El envío de emails no está disponible en este momento.",
+   "tooMany": "Se ha alcanzado el límite de emails de prueba. Inténtalo mañana.",
+   "failed": "La prueba no se ha enviado. Inténtalo en un momento."
+  }
  }
 }

@@ -1847,5 +1847,38 @@
    "running": "Abonnenten zahlen noch über Stancer: Ohne den Schlüssel würden ihre Verlängerungen stoppen. Nutze es stattdessen nicht mehr für neue Karten.",
    "failed": "Stancer hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut."
   }
+ },
+ "mails": {
+  "title": "Die E-Mails deiner Abonnenten",
+  "lead": "Genau das, was sie erhalten, mit deinem gespeicherten Logo und deiner Hauptfarbe. Jeder Abonnent bekommt sie in seiner Sprache.",
+  "kind": {
+   "welcome": "Willkommen",
+   "failed": "Zahlung abgelehnt",
+   "reminder1": "Erinnerung 1",
+   "reminder2": "Erinnerung 2",
+   "reminder3": "Erinnerung 3",
+   "cancelled": "Kündigung",
+   "ended": "Abo-Ende"
+  },
+  "when": {
+   "welcome": "Wird gesendet, sobald das Abo aktiv ist.",
+   "failed": "Wird gesendet, sobald eine Zahlung abgelehnt wird.",
+   "reminder1": "Wird 3 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",
+   "reminder2": "Wird 7 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",
+   "reminder3": "Wird 12 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",
+   "cancelled": "Wird gesendet, wenn ein Abonnent in seinem Bereich kündigt.",
+   "ended": "Wird gesendet, wenn das Abo endet."
+  },
+  "remindersOff": "Deine Erinnerungen sind aus: Diese E-Mail wird nicht gesendet. Du kannst sie unter Abonnenten einschalten.",
+  "send": "Test an mich senden",
+  "sendTo": "Nur an {email}. Kein Abonnent erhält sie.",
+  "sent": "„{mail}“ an {email} gesendet. Schau im Spam-Ordner nach, falls du sie nicht siehst.",
+  "frame": "Vorschau: {mail}",
+  "err": {
+   "forbidden": "Nur Inhaber und Admins können einen Test senden.",
+   "unavailable": "Der E-Mail-Versand ist gerade nicht verfügbar.",
+   "tooMany": "Das Limit für Test-E-Mails ist erreicht. Versuche es morgen erneut.",
+   "failed": "Der Test wurde nicht gesendet. Versuche es gleich noch einmal."
+  }
  }
 }

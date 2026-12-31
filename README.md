@@ -57,6 +57,8 @@ Mise en service de Resend : valider le domaine (région Irlande, `eu-west-1`), c
 
 Les e-mails de compte (inscription, mot de passe) partent de Supabase : ils ne suivent pas ce réglage, mais le SMTP choisi dans Supabase.
 
+**Aperçu et test.** « Ma page » montre les e-mails des abonnés (bienvenue, paiement refusé, rappels, résiliation, fin) tels qu'ils partent : l'aperçu et les vrais envois partagent `src/lib/mail-content.ts`. « M'envoyer un test » n'écrit qu'à la personne connectée (propriétaire ou admin) ; sur 24 heures, 10 tests par média et 60 pour tout Klubo, pour ne pas épuiser le quota du service. Les tests sont comptés dans `audit_log` (`mail.test`).
+
 ## Relances de paiement
 
 Carte refusée : un e-mail part tout de suite (webhook), puis trois rappels à J+3, J+7 et J+12 tant que la facture Stripe reste ouverte. Le passage quotidien (`/api/cron/payment-reminders`, 8 h UTC, déclaré dans `vercel.json`) exige `CRON_SECRET`. Chaque client peut couper les relances dans l'onglet Abonnés.
