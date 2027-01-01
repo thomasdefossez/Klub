@@ -640,6 +640,8 @@
   "thanksTitle": "¡Bienvenido a bordo!",
   "thanksLead": "Tu suscripción está activa. Un recibo llega a tu bandeja.",
   "saveBadge": "−{n} %",
+  "period": "Duración de la suscripción",
+  "choose": "Elige una oferta",
   "print": "Edición en papel entregada en su dirección",
   "perQuarter": "/ trimestre",
   "welcomeBadge": "Oferta de bienvenida",
@@ -731,6 +733,21 @@
    "round": "Redondeadas",
    "soft": "Suaves",
    "square": "Rectas"
+  },
+  "layout": "Maquetación",
+  "layouts": {
+   "simple": {
+    "name": "Sencilla",
+    "hint": "Todas tus ofertas, una al lado de otra."
+   },
+   "toggle": {
+    "name": "Tarjetas con selector",
+    "hint": "Una franja de título y luego una duración cada vez: mensual o anual."
+   },
+   "tabs": {
+    "name": "Pestañas con detalle",
+    "hint": "Una pestaña por oferta. Las ofertas con el mismo nombre comparten pestaña: el lector elige ahí la duración."
+   }
   },
   "texts": "Textos",
   "headline": "Título",

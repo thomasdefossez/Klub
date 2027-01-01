@@ -3,6 +3,9 @@ import type { CSSProperties } from "react";
 
 export const FONTS = ["modern", "editorial", "classic", "pop"] as const;
 export const CORNERS = ["round", "soft", "square"] as const;
+/** simple : toutes les offres ; toggle : cartes, une durée à la fois ; tabs : un onglet par offre et son détail */
+export const LAYOUTS = ["simple", "toggle", "tabs"] as const;
+export type BrandLayout = (typeof LAYOUTS)[number];
 export type BrandFont = (typeof FONTS)[number];
 export type BrandCorners = (typeof CORNERS)[number];
 export type Brand = {
@@ -11,6 +14,7 @@ export type Brand = {
   bg_color: string;
   font: BrandFont;
   corners: BrandCorners;
+  layout: BrandLayout;
   headline: string | null;
   tagline: string | null;
   logo_path: string | null;
@@ -22,6 +26,7 @@ export const BRAND_DEFAULT: Brand = {
   bg_color: "#FFFFFF",
   font: "modern",
   corners: "round",
+  layout: "simple",
   headline: null,
   tagline: null,
   logo_path: null,
@@ -58,6 +63,8 @@ export function brandStyle(b: Brand): CSSProperties {
   const [fd, fb] = FONT_VARS[b.font] ?? FONT_VARS.modern;
   return {
     "--p": primary,
+    // Nom du média écrit sur le fond : la couleur principale si elle s'y lit, sinon celle du texte
+    "--p-name": contrast(primary, bg) >= 3 ? primary : inkOn(bg),
     "--p-ink": inkOn(primary),
     "--a": accent,
     "--a-ink": inkOn(accent),

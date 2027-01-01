@@ -26,7 +26,7 @@ export default async function BrandPage({ params }: { params: Promise<{ locale: 
   const supabase = await createClient();
   const email = (await getUser())?.email ?? "";
   const [{ data: brand }, { data: offers }, { data: domain }, { data: settings }, mails, page] = await Promise.all([
-    supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
+    supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, layout, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("offers").select(OFFER_COLUMNS).eq("tenant_id", tenant.id).eq("active", true).eq("link_only", false).in("kind", PERIODS).gt("price_cents", 0).order("created_at").order("kind"),
     supabase.from("custom_domains").select("hostname, verified, dns_ok, records, checked_at").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("tenants").select("reminders_enabled").eq("id", tenant.id).maybeSingle(),

@@ -640,6 +640,8 @@
   "thanksTitle": "Welcome aboard!",
   "thanksLead": "Your subscription is active. A receipt is on its way to your inbox.",
   "saveBadge": "Save {n}%",
+  "period": "Billing period",
+  "choose": "Choose a plan",
   "print": "Print edition delivered to your address",
   "perQuarter": "/ quarter",
   "welcomeBadge": "Welcome offer",
@@ -731,6 +733,21 @@
    "round": "Round",
    "soft": "Soft",
    "square": "Square"
+  },
+  "layout": "Layout",
+  "layouts": {
+   "simple": {
+    "name": "Simple",
+    "hint": "All your plans side by side."
+   },
+   "toggle": {
+    "name": "Cards with a switch",
+    "hint": "A title banner, then one billing period at a time: monthly or yearly."
+   },
+   "tabs": {
+    "name": "Tabs with details",
+    "hint": "One tab per plan. Plans with the same name share a tab: the reader picks the billing period there."
+   }
   },
   "texts": "Texts",
   "headline": "Headline",

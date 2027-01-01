@@ -640,6 +640,8 @@
   "thanksTitle": "Willkommen an Bord!",
   "thanksLead": "Dein Abo ist aktiv. Eine Quittung ist unterwegs in dein Postfach.",
   "saveBadge": "−{n} %",
+  "period": "Laufzeit des Abos",
+  "choose": "Angebot wählen",
   "print": "Printausgabe an Ihre Adresse geliefert",
   "perQuarter": "/ Quartal",
   "welcomeBadge": "Willkommensangebot",
@@ -731,6 +733,21 @@
    "round": "Rund",
    "soft": "Weich",
    "square": "Eckig"
+  },
+  "layout": "Layout",
+  "layouts": {
+   "simple": {
+    "name": "Einfach",
+    "hint": "Alle Angebote nebeneinander."
+   },
+   "toggle": {
+    "name": "Karten mit Umschalter",
+    "hint": "Ein Titelbanner, dann jeweils eine Laufzeit: monatlich oder jährlich."
+   },
+   "tabs": {
+    "name": "Tabs mit Details",
+    "hint": "Ein Tab pro Angebot. Angebote mit gleichem Namen teilen sich einen Tab: Dort wählt der Leser die Laufzeit."
+   }
   },
   "texts": "Texte",
   "headline": "Überschrift",

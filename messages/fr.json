@@ -640,6 +640,8 @@
   "thanksTitle": "Bienvenue à bord !",
   "thanksLead": "Votre abonnement est actif. Un reçu arrive dans votre boîte mail.",
   "saveBadge": "−{n} %",
+  "period": "Durée de l’abonnement",
+  "choose": "Choisir une offre",
   "print": "Édition papier livrée à votre adresse",
   "perQuarter": "/ trimestre",
   "welcomeBadge": "Offre de bienvenue",
@@ -731,6 +733,21 @@
    "round": "Arrondis",
    "soft": "Doux",
    "square": "Droits"
+  },
+  "layout": "Mise en page",
+  "layouts": {
+   "simple": {
+    "name": "Simple",
+    "hint": "Toutes tes offres côte à côte."
+   },
+   "toggle": {
+    "name": "Cartes avec bascule",
+    "hint": "Un bandeau de titre, puis une durée à la fois : mensuel ou annuel."
+   },
+   "tabs": {
+    "name": "Onglets avec détail",
+    "hint": "Un onglet par offre. Les offres du même nom partagent un onglet : le lecteur y choisit la durée."
+   }
   },
   "texts": "Textes",
   "headline": "Titre",

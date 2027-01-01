@@ -14,7 +14,7 @@ import { DONATION_COLUMNS, type DonationSettings } from "@/lib/donation-rules";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { GiveCard } from "@/components/GiveCard";
 import { LangSwitch } from "@/components/LangSwitch";
-import { PubOffer } from "@/components/PubOffer";
+import { PubIntro, PubOffers } from "@/components/PubOffers";
 import { PubShell } from "@/components/PubShell";
 import { PayPalButton } from "@/components/PayPalForms";
 import { paypalOpen, paypalStatus } from "@/lib/paypal";
@@ -37,7 +37,7 @@ async function load(slug: string) {
   const [{ data: acc }, { data: offers }, { data: brand }, paper, paypal, stancer, { data: give }] = await Promise.all([
     db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).eq("livemode", stripeLive()).maybeSingle(),
     db.from("offers").select(OFFER_COLUMNS).eq("tenant_id", t.id).eq("active", true).in("kind", PERIODS).gt("price_cents", 0).order("created_at").order("kind"),
-    db.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", t.id).maybeSingle(),
+    db.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, layout, headline, tagline, logo_path").eq("tenant_id", t.id).maybeSingle(),
     hasOption(t.id, "print"),
     paypalStatus(t.id).then(async (p) => !!p?.ready && (await paypalOpen())),
     stancerStatus(t.id).then(async (s) => !!s?.ready && (await stancerOpen())),
@@ -143,20 +143,21 @@ export default async function PublicPage({ params, searchParams }: Params & { se
         <>
           {paid === "failed" && <p className="msg err" role="alert">{t("pub.paid.failed")}</p>}
           {back === "failed" && <p className="msg err" role="alert">{t("pub.paypal.failed")}</p>}
-          <h1>{brand.headline || (onlyGifts ? name : t("pub.title", { brand: name }))}</h1>
-          {(brand.tagline || !onlyGifts) && <p className="lead">{brand.tagline || t("pub.lead")}</p>}
+          <PubIntro layout={brand.layout} title={brand.headline || (onlyGifts ? name : t("pub.title", { brand: name }))} lead={brand.tagline || (onlyGifts ? null : t("pub.lead"))} />
           {wanted && !linked && <p className="msg">{t("pub.offerGone")}</p>}
           {!selling ? (
             !give && <p className="msg">{t("pub.soon")}</p>
           ) : (
-            <div className="pub-offers">
-              {offers.map((o) => (
-                <PubOffer key={o.id} offer={{ ...o, print: paper && o.print }} save={save}>
+            <PubOffers
+              layout={brand.layout}
+              save={save}
+              items={offers.map((o) => ({ id: o.id, offer: { ...o, print: paper && o.print }, action: (
+                <>
                   {stancer ? <a className="pub-btn" href={link({ buy: o.id })}>{t(paypal ? "pub.paypal.card" : "pub.subscribe")}</a> : card && <CheckoutButton slug={slug} offer={o.id} label={t(paypal ? "pub.paypal.card" : "pub.subscribe")} journey={journey} />}
                   {paypal && <PayPalButton slug={slug} offer={o.id} journey={journey} main={!card} />}
-                </PubOffer>
-              ))}
-            </div>
+                </>
+              ) }))}
+            />
           )}
           {linked && listed.some((o) => o.id !== linked.id) && <a className="pub-link" href="?">{t("pub.allOffers")}</a>}
           {give && !linked && <GiveCard slug={slug} brand={name} purpose={give.purpose} amounts={give.amounts} />}

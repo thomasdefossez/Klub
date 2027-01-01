@@ -62,4 +62,19 @@ export function yearlySaving(offers: Pick<Offer, "kind" | "price_cents">[]): num
   return Math.max(0, Math.round((1 - year[0]!.price_cents / (12 * month[0]!.price_cents)) * 100));
 }
 
+/** Durées en vente, de la plus courte à la plus longue */
+export const periodsOf = (offers: Pick<Offer, "kind">[]): Period[] => PERIODS.filter((k) => offers.some((o) => o.kind === k));
+
+/** Offres de même nom réunies, une durée après l'autre : « Premium » au mois et à l'année ne font qu'un onglet. L'ordre du média est gardé. */
+export function groupOffers<T extends Pick<Offer, "kind" | "name">>(offers: T[]): { name: string | null; offers: T[] }[] {
+  const groups = new Map<string, { name: string | null; offers: T[] }>();
+  for (const o of offers) {
+    const key = o.name?.trim().toLowerCase() ?? "";
+    const g = groups.get(key) ?? { name: o.name, offers: [] };
+    g.offers.push(o);
+    groups.set(key, g);
+  }
+  return [...groups.values()].map((g) => ({ ...g, offers: g.offers.sort((a, b) => PERIODS.indexOf(a.kind) - PERIODS.indexOf(b.kind)) }));
+}
+
 export const euros = (locale: string, cents: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
