@@ -689,6 +689,23 @@
    "waitingTitle": "Pago en curso",
    "waiting": "Esperamos la confirmación de tu pago. Recibirás un email en cuanto tu suscripción esté activa.",
    "failed": "El pago no se ha realizado y no se ha cobrado nada. Puedes intentarlo de nuevo."
+  },
+  "give": {
+   "title": "Apoye a {brand}",
+   "amount": "Importe de su donación",
+   "other": "Otro importe, en euros",
+   "give": "Hacer una donación",
+   "giveAmount": "Donar {amount}",
+   "note": "Pago único, sin compromiso. Una donación no es una suscripción. No se envía ningún certificado fiscal con esta donación.",
+   "line": "Donación a {brand}",
+   "thanksTitle": "¡Gracias!",
+   "thanksLead": "Su donación a {brand} se ha enviado.",
+   "back": "Volver a la página",
+   "err": {
+    "amount": "Elija un importe entre 1 € y 1.000 €.",
+    "unavailable": "Las donaciones no están disponibles ahora mismo.",
+    "failed": "Algo ha fallado, no se ha cobrado nada. Inténtelo de nuevo."
+   }
   }
  },
  "brand": {
@@ -913,6 +930,13 @@
    "soonSubject": "Su suscripción a {brand} se reanuda pronto",
    "soonTitle": "Su pausa termina",
    "soon": "Su suscripción a {brand} se reanuda el {date}, con su próximo pago."
+  },
+  "donated": {
+   "subject": "Gracias por su donación a {brand}",
+   "title": "¡Gracias!",
+   "body": "Hemos recibido su donación de {amount}. Todo el equipo de {brand} se lo agradece.",
+   "tax": "Es un pago único: no se cobrará nada más. Este mensaje no es un certificado fiscal.",
+   "cta": "Ver nuestra página"
   }
  },
  "rem": {
@@ -2090,7 +2114,8 @@
    "reminder3": "Recordatorio 3",
    "cancelled": "Baja",
    "ended": "Fin de la suscripción",
-   "offered": "Acceso regalado"
+   "offered": "Acceso regalado",
+   "donated": "Donación"
   },
   "when": {
    "offered": "Se envía cuando regalas un acceso a una persona.",
@@ -2100,7 +2125,8 @@
    "reminder2": "Se envía 7 días después del rechazo, si sigue sin pagar.",
    "reminder3": "Se envía 12 días después del rechazo, si sigue sin pagar.",
    "cancelled": "Se envía cuando un suscriptor se da de baja desde su área.",
-   "ended": "Se envía cuando termina la suscripción."
+   "ended": "Se envía cuando termina la suscripción.",
+   "donated": "Se envía tras una donación, si las donaciones están abiertas."
   },
   "remindersOff": "Tus recordatorios están desactivados: este email no se envía. Puedes activarlos en Suscriptores.",
   "send": "Enviarme una prueba",
@@ -2424,6 +2450,31 @@
    "done": "Ya no recibirás el consejo del lunes.",
    "badTitle": "Este enlace no funciona",
    "bad": "Desactiva este correo en Mi cuenta, en «Consejo del lunes»."
+  }
+ },
+ "donate": {
+  "title": "Las donaciones",
+  "lead": "Deja que tus lectores te den lo que quieran, una vez, sin suscribirse. El dinero llega directamente a tu cuenta de Stripe.",
+  "needStripe": "Las donaciones pasan por Stripe: aparecerán en tu página cuando tu cuenta de Stripe pueda cobrar.",
+  "enable": "Ofrecer donaciones en mi página",
+  "purpose": "¿Para qué servirá el dinero?",
+  "purposeExample": "Su donación financia nuestras investigaciones locales, que requieren semanas de trabajo.",
+  "purposeHelp": "Se muestra tal cual a tus lectores. Sé preciso y cúmplelo: Stripe exige que las donaciones sirvan al fin anunciado.",
+  "amounts": "Tres importes propuestos, en euros",
+  "amountN": "Importe {n}",
+  "amountsHelp": "El lector también puede escribir su importe, de 1 € a 1.000 €.",
+  "saved": "Guardado.",
+  "link": "Tu enlace de donación",
+  "linkHelp": "Ponlo al final de tus artículos o en tu boletín.",
+  "received": "Recibidas",
+  "month": "Este mes ({n})",
+  "year": "En 12 meses ({n})",
+  "donors": "Klubo solo guarda importes y fechas. Los emails de los donantes y los reembolsos están en tu cuenta de Stripe.",
+  "taxTitle": "Impuestos",
+  "tax": "Klubo no añade IVA a las donaciones ni emite certificados fiscales. Comprueba ambos puntos con tu asesor antes de abrirlas.",
+  "err": {
+   "purpose": "Indica para qué servirá el dinero.",
+   "amounts": "Escribe tres importes distintos, entre 1 € y 1.000 €."
   }
  }
 }

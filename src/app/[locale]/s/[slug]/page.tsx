@@ -10,7 +10,9 @@ import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
 import { euros, OFFER_COLUMNS, PER, PERIODS, yearlySaving, type Offer } from "@/lib/offers";
 import { hasOption } from "@/lib/options";
 import { readerUrls } from "@/lib/reader-account";
+import { DONATION_COLUMNS, type DonationSettings } from "@/lib/donation-rules";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { GiveCard } from "@/components/GiveCard";
 import { LangSwitch } from "@/components/LangSwitch";
 import { PubIntro, PubOffers } from "@/components/PubOffers";
 import { PubShell } from "@/components/PubShell";
@@ -32,13 +34,14 @@ async function load(slug: string) {
   if (error) console.error("public page: tenant lookup failed", error.code, error.message);
   if (!tenant) return null;
   const t = tenant as { id: string; name: string; suspended_at: string | null };
-  const [{ data: acc }, { data: offers }, { data: brand }, paper, paypal, stancer] = await Promise.all([
+  const [{ data: acc }, { data: offers }, { data: brand }, paper, paypal, stancer, { data: give }] = await Promise.all([
     db.from("stripe_accounts").select("charges_enabled").eq("tenant_id", t.id).eq("livemode", stripeLive()).maybeSingle(),
     db.from("offers").select(OFFER_COLUMNS).eq("tenant_id", t.id).eq("active", true).in("kind", PERIODS).gt("price_cents", 0).order("created_at").order("kind"),
     db.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, layout, headline, tagline, logo_path").eq("tenant_id", t.id).maybeSingle(),
     hasOption(t.id, "print"),
     paypalStatus(t.id).then(async (p) => !!p?.ready && (await paypalOpen())),
     stancerStatus(t.id).then(async (s) => !!s?.ready && (await stancerOpen())),
+    db.from("donation_settings").select(DONATION_COLUMNS).eq("tenant_id", t.id).eq("enabled", true).maybeSingle(),
   ]);
   return {
     id: t.id,
@@ -48,6 +51,7 @@ async function load(slug: string) {
     stancer: !t.suspended_at && stancer,
     stripe: !t.suspended_at && !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
     paypal: !t.suspended_at && paypal,
+    give: give as DonationSettings | null,
     offers: (offers ?? []) as Offer[],
     brand: { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand,
   };
@@ -77,6 +81,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
   if (!data) notFound();
   const { id, name, paper, stripe, stancer, paypal, brand } = data;
   const card = stripe || stancer;
+  const give = stripe && data.give?.purpose ? { purpose: data.give.purpose, amounts: data.give.amounts } : null;
   const asked = uuidSchema.safeParse(query.pp); // retour de PayPal
   const back = asked.success ? await subscriptionResult(id, asked.data) : null;
   const charge = uuidSchema.safeParse(query.paid); // retour de Stancer
@@ -88,6 +93,8 @@ export default async function PublicPage({ params, searchParams }: Params & { se
   const offers = linked ? [linked] : listed;
   const { account } = await readerUrls({ tenantId: id, name, slug }, locale);
   const save = yearlySaving(offers);
+  const selling = (card || paypal) && offers.length > 0;
+  const onlyGifts = !!give && !selling;
   // Payer par Stancer : les coordonnées d'abord, sur cette même page (le domaine du client n'en sert pas d'autre)
   const buying = stancer && typeof query.buy === "string" ? offers.find((o) => o.id === query.buy) : undefined;
   // Le parcours (?kp=&kr=&kt=) suit jusqu'au paiement
@@ -100,7 +107,13 @@ export default async function PublicPage({ params, searchParams }: Params & { se
   const due = intro ?? buying?.price_cents ?? 0;
   return (
     <PubShell brand={brand} name={name} logo={logoUrl(env().NEXT_PUBLIC_SUPABASE_URL, brand.logo_path)} aside={<LangSwitch query={charge.success ? `?paid=${charge.data}` : buying ? link({ buy: buying.id }) : asked.success ? `?pp=${asked.data}` : linked ? `?offer=${linked.id}` : ""} />}>
-      {ok ? (
+      {query.given ? (
+        <>
+          <h1>{t("pub.give.thanksTitle")}</h1>
+          <p className="lead" role="status">{t("pub.give.thanksLead", { brand: name })}</p>
+          <a className="pub-link" href="?">{t("pub.give.back")}</a>
+        </>
+      ) : ok ? (
         <>
           <h1>{t("pub.thanksTitle")}</h1>
           <p className="lead">{t("pub.thanksLead")}</p>
@@ -130,10 +143,10 @@ export default async function PublicPage({ params, searchParams }: Params & { se
         <>
           {paid === "failed" && <p className="msg err" role="alert">{t("pub.paid.failed")}</p>}
           {back === "failed" && <p className="msg err" role="alert">{t("pub.paypal.failed")}</p>}
-          <PubIntro layout={brand.layout} title={brand.headline || t("pub.title", { brand: name })} lead={brand.tagline || t("pub.lead")} />
+          <PubIntro layout={brand.layout} title={brand.headline || (onlyGifts ? name : t("pub.title", { brand: name }))} lead={brand.tagline || (onlyGifts ? null : t("pub.lead"))} />
           {wanted && !linked && <p className="msg">{t("pub.offerGone")}</p>}
-          {!(card || paypal) || offers.length === 0 ? (
-            <p className="msg">{t("pub.soon")}</p>
+          {!selling ? (
+            !give && <p className="msg">{t("pub.soon")}</p>
           ) : (
             <PubOffers
               layout={brand.layout}
@@ -147,7 +160,8 @@ export default async function PublicPage({ params, searchParams }: Params & { se
             />
           )}
           {linked && listed.some((o) => o.id !== linked.id) && <a className="pub-link" href="?">{t("pub.allOffers")}</a>}
-          <p className="note">{t(stancer ? (paypal ? "pub.secureStancerPayPal" : "pub.secureStancer") : card && paypal ? "pub.paypal.secureBoth" : paypal ? "pub.paypal.secure" : "pub.secure")}</p>
+          {give && !linked && <GiveCard slug={slug} brand={name} purpose={give.purpose} amounts={give.amounts} />}
+          <p className="note">{t(onlyGifts ? "pub.secure" : stancer ? (paypal ? "pub.secureStancerPayPal" : "pub.secureStancer") : card && paypal ? "pub.paypal.secureBoth" : paypal ? "pub.paypal.secure" : "pub.secure")}</p>
         </>
       )}
       <a className="pub-link" href={account}>{t("reader.link")}</a>

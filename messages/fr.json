@@ -689,6 +689,23 @@
    "waitingTitle": "Paiement en cours",
    "waiting": "Nous attendons la confirmation de votre paiement. Vous recevrez un e-mail dès que votre abonnement sera actif.",
    "failed": "Le paiement n’est pas passé et rien n’a été débité. Vous pouvez réessayer."
+  },
+  "give": {
+   "title": "Soutenez {brand}",
+   "amount": "Montant de votre don",
+   "other": "Un autre montant, en euros",
+   "give": "Faire un don",
+   "giveAmount": "Donner {amount}",
+   "note": "Paiement unique, sans engagement. Un don n’est pas un abonnement. Aucun reçu fiscal n’est envoyé avec ce don.",
+   "line": "Don à {brand}",
+   "thanksTitle": "Merci !",
+   "thanksLead": "Votre don à {brand} est bien parti.",
+   "back": "Revenir à la page",
+   "err": {
+    "amount": "Choisissez un montant entre 1 € et 1 000 €.",
+    "unavailable": "Les dons ne sont pas disponibles pour le moment.",
+    "failed": "Une erreur est survenue, rien n’a été débité. Réessayez."
+   }
   }
  },
  "brand": {
@@ -913,6 +930,13 @@
    "soonSubject": "Votre abonnement à {brand} reprend bientôt",
    "soonTitle": "Votre pause se termine",
    "soon": "Votre abonnement à {brand} reprend le {date}, avec votre prochain paiement."
+  },
+  "donated": {
+   "subject": "Merci pour votre don à {brand}",
+   "title": "Merci !",
+   "body": "Nous avons bien reçu votre don de {amount}. Toute l’équipe de {brand} vous remercie.",
+   "tax": "C’est un paiement unique : rien d’autre ne sera débité. Ce message n’est pas un reçu fiscal.",
+   "cta": "Voir notre page"
   }
  },
  "rem": {
@@ -2090,7 +2114,8 @@
    "reminder3": "Rappel 3",
    "cancelled": "Résiliation",
    "ended": "Fin d’abonnement",
-   "offered": "Accès offert"
+   "offered": "Accès offert",
+   "donated": "Don"
   },
   "when": {
    "offered": "Envoyé quand tu offres un accès à une personne.",
@@ -2100,7 +2125,8 @@
    "reminder2": "Envoyé 7 jours après le refus, si rien n’est réglé.",
    "reminder3": "Envoyé 12 jours après le refus, si rien n’est réglé.",
    "cancelled": "Envoyé quand un abonné résilie depuis son espace.",
-   "ended": "Envoyé quand l’abonnement prend fin."
+   "ended": "Envoyé quand l’abonnement prend fin.",
+   "donated": "Envoyé après un don, si tu as ouvert les dons."
   },
   "remindersOff": "Tes relances sont coupées : cet e-mail ne part pas. Tu peux les activer dans Abonnés.",
   "send": "M’envoyer un test",
@@ -2424,6 +2450,31 @@
    "done": "Tu ne recevras plus le conseil du lundi.",
    "badTitle": "Ce lien ne marche pas",
    "bad": "Coupe cet e-mail dans Mon compte, à « Conseil du lundi »."
+  }
+ },
+ "donate": {
+  "title": "Les dons",
+  "lead": "Laisse tes lecteurs te donner ce qu’ils veulent, en une fois, sans s’abonner. L’argent arrive directement sur ton compte Stripe.",
+  "needStripe": "Les dons passent par Stripe : ils apparaîtront sur ta page quand ton compte Stripe pourra encaisser.",
+  "enable": "Proposer le don sur ma page",
+  "purpose": "À quoi servira l’argent ?",
+  "purposeExample": "Votre don finance nos enquêtes locales, qui demandent des semaines de travail.",
+  "purposeHelp": "Montré tel quel à tes lecteurs. Sois précis et tiens-t’y : Stripe exige que les dons servent au but annoncé.",
+  "amounts": "Trois montants proposés, en euros",
+  "amountN": "Montant {n}",
+  "amountsHelp": "Le lecteur peut aussi écrire son montant, de 1 € à 1 000 €.",
+  "saved": "Enregistré.",
+  "link": "Ton lien de don",
+  "linkHelp": "À mettre à la fin de tes articles ou dans ton infolettre.",
+  "received": "Reçus",
+  "month": "Ce mois-ci ({n})",
+  "year": "Sur 12 mois ({n})",
+  "donors": "Klubo ne garde que les montants et les dates. Les e-mails des donateurs et les remboursements sont dans ton compte Stripe.",
+  "taxTitle": "Impôts",
+  "tax": "Klubo n’ajoute pas de TVA aux dons et n’émet pas de reçu fiscal. Vérifie ces deux points avec ton comptable avant d’ouvrir les dons.",
+  "err": {
+   "purpose": "Dis à quoi servira l’argent.",
+   "amounts": "Saisis trois montants différents, entre 1 € et 1 000 €."
   }
  }
 }

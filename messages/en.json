@@ -689,6 +689,23 @@
    "waitingTitle": "Payment in progress",
    "waiting": "We are waiting for your payment to be confirmed. You will get an email as soon as your subscription is active.",
    "failed": "The payment didn’t go through and nothing was charged. You can try again."
+  },
+  "give": {
+   "title": "Support {brand}",
+   "amount": "Amount of your donation",
+   "other": "Another amount, in euros",
+   "give": "Donate",
+   "giveAmount": "Donate {amount}",
+   "note": "One-off payment, no commitment. A donation is not a subscription. No tax receipt is sent with this donation.",
+   "line": "Donation to {brand}",
+   "thanksTitle": "Thank you!",
+   "thanksLead": "Your donation to {brand} has been sent.",
+   "back": "Back to the page",
+   "err": {
+    "amount": "Choose an amount between €1 and €1,000.",
+    "unavailable": "Donations aren’t available right now.",
+    "failed": "Something went wrong, nothing was charged. Please try again."
+   }
   }
  },
  "brand": {
@@ -913,6 +930,13 @@
    "soonSubject": "Your {brand} subscription restarts soon",
    "soonTitle": "Your pause is ending",
    "soon": "Your {brand} subscription restarts on {date}, with your next payment."
+  },
+  "donated": {
+   "subject": "Thank you for your donation to {brand}",
+   "title": "Thank you!",
+   "body": "We have received your donation of {amount}. The whole {brand} team thanks you.",
+   "tax": "It is a one-off payment: nothing else will be charged. This message is not a tax receipt.",
+   "cta": "See our page"
   }
  },
  "rem": {
@@ -2090,7 +2114,8 @@
    "reminder3": "Reminder 3",
    "cancelled": "Cancellation",
    "ended": "End of subscription",
-   "offered": "Free access"
+   "offered": "Free access",
+   "donated": "Donation"
   },
   "when": {
    "offered": "Sent when you give someone free access.",
@@ -2100,7 +2125,8 @@
    "reminder2": "Sent 7 days after the declined payment, if it is still unpaid.",
    "reminder3": "Sent 12 days after the declined payment, if it is still unpaid.",
    "cancelled": "Sent when a subscriber cancels from their account.",
-   "ended": "Sent when the subscription ends."
+   "ended": "Sent when the subscription ends.",
+   "donated": "Sent after a donation, if donations are open."
   },
   "remindersOff": "Your reminders are off: this email isn’t sent. Turn them on in Subscribers.",
   "send": "Send me a test",
@@ -2424,6 +2450,31 @@
    "done": "You won’t receive the Monday advice any more.",
    "badTitle": "This link doesn’t work",
    "bad": "Turn this email off in My account, under “Monday advice”."
+  }
+ },
+ "donate": {
+  "title": "Donations",
+  "lead": "Let your readers give you what they want, once, without subscribing. The money goes straight to your Stripe account.",
+  "needStripe": "Donations go through Stripe: they will appear on your page once your Stripe account can take payments.",
+  "enable": "Offer donations on my page",
+  "purpose": "What will the money be used for?",
+  "purposeExample": "Your donation pays for our local investigations, which take weeks of work.",
+  "purposeHelp": "Shown to your readers as you write it. Be precise and keep to it: Stripe requires donations to be used for the purpose you announce.",
+  "amounts": "Three suggested amounts, in euros",
+  "amountN": "Amount {n}",
+  "amountsHelp": "Readers can also type their own amount, from €1 to €1,000.",
+  "saved": "Saved.",
+  "link": "Your donation link",
+  "linkHelp": "Put it at the end of your articles or in your newsletter.",
+  "received": "Received",
+  "month": "This month ({n})",
+  "year": "Over 12 months ({n})",
+  "donors": "Klubo only keeps amounts and dates. Donors’ email addresses and refunds are in your Stripe account.",
+  "taxTitle": "Taxes",
+  "tax": "Klubo adds no VAT to donations and issues no tax receipts. Check both points with your accountant before you open donations.",
+  "err": {
+   "purpose": "Say what the money will be used for.",
+   "amounts": "Enter three different amounts, between €1 and €1,000."
   }
  }
 }

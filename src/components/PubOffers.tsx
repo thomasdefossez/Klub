@@ -10,8 +10,8 @@ export type OfferItem = { id: string; offer: ShownOffer; /** boutons de paiement
 type Props = { items: OfferItem[]; save: number };
 
 /** Titre et accroche : dans un bandeau de couleur avec les cartes à bascule, sur le fond de la page sinon. */
-export function PubIntro({ layout, title, lead }: { layout: BrandLayout; title: string; lead: string }) {
-  const text = <><h1>{title}</h1><p className="lead">{lead}</p></>;
+export function PubIntro({ layout, title, lead }: { layout: BrandLayout; title: string; lead: string | null }) {
+  const text = <><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</>;
   return layout === "toggle" ? <div className="pub-hero">{text}</div> : text;
 }
 

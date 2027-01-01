@@ -42,6 +42,18 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 - **Changement de formule par le lecteur** : entre mensuel et annuel seulement, vers la première offre publique de l'autre rythme qui a, comme la sienne, le papier ou non.
 - La migration `20261227000045_free_offers.sql` doit être appliquée **juste avant** de déployer le code : entre les deux, l'ancien écran Offres ne peut plus enregistrer. Le reste continue de marcher.
 
+## Dons
+
+« Ma page », section Les dons : un lecteur donne une fois, sans s'abonner, sur la page publique du média (`#don`). Éteint au départ. Règles dans `src/lib/donation-rules.ts`.
+
+- **Paiement** : Stripe Checkout sur le compte du média, par carte, de 1 € à 1 000 €. Sans compte Stripe actif (Stancer ou PayPal seuls), le don ne s'affiche pas. Il est aussi caché sur le lien d'une offre réservée.
+- **But obligatoire** : Stripe exige qu'un don serve au but annoncé au donateur.
+- **Ce que garde Klubo** : montant, date et référence Stripe (`donations`), ni nom ni e-mail. Les dons ne comptent ni dans le revenu du tableau de bord, ni dans la facture Klubo du média.
+- **Impôts** : pas de TVA ajoutée, pas de reçu fiscal. À valider par le comptable de chaque média.
+- **Remboursements** : faits dans Stripe. Pour qu'ils soient déduits des totaux, le webhook des comptes connectés doit aussi écouter `charge.refunded`.
+- Pas encore de don mensuel.
+- Migration `20270101000090_donations.sql` à appliquer **avant** de déployer le code. Sans elle, la section n'apparaît pas et la page publique ne change pas.
+
 ## « Prêt à lancer ? »
 
 En haut du tableau de bord, pour le propriétaire et les admins, avant le lancement seulement. Rien n'est enregistré : chaque case est relue à l'affichage (`src/lib/launch.ts`, règles dans `src/lib/launch-rules.ts`).

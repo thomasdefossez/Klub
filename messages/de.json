@@ -689,6 +689,23 @@
    "waitingTitle": "Zahlung läuft",
    "waiting": "Wir warten auf die Bestätigung deiner Zahlung. Du erhältst eine E-Mail, sobald dein Abo aktiv ist.",
    "failed": "Die Zahlung ist fehlgeschlagen, es wurde nichts abgebucht. Du kannst es erneut versuchen."
+  },
+  "give": {
+   "title": "Unterstützen Sie {brand}",
+   "amount": "Höhe Ihrer Spende",
+   "other": "Anderer Betrag in Euro",
+   "give": "Spenden",
+   "giveAmount": "{amount} spenden",
+   "note": "Einmalige Zahlung, ohne Verpflichtung. Eine Spende ist kein Abo. Mit dieser Spende wird keine Spendenbescheinigung verschickt.",
+   "line": "Spende an {brand}",
+   "thanksTitle": "Vielen Dank!",
+   "thanksLead": "Ihre Spende an {brand} ist unterwegs.",
+   "back": "Zurück zur Seite",
+   "err": {
+    "amount": "Wählen Sie einen Betrag zwischen 1 € und 1.000 €.",
+    "unavailable": "Spenden sind gerade nicht möglich.",
+    "failed": "Etwas ist schiefgelaufen, es wurde nichts abgebucht. Bitte versuchen Sie es erneut."
+   }
   }
  },
  "brand": {
@@ -913,6 +930,13 @@
    "soonSubject": "Ihr Abo bei {brand} geht bald weiter",
    "soonTitle": "Ihre Pause endet",
    "soon": "Ihr Abo bei {brand} geht am {date} weiter, mit Ihrer nächsten Zahlung."
+  },
+  "donated": {
+   "subject": "Danke für Ihre Spende an {brand}",
+   "title": "Vielen Dank!",
+   "body": "Wir haben Ihre Spende über {amount} erhalten. Das ganze Team von {brand} dankt Ihnen.",
+   "tax": "Es ist eine einmalige Zahlung: Es wird nichts weiter abgebucht. Diese Nachricht ist keine Spendenbescheinigung.",
+   "cta": "Zu unserer Seite"
   }
  },
  "rem": {
@@ -2090,7 +2114,8 @@
    "reminder3": "Erinnerung 3",
    "cancelled": "Kündigung",
    "ended": "Abo-Ende",
-   "offered": "Geschenkter Zugang"
+   "offered": "Geschenkter Zugang",
+   "donated": "Spende"
   },
   "when": {
    "offered": "Wird gesendet, wenn du jemandem einen Zugang schenkst.",
@@ -2100,7 +2125,8 @@
    "reminder2": "Wird 7 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",
    "reminder3": "Wird 12 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",
    "cancelled": "Wird gesendet, wenn ein Abonnent in seinem Bereich kündigt.",
-   "ended": "Wird gesendet, wenn das Abo endet."
+   "ended": "Wird gesendet, wenn das Abo endet.",
+   "donated": "Wird nach einer Spende gesendet, wenn Spenden aktiviert sind."
   },
   "remindersOff": "Deine Erinnerungen sind aus: Diese E-Mail wird nicht gesendet. Du kannst sie unter Abonnenten einschalten.",
   "send": "Test an mich senden",
@@ -2424,6 +2450,31 @@
    "done": "Du erhältst den Montagstipp nicht mehr.",
    "badTitle": "Dieser Link funktioniert nicht",
    "bad": "Schalte diese E-Mail in „Mein Konto“ unter „Montagstipp“ aus."
+  }
+ },
+ "donate": {
+  "title": "Spenden",
+  "lead": "Lass deine Leser einmalig geben, was sie möchten, ohne Abo. Das Geld geht direkt auf dein Stripe-Konto.",
+  "needStripe": "Spenden laufen über Stripe: Sie erscheinen auf deiner Seite, sobald dein Stripe-Konto Zahlungen annehmen kann.",
+  "enable": "Spenden auf meiner Seite anbieten",
+  "purpose": "Wofür wird das Geld verwendet?",
+  "purposeExample": "Ihre Spende finanziert unsere lokalen Recherchen, die Wochen dauern.",
+  "purposeHelp": "Wird deinen Lesern genau so gezeigt. Sei präzise und halte dich daran: Stripe verlangt, dass Spenden dem genannten Zweck dienen.",
+  "amounts": "Drei vorgeschlagene Beträge in Euro",
+  "amountN": "Betrag {n}",
+  "amountsHelp": "Leser können auch einen eigenen Betrag von 1 € bis 1.000 € eingeben.",
+  "saved": "Gespeichert.",
+  "link": "Dein Spendenlink",
+  "linkHelp": "Für das Ende deiner Artikel oder deinen Newsletter.",
+  "received": "Erhalten",
+  "month": "Diesen Monat ({n})",
+  "year": "In 12 Monaten ({n})",
+  "donors": "Klubo speichert nur Beträge und Daten. Die E-Mails der Spender und Erstattungen findest du in deinem Stripe-Konto.",
+  "taxTitle": "Steuern",
+  "tax": "Klubo fügt Spenden keine Mehrwertsteuer hinzu und stellt keine Spendenbescheinigungen aus. Kläre beides mit deinem Steuerberater, bevor du Spenden aktivierst.",
+  "err": {
+   "purpose": "Gib an, wofür das Geld verwendet wird.",
+   "amounts": "Gib drei verschiedene Beträge zwischen 1 € und 1.000 € ein."
   }
  }
 }

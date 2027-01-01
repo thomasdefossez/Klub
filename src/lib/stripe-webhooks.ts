@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { stripe, syncAccount } from "@/lib/stripe";
+import { recordDonation, refundDonation } from "@/lib/donations";
 import { applyNewCard } from "@/lib/reader-card";
 import { recordJourney } from "@/lib/activity";
 import { markRecovered, openReminders, stopReminders } from "@/lib/payment-reminders";
@@ -168,9 +169,14 @@ export async function handleStripeEvent(event: Stripe.Event): Promise<"processed
           } else if (s.mode === "setup") {
             // Nouvelle carte saisie depuis l'espace abonné (même si le lecteur a fermé la page avant le retour)
             if (await applyNewCard(account, tenantId, s)) outcome = "processed";
+          } else if (s.mode === "payment") {
+            if (await recordDonation(tenantId, s)) outcome = "processed";
           }
           break;
         }
+        case "charge.refunded":
+          if (await refundDonation(tenantId, event.data.object)) outcome = "processed";
+          break;
         case "customer.subscription.created":
         case "customer.subscription.updated":
         case "customer.subscription.paused":
