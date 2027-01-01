@@ -28,6 +28,7 @@ R = [
 ["common.errorTitle","We couldn’t load this page.","Cette page n’a pas pu se charger.","Non è stato possibile caricare questa pagina.","No se ha podido cargar esta página.","Diese Seite konnte nicht geladen werden."],
 ["common.errorLead","Nothing is lost. Try again in a moment.","Rien n’est perdu. Réessaie dans un instant.","Non hai perso nulla. Riprova tra un momento.","No se ha perdido nada. Inténtalo de nuevo en un momento.","Es ist nichts verloren gegangen. Versuche es gleich noch einmal."],
 ["common.retry","Try again","Réessayer","Riprova","Reintentar","Erneut versuchen"],
+["common.loading","Loading…","Chargement…","Caricamento…","Cargando…","Wird geladen…"],
 ["common.notFound","This page doesn’t exist.","Cette page n’existe pas.","Questa pagina non esiste.","Esta página no existe.","Diese Seite gibt es nicht."],
 ["common.notFoundLead","The link may be old, or the item was deleted.","Le lien est peut-être ancien, ou l’élément a été supprimé.","Il link potrebbe essere vecchio o l’elemento è stato eliminato.","Puede que el enlace sea antiguo o que el elemento se haya eliminado.","Der Link ist vielleicht veraltet, oder der Eintrag wurde gelöscht."],
 ["common.perMonth","/ month","/ mois","/ mese","/ mes","/ Monat"],

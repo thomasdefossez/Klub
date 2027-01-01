@@ -35,15 +35,17 @@ export default async function PaywallPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
-  const k = await keys(tenant.id);
-  const settings = await paywallSettings(tenant.id);
-  const signups = canEditSubscribers(role) ? await newsletterCount(tenant.id) : 0;
-  const gifts = await giftStats(tenant.id);
+  const [{ k, seen }, settings, signups, gifts, subscribe] = await Promise.all([
+    keys(tenant.id).then(async (k) => ({ k, seen: await installSeen(tenant.id, k.secret_created_at) })),
+    paywallSettings(tenant.id),
+    canEditSubscribers(role) ? newsletterCount(tenant.id) : 0,
+    giftStats(tenant.id),
+    subscribeUrl({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale),
+  ]);
   const issues = emailIssues();
   const base = env().NEXT_PUBLIC_SITE_URL;
-  const accountUrl = `${await subscribeUrl({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale)}/account`;
+  const accountUrl = `${subscribe}/account`;
   const code = installCode({ base, siteKey: k.site_key, locale, accountUrl, accountLabel: t("reader.link") });
-  const seen = await installSeen(tenant.id, k.secret_created_at);
   const date = k.secret_created_at ? new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "long" }).format(new Date(k.secret_created_at)) : "";
 
   return (

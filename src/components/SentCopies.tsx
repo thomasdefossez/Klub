@@ -18,11 +18,11 @@ type Line = {
 
 /** Numéros envoyés à cet abonné, sur sa fiche. Noms et adresses : gestionnaires seulement, comme la base. Rien sans l'option ni le papier. */
 export async function SentCopies({ subscriberId, tenantId, locale, paper }: { subscriberId: string; tenantId: string; locale: Locale; /** sa formule comprend le papier */ paper: boolean }) {
-  if (!(await hasOption(tenantId, "print"))) return null;
   const supabase = await createClient();
-  const { data, error } = await supabase.from("mailing_lines")
+  const [open, { data, error }] = await Promise.all([hasOption(tenantId, "print"), supabase.from("mailing_lines")
     .select("id, mailing_id, line1, postcode, city, sector_id, returned_at, reported_at, resent, missed_at, mailings!inner(title, ship_on), mailing_rounds(carrier_id)")
-    .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).order("mailings(ship_on)", { ascending: false }).order("id").limit(MAX);
+    .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).order("mailings(ship_on)", { ascending: false }).order("id").limit(MAX)]);
+  if (!open) return null;
   if (error) throw new Error(`sent copies: ${error.code}`);
   const lines = data as unknown as Line[];
   if (!paper && !lines.length) return null;

@@ -78,6 +78,8 @@ a.li:hover{background:var(--cream)}
 .price{font-family:var(--fd);font-weight:900;font-size:44px;line-height:1}
 .tier{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:2px dashed #CFC4F5;padding-top:6px}
 code.link{display:block;background:var(--ink);color:var(--yel);border-radius:14px;padding:12px;font-size:13px;overflow-wrap:anywhere}
+.skel{display:flex;flex-direction:column;gap:18px;animation:skel 1.2s ease-in-out infinite alternate}.skel i{display:block;height:18px;border-radius:9px;background:var(--bg)}.skel .skel-h{width:min(280px,60%);height:36px;background:#fff}
+@keyframes skel{from{opacity:1}to{opacity:.55}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Page publique en marque blanche : uniquement les variables du client, rien du style Klubo */

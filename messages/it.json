@@ -30,6 +30,7 @@
   "errorTitle": "Non è stato possibile caricare questa pagina.",
   "errorLead": "Non hai perso nulla. Riprova tra un momento.",
   "retry": "Riprova",
+  "loading": "Caricamento…",
   "notFound": "Questa pagina non esiste.",
   "notFoundLead": "Il link potrebbe essere vecchio o l’elemento è stato eliminato.",
   "perMonth": "/ mese"

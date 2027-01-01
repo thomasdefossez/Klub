@@ -21,24 +21,28 @@ export async function requireUser(locale: Locale) {
 }
 
 export const getMembership = cache(async (): Promise<{ tenant: Tenant; role: Role } | null> => {
-  const user = await getUser();
-  if (!user) return null;
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("memberships")
-    .select("role, tenants(id, name, slug, kind, onboarding_step)")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  if (!data || !data.tenants) return null;
+  // Le jeton signé dit déjà qui demande : on lit son média pendant que Supabase confirme que la session est toujours ouverte.
+  const { data: token } = await supabase.auth.getClaims();
+  const id = token?.claims.sub ?? (await getUser())?.id; // clés de signature injoignables : on attend la confirmation
+  if (!id) return null;
+  const [user, { data }] = await Promise.all([
+    getUser(),
+    supabase
+      .from("memberships")
+      .select("role, tenants(id, name, slug, kind, onboarding_step)")
+      .eq("user_id", id)
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  if (user?.id !== id || !data || !data.tenants) return null;
   const tenant = (Array.isArray(data.tenants) ? data.tenants[0] : data.tenants) as Tenant;
   return { tenant, role: data.role as Role };
 });
 
 export async function requireTenant(locale: Locale) {
-  await requireUser(locale);
-  const m = await getMembership();
+  const [, m] = await Promise.all([requireUser(locale), getMembership()]);
   if (!m) redirect(`/${locale}/onboarding`);
   return m;
 }

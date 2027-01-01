@@ -30,6 +30,7 @@
   "errorTitle": "Diese Seite konnte nicht geladen werden.",
   "errorLead": "Es ist nichts verloren gegangen. Versuche es gleich noch einmal.",
   "retry": "Erneut versuchen",
+  "loading": "Wird geladen…",
   "notFound": "Diese Seite gibt es nicht.",
   "notFoundLead": "Der Link ist vielleicht veraltet, oder der Eintrag wurde gelöscht.",
   "perMonth": "/ Monat"
