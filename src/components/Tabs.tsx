@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 // « Mon compte » est dans le menu de droite (AccountMenu) : ici, seulement le travail du média.
-const TABS = [["dash", ""], ["subs", "/subscribers"], ["requests", "/requests"], ["mailings", "/mailings"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"], ["pass", "/pass"]] as const;
+const TABS = [["dash", ""], ["reports", "/reports"], ["subs", "/subscribers"], ["requests", "/requests"], ["mailings", "/mailings"], ["offers", "/offers"], ["brand", "/brand"], ["paywall", "/paywall"], ["pass", "/pass"]] as const;
 
 /** Onglets des options, avec ce qui reste à traiter ; null cache l'onglet (média sans l'option). */
 export function Tabs({ requests, mailings, pass }: { requests: number | null; mailings: number | null; pass: number | null }) {

@@ -151,7 +151,8 @@
   "paywall": "Paywall",
   "requests": "Solicitudes",
   "mailings": "Envíos",
-  "pass": "Pase"
+  "pass": "Pase",
+  "reports": "Informes"
  },
  "dash": {
   "hello": "¡Hola {name}! Aquí está {brand}.",
@@ -2665,6 +2666,112 @@
    "category_detail": "Completa los detalles pedidos.",
    "signer_name": "Escribe el nombre del firmante.",
    "signer_role": "Escribe el cargo del firmante."
+  }
+ },
+ "report": {
+  "lead": "Lo que dicen tus cifras y las respuestas a tus propias preguntas.",
+  "saidTitle": "Lo que hay que recordar",
+  "saidNone": "El análisis empezará con tus primeros suscriptores de pago.",
+  "say": {
+   "growth": {
+    "up": "Ganas {amount} más al mes{pct}",
+    "down": "Ganas {amount} menos al mes{pct}",
+    "flat": "Tus ingresos recurrentes son estables",
+    "text": "En 30 días: {fresh, plural, =0 {ninguna alta} one {# alta} other {# altas}}, {lost, plural, =0 {ninguna baja} one {# baja} other {# bajas}}."
+   },
+   "leaving": {
+    "title": "{n, plural, one {# suscriptor está a punto de irse} other {# suscriptores están a punto de irse}}",
+    "text": "Baja ya solicitada, el acceso termina en menos de 30 días. En juego: {amount} al mes."
+   },
+   "churn": {
+    "title": "El {rate} de tus suscriptores se ha ido en 30 días",
+    "up": "Es más que en los 30 días anteriores.",
+    "down": "Es menos que en los 30 días anteriores.",
+    "flat": "Es más o menos como en los 30 días anteriores.",
+    "stay": "A este ritmo, un suscriptor se queda unos {n, plural, one {# mes} other {# meses}}."
+   },
+   "reason": {
+    "title": "Primer motivo de baja: {reason}",
+    "text": "{n} respuestas de {of} en los últimos 3 meses."
+   },
+   "weight": {
+    "title": "«{offer}» aporta el {pct} de tus ingresos recurrentes",
+    "text": "Es la oferta que más conviene cuidar."
+   }
+  },
+  "metric": {
+   "mrr": "Ingresos recurrentes al mes",
+   "subscribers": "Suscriptores de pago",
+   "arpa": "Ingresos por suscriptor",
+   "new": "Nuevos suscriptores",
+   "cancelled": "Bajas",
+   "churn": "Tasa de bajas",
+   "revenue": "Dinero cobrado",
+   "failed": "Pagos fallidos"
+  },
+  "help": {
+   "mrr": "El anual cuenta una doceava parte",
+   "subscribers": "Sin los accesos gratuitos",
+   "arpa": "Media al mes",
+   "new": "Suscriptores de pago que llegaron",
+   "cancelled": "Suscripciones terminadas",
+   "churn": "Parte de los suscriptores que se fue",
+   "revenue": "Pagos recibidos",
+   "failed": "Aún sin pagar hoy"
+  },
+  "vs": "{d} en 30 días",
+  "was": "antes {d}, en los 30 días previos",
+  "same": "Igual que hace 30 días",
+  "noBefore": "Aún sin comparación",
+  "curveTitle": "Ingresos recurrentes al mes",
+  "movesTitle": "Ingresos ganados y perdidos cada mes",
+  "gained": "Altas",
+  "lost": "Bajas y pausas",
+  "method": "Precios que pagan tus suscriptores, IVA incluido. Los meses pasados se calculan con los precios de hoy. El mes de {month} está en curso.",
+  "ongoing": "Mes en curso",
+  "rest": "Otros",
+  "source": {
+   "checkout": "Tu página de suscripción",
+   "import": "Traídos de otra herramienta",
+   "manual": "Añadidos a mano"
+  },
+  "client": {
+   "individual": "Particulares",
+   "organization": "Organizaciones"
+  },
+  "cardsTitle": "Tus preguntas",
+  "cardsLead": "Cada pregunta se convierte en una tarjeta: un gráfico siempre al día y su análisis.",
+  "askLabel": "¿Qué quieres entender?",
+  "askEx": "¿Se van menos mis suscriptores anuales?",
+  "ask": "Crear la tarjeta",
+  "idea": {
+   "plan": "¿Qué oferta aporta más?",
+   "why": "¿Por qué se van mis suscriptores?",
+   "money": "¿Cuánto he cobrado en 6 meses?",
+   "arrivals": "¿De dónde vienen mis nuevos suscriptores?"
+  },
+  "working": "Calculando tus cifras y redactando el análisis. Unos diez segundos.",
+  "today": "hoy",
+  "average": "media en {n} meses",
+  "overMonths": "en {n} meses",
+  "since": "{d} desde {month}",
+  "against": "{d} en {month}, respecto a {before}",
+  "rates": "{rate} en {month}, {was} en {before}",
+  "next": "Qué hacer:",
+  "written": "Análisis del {date}",
+  "noAnalysis": "Sin análisis: solo se muestran las cifras.",
+  "nothing": "Aún no hay nada que mostrar para esta pregunta.",
+  "noCards": "Aún no hay tarjetas.",
+  "refresh": "Rehacer el análisis",
+  "refreshing": "Redactando…",
+  "remove": "Eliminar",
+  "err": {
+   "forbidden": "Tu rol no lo permite.",
+   "empty": "Escribe primero una pregunta.",
+   "impossible": "Estas cifras no permiten responder. Prueba con ingresos, suscriptores, bajas, ofertas o pagos.",
+   "full": "Tienes 12 tarjetas, el máximo. Elimina una para añadir otra.",
+   "quota": "Has alcanzado los 100 análisis del mes. Se reinician el día 1.",
+   "unavailable": "El análisis no está disponible ahora. Inténtalo de nuevo en un momento."
   }
  }
 }

@@ -424,3 +424,13 @@ Chaque lundi, `/api/cron/weekly-advice` (9 h UTC, `CRON_SECRET`) écrit aux prop
 - Connexion Stripe (Stripe Connect), page d'abonnement publique et paiement, webhooks signés.
 - Envoi des e-mails d'invitation, 2FA dans l'interface, journal d'audit consultable.
 - Autres prestataires (Adyen, Lyra, GoCardless), lien avec le socle print.
+
+## Reporting
+
+Onglet `/app/reports` : ce qu'il faut retenir, 4 indicateurs, 2 graphiques, puis des cartes créées en posant une question.
+
+- **Calcul** : `report_data` (SQL) rend les arrivées et départs par mois, `src/lib/report-rules.ts` en déduit tout le reste. Abonnés payants seulement : accès offerts, abonnés sans offre et paiements Stripe jamais aboutis exclus. Annuel / 12, trimestriel / 3. Mois à l'heure de Paris. Limite : le passé est valorisé aux prix d'aujourd'hui.
+- **« Ce qu'il faut retenir »** : règles fixes, sans IA (`insights`). Rien n'est affirmé sous 20 abonnés, sauf l'évolution du revenu.
+- **Cartes** : l'IA choisit dans une liste fermée (indicateur, découpage, période, graphique), Klubo calcule, l'IA commente. Elle ne reçoit que des totaux et le nom des offres. Un nombre absent des chiffres fournis écarte son texte (`inventedNumbers`) : la carte reste alors sans commentaire. Ajouter un indicateur : `METRICS`, `valueOf`, la consigne `PLAN` et les libellés `report.metric.*` et `report.help.*`.
+- **Limites** : 12 cartes et 100 analyses par média et par mois (`report_ask`). Un membre en lecture seule voit les cartes sans pouvoir en créer.
+- Exige `ANTHROPIC_API_KEY` ; sans elle, tout le reste de la page marche.

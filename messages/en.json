@@ -151,7 +151,8 @@
   "paywall": "Paywall",
   "requests": "Requests",
   "mailings": "Mailings",
-  "pass": "Pass"
+  "pass": "Pass",
+  "reports": "Reports"
  },
  "dash": {
   "hello": "Hi {name}! Here’s {brand}.",
@@ -2665,6 +2666,112 @@
    "category_detail": "Fill in the details of this status.",
    "signer_name": "Enter the name of the signatory.",
    "signer_role": "Enter the signatory’s role."
+  }
+ },
+ "report": {
+  "lead": "What your figures say, and the answers to your own questions.",
+  "saidTitle": "What to take away",
+  "saidNone": "The analysis will start with your first paying subscribers.",
+  "say": {
+   "growth": {
+    "up": "You earn {amount} more each month{pct}",
+    "down": "You earn {amount} less each month{pct}",
+    "flat": "Your recurring revenue is stable",
+    "text": "Over 30 days: {fresh, plural, =0 {no arrivals} one {# arrival} other {# arrivals}}, {lost, plural, =0 {no cancellations} one {# cancellation} other {# cancellations}}."
+   },
+   "leaving": {
+    "title": "{n, plural, one {# subscriber is about to leave} other {# subscribers are about to leave}}",
+    "text": "They have cancelled and their access ends within 30 days. At stake: {amount} per month."
+   },
+   "churn": {
+    "title": "{rate} of your subscribers left in 30 days",
+    "up": "That is more than the 30 days before.",
+    "down": "That is less than the 30 days before.",
+    "flat": "That is about the same as the 30 days before.",
+    "stay": "At this pace, a subscriber stays about {n, plural, one {# month} other {# months}}."
+   },
+   "reason": {
+    "title": "First reason for leaving: {reason}",
+    "text": "{n} answers out of {of} over the last 3 months."
+   },
+   "weight": {
+    "title": "“{offer}” brings in {pct} of your recurring revenue",
+    "text": "This is the plan to look after first."
+   }
+  },
+  "metric": {
+   "mrr": "Monthly recurring revenue",
+   "subscribers": "Paying subscribers",
+   "arpa": "Revenue per subscriber",
+   "new": "New subscribers",
+   "cancelled": "Cancellations",
+   "churn": "Cancellation rate",
+   "revenue": "Money collected",
+   "failed": "Failed payments"
+  },
+  "help": {
+   "mrr": "Yearly plans count for one twelfth",
+   "subscribers": "Free access not counted",
+   "arpa": "Average per month",
+   "new": "Paying subscribers who joined",
+   "cancelled": "Subscriptions that ended",
+   "churn": "Share of subscribers who left",
+   "revenue": "Payments received",
+   "failed": "Still unpaid today"
+  },
+  "vs": "{d} in 30 days",
+  "was": "was {d} the 30 days before",
+  "same": "Same as 30 days ago",
+  "noBefore": "Nothing to compare with yet",
+  "curveTitle": "Monthly recurring revenue",
+  "movesTitle": "Revenue gained and lost each month",
+  "gained": "New subscribers",
+  "lost": "Cancellations and pauses",
+  "method": "Prices paid by your subscribers, VAT included. Past months are worked out at today’s prices. {month} is still running.",
+  "ongoing": "Month still running",
+  "rest": "Others",
+  "source": {
+   "checkout": "Your subscription page",
+   "import": "Taken over from another tool",
+   "manual": "Added by hand"
+  },
+  "client": {
+   "individual": "Individuals",
+   "organization": "Organisations"
+  },
+  "cardsTitle": "Your questions",
+  "cardsLead": "Each question becomes a card: a chart kept up to date, and its analysis.",
+  "askLabel": "What do you want to understand?",
+  "askEx": "Do my yearly subscribers stay longer?",
+  "ask": "Create the card",
+  "idea": {
+   "plan": "Which plan brings in the most?",
+   "why": "Why do my subscribers leave?",
+   "money": "How much did I collect over 6 months?",
+   "arrivals": "Where do my new subscribers come from?"
+  },
+  "working": "Working out your figures and writing the analysis. About ten seconds.",
+  "today": "today",
+  "average": "average over {n} months",
+  "overMonths": "over {n} months",
+  "since": "{d} since {month}",
+  "against": "{d} in {month}, compared with {before}",
+  "rates": "{rate} in {month}, {was} in {before}",
+  "next": "Next:",
+  "written": "Analysis of {date}",
+  "noAnalysis": "No analysis: the figures alone are shown.",
+  "nothing": "Nothing to show yet for this question.",
+  "noCards": "No cards yet.",
+  "refresh": "Redo the analysis",
+  "refreshing": "Writing…",
+  "remove": "Delete",
+  "err": {
+   "forbidden": "Your role does not allow this.",
+   "empty": "Write a question first.",
+   "impossible": "These figures can’t answer that. Try revenue, subscribers, cancellations, plans or payments.",
+   "full": "You have 12 cards, the maximum. Delete one to add another.",
+   "quota": "You have reached this month’s 100 analyses. They start again on the 1st.",
+   "unavailable": "The analysis isn’t available right now. Try again in a moment."
   }
  }
 }
