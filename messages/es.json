@@ -283,12 +283,14 @@
   },
   "payments": "Historial de pagos",
   "noPayments": "Aún no hay pagos.",
+  "gift": "Donación",
+  "giftRefunded": "({amount} reembolsados)",
   "notes": "Notas internas",
   "notesHint": "Visibles solo para tu equipo.",
   "readonly": "Tu rol es de solo lectura.",
   "anon": {
    "title": "Anonimizar a este suscriptor",
-   "lead": "Para responder a una solicitud de supresión (RGPD). Su nombre, su email, su dirección, su actividad y tus notas se borran para siempre. Sus pagos se conservan, sin su nombre, para que tus cifras sigan siendo correctas.",
+   "lead": "Para responder a una solicitud de supresión (RGPD). Su nombre, su email, su dirección, su actividad y tus notas se borran para siempre. Sus pagos y donaciones se conservan, sin su nombre, para que tus cifras sigan siendo correctas. Un certificado fiscal ya emitido se guarda, como exige la ley.",
    "open": "Anonimizar",
    "ask": "¿Anonimizar a {name}?",
    "stripe": "Si su suscripción está en curso, se detiene de inmediato, sin reembolso, y su ficha de cliente se elimina de tu cuenta de Stripe. Las facturas ya emitidas se conservan en Stripe con su nombre, para tu contabilidad.",
@@ -424,7 +426,10 @@
    "cancelled": "Suscripción cancelada",
    "payment_paid": "Pago recibido",
    "payment_failed": "Pago rechazado",
-   "payment_refunded": "Pago reembolsado"
+   "payment_refunded": "Pago reembolsado",
+   "donation": "Donación recibida",
+   "donation_partial": "Donación reembolsada en parte",
+   "donation_refunded": "Donación reembolsada"
   },
   "mail": {
    "welcome": "Bienvenida",
@@ -561,6 +566,7 @@
    "give": "Hacer una donación",
    "giveAmount": "Donar {amount}",
    "note": "Pago único, sin compromiso. Una donación no es una suscripción.",
+   "seen": "Si está suscrito con el mismo email, {brand} verá esta donación en su ficha de suscriptor.",
    "noReceipt": "No se envía ningún certificado fiscal con esta donación.",
    "line": "Donación a {brand}",
    "thanksTitle": "¡Gracias!",
@@ -2552,7 +2558,7 @@
   "received": "Donaciones recibidas",
   "month": "Este mes ({n})",
   "year": "En 12 meses ({n})",
-  "donors": "Klubo solo guarda importes y fechas. Los emails de los donantes y los reembolsos están en tu cuenta de Stripe.",
+  "donors": "Klubo guarda importes y fechas. Si el donante está suscrito con el mismo email, la donación también aparece en su ficha. Los emails de los demás donantes y los reembolsos están en tu cuenta de Stripe.",
   "taxTitle": "Impuestos",
   "tax": "Klubo no añade IVA a las donaciones. Comprueba esto, y quién puede emitir certificados fiscales por ti, con tu asesor antes de abrir las donaciones.",
   "err": {
@@ -2611,7 +2617,7 @@
   "isSent": "enviado",
   "notSent": "correo no enviado",
   "test": "prueba",
-  "donors": "En las donaciones con certificado, Klubo guarda el nombre y la dirección del donante, como exige la ley. En las demás, solo importe y fecha.",
+  "donors": "En las donaciones con certificado, Klubo guarda el nombre y la dirección del donante, como exige la ley. En las demás, solo importe y fecha. Si el donante está suscrito con el mismo email, la donación también aparece en su ficha.",
   "declare": "Por declarar",
   "declareYear": "{year} ({n, plural, one {# certificado} other {# certificados}})",
   "declareHelp": "Cada año debes declarar a Hacienda el número de certificados y su total. Los anulados no cuentan.",

@@ -283,12 +283,14 @@
   },
   "payments": "Historique des paiements",
   "noPayments": "Aucun paiement pour l’instant.",
+  "gift": "Don",
+  "giftRefunded": "(dont {amount} remboursés)",
   "notes": "Notes internes",
   "notesHint": "Visibles par ton équipe uniquement.",
   "readonly": "Ton rôle est en lecture seule.",
   "anon": {
    "title": "Anonymiser cet abonné",
-   "lead": "Pour répondre à une demande d’effacement (RGPD). Son nom, son e-mail, son adresse, son activité et tes notes sont effacés pour toujours. Ses paiements restent, sans son nom, pour que tes chiffres soient toujours justes.",
+   "lead": "Pour répondre à une demande d’effacement (RGPD). Son nom, son e-mail, son adresse, son activité et tes notes sont effacés pour toujours. Ses paiements et ses dons restent, sans son nom, pour que tes chiffres soient toujours justes. Un reçu fiscal déjà établi est gardé, comme la loi le demande.",
    "open": "Anonymiser",
    "ask": "Anonymiser {name} ?",
    "stripe": "Si son abonnement est en cours, il s’arrête tout de suite, sans remboursement, et sa fiche client est supprimée de ton compte Stripe. Les factures déjà émises restent dans Stripe avec son nom, pour ta comptabilité.",
@@ -424,7 +426,10 @@
    "cancelled": "Abonnement résilié",
    "payment_paid": "Paiement reçu",
    "payment_failed": "Paiement refusé",
-   "payment_refunded": "Paiement remboursé"
+   "payment_refunded": "Paiement remboursé",
+   "donation": "Don reçu",
+   "donation_partial": "Don remboursé en partie",
+   "donation_refunded": "Don remboursé"
   },
   "mail": {
    "welcome": "Bienvenue",
@@ -561,6 +566,7 @@
    "give": "Faire un don",
    "giveAmount": "Donner {amount}",
    "note": "Paiement unique, sans engagement. Un don n’est pas un abonnement.",
+   "seen": "Si vous êtes abonné avec le même e-mail, {brand} verra ce don sur votre fiche d’abonné.",
    "noReceipt": "Aucun reçu fiscal n’est envoyé avec ce don.",
    "line": "Don à {brand}",
    "thanksTitle": "Merci !",
@@ -2552,7 +2558,7 @@
   "received": "Dons reçus",
   "month": "Ce mois-ci ({n})",
   "year": "Sur 12 mois ({n})",
-  "donors": "Klubo ne garde que les montants et les dates. Les e-mails des donateurs et les remboursements sont dans ton compte Stripe.",
+  "donors": "Klubo garde les montants et les dates. Si le donateur est abonné avec le même e-mail, le don se voit aussi sur sa fiche. Les e-mails des autres donateurs et les remboursements sont dans ton compte Stripe.",
   "taxTitle": "Impôts",
   "tax": "Klubo n’ajoute pas de TVA aux dons. Vérifie ce point, et qui peut délivrer un reçu fiscal pour toi, avec ton comptable avant d’ouvrir les dons.",
   "err": {
@@ -2611,7 +2617,7 @@
   "isSent": "envoyé",
   "notSent": "e-mail pas parti",
   "test": "essai",
-  "donors": "Pour les dons avec reçu, Klubo garde le nom et l’adresse du donateur, comme la loi le demande. Pour les autres, seulement le montant et la date.",
+  "donors": "Pour les dons avec reçu, Klubo garde le nom et l’adresse du donateur, comme la loi le demande. Pour les autres, seulement le montant et la date. Si le donateur est abonné avec le même e-mail, le don se voit aussi sur sa fiche.",
   "declare": "À déclarer",
   "declareYear": "{year} ({n, plural, one {# reçu} other {# reçus}})",
   "declareHelp": "Chaque année, tu dois déclarer aux impôts le nombre de reçus et leur total. Les reçus annulés ne sont pas comptés.",

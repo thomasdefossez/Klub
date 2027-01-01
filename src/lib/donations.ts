@@ -12,15 +12,16 @@ const idOf = (x: string | { id: string } | null | undefined) => (typeof x === "s
 const localeOf = (m: Stripe.Metadata | null | undefined): Locale => (isLocale(m?.klubo_locale) ? m.klubo_locale : defaultLocale);
 type Synced = { cancelled: string | null; issued: string | null };
 
-/** Don payé : noté une seule fois, avec son reçu si le donateur l'a demandé, puis un merci. L'e-mail du donateur sert à cet envoi et n'est pas gardé. */
+/** Don payé : noté une seule fois, avec son reçu si le donateur l'a demandé, puis un merci. L'e-mail du donateur sert à cet envoi et à retrouver sa fiche d'abonné, puis n'est pas gardé. */
 export async function recordDonation(tenantId: string, s: Stripe.Checkout.Session): Promise<boolean> {
   const ref = idOf(s.payment_intent);
   if (s.metadata?.klubo_donation !== "1" || s.payment_status !== "paid" || !ref || !s.amount_total) return false;
+  const c = s.customer_details;
+  const subscriber = await subscriberOf(tenantId, c?.email);
   const { data, error } = await adminClient().from("donations")
-    .upsert({ payment_ref: ref, tenant_id: tenantId, amount_cents: s.amount_total, paid_at: new Date(s.created * 1000).toISOString() } as never, { onConflict: "payment_ref", ignoreDuplicates: true })
+    .upsert({ payment_ref: ref, tenant_id: tenantId, subscriber_id: subscriber, amount_cents: s.amount_total, paid_at: new Date(s.created * 1000).toISOString() } as never, { onConflict: "payment_ref", ignoreDuplicates: true })
     .select("payment_ref");
   if (error) throw new Error(error.message); // Stripe renverra l'événement
-  const c = s.customer_details;
   const donor = s.metadata.klubo_receipt === "1" ? donorOf(c?.individual_name ?? s.collected_information?.individual_name ?? c?.name, c?.address) : null;
   if (s.metadata.klubo_receipt === "1" && !donor) console.error("receipt: donor name or address missing");
   const receipt = donor && (await syncReceipt(tenantId, ref, s.livemode, donor))?.issued;
@@ -29,6 +30,14 @@ export async function recordDonation(tenantId: string, s: Stripe.Checkout.Sessio
     await mailDonor(tenantId, c?.email, locale, receipt || null, async (o) => donatedMail(await mailTexts(locale), { ...o, amount: mailMoney(locale, s.amount_total!, s.currency ?? "eur") }));
   }
   return true;
+}
+
+// Même adresse chez le même média : le don se verra sur cette fiche. Aucune fiche : il reste anonyme.
+async function subscriberOf(tenantId: string, email: string | null | undefined): Promise<string | null> {
+  if (!email) return null;
+  const { data, error } = await adminClient().from("subscribers").select("id").eq("tenant_id", tenantId).eq("email", email.trim().toLowerCase().slice(0, 120)).is("anonymized_at", null).maybeSingle();
+  if (error) throw new Error(error.message); // Stripe renverra l'événement, rien n'est encore noté
+  return (data as { id: string } | null)?.id ?? null;
 }
 
 async function syncReceipt(tenantId: string, ref: string, live: boolean, donor?: { name: string; address: string }): Promise<Synced | null> {

@@ -283,12 +283,14 @@
   },
   "payments": "Zahlungsverlauf",
   "noPayments": "Noch keine Zahlungen.",
+  "gift": "Spende",
+  "giftRefunded": "(davon {amount} erstattet)",
   "notes": "Interne Notizen",
   "notesHint": "Nur für dein Team sichtbar.",
   "readonly": "Deine Rolle ist nur lesend.",
   "anon": {
    "title": "Diesen Abonnenten anonymisieren",
-   "lead": "Um eine Löschanfrage (DSGVO) zu erfüllen. Name, E-Mail, Adresse, Aktivität und deine Notizen werden endgültig gelöscht. Die Zahlungen bleiben ohne Namen erhalten, damit deine Zahlen stimmen.",
+   "lead": "Um eine Löschanfrage (DSGVO) zu erfüllen. Name, E-Mail, Adresse, Aktivität und deine Notizen werden endgültig gelöscht. Zahlungen und Spenden bleiben ohne Namen erhalten, damit deine Zahlen stimmen. Eine bereits ausgestellte Spendenbescheinigung wird aufbewahrt, wie gesetzlich verlangt.",
    "open": "Anonymisieren",
    "ask": "{name} anonymisieren?",
    "stripe": "Ein laufendes Abo endet sofort, ohne Erstattung, und der Kunde wird aus deinem Stripe-Konto gelöscht. Bereits ausgestellte Rechnungen bleiben für deine Buchhaltung mit Namen in Stripe.",
@@ -424,7 +426,10 @@
    "cancelled": "Abo gekündigt",
    "payment_paid": "Zahlung eingegangen",
    "payment_failed": "Zahlung abgelehnt",
-   "payment_refunded": "Zahlung erstattet"
+   "payment_refunded": "Zahlung erstattet",
+   "donation": "Spende eingegangen",
+   "donation_partial": "Spende teilweise erstattet",
+   "donation_refunded": "Spende erstattet"
   },
   "mail": {
    "welcome": "Willkommen",
@@ -561,6 +566,7 @@
    "give": "Spenden",
    "giveAmount": "{amount} spenden",
    "note": "Einmalige Zahlung, ohne Verpflichtung. Eine Spende ist kein Abo.",
+   "seen": "Wenn Sie mit derselben E-Mail-Adresse ein Abo haben, sieht {brand} diese Spende in Ihrem Abonnentenprofil.",
    "noReceipt": "Mit dieser Spende wird keine Spendenbescheinigung verschickt.",
    "line": "Spende an {brand}",
    "thanksTitle": "Vielen Dank!",
@@ -2552,7 +2558,7 @@
   "received": "Erhaltene Spenden",
   "month": "Diesen Monat ({n})",
   "year": "In 12 Monaten ({n})",
-  "donors": "Klubo speichert nur Beträge und Daten. Die E-Mails der Spender und Erstattungen findest du in deinem Stripe-Konto.",
+  "donors": "Klubo speichert Beträge und Daten. Hat der Spender mit derselben E-Mail ein Abo, steht die Spende auch in seinem Profil. Die E-Mails der anderen Spender und Erstattungen findest du in deinem Stripe-Konto.",
   "taxTitle": "Steuern",
   "tax": "Klubo berechnet keine MwSt. auf Spenden. Kläre das und wer für dich Spendenbescheinigungen ausstellen darf mit deinem Steuerberater, bevor du Spenden öffnest.",
   "err": {
@@ -2611,7 +2617,7 @@
   "isSent": "gesendet",
   "notSent": "E-Mail nicht gesendet",
   "test": "Test",
-  "donors": "Bei Spenden mit Bescheinigung speichert Klubo Name und Adresse, wie gesetzlich verlangt. Sonst nur Betrag und Datum.",
+  "donors": "Bei Spenden mit Bescheinigung speichert Klubo Name und Adresse, wie gesetzlich verlangt. Sonst nur Betrag und Datum. Hat der Spender mit derselben E-Mail ein Abo, steht die Spende auch in seinem Profil.",
   "declare": "Zu melden",
   "declareYear": "{year} ({n, plural, one {# Bescheinigung} other {# Bescheinigungen}})",
   "declareHelp": "Jedes Jahr musst du dem Finanzamt Anzahl und Summe der Bescheinigungen melden. Ungültige zählen nicht.",

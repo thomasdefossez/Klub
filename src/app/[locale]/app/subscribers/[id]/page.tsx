@@ -41,7 +41,14 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const supabase = await createClient();
   const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, free, free_until, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, import_id, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
-  const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
+  const [{ data: paid }, { data: gifts }] = await Promise.all([
+    supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24),
+    supabase.from("donations").select("payment_ref, amount_cents, refunded_cents, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24),
+  ]);
+  const pays = [
+    ...(paid ?? []).map((p) => ({ ...p, gift: false, refunded: 0 })),
+    ...(gifts ?? []).map((d) => ({ id: d.payment_ref, amount_cents: d.amount_cents, paid_at: d.paid_at, gift: true, refunded: d.refunded_cents, status: d.refunded_cents === d.amount_cents ? "refunded" : "paid" })),
+  ].sort((a, b) => Date.parse(b.paid_at) - Date.parse(a.paid_at)).slice(0, 24);
   const { data: rest } = await supabase.from("subscriber_pauses").select("starts_at, ends_at").eq("subscriber_id", id).eq("replaced", false).gt("ends_at", new Date().toISOString()).maybeSingle();
   const offer = Array.isArray(s.offers) ? s.offers[0] : s.offers;
   const amount: number | undefined = s.price_cents ?? (s.import_id ? undefined : offer?.price_cents); // ce qu'il paie, même si le prix de l'offre a changé depuis
@@ -130,10 +137,10 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           {licence && <LicenceCards org={{ ...s, org_name: s.org_name! }} i={licence} today={today} tenantId={tenant.id} locale={locale} edit={edit} />}
           {!s.anonymized_at && edit && <EInvoicesCard subscriberId={s.id} tenantId={tenant.id} tenantName={tenant.name} payerId={s.payer_id} org={org ? { name: s.org_name!, siren: s.siren } : null} locale={locale} />}
           {!s.anonymized_at && edit && <SentCopies subscriberId={s.id} tenantId={tenant.id} locale={locale} paper={!!offer?.print} />}
-          {(!org || !!pays?.length) && <section className="box">
+          {(!org || pays.length > 0) && <section className="box">
             <h2>{t("subs.payments")}</h2>
-            {pays?.length ? pays.map((p) => (
-              <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}</span><span>{eur(p.amount_cents)}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
+            {pays.length ? pays.map((p) => (
+              <div key={p.id} className="row between li"><span>{f.dateTime(new Date(p.paid_at), { dateStyle: "medium" })}{p.gift && <> · <b>{t("subs.gift")}</b></>}</span><span>{eur(p.amount_cents)}{p.gift && p.refunded > 0 && p.status === "paid" && <span className="s"> {t("subs.giftRefunded", { amount: eur(p.refunded) })}</span>}</span><span className={`tag ${p.status}`}>{t(`pay.${p.status}`)}</span></div>
             )) : <p className="note">{t("subs.noPayments")}</p>}
           </section>}
           {!s.anonymized_at && !org && <SubscriberActivity subscriberId={s.id} tracking={s.tracking === null ? null : { on: s.tracking, at: s.tracking_at }} locale={locale} query={query} />}
