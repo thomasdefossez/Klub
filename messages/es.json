@@ -729,14 +729,16 @@
   },
   "ai": {
    "title": "Describe tu página, la diseñamos ✨",
-   "hint": "Tono, colores, público, ambiente… Bastan unas palabras. Podrás ajustarlo todo antes de guardar.",
+   "hint": "Tono, colores, público, ambiente… Bastan unas palabras. Podrás ajustarlo todo antes de guardar. O pega el enlace de una página que te guste: tomamos sus colores y su estilo, no su maquetación.",
    "placeholder": "Ej.: Un medio de investigación independiente, serio pero moderno, azul noche con un toque de naranja.",
    "go": "Diseñar mi página →",
    "done": "Mira la vista previa, ajusta si quieres y guarda.",
+   "fromSite": "Colores y estilo tomados de {site}.",
    "err": {
     "forbidden": "Solo el propietario y los admins pueden modificar la página.",
     "tooShort": "Cuéntanos algo más sobre tu marca.",
     "tooMany": "Has hecho muchos intentos esta hora. Vuelve a probar un poco más tarde.",
+    "unreadable": "No hemos podido leer el estilo de esta página: no se ha cambiado nada. Revisa el enlace o describe el estilo con palabras, sin el enlace.",
     "unavailable": "Esta función no está disponible por ahora."
    }
   }

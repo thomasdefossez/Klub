@@ -2,6 +2,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import type { SiteStyle } from "@/lib/site-brand";
 
 // Génère des réglages de marque à partir d'une description libre. La clé reste côté serveur ;
 // la réponse est revalidée par brandStyleSchema avant d'arriver dans le formulaire (rien n'est enregistré ici).
@@ -36,12 +37,15 @@ From the owner's description, choose:
 - a font family: "modern" (geometric sans), "editorial" (expressive serif headlines, magazine feel), "classic" (traditional serif, institutional), "pop" (bold rounded display, playful).
 - corners: "round" (pill buttons, friendly), "soft" (slightly rounded, neutral), "square" (sharp, serious or luxury).
 - a headline (max 80 characters) and a tagline (max 200 characters) that invite people to subscribe, in the brand's voice, without inventing prices, figures or promises that the owner did not give.
+When a <page_style> block is given, it was measured on a page whose look the owner likes, most used first. Follow it closely: take primary, accent and background from its colours (prefer "button backgrounds" for primary), pick the font family and corners nearest to its fonts and button corners. The owner's own words win where they differ. That page may belong to someone else: write the texts for the owner's brand only.
 Never mention the software that hosts the page or any payment provider. Write headline, tagline and why in the requested language.`;
 
 let client: Anthropic | undefined;
 
-export async function suggestBrand(input: { description: string; brandName: string; kind: string; locale: string }): Promise<BrandSuggestion | null> {
+export async function suggestBrand(input: { description: string; brandName: string; kind: string; locale: string; style?: SiteStyle }): Promise<BrandSuggestion | null> {
   client ??= new Anthropic({ apiKey: aiKey(), timeout: 60_000, maxRetries: 1 });
+  const s = input.style;
+  const seen = s ? `\n\n<page_style>\ncolours: ${s.colors.join(", ") || "unknown"}\nbutton backgrounds: ${s.buttons.join(", ") || "unknown"}\nfonts: ${s.fonts.join(", ") || "unknown"}\nbutton corners (border-radius): ${s.corners.join(", ") || "unknown"}\n</page_style>` : "";
   const response = await client.beta.messages.parse({
     model: MODEL,
     max_tokens: 4000,
@@ -52,7 +56,7 @@ export async function suggestBrand(input: { description: string; brandName: stri
     messages: [
       {
         role: "user",
-        content: `Brand name: ${input.brandName}\nActivity: ${input.kind}\nLanguage for texts: ${LANG[input.locale] ?? "English"}\n\nOwner's description:\n<description>\n${input.description}\n</description>`,
+        content: `Brand name: ${input.brandName}\nActivity: ${input.kind}\nLanguage for texts: ${LANG[input.locale] ?? "English"}\n\nOwner's description:\n<description>\n${input.description}\n</description>${seen}`,
       },
     ],
   });

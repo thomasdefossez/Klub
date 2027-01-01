@@ -6,6 +6,9 @@ import { adminClient } from "@/lib/supabase/admin";
 import { getMembership, requireUser, canEditOffers } from "@/lib/dal";
 import { isLocale, defaultLocale } from "@/i18n/routing";
 import { brandStyleSchema } from "@/lib/validation";
+import { HEX } from "@/lib/brand";
+import { closest, findLink } from "@/lib/site-brand";
+import { readSiteStyle } from "@/lib/site-css";
 
 export type BrandState = { ok?: boolean; error?: "fixFields" | "forbidden" | "genericError" | "logoType" | "logoSize" } | undefined;
 const loc = (fd: FormData) => {
@@ -100,8 +103,8 @@ export async function removeLogo(_: BrandState, fd: FormData): Promise<BrandStat
 
 // ——— Création par description (IA) ———
 export type AiState =
-  | { ok: true; suggestion: import("@/lib/brand").Brand; why: string; n: number }
-  | { ok?: false; error: "forbidden" | "tooShort" | "tooMany" | "unavailable" | "genericError" }
+  | { ok: true; suggestion: import("@/lib/brand").Brand; why: string; site: string | null; n: number }
+  | { ok?: false; error: "forbidden" | "tooShort" | "tooMany" | "unreadable" | "unavailable" | "genericError" }
   | undefined;
 const AI_PER_HOUR = 10;
 
@@ -119,19 +122,27 @@ export async function suggestFromPrompt(_: AiState, fd: FormData): Promise<AiSta
   if ((count ?? 0) >= AI_PER_HOUR) return { error: "tooMany" };
   await supabase.rpc("log_action", { tid: m.tenant.id, act: "brand.ai", tgt: `${description.length} chars` });
   try {
-    const s = await suggestBrand({ description, brandName: m.tenant.name, kind: m.tenant.kind, locale: loc(fd) });
+    // Un lien collé est ouvert pour de vrai. Illisible : on le dit, plutôt que de laisser l'IA deviner.
+    const found = findLink(description);
+    const page = found && (await readSiteStyle(found.link));
+    if (found && !page) return { error: "unreadable" };
+    const words = found ? found.words : description;
+    const s = await suggestBrand({ style: page?.style, description: words || "(none: follow the page style)", brandName: m.tenant.name, kind: m.tenant.kind, locale: loc(fd) });
     if (!s) return { error: "genericError" };
+    // Un lien seul : chaque couleur est l'une de celles de la page. Avec des mots, le client peut en demander d'autres.
+    const palette = page && !words && page.style.colors.length ? [...page.style.colors, ...page.style.buttons, "#FFFFFF"] : null;
+    const color = (c: string) => (palette && HEX.test(c) ? closest(c, palette) : c.toUpperCase());
     const parsed = brandStyleSchema.safeParse({
-      primary_color: s.primary_color.toUpperCase(),
-      accent_color: s.accent_color.toUpperCase(),
-      bg_color: s.bg_color.toUpperCase(),
+      primary_color: color(s.primary_color),
+      accent_color: color(s.accent_color),
+      bg_color: color(s.bg_color),
       font: s.font,
       corners: s.corners,
       headline: s.headline.slice(0, 80),
       tagline: s.tagline.slice(0, 200),
     });
     if (!parsed.success) return { error: "genericError" };
-    return { ok: true, suggestion: { ...parsed.data, logo_path: null }, why: s.why.slice(0, 200), n: Date.now() };
+    return { ok: true, suggestion: { ...parsed.data, logo_path: null }, why: s.why.slice(0, 200), site: page?.host ?? null, n: Date.now() };
   } catch (e) {
     console.error("brand ai failed", aiFailure(e));
     return { error: "genericError" };

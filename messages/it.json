@@ -729,14 +729,16 @@
   },
   "ai": {
    "title": "Descrivi la tua pagina, la disegniamo noi ✨",
-   "hint": "Tono, colori, pubblico, atmosfera… Bastano poche parole. Potrai modificare tutto prima di salvare.",
+   "hint": "Tono, colori, pubblico, atmosfera… Bastano poche parole. Potrai modificare tutto prima di salvare. Oppure incolla il link di una pagina che ti piace: ne riprendiamo i colori e lo stile, non l’impaginazione.",
    "placeholder": "Es.: Un giornale d’inchiesta indipendente, serio ma moderno, blu notte con un tocco di arancione.",
    "go": "Disegna la mia pagina →",
    "done": "Guarda l’anteprima, modifica se vuoi, poi salva.",
+   "fromSite": "Colori e stile ripresi da {site}.",
    "err": {
     "forbidden": "Solo il proprietario e gli admin possono modificare la pagina.",
     "tooShort": "Raccontaci qualcosa in più sul tuo marchio.",
     "tooMany": "Hai fatto molti tentativi in quest’ora. Riprova più tardi.",
+    "unreadable": "Non siamo riusciti a leggere lo stile di questa pagina: nulla è stato modificato. Controlla il link o descrivi lo stile a parole, senza link.",
     "unavailable": "Questa funzione non è disponibile al momento."
    }
   }
