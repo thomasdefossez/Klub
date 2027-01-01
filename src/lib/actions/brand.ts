@@ -103,7 +103,7 @@ export async function removeLogo(_: BrandState, fd: FormData): Promise<BrandStat
 
 // ——— Création par description (IA) ———
 export type AiState =
-  | { ok: true; suggestion: import("@/lib/brand").Brand; why: string; site: string | null; n: number }
+  | { ok: true; suggestion: Omit<import("@/lib/brand").Brand, "layout">; why: string; site: string | null; n: number }
   | { ok?: false; error: "forbidden" | "tooShort" | "tooMany" | "unreadable" | "unavailable" | "genericError" }
   | undefined;
 const AI_PER_HOUR = 10;
@@ -132,7 +132,8 @@ export async function suggestFromPrompt(_: AiState, fd: FormData): Promise<AiSta
     // Un lien seul : chaque couleur est l'une de celles de la page. Avec des mots, le client peut en demander d'autres.
     const palette = page && !words && page.style.colors.length ? [...page.style.colors, ...page.style.buttons, "#FFFFFF"] : null;
     const color = (c: string) => (palette && HEX.test(c) ? closest(c, palette) : c.toUpperCase());
-    const parsed = brandStyleSchema.safeParse({
+    // La mise en page reste au choix du client
+    const parsed = brandStyleSchema.omit({ layout: true }).safeParse({
       primary_color: color(s.primary_color),
       accent_color: color(s.accent_color),
       bg_color: color(s.bg_color),

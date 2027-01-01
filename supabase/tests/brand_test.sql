@@ -68,3 +68,16 @@ end $$;
 reset role;
 
 select 'ALL BRAND TESTS PASSED';
+
+-- Mise en page : « simple » d'office, modifiable par la propriétaire, valeurs limitées
+do $$ begin assert (select layout from public.brand_settings where tenant_id = current_setting('t.td')::uuid) = 'simple', 'mise en page d''origine'; end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000d1');
+update public.brand_settings set layout = 'tabs' where tenant_id = current_setting('t.td')::uuid;
+do $$ begin
+  assert (select layout from public.brand_settings where tenant_id = current_setting('t.td')::uuid) = 'tabs', 'mise en page enregistrée';
+  begin
+    update public.brand_settings set layout = 'autre' where tenant_id = current_setting('t.td')::uuid;
+    raise exception 'mise en page inconnue acceptée';
+  exception when check_violation then null; end;
+end $$;
+reset role;

@@ -2,8 +2,9 @@
 import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { removeLogo, saveBrand, suggestFromPrompt, uploadLogo, type AiState, type BrandState } from "@/lib/actions/brand";
-import { CORNERS, FONTS, HEX, contrast, type Brand } from "@/lib/brand";
-import { PubOffer, type ShownOffer } from "@/components/PubOffer";
+import { CORNERS, FONTS, HEX, LAYOUTS, contrast, type Brand } from "@/lib/brand";
+import type { ShownOffer } from "@/components/PubOffer";
+import { PubIntro, PubOffers } from "@/components/PubOffers";
 import { PubShell } from "@/components/PubShell";
 import { yearlySaving } from "@/lib/offers";
 import { Submit } from "@/components/Submit";
@@ -37,7 +38,7 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
   // La suggestion remplit le formulaire et l'aperçu ; rien n'est enregistré tant que le client ne clique pas sur Enregistrer
   const [ai, aiAction] = useActionState(async (prev: AiState, fd: FormData) => {
     const r = await suggestFromPrompt(prev, fd);
-    if (r?.ok) setB((x) => ({ ...r.suggestion, logo_path: x.logo_path }));
+    if (r?.ok) setB((x) => ({ ...r.suggestion, layout: x.layout, logo_path: x.logo_path }));
     return r;
   }, undefined);
   const set = <K extends keyof Brand>(k: K, v: Brand[K]) => setB((x) => ({ ...x, [k]: v }));
@@ -121,6 +122,17 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
               ))}
             </div>
 
+            <h2>{t("brand.layout")}</h2>
+            <div className="layouts">
+              {LAYOUTS.map((l) => (
+                <label className="layout" key={l}>
+                  <input type="radio" name="layout" value={l} checked={b.layout === l} onChange={() => set("layout", l)} />
+                  <b>{t(`brand.layouts.${l}.name`)}</b>
+                  <span className="s">{t(`brand.layouts.${l}.hint`)}</span>
+                </label>
+              ))}
+            </div>
+
             <h2>{t("brand.texts")}</h2>
             <label className="f">{t("brand.headline")}<input type="text" name="headline" maxLength={80} value={b.headline ?? ""} placeholder={t("pub.title", { brand: name })} onChange={(e) => set("headline", e.target.value)} /></label>
             <label className="f">{t("brand.tagline")}<textarea name="tagline" maxLength={200} value={b.tagline ?? ""} placeholder={t("pub.lead")} onChange={(e) => set("tagline", e.target.value)} /></label>
@@ -133,13 +145,8 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
       <div className="preview stack" style={{ gap: 8 }}>
         <span className="s" aria-hidden="true">{t("brand.preview")}</span>
         <PubShell brand={b} name={name} logo={logo} preview>
-          <h1>{b.headline || t("pub.title", { brand: name })}</h1>
-          <p className="lead">{b.tagline || t("pub.lead")}</p>
-          <div className="pub-offers">
-            {demo.map((o, i) => (
-              <PubOffer key={i} offer={o} save={yearlySaving(demo)}><span className="pub-btn" aria-hidden="true">{t("pub.subscribe")}</span></PubOffer>
-            ))}
-          </div>
+          <PubIntro layout={b.layout} title={b.headline || t("pub.title", { brand: name })} lead={b.tagline || t("pub.lead")} />
+          <PubOffers layout={b.layout} save={yearlySaving(demo)} items={demo.map((o, i) => ({ id: String(i), offer: o, action: <span className="pub-btn" aria-hidden="true">{t("pub.subscribe")}</span> }))} />
           <p className="note">{t("pub.secure")}</p>
         </PubShell>
       </div>

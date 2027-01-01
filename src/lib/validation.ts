@@ -41,6 +41,7 @@ export const brandStyleSchema = z.object({
   bg_color: hex,
   font: z.enum(["modern", "editorial", "classic", "pop"]),
   corners: z.enum(["round", "soft", "square"]),
+  layout: z.enum(["simple", "toggle", "tabs"]).default("simple"),
   headline: optText(80),
   tagline: optText(200),
 });
