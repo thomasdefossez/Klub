@@ -7,12 +7,12 @@ import { Submit } from "@/components/Submit";
 type Rec = { type: string; name: string; value: string };
 export type DomainRow = { hostname: string; verified: boolean; dns_ok: boolean; records: Rec[]; checked_at: string | null } | null;
 
-export function Copy({ text }: { text: string }) {
+export function Copy({ text, label }: { text: string; label?: string }) {
   const t = useTranslations("domain");
   const [done, setDone] = useState(false);
   return (
     <button type="button" className="ghost" style={{ minHeight: 34, padding: "0 12px", fontSize: 13 }} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); }); }}>
-      {done ? t("copied") : t("copy")}
+      {done ? t("copied") : (label ?? t("copy"))}
     </button>
   );
 }

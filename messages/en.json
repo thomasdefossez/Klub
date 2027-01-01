@@ -436,142 +436,6 @@
    "plan_changed": "Plan change confirmed"
   }
  },
- "paywall": {
-  "step5Title": "5. Connect your cookie banner",
-  "step5Lead": "Klubo records what a subscriber reads, their device and where they come from only if they accept it in your banner. On every page, and each time the choice changes, call kluboChoice(true) if they accept, kluboChoice(false) if they refuse, and nothing while they haven’t chosen. Without it, the paywall works but browsing is not recorded.",
-  "step5Hint": "Add this purpose to your banner’s text: tracking of reading by your subscription service.",
-  "title": "Keep your articles for your subscribers.",
-  "lead": "Two things for your website developer: a script to paste on article pages, and a check on your server. Everything below is ready to copy.",
-  "install": "Install it on your site",
-  "installToggle": "Keys and guide",
-  "siteKey": "Public key (for the script)",
-  "secretKey": "Secret key (for your server only)",
-  "secretNone": "No secret key yet.",
-  "secretHint": "Created on {date}, ends with …{hint}",
-  "generate": "Generate the secret key",
-  "regenerate": "Replace the secret key",
-  "regenConfirm": "The current key will stop working at once: your developer will have to put in the new one.",
-  "secretOnce": "Copy it now and send it to your developer securely: for safety, it will never be shown again.",
-  "step1Title": "1. Paste this script on your article pages",
-  "step1Lead": "Put it just before '</body>', and add data-klubo-locked to the element that holds the article. The script keeps the paragraphs you chose above (data-klubo-keep changes it for one page), fades the text out and shows the block in your page’s colours.",
-  "step2Title": "2. Recommended: check access on your server",
-  "step2Lead": "Before sending an article, your server reads the klubo_token and klubo_visitor cookies and asks Klubo. If access is false, it only sends the beginning of the article.",
-  "step3Title": "3. Test it",
-  "step3Lead": "Open an article in a private window: the banner shows. Log in with the email of an active subscriber: the whole article shows.",
-  "whyServer": "Why on the server? Text that is only hidden in the browser can be read by anyone who knows where to look. Here, the full article only leaves your server for real subscribers.",
-  "emailMissing": "Email sending isn’t active yet, so subscriber login and automatic emails are off. What to fix:",
-  "issue": {
-   "brevo_missing": "BREVO_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
-   "brevo_smtp_key": "BREVO_API_KEY is an SMTP key (xsmtpsib-…). Use an API key instead (xkeysib-…, Brevo › SMTP & API › API keys).",
-   "brevo_format": "BREVO_API_KEY doesn’t look like a Brevo API key (it should start with xkeysib-).",
-   "provider_unknown": "EMAIL_PROVIDER must be brevo or resend in Vercel (Production).",
-   "resend_missing": "RESEND_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
-   "resend_format": "RESEND_API_KEY doesn’t look like a Resend API key (it should start with re_).",
-   "from_missing": "EMAIL_FROM is missing in Vercel (Production).",
-   "from_format": "EMAIL_FROM isn’t a valid email address."
-  },
-  "readonly": "Only the owner and admins can manage the keys.",
-  "err": {
-   "forbidden": "Only the owner and admins can manage the keys."
-  },
-  "step4Title": "4. Add the “My subscription” link",
-  "step4Lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own.",
-  "preview": {
-   "title": "See your paywall on your own site",
-   "lead": "Enter your site’s address: we take one of your articles and place your paywall on it. Nothing to install, and nothing changes on your site.",
-   "label": "Address of your site or of an article",
-   "placeholder": "www.mysite.com",
-   "go": "See the preview",
-   "loading": "Reading your site…",
-   "device": "Screen size",
-   "desktop": "Computer",
-   "mobile": "Phone",
-   "example": "Example page",
-   "frame": "Preview of your paywall",
-   "shown": "Article shown: {title}",
-   "note": "This is a still copy of your page: ads, videos and some fonts may be missing.",
-   "demo": {
-    "sections": "News|Region|Culture|Sport|Opinion",
-    "subscribe": "Subscribe",
-    "kicker": "Region",
-    "title": "After forty-two years, the river opens to swimmers again",
-    "lead": "Cleaner water, marked areas and lifeguards: the town is betting on its banks to get through the summer.",
-    "body": "Early this morning, a few dozen residents were already waiting on the landing stage, towels over their shoulders. At eight o’clock sharp, the rope was lifted.|“I learned to swim here as a child, before the ban,” says a retired teacher, still dripping. “I never thought I would come back.”|The water had been closed to swimmers for forty-two years. Pollution, river traffic and one summer of repeated accidents had convinced the town to put up fences.|The turning point came six years ago, when the old sewers were finally separated from the rainwater network. Within two seasons, the readings improved.|Since then, samples have been taken every morning from May to September. Results are posted at the entrance and on the town’s website before opening.|Three areas are marked out: one for children, one for lane swimmers and one for those who simply want to cool off. Lifeguards are on duty until eight in the evening.|The project cost less than a new swimming pool, the town points out. Most of the budget went into the pontoons, the showers and the replanting of the banks.|Not everyone is convinced. Anglers fear for the spawning grounds, and some local residents worry about noise on hot evenings.|A committee bringing together residents, anglers and shopkeepers will meet each month to adjust the opening hours.|The cafés on the quay are already seeing the difference. One of them has doubled its number of tables and taken on two people for the season.|Other towns along the river are watching closely. Two of them have asked to visit the site before the end of the summer.|If the weather holds, night swimming will be tested on the last Saturday of August, by lantern light.",
-    "more": "Also worth reading",
-    "others": "The night train is back on the coast line|A village reopens its cinema, one seat at a time|Bakers turn to forgotten wheat"
-   },
-   "try": "See an example",
-   "tryTitle": "Your paywall on an example site",
-   "tryNote": "The article is made up. The settings shown are those on the page, even if you haven’t saved them yet.",
-   "issue": {
-    "badUrl": "This address can’t be read. Check it: it should look like www.mysite.com.",
-    "notFound": "No page at this address. Check the spelling.",
-    "refused": "This site doesn’t let us read its pages (protection against robots, or the page is private). Your paywall is shown on the example page.",
-    "timeout": "The site took too long to answer. Try again, or paste the address of an article.",
-    "notPage": "This address isn’t a web page. Paste the address of an article.",
-    "tooBig": "This page is too heavy for the preview. Try another article.",
-    "noArticle": "We found no article text on this page. Paste the address of an article.",
-    "tooMany": "That’s a lot of previews in an hour. Try again a little later.",
-    "generic": "The preview didn’t work. Please try again."
-   }
-  },
-  "set": {
-   "texts": "Your texts",
-   "headline": "Title",
-   "message": "Text",
-   "button": "Button",
-   "textsHint": "Leave a field empty to keep Klubo’s text, translated into your site’s language.",
-   "layout": "Where it shows",
-   "layouts": {
-    "inline": "In the article",
-    "modal": "In a window on top"
-   },
-   "modalHint": "The reader can close the window, but the article stays blocked: the block goes back to the end of the visible text.",
-   "keep": "Visible paragraphs",
-   "less": "One less",
-   "more": "One more",
-   "look": "Colours, font and logo: <a>My page</a>.",
-   "saved": "Saved. Your site follows within a minute.",
-   "readonly": "Only the owner and admins can change the paywall.",
-   "mode": "Who is blocked",
-   "modes": {
-    "strict": "Everyone",
-    "metered": "After free articles",
-    "newsletter": "Newsletter"
-   },
-   "modeHint": {
-    "strict": "Only your subscribers read the whole article.",
-    "metered": "Each visitor reads a few articles a month, then has to subscribe.",
-    "newsletter": "The visitor leaves their email to read a few articles a month, then has to subscribe. You get the addresses for your newsletter."
-   },
-   "free": "Free articles per month",
-   "open": "Always let in visitors from:",
-   "open_social": "social networks",
-   "open_search": "a search engine",
-   "nlTexts": "To ask for the email",
-   "subTexts": "Then, to subscribe",
-   "view": "What your reader sees",
-   "viewEmail": "On arrival",
-   "viewAfter": "Free articles used up",
-   "meteredView": "{n, plural, one {What your reader sees after # free article.} other {What your reader sees after # free articles.}}",
-   "gift": "Articles given by your subscribers",
-   "giftOn": "A subscriber can give an article to a friend",
-   "giftHint": "A button appears under the article. Your subscriber sends the link, their friend reads in exchange for their email, and joins your newsletter once they confirm. A link opens one article, for {days} days and {seats} people at most.",
-   "giftMax": "Articles to give, per subscriber and per month",
-   "giftStats": "Over 12 months: {gifts, plural, one {# article given} other {# articles given}}, {readers, plural, =0 {no friend has read yet} one {# friend read} other {# friends read}}, {subscribed, plural, =0 {none has subscribed yet} one {# then subscribed} other {# then subscribed}}."
-  },
-  "nl": {
-   "title": "Your newsletter addresses",
-   "count": "{n, plural, =0 {No address yet.} one {# confirmed address.} other {# confirmed addresses.}}",
-   "export": "Download (CSV)",
-   "hint": "Import the file into the tool that sends your newsletter: Klubo doesn’t send it. It only holds addresses confirmed by their owner (link in an email). They are deleted after 3 years. Unsubscribes are handled in your tool.",
-   "forget": "A reader asks to be deleted",
-   "forgetEmail": "Their email",
-   "forgetGo": "Delete",
-   "forgotten": "This address has been deleted. Remove it from your newsletter tool too.",
-   "unknown": "This address isn’t in the list."
-  }
- },
  "pay": {
   "paid": "Paid",
   "failed": "Failed",
@@ -999,6 +863,204 @@
   "instFull": "Your institution has no place left right now. Tell the person in charge of its subscriptions.",
   "instNoAccess": "Your institution’s access ({name}) is closed right now.",
   "instVia": "You’re reading thanks to your institution: {name}"
+ },
+ "paywall": {
+  "title": "Keep your articles for your subscribers.",
+  "install": "Install it on your site",
+  "wiz": {
+   "toggle": "Step-by-step guide",
+   "installed": "Installed",
+   "rail": "Installation steps",
+   "count": "Step {n} of {total}",
+   "done": "done",
+   "todo": "to do",
+   "back": "← Back",
+   "next": "Continue →",
+   "didIt": "Done, continue →",
+   "later": "Later",
+   "finish": "Finish",
+   "name": {
+    "site": "Your site",
+    "script": "The script",
+    "server": "Protection",
+    "link": "The link",
+    "cookies": "Cookies",
+    "test": "The test"
+   },
+   "site": {
+    "title": "What is your site built with?",
+    "lead": "You’ll only see the code that fits your site.",
+    "php": "WordPress, Drupal, in-house CMS in PHP",
+    "node": "Express or similar",
+    "otherName": "Other, or I don’t know",
+    "other": "An example that works in any language",
+    "dev": "Does someone else look after your site?",
+    "devLead": "Copy the whole guide and send it to them. The secret key is not in it: create it at step 3 and send it separately.",
+    "devCopy": "Copy the guide"
+   },
+   "script": {
+    "title": "Paste the script on your article pages",
+    "a": "Put this line just before '</body>':",
+    "b": "On your subscriber-only articles, add data-klubo-locked to the element that holds the text:",
+    "keep": "The number of visible paragraphs is the one set above. For one page only, add data-klubo-keep=\"2\" to the same element."
+   },
+   "server": {
+    "title": "Protect the article on your server",
+    "why": "Strongly recommended. The script only hides the text: a curious reader can still find it in the page. With this check, the full article only leaves your server for readers who have access.",
+    "keyLead": "Keep it on your server, in a variable named KLUBO_SECRET_KEY. Never in a page.",
+    "code": "The check",
+    "codeLead": "Call it before sending an article. If the answer is no, only send the beginning.",
+    "cache": "Does your site use a page cache or a CDN? Leave these articles out of it, otherwise one reader’s version is shown to the others."
+   },
+   "link": {
+    "title": "Add the link to your subscribers’ account page",
+    "lead": "Put it in your site’s footer. Your subscribers change their card, find their invoices or cancel on their own."
+   },
+   "cookies": {
+    "title": "Connect your cookie banner",
+    "lead": "The paywall works without it. But Klubo only records which pages a subscriber reads, their device and where they come from if they accept it in your banner.",
+    "how": "On every page, and each time the choice changes, call kluboChoice(true) if they accept, kluboChoice(false) if they refuse, and nothing until they have chosen.",
+    "hint": "Add this purpose to your banner’s text: tracking of reading by your subscription service."
+   },
+   "test": {
+    "title": "Try it like a reader",
+    "a": "Open a subscriber-only article in a private window: your paywall shows.",
+    "b": "Sign in with the email of an active subscriber: the whole article shows.",
+    "metered": "If you give free articles, the paywall only shows once they are used up.",
+    "recap": "What Klubo sees on your site"
+   },
+   "check": {
+    "go": "Check",
+    "busy": "Checking…",
+    "failed": "The check didn’t work. Try again in a moment.",
+    "script": {
+     "wait": "The script hasn’t been seen yet. Once it’s online, open a subscriber-only article, then come back here.",
+     "ok": "The script works. Last seen: {date}.",
+     "help": "Still nothing? Check that the script is on the article’s page, that data-klubo-locked is there, and that your site’s cache has been cleared. An ad blocker can also stop it."
+    },
+    "server": {
+     "wait": "Your server hasn’t asked Klubo yet. Once the code is online, open a subscriber-only article, then come back here.",
+     "ok": "Your server asks Klubo with the right key. Last call: {date}.",
+     "help": "Still nothing? Check that KLUBO_SECRET_KEY holds the latest key, and that the code runs on the article’s page."
+    }
+   }
+  },
+  "secretKey": "Secret key (for your server only)",
+  "secretHint": "Created on {date}, ends with …{hint}",
+  "generate": "Generate the secret key",
+  "regenerate": "Replace the secret key",
+  "regenConfirm": "The current key will stop working at once: your developer will have to put in the new one.",
+  "secretOnce": "Copy it now and send it to your developer securely: for safety, it will never be shown again.",
+  "emailMissing": "Email sending isn’t active yet, so subscriber login and automatic emails are off. What to fix:",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
+   "brevo_smtp_key": "BREVO_API_KEY is an SMTP key (xsmtpsib-…). Use an API key instead (xkeysib-…, Brevo › SMTP & API › API keys).",
+   "brevo_format": "BREVO_API_KEY doesn’t look like a Brevo API key (it should start with xkeysib-).",
+   "provider_unknown": "EMAIL_PROVIDER must be brevo or resend in Vercel (Production).",
+   "resend_missing": "RESEND_API_KEY is missing in Vercel (Production), or the site hasn’t been redeployed since.",
+   "resend_format": "RESEND_API_KEY doesn’t look like a Resend API key (it should start with re_).",
+   "from_missing": "EMAIL_FROM is missing in Vercel (Production).",
+   "from_format": "EMAIL_FROM isn’t a valid email address."
+  },
+  "readonly": "Only the owner and admins can manage the keys.",
+  "err": {
+   "forbidden": "Only the owner and admins can manage the keys."
+  },
+  "preview": {
+   "title": "See your paywall on your own site",
+   "lead": "Enter your site’s address: we take one of your articles and place your paywall on it. Nothing to install, and nothing changes on your site.",
+   "label": "Address of your site or of an article",
+   "placeholder": "www.mysite.com",
+   "go": "See the preview",
+   "loading": "Reading your site…",
+   "device": "Screen size",
+   "desktop": "Computer",
+   "mobile": "Phone",
+   "example": "Example page",
+   "frame": "Preview of your paywall",
+   "shown": "Article shown: {title}",
+   "note": "This is a still copy of your page: ads, videos and some fonts may be missing.",
+   "demo": {
+    "sections": "News|Region|Culture|Sport|Opinion",
+    "subscribe": "Subscribe",
+    "kicker": "Region",
+    "title": "After forty-two years, the river opens to swimmers again",
+    "lead": "Cleaner water, marked areas and lifeguards: the town is betting on its banks to get through the summer.",
+    "body": "Early this morning, a few dozen residents were already waiting on the landing stage, towels over their shoulders. At eight o’clock sharp, the rope was lifted.|“I learned to swim here as a child, before the ban,” says a retired teacher, still dripping. “I never thought I would come back.”|The water had been closed to swimmers for forty-two years. Pollution, river traffic and one summer of repeated accidents had convinced the town to put up fences.|The turning point came six years ago, when the old sewers were finally separated from the rainwater network. Within two seasons, the readings improved.|Since then, samples have been taken every morning from May to September. Results are posted at the entrance and on the town’s website before opening.|Three areas are marked out: one for children, one for lane swimmers and one for those who simply want to cool off. Lifeguards are on duty until eight in the evening.|The project cost less than a new swimming pool, the town points out. Most of the budget went into the pontoons, the showers and the replanting of the banks.|Not everyone is convinced. Anglers fear for the spawning grounds, and some local residents worry about noise on hot evenings.|A committee bringing together residents, anglers and shopkeepers will meet each month to adjust the opening hours.|The cafés on the quay are already seeing the difference. One of them has doubled its number of tables and taken on two people for the season.|Other towns along the river are watching closely. Two of them have asked to visit the site before the end of the summer.|If the weather holds, night swimming will be tested on the last Saturday of August, by lantern light.",
+    "more": "Also worth reading",
+    "others": "The night train is back on the coast line|A village reopens its cinema, one seat at a time|Bakers turn to forgotten wheat"
+   },
+   "try": "See an example",
+   "tryTitle": "Your paywall on an example site",
+   "tryNote": "The article is made up. The settings shown are those on the page, even if you haven’t saved them yet.",
+   "issue": {
+    "badUrl": "This address can’t be read. Check it: it should look like www.mysite.com.",
+    "notFound": "No page at this address. Check the spelling.",
+    "refused": "This site doesn’t let us read its pages (protection against robots, or the page is private). Your paywall is shown on the example page.",
+    "timeout": "The site took too long to answer. Try again, or paste the address of an article.",
+    "notPage": "This address isn’t a web page. Paste the address of an article.",
+    "tooBig": "This page is too heavy for the preview. Try another article.",
+    "noArticle": "We found no article text on this page. Paste the address of an article.",
+    "tooMany": "That’s a lot of previews in an hour. Try again a little later.",
+    "generic": "The preview didn’t work. Please try again."
+   }
+  },
+  "set": {
+   "texts": "Your texts",
+   "headline": "Title",
+   "message": "Text",
+   "button": "Button",
+   "textsHint": "Leave a field empty to keep Klubo’s text, translated into your site’s language.",
+   "layout": "Where it shows",
+   "layouts": {
+    "inline": "In the article",
+    "modal": "In a window on top"
+   },
+   "modalHint": "The reader can close the window, but the article stays blocked: the block goes back to the end of the visible text.",
+   "keep": "Visible paragraphs",
+   "less": "One less",
+   "more": "One more",
+   "look": "Colours, font and logo: <a>My page</a>.",
+   "saved": "Saved. Your site follows within a minute.",
+   "readonly": "Only the owner and admins can change the paywall.",
+   "mode": "Who is blocked",
+   "modes": {
+    "strict": "Everyone",
+    "metered": "After free articles",
+    "newsletter": "Newsletter"
+   },
+   "modeHint": {
+    "strict": "Only your subscribers read the whole article.",
+    "metered": "Each visitor reads a few articles a month, then has to subscribe.",
+    "newsletter": "The visitor leaves their email to read a few articles a month, then has to subscribe. You get the addresses for your newsletter."
+   },
+   "free": "Free articles per month",
+   "open": "Always let in visitors from:",
+   "open_social": "social networks",
+   "open_search": "a search engine",
+   "nlTexts": "To ask for the email",
+   "subTexts": "Then, to subscribe",
+   "view": "What your reader sees",
+   "viewEmail": "On arrival",
+   "viewAfter": "Free articles used up",
+   "meteredView": "{n, plural, one {What your reader sees after # free article.} other {What your reader sees after # free articles.}}",
+   "gift": "Articles given by your subscribers",
+   "giftOn": "A subscriber can give an article to a friend",
+   "giftHint": "A button appears under the article. Your subscriber sends the link, their friend reads in exchange for their email, and joins your newsletter once they confirm. A link opens one article, for {days} days and {seats} people at most.",
+   "giftMax": "Articles to give, per subscriber and per month",
+   "giftStats": "Over 12 months: {gifts, plural, one {# article given} other {# articles given}}, {readers, plural, =0 {no friend has read yet} one {# friend read} other {# friends read}}, {subscribed, plural, =0 {none has subscribed yet} one {# then subscribed} other {# then subscribed}}."
+  },
+  "nl": {
+   "title": "Your newsletter addresses",
+   "count": "{n, plural, =0 {No address yet.} one {# confirmed address.} other {# confirmed addresses.}}",
+   "export": "Download (CSV)",
+   "hint": "Import the file into the tool that sends your newsletter: Klubo doesn’t send it. It only holds addresses confirmed by their owner (link in an email). They are deleted after 3 years. Unsubscribes are handled in your tool.",
+   "forget": "A reader asks to be deleted",
+   "forgetEmail": "Their email",
+   "forgetGo": "Delete",
+   "forgotten": "This address has been deleted. Remove it from your newsletter tool too.",
+   "unknown": "This address isn’t in the list."
+  }
  },
  "reader": {
   "link": "Manage or cancel my subscription",

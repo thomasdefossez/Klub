@@ -90,6 +90,14 @@ Visible avec l'option « Envois papier » seulement. La fiche abonné enregistre
 
 Onglet Paywall, table `paywall_settings` : titre, texte, bouton, nombre de paragraphes visibles, bloc dans l'article ou fenêtre. Champ vide = texte de Klubo, traduit. `data-klubo-keep` sur une page l'emporte sur le nombre réglé. La fenêtre se ferme, mais l'article reste coupé. Migration `20261224000026_paywall_settings.sql` à appliquer pour pouvoir enregistrer ; sans elle, le paywall garde ses réglages d'origine.
 
+### Installer sur son site
+
+Assistant en six étapes (`InstallWizard.tsx`, règles et code à copier dans `src/lib/install.ts`), une seule à l'écran.
+
+- **Vérifié par Klubo** : le script est « vu » au premier appel `config`, le serveur au premier appel `access` fait avec la clé secrète en cours (`api_usage`). « Installé » = les deux. La vérification repart seule quand on revient sur l'onglet.
+- **Dit par la personne** : le lien vers l'espace abonné et le bandeau cookies. Cette progression reste dans son navigateur (`localStorage`), rien en base.
+- « Copier le guide » donne toutes les étapes en texte pour un développeur, sans la clé secrète. Aucune migration.
+
 ### Qui est bloqué
 
 Trois modes : tout le monde (par défaut), après des articles offerts, ou infolettre (l'e-mail d'abord, puis les articles offerts). En plus, le média peut laisser lire les visiteurs venus des réseaux sociaux ou d'un moteur de recherche.

@@ -436,142 +436,6 @@
    "plan_changed": "Bestätigung des Abo-Wechsels"
   }
  },
- "paywall": {
-  "step5Title": "5. Verbinde dein Cookie-Banner",
-  "step5Lead": "Klubo erfasst gelesene Seiten, Gerät und Herkunft eines Abonnenten nur, wenn er in deinem Banner zustimmt. Rufe auf jeder Seite und bei jeder Änderung kluboChoice(true) auf, wenn er zustimmt, kluboChoice(false), wenn er ablehnt, und nichts, solange er nicht gewählt hat. Ohne das funktioniert die Paywall, aber Besuche werden nicht erfasst.",
-  "step5Hint": "Ergänze diesen Zweck im Text deines Banners: Erfassung des Leseverhaltens durch deinen Abo-Dienst.",
-  "title": "Behalte deine Artikel deinen Abonnenten vor.",
-  "lead": "Zwei Dinge für deinen Website-Entwickler: ein Skript für die Artikelseiten und eine Prüfung auf deinem Server. Unten ist alles kopierfertig.",
-  "install": "Auf deiner Website einrichten",
-  "installToggle": "Schlüssel und Anleitung",
-  "siteKey": "Öffentlicher Schlüssel (für das Skript)",
-  "secretKey": "Geheimer Schlüssel (nur für deinen Server)",
-  "secretNone": "Noch kein geheimer Schlüssel.",
-  "secretHint": "Erstellt am {date}, endet auf …{hint}",
-  "generate": "Geheimen Schlüssel erzeugen",
-  "regenerate": "Geheimen Schlüssel ersetzen",
-  "regenConfirm": "Der aktuelle Schlüssel funktioniert sofort nicht mehr: Dein Entwickler muss den neuen eintragen.",
-  "secretOnce": "Kopiere ihn jetzt und gib ihn sicher an deinen Entwickler weiter: Aus Sicherheitsgründen wird er nie wieder angezeigt.",
-  "step1Title": "1. Füge dieses Skript in deine Artikelseiten ein",
-  "step1Lead": "Setze es direkt vor '</body>' und ergänze data-klubo-locked am Element mit dem Artikel. Das Skript behält die oben gewählten Absätze (data-klubo-keep ändert das für eine einzelne Seite), blendet den Text aus und zeigt den Block in den Farben deiner Seite.",
-  "step2Title": "2. Empfohlen: Zugang auf deinem Server prüfen",
-  "step2Lead": "Bevor ein Artikel ausgeliefert wird, liest dein Server die Cookies klubo_token und klubo_visitor und fragt Klubo. Ist access false, sendet er nur den Anfang des Artikels.",
-  "step3Title": "3. Testen",
-  "step3Lead": "Öffne einen Artikel im privaten Fenster: Das Banner erscheint. Melde dich mit der E-Mail eines aktiven Abonnenten an: Der ganze Artikel erscheint.",
-  "whyServer": "Warum auf dem Server? Ein nur im Browser versteckter Text ist für Neugierige lesbar. So verlässt der ganze Artikel deinen Server nur für echte Abonnenten.",
-  "emailMissing": "Die Abonnenten-Anmeldung braucht den E-Mail-Versand, der noch nicht aktiv ist. Das Banner funktioniert schon; der Link „Schon Abonnent?“ erscheint, sobald er aktiv ist.",
-  "issue": {
-   "brevo_missing": "BREVO_API_KEY fehlt in Vercel (Production), oder die Seite wurde seitdem nicht neu bereitgestellt.",
-   "brevo_smtp_key": "BREVO_API_KEY ist ein SMTP-Schlüssel (xsmtpsib-…). Nötig ist ein API-Schlüssel (xkeysib-…, Brevo › SMTP & API › API-Schlüssel).",
-   "brevo_format": "BREVO_API_KEY sieht nicht wie ein Brevo-API-Schlüssel aus (er muss mit xkeysib- beginnen).",
-   "provider_unknown": "EMAIL_PROVIDER muss in Vercel (Production) brevo oder resend sein.",
-   "resend_missing": "RESEND_API_KEY fehlt in Vercel (Production), oder die Seite wurde seitdem nicht neu bereitgestellt.",
-   "resend_format": "RESEND_API_KEY sieht nicht wie ein Resend-API-Schlüssel aus (er muss mit re_ beginnen).",
-   "from_missing": "EMAIL_FROM fehlt in Vercel (Production).",
-   "from_format": "EMAIL_FROM ist keine gültige E-Mail-Adresse."
-  },
-  "readonly": "Nur Inhaber und Admins können die Schlüssel verwalten.",
-  "err": {
-   "forbidden": "Nur Inhaber und Admins können die Schlüssel verwalten."
-  },
-  "step4Title": "4. Füge den Link „Mein Abo“ hinzu",
-  "step4Lead": "Setze ihn in die Fußzeile deiner Website. Deine Abonnenten ändern ihre Karte, finden ihre Rechnungen oder kündigen selbst.",
-  "preview": {
-   "title": "Sieh dir deine Paywall auf deiner Website an",
-   "lead": "Gib die Adresse deiner Website ein: Wir nehmen einen deiner Artikel und setzen deine Paywall darauf. Nichts zu installieren, und auf deiner Website ändert sich nichts.",
-   "label": "Adresse deiner Website oder eines Artikels",
-   "placeholder": "www.meineseite.de",
-   "go": "Vorschau ansehen",
-   "loading": "Website wird gelesen…",
-   "device": "Bildschirmgröße",
-   "desktop": "Computer",
-   "mobile": "Handy",
-   "example": "Beispielseite",
-   "frame": "Vorschau deiner Paywall",
-   "shown": "Gezeigter Artikel: {title}",
-   "note": "Das ist eine starre Kopie deiner Seite: Werbung, Videos und manche Schriften können fehlen.",
-   "demo": {
-    "sections": "Aktuelles|Region|Kultur|Sport|Meinung",
-    "subscribe": "Abonnieren",
-    "kicker": "Region",
-    "title": "Nach zweiundvierzig Jahren darf im Fluss wieder gebadet werden",
-    "lead": "Saubereres Wasser, markierte Bereiche und Rettungsschwimmer: Die Stadt setzt im Sommer auf ihre Ufer.",
-    "body": "Schon früh am Morgen warteten einige Dutzend Einwohner auf dem Steg, das Handtuch über der Schulter. Punkt acht Uhr wurde das Seil entfernt.|„Ich habe hier als Kind schwimmen gelernt, vor dem Verbot“, erzählt eine pensionierte Lehrerin, noch tropfnass. „Ich hätte nie gedacht, dass ich wiederkomme.“|Zweiundvierzig Jahre lang war das Baden verboten. Verschmutzung, Schiffsverkehr und ein Sommer mit vielen Unfällen hatten die Stadt dazu gebracht, Zäune aufzustellen.|Die Wende kam vor sechs Jahren, als die alte Kanalisation endlich vom Regenwasser getrennt wurde. Innerhalb von zwei Saisons wurden die Messwerte besser.|Seitdem wird das Wasser von Mai bis September jeden Morgen untersucht. Die Ergebnisse hängen vor der Öffnung am Eingang und stehen auf der Website der Stadt.|Drei Bereiche sind markiert: einer für Kinder, einer für Schwimmer und einer für alle, die sich nur abkühlen wollen. Rettungsschwimmer sind bis zwanzig Uhr im Dienst.|Das Projekt war günstiger als ein neues Schwimmbad, betont die Stadt. Der größte Teil floss in die Stege, die Duschen und die Bepflanzung der Ufer.|Nicht alle sind überzeugt. Angler sorgen sich um die Laichplätze, manche Anwohner fürchten den Lärm an heißen Abenden.|Ein Ausschuss aus Einwohnern, Anglern und Geschäftsleuten trifft sich jeden Monat, um die Öffnungszeiten anzupassen.|Die Cafés am Ufer spüren den Unterschied bereits. Eines hat die Zahl seiner Tische verdoppelt und zwei Personen für die Saison eingestellt.|Andere Städte am Fluss schauen genau hin. Zwei von ihnen möchten die Anlage noch vor Ende des Sommers besichtigen.|Wenn das Wetter mitspielt, wird am letzten Samstag im August das Nachtbaden im Laternenlicht erprobt.",
-    "more": "Auch interessant",
-    "others": "Der Nachtzug fährt wieder an der Küste|Ein Dorf eröffnet sein Kino neu, Sitz für Sitz|Bäcker entdecken vergessene Weizensorten"
-   },
-   "try": "Beispiel ansehen",
-   "tryTitle": "Deine Paywall auf einer Beispielseite",
-   "tryNote": "Der Artikel ist erfunden. Gezeigt werden die Einstellungen dieser Seite, auch wenn du sie noch nicht gespeichert hast.",
-   "issue": {
-    "badUrl": "Diese Adresse kann nicht gelesen werden. Prüfe sie: Sie sollte aussehen wie www.meineseite.de.",
-    "notFound": "Unter dieser Adresse gibt es keine Seite. Prüfe die Schreibweise.",
-    "refused": "Diese Website lässt uns ihre Seiten nicht lesen (Schutz vor Robotern oder private Seite). Deine Paywall wird auf der Beispielseite gezeigt.",
-    "timeout": "Die Website hat zu lange gebraucht. Versuche es erneut oder füge die Adresse eines Artikels ein.",
-    "notPage": "Diese Adresse ist keine Webseite. Füge die Adresse eines Artikels ein.",
-    "tooBig": "Diese Seite ist zu groß für die Vorschau. Versuche einen anderen Artikel.",
-    "noArticle": "Auf dieser Seite haben wir keinen Artikeltext gefunden. Füge die Adresse eines Artikels ein.",
-    "tooMany": "Das waren viele Vorschauen in einer Stunde. Versuche es etwas später erneut.",
-    "generic": "Die Vorschau hat nicht geklappt. Bitte versuche es erneut."
-   }
-  },
-  "set": {
-   "texts": "Deine Texte",
-   "headline": "Titel",
-   "message": "Text",
-   "button": "Button",
-   "textsHint": "Lass ein Feld leer, um den Text von Klubo zu behalten, übersetzt in die Sprache deiner Website.",
-   "layout": "Wo sie erscheint",
-   "layouts": {
-    "inline": "Im Artikel",
-    "modal": "Als Fenster darüber"
-   },
-   "modalHint": "Der Leser kann das Fenster schließen, der Artikel bleibt aber gesperrt: Der Block rückt ans Ende des sichtbaren Textes.",
-   "keep": "Sichtbare Absätze",
-   "less": "Einer weniger",
-   "more": "Einer mehr",
-   "look": "Farben, Schrift und Logo: <a>Meine Seite</a>.",
-   "saved": "Gespeichert. Deine Website zieht innerhalb einer Minute nach.",
-   "readonly": "Nur Inhaber und Admins können die Paywall ändern.",
-   "mode": "Wer gesperrt wird",
-   "modes": {
-    "strict": "Alle",
-    "metered": "Nach Gratisartikeln",
-    "newsletter": "Newsletter"
-   },
-   "modeHint": {
-    "strict": "Nur deine Abonnenten lesen den ganzen Artikel.",
-    "metered": "Jeder Besucher liest ein paar Artikel im Monat und muss dann abonnieren.",
-    "newsletter": "Der Besucher hinterlässt seine E-Mail, um ein paar Artikel im Monat zu lesen, und muss dann abonnieren. Du erhältst die Adressen für deinen Newsletter."
-   },
-   "free": "Gratisartikel pro Monat",
-   "open": "Besucher immer lesen lassen, die kommen von:",
-   "open_social": "sozialen Netzwerken",
-   "open_search": "einer Suchmaschine",
-   "nlTexts": "Um nach der E-Mail zu fragen",
-   "subTexts": "Danach, zum Abonnieren",
-   "view": "Was dein Leser sieht",
-   "viewEmail": "Beim Ankommen",
-   "viewAfter": "Gratisartikel aufgebraucht",
-   "meteredView": "{n, plural, one {Was dein Leser nach # Gratisartikel sieht.} other {Was dein Leser nach # Gratisartikeln sieht.}}",
-   "gift": "Von deinen Abonnenten verschenkte Artikel",
-   "giftOn": "Ein Abonnent kann einem Freund einen Artikel schenken",
-   "giftHint": "Unter dem Artikel erscheint ein Button. Dein Abonnent verschickt den Link, sein Freund liest gegen seine E-Mail und kommt nach Bestätigung in deinen Newsletter. Ein Link öffnet einen einzigen Artikel, {days} Tage lang und für höchstens {seats} Personen.",
-   "giftMax": "Artikel zum Verschenken, pro Abonnent und Monat",
-   "giftStats": "In 12 Monaten: {gifts, plural, one {# Artikel verschenkt} other {# Artikel verschenkt}}, {readers, plural, =0 {noch kein Freund hat gelesen} one {# Freund hat gelesen} other {# Freunde haben gelesen}}, {subscribed, plural, =0 {noch keiner hat abonniert} one {# hat danach abonniert} other {# haben danach abonniert}}."
-  },
-  "nl": {
-   "title": "Deine Newsletter-Adressen",
-   "count": "{n, plural, =0 {Noch keine Adresse.} one {# bestätigte Adresse.} other {# bestätigte Adressen.}}",
-   "export": "Herunterladen (CSV)",
-   "hint": "Importiere die Datei in das Tool, das deinen Newsletter verschickt: Klubo verschickt ihn nicht. Sie enthält nur Adressen, die ihr Inhaber bestätigt hat (Link in einer E-Mail). Sie werden nach 3 Jahren gelöscht. Abmeldungen verwaltest du in deinem Tool.",
-   "forget": "Ein Leser möchte gelöscht werden",
-   "forgetEmail": "Seine E-Mail",
-   "forgetGo": "Löschen",
-   "forgotten": "Diese Adresse wurde gelöscht. Entferne sie auch aus deinem Newsletter-Tool.",
-   "unknown": "Diese Adresse steht nicht auf der Liste."
-  }
- },
  "pay": {
   "paid": "Bezahlt",
   "failed": "Fehlgeschlagen",
@@ -999,6 +863,204 @@
   "instFull": "Deine Einrichtung hat gerade keinen freien Platz. Sag der Person Bescheid, die ihre Abos verwaltet.",
   "instNoAccess": "Der Zugang deiner Einrichtung ({name}) ist gerade geschlossen.",
   "instVia": "Du liest dank deiner Einrichtung: {name}"
+ },
+ "paywall": {
+  "title": "Behalte deine Artikel deinen Abonnenten vor.",
+  "install": "Auf deiner Website einrichten",
+  "wiz": {
+   "toggle": "Schritt für Schritt",
+   "installed": "Eingerichtet",
+   "rail": "Schritte der Einrichtung",
+   "count": "Schritt {n} von {total}",
+   "done": "erledigt",
+   "todo": "offen",
+   "back": "← Zurück",
+   "next": "Weiter →",
+   "didIt": "Erledigt, weiter →",
+   "later": "Später",
+   "finish": "Fertig",
+   "name": {
+    "site": "Deine Website",
+    "script": "Das Skript",
+    "server": "Der Schutz",
+    "link": "Der Link",
+    "cookies": "Cookies",
+    "test": "Der Test"
+   },
+   "site": {
+    "title": "Womit ist deine Website gebaut?",
+    "lead": "Du siehst nur den Code, der zu deiner Website passt.",
+    "php": "WordPress, Drupal, eigenes CMS in PHP",
+    "node": "Express oder Ähnliches",
+    "otherName": "Anderes, oder ich weiß es nicht",
+    "other": "Ein Beispiel für jede Sprache",
+    "dev": "Kümmert sich jemand anderes um deine Website?",
+    "devLead": "Kopiere die ganze Anleitung und schick sie weiter. Der geheime Schlüssel ist nicht dabei: Erzeuge ihn in Schritt 3 und schick ihn getrennt.",
+    "devCopy": "Anleitung kopieren"
+   },
+   "script": {
+    "title": "Füge das Skript in deine Artikelseiten ein",
+    "a": "Setze diese Zeile direkt vor '</body>':",
+    "b": "Ergänze bei Abo-Artikeln data-klubo-locked am Element mit dem Text:",
+    "keep": "Die Zahl der sichtbaren Absätze ist oben eingestellt. Für eine einzelne Seite ergänze data-klubo-keep=\"2\" am selben Element."
+   },
+   "server": {
+    "title": "Schütze den Artikel auf deinem Server",
+    "why": "Dringend empfohlen. Das Skript versteckt den Text nur: Neugierige finden ihn noch in der Seite. Mit dieser Prüfung verlässt der ganze Artikel deinen Server nur für berechtigte Leser.",
+    "keyLead": "Lege ihn auf deinem Server in einer Variable namens KLUBO_SECRET_KEY ab. Nie in einer Seite.",
+    "code": "Die Prüfung",
+    "codeLead": "Rufe sie auf, bevor du einen Artikel sendest. Ist die Antwort Nein, sende nur den Anfang.",
+    "cache": "Nutzt deine Website einen Seiten-Cache oder ein CDN? Nimm diese Artikel heraus, sonst sehen andere die Version eines Lesers."
+   },
+   "link": {
+    "title": "Füge den Link zum Abobereich hinzu",
+    "lead": "Setze ihn in die Fußzeile deiner Website. Deine Abonnenten ändern ihre Karte, finden ihre Rechnungen oder kündigen selbst."
+   },
+   "cookies": {
+    "title": "Verbinde dein Cookie-Banner",
+    "lead": "Die Paywall läuft auch ohne. Klubo erfasst gelesene Seiten, Gerät und Herkunft eines Abonnenten aber nur, wenn er in deinem Banner zustimmt.",
+    "how": "Rufe auf jeder Seite und bei jeder Änderung kluboChoice(true) bei Zustimmung auf, kluboChoice(false) bei Ablehnung, und nichts, solange keine Wahl getroffen wurde.",
+    "hint": "Ergänze diesen Zweck im Text deines Banners: Erfassung des Leseverhaltens durch deinen Abo-Dienst."
+   },
+   "test": {
+    "title": "Teste es wie ein Leser",
+    "a": "Öffne einen Abo-Artikel in einem privaten Fenster: Deine Paywall erscheint.",
+    "b": "Melde dich mit der E-Mail eines aktiven Abonnenten an: Der ganze Artikel erscheint.",
+    "metered": "Wenn du Gratisartikel anbietest, erscheint die Paywall erst, wenn sie aufgebraucht sind.",
+    "recap": "Was Klubo auf deiner Website sieht"
+   },
+   "check": {
+    "go": "Prüfen",
+    "busy": "Wird geprüft…",
+    "failed": "Die Prüfung hat nicht geklappt. Versuche es gleich noch einmal.",
+    "script": {
+     "wait": "Das Skript wurde noch nicht gesehen. Öffne nach dem Einbau einen Abo-Artikel und komm dann hierher zurück.",
+     "ok": "Das Skript läuft. Zuletzt gesehen: {date}.",
+     "help": "Immer noch nichts? Prüfe, ob das Skript auf der Artikelseite steht, ob data-klubo-locked da ist und ob der Cache deiner Website geleert wurde. Auch ein Werbeblocker kann es stoppen."
+    },
+    "server": {
+     "wait": "Dein Server hat Klubo noch nicht gefragt. Öffne nach dem Einbau einen Abo-Artikel und komm dann hierher zurück.",
+     "ok": "Dein Server fragt Klubo mit dem richtigen Schlüssel. Letzter Aufruf: {date}.",
+     "help": "Immer noch nichts? Prüfe, ob KLUBO_SECRET_KEY den neuesten Schlüssel enthält und ob der Code auf der Artikelseite läuft."
+    }
+   }
+  },
+  "secretKey": "Geheimer Schlüssel (nur für deinen Server)",
+  "secretHint": "Erstellt am {date}, endet auf …{hint}",
+  "generate": "Geheimen Schlüssel erzeugen",
+  "regenerate": "Geheimen Schlüssel ersetzen",
+  "regenConfirm": "Der aktuelle Schlüssel funktioniert sofort nicht mehr: Dein Entwickler muss den neuen eintragen.",
+  "secretOnce": "Kopiere ihn jetzt und gib ihn sicher an deinen Entwickler weiter: Aus Sicherheitsgründen wird er nie wieder angezeigt.",
+  "emailMissing": "Die Abonnenten-Anmeldung braucht den E-Mail-Versand, der noch nicht aktiv ist. Das Banner funktioniert schon; der Link „Schon Abonnent?“ erscheint, sobald er aktiv ist.",
+  "issue": {
+   "brevo_missing": "BREVO_API_KEY fehlt in Vercel (Production), oder die Seite wurde seitdem nicht neu bereitgestellt.",
+   "brevo_smtp_key": "BREVO_API_KEY ist ein SMTP-Schlüssel (xsmtpsib-…). Nötig ist ein API-Schlüssel (xkeysib-…, Brevo › SMTP & API › API-Schlüssel).",
+   "brevo_format": "BREVO_API_KEY sieht nicht wie ein Brevo-API-Schlüssel aus (er muss mit xkeysib- beginnen).",
+   "provider_unknown": "EMAIL_PROVIDER muss in Vercel (Production) brevo oder resend sein.",
+   "resend_missing": "RESEND_API_KEY fehlt in Vercel (Production), oder die Seite wurde seitdem nicht neu bereitgestellt.",
+   "resend_format": "RESEND_API_KEY sieht nicht wie ein Resend-API-Schlüssel aus (er muss mit re_ beginnen).",
+   "from_missing": "EMAIL_FROM fehlt in Vercel (Production).",
+   "from_format": "EMAIL_FROM ist keine gültige E-Mail-Adresse."
+  },
+  "readonly": "Nur Inhaber und Admins können die Schlüssel verwalten.",
+  "err": {
+   "forbidden": "Nur Inhaber und Admins können die Schlüssel verwalten."
+  },
+  "preview": {
+   "title": "Sieh dir deine Paywall auf deiner Website an",
+   "lead": "Gib die Adresse deiner Website ein: Wir nehmen einen deiner Artikel und setzen deine Paywall darauf. Nichts zu installieren, und auf deiner Website ändert sich nichts.",
+   "label": "Adresse deiner Website oder eines Artikels",
+   "placeholder": "www.meineseite.de",
+   "go": "Vorschau ansehen",
+   "loading": "Website wird gelesen…",
+   "device": "Bildschirmgröße",
+   "desktop": "Computer",
+   "mobile": "Handy",
+   "example": "Beispielseite",
+   "frame": "Vorschau deiner Paywall",
+   "shown": "Gezeigter Artikel: {title}",
+   "note": "Das ist eine starre Kopie deiner Seite: Werbung, Videos und manche Schriften können fehlen.",
+   "demo": {
+    "sections": "Aktuelles|Region|Kultur|Sport|Meinung",
+    "subscribe": "Abonnieren",
+    "kicker": "Region",
+    "title": "Nach zweiundvierzig Jahren darf im Fluss wieder gebadet werden",
+    "lead": "Saubereres Wasser, markierte Bereiche und Rettungsschwimmer: Die Stadt setzt im Sommer auf ihre Ufer.",
+    "body": "Schon früh am Morgen warteten einige Dutzend Einwohner auf dem Steg, das Handtuch über der Schulter. Punkt acht Uhr wurde das Seil entfernt.|„Ich habe hier als Kind schwimmen gelernt, vor dem Verbot“, erzählt eine pensionierte Lehrerin, noch tropfnass. „Ich hätte nie gedacht, dass ich wiederkomme.“|Zweiundvierzig Jahre lang war das Baden verboten. Verschmutzung, Schiffsverkehr und ein Sommer mit vielen Unfällen hatten die Stadt dazu gebracht, Zäune aufzustellen.|Die Wende kam vor sechs Jahren, als die alte Kanalisation endlich vom Regenwasser getrennt wurde. Innerhalb von zwei Saisons wurden die Messwerte besser.|Seitdem wird das Wasser von Mai bis September jeden Morgen untersucht. Die Ergebnisse hängen vor der Öffnung am Eingang und stehen auf der Website der Stadt.|Drei Bereiche sind markiert: einer für Kinder, einer für Schwimmer und einer für alle, die sich nur abkühlen wollen. Rettungsschwimmer sind bis zwanzig Uhr im Dienst.|Das Projekt war günstiger als ein neues Schwimmbad, betont die Stadt. Der größte Teil floss in die Stege, die Duschen und die Bepflanzung der Ufer.|Nicht alle sind überzeugt. Angler sorgen sich um die Laichplätze, manche Anwohner fürchten den Lärm an heißen Abenden.|Ein Ausschuss aus Einwohnern, Anglern und Geschäftsleuten trifft sich jeden Monat, um die Öffnungszeiten anzupassen.|Die Cafés am Ufer spüren den Unterschied bereits. Eines hat die Zahl seiner Tische verdoppelt und zwei Personen für die Saison eingestellt.|Andere Städte am Fluss schauen genau hin. Zwei von ihnen möchten die Anlage noch vor Ende des Sommers besichtigen.|Wenn das Wetter mitspielt, wird am letzten Samstag im August das Nachtbaden im Laternenlicht erprobt.",
+    "more": "Auch interessant",
+    "others": "Der Nachtzug fährt wieder an der Küste|Ein Dorf eröffnet sein Kino neu, Sitz für Sitz|Bäcker entdecken vergessene Weizensorten"
+   },
+   "try": "Beispiel ansehen",
+   "tryTitle": "Deine Paywall auf einer Beispielseite",
+   "tryNote": "Der Artikel ist erfunden. Gezeigt werden die Einstellungen dieser Seite, auch wenn du sie noch nicht gespeichert hast.",
+   "issue": {
+    "badUrl": "Diese Adresse kann nicht gelesen werden. Prüfe sie: Sie sollte aussehen wie www.meineseite.de.",
+    "notFound": "Unter dieser Adresse gibt es keine Seite. Prüfe die Schreibweise.",
+    "refused": "Diese Website lässt uns ihre Seiten nicht lesen (Schutz vor Robotern oder private Seite). Deine Paywall wird auf der Beispielseite gezeigt.",
+    "timeout": "Die Website hat zu lange gebraucht. Versuche es erneut oder füge die Adresse eines Artikels ein.",
+    "notPage": "Diese Adresse ist keine Webseite. Füge die Adresse eines Artikels ein.",
+    "tooBig": "Diese Seite ist zu groß für die Vorschau. Versuche einen anderen Artikel.",
+    "noArticle": "Auf dieser Seite haben wir keinen Artikeltext gefunden. Füge die Adresse eines Artikels ein.",
+    "tooMany": "Das waren viele Vorschauen in einer Stunde. Versuche es etwas später erneut.",
+    "generic": "Die Vorschau hat nicht geklappt. Bitte versuche es erneut."
+   }
+  },
+  "set": {
+   "texts": "Deine Texte",
+   "headline": "Titel",
+   "message": "Text",
+   "button": "Button",
+   "textsHint": "Lass ein Feld leer, um den Text von Klubo zu behalten, übersetzt in die Sprache deiner Website.",
+   "layout": "Wo sie erscheint",
+   "layouts": {
+    "inline": "Im Artikel",
+    "modal": "Als Fenster darüber"
+   },
+   "modalHint": "Der Leser kann das Fenster schließen, der Artikel bleibt aber gesperrt: Der Block rückt ans Ende des sichtbaren Textes.",
+   "keep": "Sichtbare Absätze",
+   "less": "Einer weniger",
+   "more": "Einer mehr",
+   "look": "Farben, Schrift und Logo: <a>Meine Seite</a>.",
+   "saved": "Gespeichert. Deine Website zieht innerhalb einer Minute nach.",
+   "readonly": "Nur Inhaber und Admins können die Paywall ändern.",
+   "mode": "Wer gesperrt wird",
+   "modes": {
+    "strict": "Alle",
+    "metered": "Nach Gratisartikeln",
+    "newsletter": "Newsletter"
+   },
+   "modeHint": {
+    "strict": "Nur deine Abonnenten lesen den ganzen Artikel.",
+    "metered": "Jeder Besucher liest ein paar Artikel im Monat und muss dann abonnieren.",
+    "newsletter": "Der Besucher hinterlässt seine E-Mail, um ein paar Artikel im Monat zu lesen, und muss dann abonnieren. Du erhältst die Adressen für deinen Newsletter."
+   },
+   "free": "Gratisartikel pro Monat",
+   "open": "Besucher immer lesen lassen, die kommen von:",
+   "open_social": "sozialen Netzwerken",
+   "open_search": "einer Suchmaschine",
+   "nlTexts": "Um nach der E-Mail zu fragen",
+   "subTexts": "Danach, zum Abonnieren",
+   "view": "Was dein Leser sieht",
+   "viewEmail": "Beim Ankommen",
+   "viewAfter": "Gratisartikel aufgebraucht",
+   "meteredView": "{n, plural, one {Was dein Leser nach # Gratisartikel sieht.} other {Was dein Leser nach # Gratisartikeln sieht.}}",
+   "gift": "Von deinen Abonnenten verschenkte Artikel",
+   "giftOn": "Ein Abonnent kann einem Freund einen Artikel schenken",
+   "giftHint": "Unter dem Artikel erscheint ein Button. Dein Abonnent verschickt den Link, sein Freund liest gegen seine E-Mail und kommt nach Bestätigung in deinen Newsletter. Ein Link öffnet einen einzigen Artikel, {days} Tage lang und für höchstens {seats} Personen.",
+   "giftMax": "Artikel zum Verschenken, pro Abonnent und Monat",
+   "giftStats": "In 12 Monaten: {gifts, plural, one {# Artikel verschenkt} other {# Artikel verschenkt}}, {readers, plural, =0 {noch kein Freund hat gelesen} one {# Freund hat gelesen} other {# Freunde haben gelesen}}, {subscribed, plural, =0 {noch keiner hat abonniert} one {# hat danach abonniert} other {# haben danach abonniert}}."
+  },
+  "nl": {
+   "title": "Deine Newsletter-Adressen",
+   "count": "{n, plural, =0 {Noch keine Adresse.} one {# bestätigte Adresse.} other {# bestätigte Adressen.}}",
+   "export": "Herunterladen (CSV)",
+   "hint": "Importiere die Datei in das Tool, das deinen Newsletter verschickt: Klubo verschickt ihn nicht. Sie enthält nur Adressen, die ihr Inhaber bestätigt hat (Link in einer E-Mail). Sie werden nach 3 Jahren gelöscht. Abmeldungen verwaltest du in deinem Tool.",
+   "forget": "Ein Leser möchte gelöscht werden",
+   "forgetEmail": "Seine E-Mail",
+   "forgetGo": "Löschen",
+   "forgotten": "Diese Adresse wurde gelöscht. Entferne sie auch aus deinem Newsletter-Tool.",
+   "unknown": "Diese Adresse steht nicht auf der Liste."
+  }
  },
  "reader": {
   "link": "Mein Abo verwalten oder kündigen",
