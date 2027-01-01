@@ -43,7 +43,7 @@ export function GiveCard({ slug, brand, purpose, amounts, own, partner }: { slug
         {state?.error && <p className="msg err" role="alert">{t(`err.${state.error}`)}</p>}
         <Submit className="pub-btn">{cents === null ? t("give") : t("giveAmount", { amount: money(cents) })}</Submit>
       </form>
-      <p className="s">{t("note")}{!own && ` ${t("noReceipt")}`}</p>
+      <p className="s">{t("note")} {t("seen", { brand })}{!own && ` ${t("noReceipt")}`}</p>
       {partner && (
         <div className="pub-partner">
           <b>{t("receipt.want")}</b>

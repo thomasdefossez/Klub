@@ -55,6 +55,33 @@ do $$ begin
 end $$;
 reset role;
 
+-- Lien avec la fiche d'un abonné : même média seulement, visible dans son fil, coupé par l'anonymisation.
+insert into public.subscribers(tenant_id, email, status) values (:'td', 'lea@d.fr', 'active') returning id as sd \gset
+insert into public.subscribers(tenant_id, email, status) values (:'te', 'lea@d.fr', 'active') returning id as se \gset
+select set_config('t.sd', :'sd', false), set_config('t.se', :'se', false);
+insert into public.donations(payment_ref, tenant_id, subscriber_id, amount_cents, refunded_cents, paid_at) values
+  ('pi_l1', :'td', :'sd', 500, 0, now()), ('pi_l2', :'td', :'sd', 500, 200, now()), ('pi_l3', :'td', :'sd', 500, 500, now()), ('pi_l4', :'td', :'se', 500, 0, now());
+select pg_temp.as_user('00000000-0000-0000-0000-0000000090a1');
+do $$ declare sd uuid := current_setting('t.sd')::uuid; begin
+  assert (select subscriber_id is null from public.donations where payment_ref = 'pi_l4'), 'abonné d''un autre média : don gardé, sans lien';
+  assert (select array_agg(type order by id) = array['donation', 'donation_partial', 'donation_refunded'] from public.subscriber_activity where subscriber_id = sd and type like 'donation%'), 'dons dans le fil';
+  assert (public.subscriber_activity_summary(sd, now() - interval '1 day') -> 'counts' ->> 'donation') = '1', 'dons comptés';
+end $$;
+reset role;
+select public.anonymize_subscriber(:'td', :'sd', '00000000-0000-0000-0000-0000000090a1');
+do $$ begin
+  assert (select count(*) = 3 and count(subscriber_id) = 0 from public.donations where payment_ref in ('pi_l1', 'pi_l2', 'pi_l3')), 'anonymisé : dons gardés, lien coupé';
+end $$;
+update public.donations set subscriber_id = :'sd' where payment_ref = 'pi_l1';
+do $$ begin
+  assert (select subscriber_id is null from public.donations where payment_ref = 'pi_l1'), 'abonné anonymisé : plus jamais relié';
+end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000090b1');
+do $$ begin
+  assert not exists (select 1 from public.subscriber_activity where type like 'donation%'), 'dons d''un autre média';
+end $$;
+reset role;
+
 insert into public.stripe_accounts(tenant_id, account_id, livemode) values (:'td', 'acct_dontest', false);
 select public.stripe_go_live(:'td', 'acct_donlive');
 do $$ begin

@@ -283,12 +283,14 @@
   },
   "payments": "Payment history",
   "noPayments": "No payments yet.",
+  "gift": "Donation",
+  "giftRefunded": "({amount} refunded)",
   "notes": "Internal notes",
   "notesHint": "Visible to your team only.",
   "readonly": "Your role is read-only.",
   "anon": {
    "title": "Anonymise this subscriber",
-   "lead": "To answer a request to erase personal data (GDPR). Their name, email, address, activity and your notes are erased for good. Their payments stay, without their name, so your figures remain correct.",
+   "lead": "To answer a request to erase personal data (GDPR). Their name, email, address, activity and your notes are erased for good. Their payments and donations stay, without their name, so your figures remain correct. A tax receipt already issued is kept, as the law requires.",
    "open": "Anonymise",
    "ask": "Anonymise {name}?",
    "stripe": "Any running subscription stops right away, with no refund, and the customer is deleted from your Stripe account. Invoices already issued stay in Stripe with their name, for your accounting.",
@@ -424,7 +426,10 @@
    "cancelled": "Cancelled",
    "payment_paid": "Payment received",
    "payment_failed": "Payment failed",
-   "payment_refunded": "Payment refunded"
+   "payment_refunded": "Payment refunded",
+   "donation": "Donation received",
+   "donation_partial": "Donation partly refunded",
+   "donation_refunded": "Donation refunded"
   },
   "mail": {
    "welcome": "Welcome",
@@ -561,6 +566,7 @@
    "give": "Donate",
    "giveAmount": "Donate {amount}",
    "note": "One-off payment, no commitment. A donation is not a subscription.",
+   "seen": "If you are a subscriber with the same email, {brand} will see this donation on your subscriber file.",
    "noReceipt": "No tax receipt is sent with this donation.",
    "line": "Donation to {brand}",
    "thanksTitle": "Thank you!",
@@ -2552,7 +2558,7 @@
   "received": "Donations received",
   "month": "This month ({n})",
   "year": "Over 12 months ({n})",
-  "donors": "Klubo only keeps amounts and dates. Donors’ email addresses and refunds are in your Stripe account.",
+  "donors": "Klubo keeps amounts and dates. If the donor is a subscriber with the same email, the donation also shows on their file. Other donors’ emails and refunds are in your Stripe account.",
   "taxTitle": "Taxes",
   "tax": "Klubo adds no VAT to donations. Check this, and who can issue tax receipts for you, with your accountant before you open donations.",
   "err": {
@@ -2611,7 +2617,7 @@
   "isSent": "sent",
   "notSent": "email not sent",
   "test": "test",
-  "donors": "For donations with a receipt, Klubo keeps the donor’s name and address, as the law requires. For the others, only the amount and date.",
+  "donors": "For donations with a receipt, Klubo keeps the donor’s name and address, as the law requires. For the others, only the amount and date. If the donor is a subscriber with the same email, the donation also shows on their file.",
   "declare": "To declare",
   "declareYear": "{year} ({n, plural, one {# receipt} other {# receipts}})",
   "declareHelp": "Each year you must report to the tax authorities the number of receipts and their total. Cancelled receipts are left out.",

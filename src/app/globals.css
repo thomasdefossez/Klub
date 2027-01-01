@@ -340,7 +340,7 @@ h3{margin:0;font-size:16px;font-family:var(--fd)}
 .act-dot{width:12px;height:12px;flex:none;border:2px solid var(--ink);border-radius:50%;background:#fff}
 .act-dot.paywall_view,.act-dot.paywall_click,.act-dot.offer_view,.act-dot.checkout_start{background:var(--yel)}
 .act-dot.article_view,.act-dot.login{background:var(--bg)}
-.act-dot.subscribed,.act-dot.reactivated,.act-dot.payment_paid,.act-dot.email_delivered{background:var(--mint)}
+.act-dot.subscribed,.act-dot.reactivated,.act-dot.payment_paid,.act-dot.donation,.act-dot.donation_partial,.act-dot.email_delivered{background:var(--mint)}
 .act-dot.cancelled,.act-dot.payment_failed,.act-dot.email_bounced,.act-dot.email_soft_bounced,.act-dot.email_blocked,.act-dot.email_spam{background:var(--pink)}
 /* Accueil : entrée du texte, démo animée, prix. Tout part de l'état final : sans animation, la page est complète. */
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}

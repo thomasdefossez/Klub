@@ -219,7 +219,7 @@ export const PRIVACY: LegalDoc = {
             "vos questions à l’assistant et à l’équipe, si l’organisation propose ces services ;",
             "votre e-mail d’inscription à l’infolettre, avec la phrase acceptée, la date et la page. Il n’entre dans la liste qu’après votre confirmation ;",
             "si vous offrez un article à un ami : la date, une empreinte de l’article et le nombre d’amis qui l’ont ouvert. Si un abonné vous a offert un article : votre e-mail, comme pour l’infolettre, et une empreinte de cet e-mail, pour compter les lecteurs du lien et les abonnements qui suivent ;",
-            "si vous faites un don : son montant et sa date. Votre e-mail sert à vous remercier, puis reste chez Stripe : Klubo ne le garde pas. Si vous demandez un reçu fiscal : votre nom et votre adresse, que la loi oblige l’organisation à conserver.",
+            "si vous faites un don : son montant et sa date. Votre e-mail sert à vous remercier, puis reste chez Stripe : Klubo ne le garde pas. Si c’est celui de votre abonnement, l’organisation voit ce don sur votre fiche d’abonné. Si vous demandez un reçu fiscal : votre nom et votre adresse, que la loi oblige l’organisation à conserver.",
           ],
         },
         "Si vous n’êtes pas connecté, le nombre d’articles offerts déjà lus est gardé dans un cookie de votre navigateur, avec les articles qu’un abonné vous a offerts. Klubo n’en garde pas de copie.",
@@ -281,7 +281,7 @@ export const PRIVACY: LegalDoc = {
             ["Factures", "[[durée comptable légale à confirmer]]"],
           ],
         },
-        "Quand un abonné est anonymisé, son identité, son adresse, sa navigation et ses échanges sont effacés. Ses paiements restent, sans son nom.",
+        "Quand un abonné est anonymisé, son identité, son adresse, sa navigation et ses échanges sont effacés. Ses paiements et ses dons restent, sans son nom. Un reçu fiscal déjà établi est gardé, comme la loi le demande.",
       ],
     },
     {
