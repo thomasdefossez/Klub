@@ -151,7 +151,8 @@
   "paywall": "Paywall",
   "requests": "Richieste",
   "mailings": "Spedizioni",
-  "pass": "Pass"
+  "pass": "Pass",
+  "reports": "Report"
  },
  "dash": {
   "hello": "Ciao {name}! Ecco {brand}.",
@@ -2665,6 +2666,112 @@
    "category_detail": "Completa i dettagli richiesti.",
    "signer_name": "Inserisci il nome del firmatario.",
    "signer_role": "Inserisci la carica del firmatario."
+  }
+ },
+ "report": {
+  "lead": "Cosa dicono i tuoi numeri e le risposte alle tue domande.",
+  "saidTitle": "Cosa ricordare",
+  "saidNone": "L’analisi inizierà con i tuoi primi abbonati paganti.",
+  "say": {
+   "growth": {
+    "up": "Guadagni {amount} in più al mese{pct}",
+    "down": "Guadagni {amount} in meno al mese{pct}",
+    "flat": "I tuoi ricavi ricorrenti sono stabili",
+    "text": "In 30 giorni: {fresh, plural, =0 {nessun arrivo} one {# arrivo} other {# arrivi}}, {lost, plural, =0 {nessuna disdetta} one {# disdetta} other {# disdette}}."
+   },
+   "leaving": {
+    "title": "{n, plural, one {# abbonato sta per andarsene} other {# abbonati stanno per andarsene}}",
+    "text": "Disdetta già richiesta, accesso fino a 30 giorni al massimo. In gioco: {amount} al mese."
+   },
+   "churn": {
+    "title": "Il {rate} dei tuoi abbonati se n’è andato in 30 giorni",
+    "up": "È più dei 30 giorni precedenti.",
+    "down": "È meno dei 30 giorni precedenti.",
+    "flat": "È circa come nei 30 giorni precedenti.",
+    "stay": "Di questo passo, un abbonato resta circa {n, plural, one {# mese} other {# mesi}}."
+   },
+   "reason": {
+    "title": "Primo motivo di disdetta: {reason}",
+    "text": "{n} risposte su {of} negli ultimi 3 mesi."
+   },
+   "weight": {
+    "title": "«{offer}» porta il {pct} dei tuoi ricavi ricorrenti",
+    "text": "È l’offerta da curare per prima."
+   }
+  },
+  "metric": {
+   "mrr": "Ricavi ricorrenti al mese",
+   "subscribers": "Abbonati paganti",
+   "arpa": "Ricavi per abbonato",
+   "new": "Nuovi abbonati",
+   "cancelled": "Disdette",
+   "churn": "Tasso di disdetta",
+   "revenue": "Denaro incassato",
+   "failed": "Pagamenti non riusciti"
+  },
+  "help": {
+   "mrr": "L’annuale conta per un dodicesimo",
+   "subscribers": "Accessi gratuiti esclusi",
+   "arpa": "Media al mese",
+   "new": "Abbonati paganti arrivati",
+   "cancelled": "Abbonamenti terminati",
+   "churn": "Quota di abbonati andati via",
+   "revenue": "Pagamenti ricevuti",
+   "failed": "Ancora non pagati oggi"
+  },
+  "vs": "{d} in 30 giorni",
+  "was": "era {d} nei 30 giorni precedenti",
+  "same": "Come 30 giorni fa",
+  "noBefore": "Ancora nessun confronto",
+  "curveTitle": "Ricavi ricorrenti al mese",
+  "movesTitle": "Ricavi guadagnati e persi ogni mese",
+  "gained": "Arrivi",
+  "lost": "Disdette e pause",
+  "method": "Prezzi pagati dai tuoi abbonati, IVA inclusa. I mesi passati sono calcolati ai prezzi di oggi. Il mese di {month} è in corso.",
+  "ongoing": "Mese in corso",
+  "rest": "Altri",
+  "source": {
+   "checkout": "La tua pagina di abbonamento",
+   "import": "Ripresi da un altro strumento",
+   "manual": "Aggiunti a mano"
+  },
+  "client": {
+   "individual": "Privati",
+   "organization": "Organizzazioni"
+  },
+  "cardsTitle": "Le tue domande",
+  "cardsLead": "Ogni domanda diventa una scheda: un grafico sempre aggiornato e la sua analisi.",
+  "askLabel": "Cosa vuoi capire?",
+  "askEx": "Gli abbonati annuali se ne vanno meno?",
+  "ask": "Crea la scheda",
+  "idea": {
+   "plan": "Quale offerta rende di più?",
+   "why": "Perché i miei abbonati se ne vanno?",
+   "money": "Quanto ho incassato in 6 mesi?",
+   "arrivals": "Da dove arrivano i nuovi abbonati?"
+  },
+  "working": "Calcolo dei numeri e scrittura dell’analisi. Una decina di secondi.",
+  "today": "oggi",
+  "average": "media su {n} mesi",
+  "overMonths": "in {n} mesi",
+  "since": "{d} da {month}",
+  "against": "{d} a {month}, rispetto a {before}",
+  "rates": "{rate} a {month}, {was} a {before}",
+  "next": "Da fare:",
+  "written": "Analisi del {date}",
+  "noAnalysis": "Nessuna analisi: si vedono solo i numeri.",
+  "nothing": "Ancora niente da mostrare per questa domanda.",
+  "noCards": "Ancora nessuna scheda.",
+  "refresh": "Rifai l’analisi",
+  "refreshing": "Scrittura…",
+  "remove": "Elimina",
+  "err": {
+   "forbidden": "Il tuo ruolo non lo consente.",
+   "empty": "Scrivi prima una domanda.",
+   "impossible": "Questi numeri non permettono di rispondere. Prova con ricavi, abbonati, disdette, offerte o pagamenti.",
+   "full": "Hai 12 schede, il massimo. Eliminane una per aggiungerne un’altra.",
+   "quota": "Hai raggiunto le 100 analisi del mese. Ripartono il 1º.",
+   "unavailable": "L’analisi non è disponibile al momento. Riprova tra un attimo."
   }
  }
 }

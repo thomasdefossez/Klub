@@ -151,7 +151,8 @@
   "paywall": "Paywall",
   "requests": "Anfragen",
   "mailings": "Versand",
-  "pass": "Pass"
+  "pass": "Pass",
+  "reports": "Berichte"
  },
  "dash": {
   "hello": "Hallo {name}! Das ist {brand}.",
@@ -2665,6 +2666,112 @@
    "category_detail": "Ergänze die verlangten Angaben.",
    "signer_name": "Gib den Namen der unterzeichnenden Person ein.",
    "signer_role": "Gib die Funktion der unterzeichnenden Person ein."
+  }
+ },
+ "report": {
+  "lead": "Was deine Zahlen sagen, und die Antworten auf deine eigenen Fragen.",
+  "saidTitle": "Das Wichtigste",
+  "saidNone": "Die Analyse beginnt mit deinen ersten zahlenden Abonnenten.",
+  "say": {
+   "growth": {
+    "up": "Du verdienst {amount} mehr pro Monat{pct}",
+    "down": "Du verdienst {amount} weniger pro Monat{pct}",
+    "flat": "Dein wiederkehrender Umsatz ist stabil",
+    "text": "In 30 Tagen: {fresh, plural, =0 {keine Zugänge} one {# Zugang} other {# Zugänge}}, {lost, plural, =0 {keine Kündigungen} one {# Kündigung} other {# Kündigungen}}."
+   },
+   "leaving": {
+    "title": "{n, plural, one {# Abonnent ist kurz davor zu gehen} other {# Abonnenten sind kurz davor zu gehen}}",
+    "text": "Bereits gekündigt, der Zugang endet innerhalb von 30 Tagen. Es geht um {amount} pro Monat."
+   },
+   "churn": {
+    "title": "{rate} deiner Abonnenten sind in 30 Tagen gegangen",
+    "up": "Das ist mehr als in den 30 Tagen davor.",
+    "down": "Das ist weniger als in den 30 Tagen davor.",
+    "flat": "Das ist etwa so viel wie in den 30 Tagen davor.",
+    "stay": "In diesem Tempo bleibt ein Abonnent etwa {n, plural, one {# Monat} other {# Monate}}."
+   },
+   "reason": {
+    "title": "Häufigster Kündigungsgrund: {reason}",
+    "text": "{n} von {of} Antworten in den letzten 3 Monaten."
+   },
+   "weight": {
+    "title": "„{offer}“ bringt {pct} deines wiederkehrenden Umsatzes",
+    "text": "Um dieses Angebot solltest du dich zuerst kümmern."
+   }
+  },
+  "metric": {
+   "mrr": "Wiederkehrender Umsatz pro Monat",
+   "subscribers": "Zahlende Abonnenten",
+   "arpa": "Umsatz pro Abonnent",
+   "new": "Neue Abonnenten",
+   "cancelled": "Kündigungen",
+   "churn": "Kündigungsrate",
+   "revenue": "Eingenommenes Geld",
+   "failed": "Fehlgeschlagene Zahlungen"
+  },
+  "help": {
+   "mrr": "Jahresabos zählen zu einem Zwölftel",
+   "subscribers": "Ohne kostenlose Zugänge",
+   "arpa": "Durchschnitt pro Monat",
+   "new": "Neu hinzugekommene zahlende Abonnenten",
+   "cancelled": "Beendete Abos",
+   "churn": "Anteil der Abonnenten, die gegangen sind",
+   "revenue": "Erhaltene Zahlungen",
+   "failed": "Bis heute unbezahlt"
+  },
+  "vs": "{d} in 30 Tagen",
+  "was": "zuvor {d} in 30 Tagen",
+  "same": "Wie vor 30 Tagen",
+  "noBefore": "Noch kein Vergleich möglich",
+  "curveTitle": "Wiederkehrender Umsatz pro Monat",
+  "movesTitle": "Gewonnener und verlorener Umsatz pro Monat",
+  "gained": "Zugänge",
+  "lost": "Kündigungen und Pausen",
+  "method": "Preise deiner Abonnenten inkl. MwSt. Vergangene Monate sind mit den heutigen Preisen berechnet. {month} läuft noch.",
+  "ongoing": "Laufender Monat",
+  "rest": "Andere",
+  "source": {
+   "checkout": "Deine Abo-Seite",
+   "import": "Aus einem anderen Tool übernommen",
+   "manual": "Von Hand hinzugefügt"
+  },
+  "client": {
+   "individual": "Privatpersonen",
+   "organization": "Organisationen"
+  },
+  "cardsTitle": "Deine Fragen",
+  "cardsLead": "Jede Frage wird zu einer Karte: ein stets aktuelles Diagramm und seine Analyse.",
+  "askLabel": "Was möchtest du verstehen?",
+  "askEx": "Kündigen meine Jahresabonnenten seltener?",
+  "ask": "Karte erstellen",
+  "idea": {
+   "plan": "Welches Angebot bringt am meisten ein?",
+   "why": "Warum gehen meine Abonnenten?",
+   "money": "Wie viel habe ich in 6 Monaten eingenommen?",
+   "arrivals": "Woher kommen meine neuen Abonnenten?"
+  },
+  "working": "Deine Zahlen werden berechnet und die Analyse geschrieben. Etwa zehn Sekunden.",
+  "today": "heute",
+  "average": "Durchschnitt über {n} Monate",
+  "overMonths": "über {n} Monate",
+  "since": "{d} seit {month}",
+  "against": "{d} im {month} gegenüber {before}",
+  "rates": "{rate} im {month}, {was} im {before}",
+  "next": "Nächster Schritt:",
+  "written": "Analyse vom {date}",
+  "noAnalysis": "Keine Analyse: Es werden nur die Zahlen gezeigt.",
+  "nothing": "Zu dieser Frage gibt es noch nichts zu zeigen.",
+  "noCards": "Noch keine Karten.",
+  "refresh": "Analyse erneuern",
+  "refreshing": "Wird geschrieben…",
+  "remove": "Löschen",
+  "err": {
+   "forbidden": "Deine Rolle erlaubt das nicht.",
+   "empty": "Schreibe zuerst eine Frage.",
+   "impossible": "Diese Zahlen können das nicht beantworten. Versuche es mit Umsatz, Abonnenten, Kündigungen, Angeboten oder Zahlungen.",
+   "full": "Du hast 12 Karten, das Maximum. Lösche eine, um eine neue hinzuzufügen.",
+   "quota": "Du hast die 100 Analysen dieses Monats erreicht. Ab dem 1. geht es weiter.",
+   "unavailable": "Die Analyse ist gerade nicht verfügbar. Versuche es gleich noch einmal."
   }
  }
 }

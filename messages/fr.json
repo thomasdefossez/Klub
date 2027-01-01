@@ -151,7 +151,8 @@
   "paywall": "Paywall",
   "requests": "Demandes",
   "mailings": "Envois",
-  "pass": "Pass"
+  "pass": "Pass",
+  "reports": "Reporting"
  },
  "dash": {
   "hello": "Salut {name} ! Voici {brand}.",
@@ -2665,6 +2666,112 @@
    "category_detail": "Complète la précision demandée.",
    "signer_name": "Saisis le nom du signataire.",
    "signer_role": "Saisis la fonction du signataire."
+  }
+ },
+ "report": {
+  "lead": "Ce que disent tes chiffres, et les réponses à tes propres questions.",
+  "saidTitle": "Ce qu’il faut retenir",
+  "saidNone": "L’analyse commencera avec tes premiers abonnés payants.",
+  "say": {
+   "growth": {
+    "up": "Tu gagnes {amount} de plus par mois{pct}",
+    "down": "Tu gagnes {amount} de moins par mois{pct}",
+    "flat": "Ton revenu récurrent est stable",
+    "text": "En 30 jours : {fresh, plural, =0 {aucune arrivée} one {# arrivée} other {# arrivées}}, {lost, plural, =0 {aucune résiliation} one {# résiliation} other {# résiliations}}."
+   },
+   "leaving": {
+    "title": "{n, plural, one {# abonné est sur le départ} other {# abonnés sont sur le départ}}",
+    "text": "Résiliation déjà demandée, accès terminé d’ici 30 jours. En jeu : {amount} par mois."
+   },
+   "churn": {
+    "title": "{rate} de tes abonnés sont partis en 30 jours",
+    "up": "C’est plus que les 30 jours d’avant.",
+    "down": "C’est moins que les 30 jours d’avant.",
+    "flat": "C’est à peu près comme les 30 jours d’avant.",
+    "stay": "À ce rythme, un abonné reste environ {n} mois."
+   },
+   "reason": {
+    "title": "Première raison de départ : {reason}",
+    "text": "{n} réponses sur {of} ces 3 derniers mois."
+   },
+   "weight": {
+    "title": "« {offer} » fait {pct} de ton revenu récurrent",
+    "text": "C’est l’offre à soigner en premier."
+   }
+  },
+  "metric": {
+   "mrr": "Revenu récurrent par mois",
+   "subscribers": "Abonnés payants",
+   "arpa": "Revenu par abonné",
+   "new": "Nouveaux abonnés",
+   "cancelled": "Résiliations",
+   "churn": "Taux de résiliation",
+   "revenue": "Argent encaissé",
+   "failed": "Paiements échoués"
+  },
+  "help": {
+   "mrr": "Un annuel compte pour un douzième",
+   "subscribers": "Sans les accès offerts",
+   "arpa": "Moyenne par mois",
+   "new": "Abonnés payants arrivés",
+   "cancelled": "Abonnements terminés",
+   "churn": "Part des abonnés partis",
+   "revenue": "Paiements reçus",
+   "failed": "Toujours impayés aujourd’hui"
+  },
+  "vs": "{d} en 30 jours",
+  "was": "contre {d} les 30 jours d’avant",
+  "same": "Comme il y a 30 jours",
+  "noBefore": "Pas encore de comparaison",
+  "curveTitle": "Revenu récurrent par mois",
+  "movesTitle": "Revenu gagné et perdu chaque mois",
+  "gained": "Arrivées",
+  "lost": "Départs et pauses",
+  "method": "Prix payés par tes abonnés, TVA comprise. Les mois passés sont calculés aux prix d’aujourd’hui. Le mois de {month} est en cours.",
+  "ongoing": "Mois en cours",
+  "rest": "Autres",
+  "source": {
+   "checkout": "Ta page d’abonnement",
+   "import": "Repris d’un autre outil",
+   "manual": "Ajoutés à la main"
+  },
+  "client": {
+   "individual": "Particuliers",
+   "organization": "Organisations"
+  },
+  "cardsTitle": "Tes questions",
+  "cardsLead": "Chaque question devient une carte : un graphique toujours à jour, et son analyse.",
+  "askLabel": "Qu’est-ce que tu veux comprendre ?",
+  "askEx": "Mes abonnés annuels partent-ils moins ?",
+  "ask": "Créer la carte",
+  "idea": {
+   "plan": "Quelle offre rapporte le plus ?",
+   "why": "Pourquoi mes abonnés partent-ils ?",
+   "money": "Combien j’ai encaissé sur 6 mois ?",
+   "arrivals": "D’où viennent mes nouveaux abonnés ?"
+  },
+  "working": "Calcul de tes chiffres et rédaction de l’analyse. Une dizaine de secondes.",
+  "today": "aujourd’hui",
+  "average": "moyenne sur {n} mois",
+  "overMonths": "sur {n} mois",
+  "since": "{d} depuis {month}",
+  "against": "{d} en {month}, par rapport à {before}",
+  "rates": "{rate} en {month}, {was} en {before}",
+  "next": "À faire :",
+  "written": "Analyse du {date}",
+  "noAnalysis": "Pas d’analyse : seuls les chiffres sont montrés.",
+  "nothing": "Rien à montrer pour l’instant sur cette question.",
+  "noCards": "Pas encore de carte.",
+  "refresh": "Refaire l’analyse",
+  "refreshing": "Rédaction…",
+  "remove": "Supprimer",
+  "err": {
+   "forbidden": "Ton rôle ne le permet pas.",
+   "empty": "Écris d’abord une question.",
+   "impossible": "Ces chiffres ne permettent pas d’y répondre. Essaie les revenus, les abonnés, les résiliations, les offres ou les paiements.",
+   "full": "Tu as 12 cartes, le maximum. Supprimes-en une pour en ajouter une autre.",
+   "quota": "Tu as atteint les 100 analyses du mois. Elles repartent le 1er.",
+   "unavailable": "L’analyse n’est pas disponible pour le moment. Réessaie dans un instant."
   }
  }
 }
