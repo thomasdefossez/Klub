@@ -23,6 +23,12 @@ export function parseAmount(raw: string): number | null {
   return cents > 0 && cents <= 100_000_000 ? cents : null;
 }
 
+/** Préfixe des numéros de facture : 2 à 8 lettres ou chiffres, une lettre d'abord. TEST est réservé au bac à sable. */
+export function parsePrefix(raw: string): string | null {
+  const v = raw.trim().toUpperCase();
+  return /^[A-Z][A-Z0-9]{1,7}$/.test(v) && v !== "TEST" ? v : null;
+}
+
 export function parseIban(raw: string): string | null {
   const s = raw.replace(/[\s\u00a0]/g, "").toUpperCase();
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return null;

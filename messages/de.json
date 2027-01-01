@@ -1969,6 +1969,7 @@
    "due": "Das Zahlungsdatum darf nicht in der Vergangenheit liegen.",
    "iban": "Prüfe deine IBAN.",
    "noIban": "Vor der ersten Rechnung gibt der Inhaber oder ein Admin die IBAN in Mein Konto ein.",
+   "prefix": "Ein anderer Klubo-Bereich desselben Unternehmens nutzt bereits dieselben Rechnungsnummern. Der Inhaber oder ein Admin muss in Mein Konto andere Buchstaben wählen.",
    "vat": "Wähle zuerst deinen MwSt.-Satz.",
    "busy": "Eine andere Rechnung wird gerade gesendet. Versuche es in zwei Minuten erneut.",
    "sent": "Diese Rechnung wurde bereits gesendet. Lade die Seite neu.",
@@ -1977,6 +1978,14 @@
    "link": "Die Verknüpfung mit Super PDP ist unterbrochen. Der Inhaber muss das Konto neu verknüpfen."
   },
   "ibanHelp": "Steht auf allen E-Rechnungen. Nur der Inhaber und Admins können sie ändern.",
+  "prefix": "Buchstaben am Anfang deiner Rechnungsnummern",
+  "prefixHelp": "Deine erste Rechnung wird {number}. Wähle Buchstaben, die du nicht schon auf anderswo erstellten Rechnungen nutzt. Nach der ersten echten Rechnung sind sie nicht mehr änderbar.",
+  "prefixSaved": "Buchstaben gespeichert.",
+  "prefixErr": {
+   "format": "Nutze 2 bis 8 Buchstaben oder Ziffern, ohne Umlaute und Leerzeichen, beginnend mit einem Buchstaben. TEST ist reserviert.",
+   "taken": "Ein anderer Klubo-Bereich desselben Unternehmens nutzt diese Buchstaben bereits. Wähle andere.",
+   "locked": "Seit deiner ersten echten Rechnung fest, damit die Nummern fortlaufend sind."
+  },
   "ibanSaved": "IBAN gespeichert.",
   "ibanFixed": "Vom Inhaber oder einem Admin in Mein Konto festgelegt."
  },

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildInvoice, frenchVat, isDay, nextStatus, parseAmount, parseEAddress, parseIban, splitAddress, vatCents } from "../src/lib/einvoice-rules.ts";
+import { buildInvoice, frenchVat, isDay, nextStatus, parseAmount, parseEAddress, parseIban, parsePrefix, splitAddress, vatCents } from "../src/lib/einvoice-rules.ts";
 
 test("montants : saisie française, arrondi de la TVA", () => {
   assert.equal(parseAmount("1 200,50 €"), 120050);
@@ -44,4 +44,10 @@ test("états : un accusé en retard n'efface pas la réponse du client", () => {
   assert.equal(nextStatus("disputed", "fr:205"), "accepted");
   assert.equal(nextStatus("paid", "fr:210"), "paid");
   assert.equal(nextStatus("sent", "ppf:validated"), "sent");
+});
+
+test("préfixe des numéros : 2 à 8 signes, une lettre d'abord, TEST réservé", () => {
+  assert.equal(parsePrefix(" monde "), "MONDE");
+  assert.equal(parsePrefix("LM2"), "LM2");
+  for (const bad of ["", "A", "TEST", "1AB", "A-B", "ÉCHO", "LA VIE", "TROPLONGG"]) assert.equal(parsePrefix(bad), null, bad);
 });

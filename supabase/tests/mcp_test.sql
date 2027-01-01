@@ -33,9 +33,9 @@ insert into public.subscriber_addresses(subscriber_id, tenant_id, line1, postcod
 insert into public.support_requests(tenant_id, subscriber_id, messages) values
  (:'ta', '00000000-0000-0000-0000-0000000041a1', '[{"q":"Où est ma facture ?","a":"Ici."}]'), (:'tb', '00000000-0000-0000-0000-0000000041b1', '[{"q":"secret de Max","a":"x"}]');
 update public.tenants set einvoice_iban = case when id = :'ta' then 'FR7630006000011234567890189' else 'FR7612345678901234567890123' end where id in (:'ta', :'tb');
-insert into public.einvoices(id, tenant_id, subscriber_id, sandbox, year, seq, buyer_name, total_cents, iban, issued_on, due_on, status, superpdp_id) values
- (gen_random_uuid(), :'ta', '00000000-0000-0000-0000-0000000041a1', false, 2026, 1, 'Univ A', 12000, 'FR7612345', '2026-01-01', '2026-02-01', 'sent', 4001),
- (gen_random_uuid(), :'tb', '00000000-0000-0000-0000-0000000041b1', false, 2026, 1, 'Client de Max', 5000, 'FR7699999', '2026-01-01', '2026-02-01', 'sent', 4002);
+insert into public.einvoices(id, tenant_id, subscriber_id, sandbox, year, seq, prefix, seller_number, buyer_name, total_cents, iban, issued_on, due_on, status, superpdp_id) values
+ (gen_random_uuid(), :'ta', '00000000-0000-0000-0000-0000000041a1', false, 2026, 1, 'UNI', '000000011', 'Univ A', 12000, 'FR7612345', '2026-01-01', '2026-02-01', 'sent', 4001),
+ (gen_random_uuid(), :'tb', '00000000-0000-0000-0000-0000000041b1', false, 2026, 1, 'MAX', '000000012', 'Client de Max', 5000, 'FR7699999', '2026-01-01', '2026-02-01', 'sent', 4002);
 
 -- M1. Coupé par défaut : aucun accord possible. Un membre en lecture seule ne peut pas l'allumer.
 select pg_temp.as_user('00000000-0000-0000-0000-0000000040a1');
