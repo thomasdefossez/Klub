@@ -48,10 +48,17 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 
 - **Paiement** : Stripe Checkout sur le compte du média, par carte, de 1 € à 1 000 €. Sans compte Stripe actif (Stancer ou PayPal seuls), le don ne s'affiche pas. Il est aussi caché sur le lien d'une offre réservée.
 - **But obligatoire** : Stripe exige qu'un don serve au but annoncé au donateur.
-- **Ce que garde Klubo** : montant, date et référence Stripe (`donations`), ni nom ni e-mail. Les dons ne comptent ni dans le revenu du tableau de bord, ni dans la facture Klubo du média.
-- **Impôts** : pas de TVA ajoutée, pas de reçu fiscal. À valider par le comptable de chaque média.
+- **Ce que garde Klubo** : montant, date et référence Stripe (`donations`), ni nom ni e-mail, sauf le nom et l'adresse d'un donateur qui demande un reçu fiscal. Les dons ne comptent ni dans le revenu du tableau de bord, ni dans la facture Klubo du média.
+- **Impôts** : pas de TVA ajoutée. À valider par le comptable de chaque média. Reçu fiscal : voir plus bas.
 - **Remboursements** : faits dans Stripe. Pour qu'ils soient déduits des totaux, le webhook des comptes connectés doit aussi écouter `charge.refunded`.
 - Pas encore de don mensuel.
+- **Reçu fiscal**, au choix du média (`donation_settings.receipt`) :
+  - `none`, au départ : la page dit qu'aucun reçu n'est envoyé.
+  - `partner` : lien vers la collecte d'un organisme habilité (J'aime l'info, Presse et Pluralisme…), qui encaisse et délivre le reçu. Klubo n'y touche pas.
+  - `own` : le média déclare en avoir le droit (`receipt_issuers` : qui, quand, identité, signature ; une ligne par version, jamais modifiée). Klubo ne vérifie pas ce droit. Le donateur coche « Je veux un reçu fiscal », Stripe demande nom et adresse, puis le reçu PDF part avec le merci.
+  - Registre (`donation_receipts`) : une suite par année, sans trou. Remboursement : reçu annulé, et remplacé par le numéro suivant si une partie du don est gardée. `sync_receipt` est le seul endroit qui émet ou annule. Effacé six ans après l'année du reçu (cron `pauses`). Avec Stripe en mode test, les reçus sont des spécimens, effacés au passage en réel.
+  - PDF refait à la demande (`src/lib/receipt-pdf.ts`, `pdf-lib`), mentions du modèle 2041-RD pour un particulier. Pas de reçu pour une entreprise (autre modèle). Les lettres hors alphabet latin sont remplacées.
+  - Migration `20270101000091_donation_receipts.sql` à appliquer **avant** de déployer : sans elle, les dons disparaissent de la page publique et de « Ma page ».
 - Migration `20270101000090_donations.sql` à appliquer **avant** de déployer le code. Sans elle, la section n'apparaît pas et la page publique ne change pas.
 
 ## « Prêt à lancer ? »

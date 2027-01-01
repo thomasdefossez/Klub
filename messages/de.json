@@ -560,7 +560,8 @@
    "other": "Anderer Betrag in Euro",
    "give": "Spenden",
    "giveAmount": "{amount} spenden",
-   "note": "Einmalige Zahlung, ohne Verpflichtung. Eine Spende ist kein Abo. Mit dieser Spende wird keine Spendenbescheinigung verschickt.",
+   "note": "Einmalige Zahlung, ohne Verpflichtung. Eine Spende ist kein Abo.",
+   "noReceipt": "Mit dieser Spende wird keine Spendenbescheinigung verschickt.",
    "line": "Spende an {brand}",
    "thanksTitle": "Vielen Dank!",
    "thanksLead": "Ihre Spende an {brand} ist unterwegs.",
@@ -568,7 +569,15 @@
    "err": {
     "amount": "Wählen Sie einen Betrag zwischen 1 € und 1.000 €.",
     "unavailable": "Spenden sind gerade nicht möglich.",
-    "failed": "Etwas ist schiefgelaufen, es wurde nichts abgebucht. Bitte versuchen Sie es erneut."
+    "failed": "Etwas ist schiefgelaufen, es wurde nichts abgebucht. Bitte versuchen Sie es erneut.",
+    "receipt": "Spendenbescheinigungen werden hier nicht mehr angeboten. Es wurde nichts abgebucht. Sie können weiterhin ohne Bescheinigung spenden."
+   },
+   "receipt": {
+    "ask": "Ich möchte eine französische Spendenbescheinigung",
+    "help": "Für Spenden von Privatpersonen. Name und Adresse werden beim Bezahlen abgefragt, und {brand} muss sie sechs Jahre aufbewahren.",
+    "want": "Möchten Sie eine Spendenbescheinigung?",
+    "partner": "Spenden Sie stattdessen auf der Seite von {name}: Diese Organisation stellt sie aus und schickt sie Ihnen.",
+    "partnerLink": "Über {name} spenden"
    }
   }
  },
@@ -800,7 +809,15 @@
    "title": "Vielen Dank!",
    "body": "Wir haben Ihre Spende über {amount} erhalten. Das ganze Team von {brand} dankt Ihnen.",
    "tax": "Es ist eine einmalige Zahlung: Es wird nichts weiter abgebucht. Diese Nachricht ist keine Spendenbescheinigung.",
-   "cta": "Zu unserer Seite"
+   "cta": "Zu unserer Seite",
+   "receipt": "Es ist eine einmalige Zahlung: Es wird nichts weiter abgebucht. Ihre Spendenbescheinigung Nr. {number} ist angehängt: Bewahren Sie sie für Ihre Steuererklärung auf."
+  },
+  "receiptCancelled": {
+   "subject": "Ihre Spendenbescheinigung Nr. {number} ist ungültig",
+   "title": "Ihre Spende wurde erstattet",
+   "body": "{brand} hat Ihre Spende ganz oder teilweise erstattet. Ihre Spendenbescheinigung Nr. {number} ist nicht mehr gültig: Verwenden Sie sie nicht für Ihre Steuererklärung.",
+   "replaced": "Die neue Bescheinigung Nr. {number} über den einbehaltenen Betrag ist angehängt.",
+   "none": "Es gibt keine Ersatzbescheinigung."
   }
  },
  "rem": {
@@ -2177,7 +2194,9 @@
    "cancelled": "Kündigung",
    "ended": "Abo-Ende",
    "offered": "Geschenkter Zugang",
-   "donated": "Spende"
+   "donated": "Spende",
+   "donatedReceipt": "Spende mit Bescheinigung",
+   "receiptCancelled": "Bescheinigung ungültig"
   },
   "when": {
    "offered": "Wird gesendet, wenn du jemandem einen Zugang schenkst.",
@@ -2188,7 +2207,9 @@
    "reminder3": "Wird 12 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",
    "cancelled": "Wird gesendet, wenn ein Abonnent in seinem Bereich kündigt.",
    "ended": "Wird gesendet, wenn das Abo endet.",
-   "donated": "Wird nach einer Spende gesendet, wenn Spenden aktiviert sind."
+   "donated": "Wird nach einer Spende gesendet, wenn Spenden aktiviert sind.",
+   "donatedReceipt": "Wird nach einer Spende mit Bescheinigung gesendet, wenn du welche ausstellst. Das PDF ist angehängt.",
+   "receiptCancelled": "Wird gesendet, wenn du eine Spende mit Bescheinigung erstattest."
   },
   "remindersOff": "Deine Erinnerungen sind aus: Diese E-Mail wird nicht gesendet. Du kannst sie unter Abonnenten einschalten.",
   "send": "Test an mich senden",
@@ -2528,15 +2549,96 @@
   "saved": "Gespeichert.",
   "link": "Dein Spendenlink",
   "linkHelp": "Für das Ende deiner Artikel oder deinen Newsletter.",
-  "received": "Erhalten",
+  "received": "Erhaltene Spenden",
   "month": "Diesen Monat ({n})",
   "year": "In 12 Monaten ({n})",
   "donors": "Klubo speichert nur Beträge und Daten. Die E-Mails der Spender und Erstattungen findest du in deinem Stripe-Konto.",
   "taxTitle": "Steuern",
-  "tax": "Klubo fügt Spenden keine Mehrwertsteuer hinzu und stellt keine Spendenbescheinigungen aus. Kläre beides mit deinem Steuerberater, bevor du Spenden aktivierst.",
+  "tax": "Klubo berechnet keine MwSt. auf Spenden. Kläre das und wer für dich Spendenbescheinigungen ausstellen darf mit deinem Steuerberater, bevor du Spenden öffnest.",
   "err": {
    "purpose": "Gib an, wofür das Geld verwendet wird.",
    "amounts": "Gib drei verschiedene Beträge zwischen 1 € und 1.000 € ein."
+  }
+ },
+ "receipt": {
+  "title": "Spendenbescheinigung",
+  "mode": {
+   "none": "Keine Bescheinigung",
+   "partner": "Über eine berechtigte Organisation",
+   "own": "Durch uns, wir sind berechtigt"
+  },
+  "help": {
+   "none": "Deine Seite weist vor der Spende darauf hin.",
+   "partner": "Für die meisten Presseunternehmen. Wer eine Bescheinigung möchte, spendet auf der Seite dieser Organisation, die das Geld einzieht und sie ausstellt.",
+   "own": "Für gemeinnützige Vereine. Klubo erstellt die nummerierte PDF-Bescheinigung und schickt sie per E-Mail."
+  },
+  "partnerHelp": "Deine eigene Spendenseite bei dieser Organisation.",
+  "warn": "Wer ohne Berechtigung eine Bescheinigung ausstellt, riskiert ein Bußgeld. Frage im Zweifel zuerst das französische Finanzamt: Dafür gibt es das Verfahren „rescrit mécénat“.",
+  "f": {
+   "partner_name": "Name der Organisation",
+   "partner_url": "Link zu deiner Seite dort",
+   "legal_name": "Offizieller Name",
+   "identifier": "SIREN- oder RNA-Nummer",
+   "address": "Adresse",
+   "postcode": "PLZ",
+   "city": "Ort",
+   "object": "Zweck laut Satzung",
+   "category": "Status",
+   "category_detail": "Angaben",
+   "signer_name": "Name der unterzeichnenden Person",
+   "signer_role": "Funktion",
+   "signature": "Bild der Unterschrift"
+  },
+  "signatureHelp": "PNG oder JPEG, höchstens 200 KB. Erscheint auf jeder Bescheinigung.",
+  "signatureKept": "Leer lassen, um die aktuelle zu behalten. PNG oder JPEG, höchstens 200 KB.",
+  "cat": {
+   "oig": "Gemeinnützige Organisation",
+   "rup": "Als gemeinnützig staatlich anerkannt",
+   "other": "Andere"
+  },
+  "detail": {
+   "rup": "Datum des Dekrets und der Veröffentlichung",
+   "other": "Welche, im Wortlaut des Steuerformulars"
+  },
+  "confirm": "Ich bestätige, dass unsere Organisation Spendenbescheinigungen ausstellen darf (Artikel 200 des französischen Steuergesetzbuchs) und dass Spender keine Gegenleistung erhalten.",
+  "saved": "Gespeichert.",
+  "register": "Verzeichnis der Bescheinigungen",
+  "registerHelp": "Die letzten {n}. Eine ungültige Bescheinigung behält ihre Nummer. Die Datei enthält alle: Speichere sie jedes Jahr.",
+  "download": "Bescheinigung {number} herunterladen",
+  "export": "Verzeichnis herunterladen",
+  "state": "Status",
+  "isCancelled": "ungültig",
+  "isSent": "gesendet",
+  "notSent": "E-Mail nicht gesendet",
+  "test": "Test",
+  "donors": "Bei Spenden mit Bescheinigung speichert Klubo Name und Adresse, wie gesetzlich verlangt. Sonst nur Betrag und Datum.",
+  "declare": "Zu melden",
+  "declareYear": "{year} ({n, plural, one {# Bescheinigung} other {# Bescheinigungen}})",
+  "declareHelp": "Jedes Jahr musst du dem Finanzamt Anzahl und Summe der Bescheinigungen melden. Ungültige zählen nicht.",
+  "csv": {
+   "number": "Nummer",
+   "donor": "Spender",
+   "address": "Adresse",
+   "amount": "Betrag",
+   "paid": "Gespendet am",
+   "issued": "Ausgestellt am",
+   "cancelled": "Ungültig seit",
+   "ref": "Stripe-Zahlung",
+   "test": "Test"
+  },
+  "err": {
+   "partner": "Gib den Namen der Organisation und einen Link ein, der mit https:// beginnt.",
+   "confirm": "Bestätige, dass du Bescheinigungen ausstellen darfst.",
+   "signature": "Füge eine Unterschrift als PNG oder JPEG hinzu, höchstens 200 KB.",
+   "legal_name": "Gib den offiziellen Namen deiner Organisation ein.",
+   "identifier": "Diese SIREN- oder RNA-Nummer ist ungültig.",
+   "address": "Gib die Adresse deiner Organisation ein.",
+   "postcode": "Gib eine fünfstellige PLZ ein.",
+   "city": "Gib den Ort ein.",
+   "object": "Gib den Zweck deiner Organisation ein.",
+   "category_detail": "Ergänze die verlangten Angaben.",
+   "signer_name": "Gib den Namen der unterzeichnenden Person ein.",
+   "signer_role": "Gib die Funktion der unterzeichnenden Person ein."
   }
  }
 }

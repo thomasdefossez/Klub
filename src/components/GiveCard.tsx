@@ -8,7 +8,7 @@ import { euros } from "@/lib/offers";
 import { Submit } from "@/components/Submit";
 
 /** Don ponctuel sur la page publique : trois montants proposés ou un montant libre, puis Stripe. */
-export function GiveCard({ slug, brand, purpose, amounts }: { slug: string; brand: string; purpose: string; amounts: number[] }) {
+export function GiveCard({ slug, brand, purpose, amounts, own, partner }: { slug: string; brand: string; purpose: string; amounts: number[]; own: boolean; partner: { name: string; url: string } | null }) {
   const t = useTranslations("pub.give");
   const locale = useLocale() as Locale;
   const [state, action] = useActionState(startDonation, undefined);
@@ -34,10 +34,23 @@ export function GiveCard({ slug, brand, purpose, amounts }: { slug: string; bran
           ))}
         </fieldset>
         <label className="f">{t("other")}<input type="text" name="other" inputMode="decimal" maxLength={8} autoComplete="off" value={other} onChange={(e) => setOther(e.target.value)} /></label>
+        {own && (
+          <label className="pub-receipt">
+            <input type="checkbox" name="receipt" />
+            <span><b>{t("receipt.ask")}</b><br />{t("receipt.help", { brand })}</span>
+          </label>
+        )}
         {state?.error && <p className="msg err" role="alert">{t(`err.${state.error}`)}</p>}
         <Submit className="pub-btn">{cents === null ? t("give") : t("giveAmount", { amount: money(cents) })}</Submit>
       </form>
-      <p className="s">{t("note")}</p>
+      <p className="s">{t("note")}{!own && ` ${t("noReceipt")}`}</p>
+      {partner && (
+        <div className="pub-partner">
+          <b>{t("receipt.want")}</b>
+          <p>{t("receipt.partner", { name: partner.name })}</p>
+          <a className="pub-link" href={partner.url} rel="noopener noreferrer">{t("receipt.partnerLink", { name: partner.name })}</a>
+        </div>
+      )}
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { BRAND_DEFAULT, HEX, logoUrl } from "@/lib/brand";
 import { brandEmailHtml } from "@/lib/email";
 import { env } from "@/lib/env";
 import { isPeriod } from "@/lib/offers";
+import { receiptNumber } from "@/lib/receipt-rules";
 import { intlLocale, type Locale } from "@/i18n/routing";
 
 // Contenu des e-mails aux abonnés. Les vrais envois et l'aperçu de « Ma page » passent tous par ici :
@@ -98,13 +99,26 @@ export function offeredMail(t: T, o: { brand: string; page: string; email: strin
 }
 
 /** Merci après un don. Le reçu de paiement, lui, vient de Stripe. */
-export function donatedMail(t: T, o: { brand: string; page: string; amount: string }): MailContent {
+/** `receipt` : numéro du reçu fiscal joint, absent si le donateur n'en a pas demandé. */
+export function donatedMail(t: T, o: { brand: string; page: string; amount: string; receipt?: string | null }): MailContent {
   return {
     subject: t("donated.subject", { brand: o.brand }),
     title: t("donated.title"),
-    paragraphs: [t("donated.body", { amount: o.amount, brand: o.brand }), t("donated.tax")],
+    paragraphs: [t("donated.body", { amount: o.amount, brand: o.brand }), o.receipt ? t("donated.receipt", { number: o.receipt }) : t("donated.tax")],
     cta: { label: t("donated.cta"), url: o.page },
     footer: o.brand, // « votre abonnement » serait faux
+  };
+}
+
+/** Don remboursé : le reçu `old` ne vaut plus rien. `receipt` : numéro de son remplaçant joint, si une partie du don a été gardée. */
+export function receiptCancelledMail(t: T, o: { brand: string; page: string; old: { year: number; seq: number }; receipt: string | null }): MailContent {
+  const number = receiptNumber(o.old);
+  return {
+    subject: t("receiptCancelled.subject", { number }),
+    title: t("receiptCancelled.title"),
+    paragraphs: [t("receiptCancelled.body", { number, brand: o.brand }), o.receipt ? t("receiptCancelled.replaced", { number: o.receipt }) : t("receiptCancelled.none")],
+    cta: { label: t("donated.cta"), url: o.page },
+    footer: o.brand,
   };
 }
 

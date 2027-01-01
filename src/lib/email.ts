@@ -36,7 +36,7 @@ export const emailConfigured = () => emailIssues().length === 0;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-type Mail = { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string; /** ligne de subscriber_emails, rendue par le service avec la remise */ id?: string };
+type Mail = { to: string; replyTo?: string; fromName: string; subject: string; text: string; html: string; /** contenu en base64 */ attachment?: { name: string; content: string }; /** ligne de subscriber_emails, rendue par le service avec la remise */ id?: string };
 
 export async function sendEmail(opts: Mail) {
   if (!emailConfigured()) throw new Error("email not configured");
@@ -55,6 +55,7 @@ async function viaResend(opts: Mail) {
       subject: opts.subject,
       text: opts.text,
       html: opts.html,
+      ...(opts.attachment ? { attachments: [{ filename: opts.attachment.name, content: opts.attachment.content }] } : {}),
     }),
     signal: AbortSignal.timeout(8000),
   });
@@ -83,6 +84,7 @@ async function viaBrevo(opts: Mail) {
       subject: opts.subject,
       textContent: opts.text,
       htmlContent: opts.html,
+      ...(opts.attachment ? { attachment: [opts.attachment] } : {}),
     }),
     signal: AbortSignal.timeout(8000),
   });

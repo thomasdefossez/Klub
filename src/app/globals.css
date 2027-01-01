@@ -602,3 +602,7 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 .pub-amounts .pub-chip:has(input:focus-visible){outline:3px solid var(--a);outline-offset:2px}
 .pub-card{scroll-margin-top:16px}
 .don-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:8px}.don-amounts input{width:100%;min-width:0}
+.pub-receipt{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}.pub-receipt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--a)}
+.pub-partner{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1.5px solid color-mix(in srgb,var(--txt) 16%,transparent)}
+.receipt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start}.receipt-grid input{width:100%;min-width:0}
+.receipt-city{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px}
