@@ -14,11 +14,15 @@ export async function PayerCard({ subscriberId, tenantId, payerId, name, org, lo
   const t = await getTranslations({ locale });
   const supabase = await createClient();
   if (!payerId) {
-    const { data } = await supabase.from("payers").select("id, name").eq("tenant_id", tenantId).order("name").limit(500);
+    const [{ data }, { data: linked }] = await Promise.all([
+      supabase.from("payers").select("id, name").eq("tenant_id", tenantId).order("name").limit(500),
+      org ? Promise.resolve({ data: null }) : supabase.from("superpdp_connections").select("tenant_id").eq("tenant_id", tenantId).maybeSingle(),
+    ]);
     return (
       <section className="box">
         <h2>{t("payer.title")}</h2>
         <p style={{ margin: 0 }}>{t("payer.self", { name })}</p>
+        {linked && <p className="hint" style={{ margin: 0 }}>{t("einv.needsPayer")}</p>}
         {org && <><p className="hint" style={{ margin: 0 }}>{t("company.orgHelp")}</p><CompanyForm id={subscriberId} initial={org} /></>}
         <details>
           <summary>{t("payer.other")}</summary>
