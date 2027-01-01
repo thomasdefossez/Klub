@@ -90,12 +90,16 @@ function hexes(css: string): string[] {
   }
   return out;
 }
-const SYSTEM_FONTS = /^(inherit|initial|unset|revert|serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[\w-]+|-apple-system|blinkmacsystemfont|segoe ui|emoji|math)$/i;
+const SYSTEM_FONTS = /^(inherit|initial|unset|revert|serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[\w-]+|-apple-system|blinkmacsystemfont|segoe ui|sfmono-regular|emoji|math)$/i;
 
 /** Ce que les styles d'une page disent d'elle : couleurs, boutons, polices, angles. Jamais un texte de la page. Null si rien n'est lisible. */
 export function siteStyle(html: string, css: string): SiteStyle | null {
   const colors = new Map<string, number>(), buttons = new Map<string, number>(), fonts = new Map<string, number>(), corners = new Map<string, number>();
   for (const hex of hexes(css)) if (!SHARED.has(hex)) add(colors, hex);
+  // Beaucoup de sites nomment leurs couleurs (--jaune: #FFE047) : le fond d'un bouton peut être l'un de ces noms.
+  const named = new Map<string, string>();
+  for (const [, name, value] of css.matchAll(/(--[\w-]{1,60})\s{0,3}:([^;{}]{1,80})/g)) if (!named.has(name)) named.set(name, value);
+  const resolved = (v: string) => [1, 2, 3].reduce((x) => x.replace(/var\(\s{0,3}(--[\w-]{1,60})/g, (all, name) => ` ${named.get(name) ?? ""} `).slice(0, 1000), v);
   for (const rule of css.split("}")) {
     const at = rule.lastIndexOf("{");
     if (at < 0) continue;
@@ -109,7 +113,7 @@ export function siteStyle(html: string, css: string): SiteStyle | null {
         // Un nom de police court et ordinaire, ou rien : il part dans la question posée à l'IA.
         if (/^[a-z][a-z0-9 _-]{1,39}$/i.test(name) && !SYSTEM_FONTS.test(name) && !/icon|awesome|glyph|swiper|slick/i.test(name)) add(fonts, name);
       } else if (button && /^background(-color)?$/.test(prop)) {
-        for (const hex of hexes(value)) if (!SHARED.has(hex)) add(buttons, hex);
+        for (const hex of hexes(resolved(value)).slice(0, 1)) if (!SHARED.has(hex)) add(buttons, hex);
       } else if (button && prop === "border-radius" && /^\d{0,4}(\.\d{1,3})?(px|r?em|%)?$/.test(value) && value) add(corners, value);
     }
   }
@@ -118,7 +122,7 @@ export function siteStyle(html: string, css: string): SiteStyle | null {
   // Les vraies couleurs d'abord : blancs, noirs et gris sont partout.
   const all = top(colors, colors.size);
   const list = [...new Set([...all.filter(vivid).slice(0, 8), ...said, ...all.filter((h) => !vivid(h)).slice(0, 5)])];
-  return list.some(vivid) || fonts.size ? { colors: list, buttons: top(buttons, 4), fonts: top(fonts, 4), corners: top(corners, 3) } : null;
+  return list.some(vivid) || fonts.size ? { colors: list, buttons: top(buttons, buttons.size).sort((a, b) => Number(vivid(b)) - Number(vivid(a))).slice(0, 4), fonts: top(fonts, 4), corners: top(corners, 3) } : null;
 }
 
 /** La couleur relevée la plus proche : l'IA choisit parmi les vraies, elle n'en invente pas. */

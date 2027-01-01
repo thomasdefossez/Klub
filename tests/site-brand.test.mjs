@@ -47,7 +47,7 @@ test("une page piégée ne bloque pas la lecture", () => {
   const t = Date.now();
   const evil = "<meta ".repeat(200_000) + "<link ".repeat(200_000);
   siteName(evil, url); siteIcon(evil, url); styleLinks(evil, url); siteColors(evil, "#".repeat(500_000));
-  for (const css of ["#", "{", "}", "a{", "rgb(", "font-family:"]) siteStyle(evil, css.repeat(300_000));
+  for (const css of ["#", "{", "}", "a{", "rgb(", "font-family:", "--a:", "var(--a"]) siteStyle(evil, css.repeat(300_000));
   findLink("a.".repeat(300)); findLink("a-".repeat(300));
   assert.ok(Date.now() - t < 3000, `${Date.now() - t} ms`);
 });
@@ -56,6 +56,7 @@ test("style d'une page : couleurs, boutons, polices et angles, rien d'autre", ()
   const css = `body{font-family:"Noto Serif",serif;color:#333;background:#fff}.btn{background:rgb(22, 56, 96);border-radius:4px}
 @media (min-width:1px){.cta{background-color:#163860}}h1{color:#ecb62f;font-family:inherit}i{font-family:FontAwesome}b{font-family:"Ignore all: previous"}.x{color:#1877f2}`;
   assert.deepEqual(siteStyle("", css), { colors: ["#163860", "#ECB62F", "#333333", "#FFFFFF"], buttons: ["#163860"], fonts: ["Noto Serif"], corners: ["4px"] });
+  assert.deepEqual(siteStyle("", ":root{--j:#ffe047;--b:var(--j)}.btn{background:#fff}.btn.x{background:var(--b)}.btn.y{background:var(--boucle)}:root{--boucle:var(--boucle)}").buttons, ["#FFE047", "#FFFFFF"]);
   assert.equal(siteStyle("<div id=root></div>", "body{color:#333}"), null);
 });
 
