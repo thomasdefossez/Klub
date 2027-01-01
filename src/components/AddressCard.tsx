@@ -17,10 +17,10 @@ const TAG: Record<AddressStatus, string> = { ok: "active", review: "pending", no
 
 /** Porteur ou poste, avec l'option Portage. Rien si l'abonné n'a pas le papier. */
 async function Delivery({ subscriberId, tenantId, locale }: { subscriberId: string; tenantId: string; locale: Locale }) {
-  if (!(await canDeliver(tenantId, "manager"))) return null;
   const supabase = await createClient();
-  const [t, all, { data, error }, offer] = await Promise.all([getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle(),
+  const [open, t, all, { data, error }, offer] = await Promise.all([canDeliver(tenantId, "manager"), getTranslations({ locale, namespace: "delivery" }), getCarriers(tenantId), supabase.rpc("delivery_of", { p_subscriber: subscriberId }).maybeSingle(),
     supabase.from("subscribers").select("offers(print_by)").eq("id", subscriberId).eq("tenant_id", tenantId).maybeSingle()]);
+  if (!open) return null;
   if (offer.error) throw new Error(`delivery offer: ${offer.error.code}`);
   if (error) throw new Error(`delivery of: ${error.code}`);
   const by = (offer.data?.offers as unknown as { print_by: string } | null)?.print_by;
@@ -36,12 +36,15 @@ async function Delivery({ subscriberId, tenantId, locale }: { subscriberId: stri
 
 // Adresse postale d'un abonné : saisie, version normalisée, distribuable ou non. Rien sans l'option « Envois papier ».
 export async function AddressCard({ subscriberId, tenantId, locale, edit, name }: { subscriberId: string; tenantId: string; locale: Locale; edit: boolean; /** prénom et nom, utilisés sur l'enveloppe à défaut d'un autre destinataire */ name: string }) {
-  if (!(await hasOption(tenantId, "print"))) return null;
-  const t = await getTranslations({ locale, namespace: "addr" });
   const supabase = await createClient();
-  const { data } = await supabase.from("subscriber_addresses")
-    .select("recipient, line1, line2, postcode, city, country, status, reason, std_line1, std_postcode, std_city, insee")
-    .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).maybeSingle();
+  const [open, t, { data }] = await Promise.all([
+    hasOption(tenantId, "print"),
+    getTranslations({ locale, namespace: "addr" }),
+    supabase.from("subscriber_addresses")
+      .select("recipient, line1, line2, postcode, city, country, status, reason, std_line1, std_postcode, std_city, insee")
+      .eq("subscriber_id", subscriberId).eq("tenant_id", tenantId).maybeSingle(),
+  ]);
+  if (!open) return null;
   const a = data as AddressRow | null;
   const country = a && a.country !== "FR" ? new Intl.DisplayNames([locale], { type: "region" }).of(a.country) : null;
   // Sans proposition de la base, une adresse confirmée à la main est présentée telle que saisie

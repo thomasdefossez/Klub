@@ -30,6 +30,7 @@
   "errorTitle": "Cette page n’a pas pu se charger.",
   "errorLead": "Rien n’est perdu. Réessaie dans un instant.",
   "retry": "Réessayer",
+  "loading": "Chargement…",
   "notFound": "Cette page n’existe pas.",
   "notFoundLead": "Le lien est peut-être ancien, ou l’élément a été supprimé.",
   "perMonth": "/ mois"

@@ -2,7 +2,8 @@ import { getRequestConfig } from "next-intl/server";
 import { defaultLocale, isLocale, type Locale } from "./routing";
 
 // Libellés : fichiers messages/*.json comme base, surchargés par la table ui_messages (modifiable sans redéploiement).
-// Cache mémoire d'une minute par langue ; si la base ne répond pas, on garde les fichiers.
+// Cache mémoire d'une minute par langue, puis cache partagé de Next : passé la minute, la version connue s'affiche tout de suite
+// et la nouvelle est lue en arrière-plan. Si la base ne répond pas, on garde les fichiers.
 type Tree = { [k: string]: string | Tree };
 const TTL = 60_000;
 const cache = new Map<Locale, { at: number; rows: [string, string][] }>();
@@ -15,8 +16,9 @@ async function dbRows(locale: Locale): Promise<[string, string][]> {
   if (!url || !key) return [];
   try {
     const res = await fetch(`${url}/rest/v1/ui_messages?select=key,value&locale=eq.${locale}&limit=5000`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-      cache: "no-store",
+      // Le déploiement fait partie de la clé du cache : une nouvelle version ne reprend jamais les textes de la précédente
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "x-klubo-deploy": process.env.VERCEL_DEPLOYMENT_ID ?? "local" },
+      next: { revalidate: TTL / 1000 },
       signal: AbortSignal.timeout(1500),
     });
     if (!res.ok) throw new Error(String(res.status));

@@ -4,12 +4,12 @@ import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { CatalogOption, Charge, OptionKey, TenantOption } from "@/lib/options-rules";
 
-/** L'option est-elle ouverte chez ce média (comprise, payée ou offerte) ? À vérifier côté serveur avant chaque usage. */
-export async function hasOption(tenantId: string, key: OptionKey): Promise<boolean> {
+/** L'option est-elle ouverte chez ce média (comprise, payée ou offerte) ? À vérifier côté serveur avant chaque usage. Lu une seule fois par affichage. */
+export const hasOption = cache(async (tenantId: string, key: OptionKey): Promise<boolean> => {
   const { data, error } = await adminClient().rpc("has_option", { p_tenant: tenantId, p_option: key } as never);
   if (error) throw new Error(`has_option: ${error.code}`);
   return data === true;
-}
+});
 
 export const getCatalog = cache(async (): Promise<CatalogOption[]> => {
   const supabase = await createClient();

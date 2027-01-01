@@ -30,6 +30,7 @@
   "errorTitle": "We couldn’t load this page.",
   "errorLead": "Nothing is lost. Try again in a moment.",
   "retry": "Try again",
+  "loading": "Loading…",
   "notFound": "This page doesn’t exist.",
   "notFoundLead": "The link may be old, or the item was deleted.",
   "perMonth": "/ month"
