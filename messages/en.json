@@ -2113,14 +2113,14 @@
   "ruleEqual": "The price is shared equally between the media.",
   "ruleNothing": "If they read nothing in the month, everything is shared equally.",
   "ruleKlubo": "Klubo keeps {pct} of your share, excluding VAT.",
+  "ruleSeller": "Klubo sells the pass and collects the money. You invoice Klubo for the rest, plus {vat} VAT.",
   "example": "What one reader brings you each month",
   "ex": {
    "onlyMe": "if they read only you",
    "everyone": "if they read everyone equally",
    "onlyOthers": "if they read only the others"
   },
-  "exampleHelp": "Excluding VAT, after Klubo’s share, with {n} media in the pass and your {vat} VAT rate. Bank fees are not included.",
-  "exampleNoVat": "Excluding VAT, after Klubo’s share, with {n} media in the pass and VAT at {vat}, as you haven’t chosen your rate yet (Plans tab). Bank fees are not included.",
+  "exampleHelp": "Excluding VAT, after Klubo’s share, with {n} media in the pass. Bank fees are not included.",
   "shares": "Your shares",
   "col": {
    "month": "Month",
@@ -2156,7 +2156,7 @@
   "emailsNone": "None yet.",
   "err": {
    "changed": "The rules have just changed. Read them again before you answer.",
-   "vat": "First choose your VAT rate in the Plans tab: your share depends on it.",
+   "vat": "The pass is only for media sold at 2.1% VAT, recognised as press by the CPPAP. If yours is, set this rate in the Plans tab.",
    "site": "This address isn’t valid. It should look like www.yourmedia.com.",
    "left": "You are leaving this pass. Klubo has to invite you again.",
    "failed": "Your answer wasn’t saved. Reload the page and try again."

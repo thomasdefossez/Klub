@@ -2113,14 +2113,14 @@
   "ruleEqual": "Il prezzo è diviso in parti uguali tra i media.",
   "ruleNothing": "Se nel mese non ha letto nulla, tutto è diviso in parti uguali.",
   "ruleKlubo": "Klubo trattiene il {pct} della tua quota, IVA esclusa.",
+  "ruleSeller": "Klubo vende il pass e incassa. Tu gli fatturi il resto, più IVA al {vat}.",
   "example": "Quanto ti porta un lettore al mese",
   "ex": {
    "onlyMe": "se legge solo te",
    "everyone": "se legge tutti allo stesso modo",
    "onlyOthers": "se legge solo gli altri"
   },
-  "exampleHelp": "IVA esclusa, tolta la quota di Klubo, con {n} media nel pass e la tua IVA al {vat}. Le spese bancarie non sono incluse.",
-  "exampleNoVat": "IVA esclusa, tolta la quota di Klubo, con {n} media nel pass e IVA al {vat}, perché non hai ancora scelto la tua (scheda Offerte). Le spese bancarie non sono incluse.",
+  "exampleHelp": "IVA esclusa, tolta la quota di Klubo, con {n} media nel pass. Le spese bancarie non sono incluse.",
   "shares": "Le tue quote",
   "col": {
    "month": "Mese",
@@ -2156,7 +2156,7 @@
   "emailsNone": "Nessuno per ora.",
   "err": {
    "changed": "Le regole sono appena cambiate. Rileggile prima di rispondere.",
-   "vat": "Scegli prima la tua IVA nella scheda Offerte: la tua quota ne dipende.",
+   "vat": "Il pass è riservato ai media venduti con IVA al 2,1%, riconosciuti dalla CPPAP. Se è il tuo caso, imposta questa aliquota nella scheda Offerte.",
    "site": "Questo indirizzo non è valido. Deve somigliare a www.ilmedia.it.",
    "left": "Stai uscendo da questo pass. Serve un nuovo invito di Klubo.",
    "failed": "La tua risposta non è stata salvata. Ricarica la pagina e riprova."

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/routing";
 import { canEditSubscribers, requireTenant, type Role } from "@/lib/dal";
 import { getMediaPasses, getPassEmails, getPassShares, type MediaPass } from "@/lib/pass";
-import { passExamples } from "@/lib/pass-rules";
+import { PASS_VAT_BPS, passExamples } from "@/lib/pass-rules";
 import { createClient } from "@/lib/supabase/server";
 import { PassAnswer, PassLeave } from "@/components/PassForms";
 
@@ -43,7 +43,8 @@ async function PassSheet({ p, tenantId, role, vat, locale }: { p: MediaPass; ten
   const pct = (v: number) => f.number(v / 100, { style: "percent", maximumFractionDigits: 1 });
   const date = (d: string) => f.dateTime(new Date(d), { dateStyle: "long", timeZone: "Europe/Paris" });
   const members = Math.max(2, p.others.length + 1);
-  const ex = passExamples(p, members, vat ?? 2000);
+  const ex = passExamples(p, members);
+  const vatRate = pct(PASS_VAT_BPS / 100);
   const split = p.equal_percent === 0 ? t("ruleRead") : p.equal_percent === 100 ? t("ruleEqual") : t("ruleSplit", { pct: pct(p.equal_percent) });
   const owner = role === "owner";
   const answer = p.state === "invited" || p.state === "changed" || p.state === "declined";
@@ -56,12 +57,13 @@ async function PassSheet({ p, tenantId, role, vat, locale }: { p: MediaPass; ten
             <li>{t("rulePrice", { price: eur(p.price_cents) })}</li>
             <li>{split} {p.equal_percent < 100 && t("ruleNothing")}</li>
             <li>{t("ruleKlubo", { pct: pct(p.commission_bps / 100) })}</li>
+            <li>{t("ruleSeller", { vat: vatRate })}</li>
           </ul>
           <h3>{t("example")}</h3>
           <div className="facts">
             {(["onlyMe", "everyone", "onlyOthers"] as const).map((k) => <div className="fact" key={k}><b>{eur(ex[k])}</b><span className="s">{t(`ex.${k}`)}</span></div>)}
           </div>
-          <p className="hint">{t(vat === null ? "exampleNoVat" : "exampleHelp", { n: members, vat: pct((vat ?? 2000) / 100) })}</p>
+          <p className="hint">{t("exampleHelp", { n: members })}</p>
         </section>
         {shares.length > 0 && (
           <section className="box">
@@ -91,6 +93,7 @@ async function PassSheet({ p, tenantId, role, vat, locale }: { p: MediaPass; ten
         <section className="box" style={answer ? { background: "var(--cream)" } : undefined}>
           <h2>{t(answer ? "yourAnswer" : "yourPlace")}</h2>
           <p>{p.others.length ? t("others", { names: f.list(p.others) }) : t("alone")}</p>
+          {answer && vat !== PASS_VAT_BPS && <p className="note">{t("err.vat")}</p>}
           {answer ? (
             owner ? <PassAnswer id={p.id} version={p.version} site={p.site_url ?? ""} canDecline={p.state === "invited"} /> : <p className="note">{t("ownerOnly")}</p>
           ) : p.state === "left" ? <p>{t("leftHelp")}</p> : (

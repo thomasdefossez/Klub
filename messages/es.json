@@ -2113,14 +2113,14 @@
   "ruleEqual": "El precio se reparte a partes iguales entre los medios.",
   "ruleNothing": "Si no ha leído nada en el mes, todo se reparte a partes iguales.",
   "ruleKlubo": "Klubo se queda con el {pct} de tu parte, sin IVA.",
+  "ruleSeller": "Klubo vende el pase y cobra. Tú le facturas el resto, más un IVA del {vat}.",
   "example": "Lo que te aporta un lector al mes",
   "ex": {
    "onlyMe": "si solo te lee a ti",
    "everyone": "si lee a todos por igual",
    "onlyOthers": "si solo lee a los demás"
   },
-  "exampleHelp": "Sin IVA, descontada la parte de Klubo, con {n} medios en el pase y tu IVA del {vat}. Las comisiones bancarias no están incluidas.",
-  "exampleNoVat": "Sin IVA, descontada la parte de Klubo, con {n} medios en el pase y un IVA del {vat}, porque aún no has elegido el tuyo (pestaña Ofertas). Las comisiones bancarias no están incluidas.",
+  "exampleHelp": "Sin IVA, descontada la parte de Klubo, con {n} medios en el pase. Las comisiones bancarias no están incluidas.",
   "shares": "Tus partes",
   "col": {
    "month": "Mes",
@@ -2156,7 +2156,7 @@
   "emailsNone": "Ninguno por ahora.",
   "err": {
    "changed": "Las reglas acaban de cambiar. Vuelve a leerlas antes de responder.",
-   "vat": "Elige primero tu IVA en la pestaña Ofertas: tu parte depende de ello.",
+   "vat": "El pase está reservado a los medios vendidos con un IVA del 2,1 %, reconocidos por la CPPAP. Si es tu caso, elige este tipo en la pestaña Ofertas.",
    "site": "Esta dirección no es válida. Debe parecerse a www.elmedio.es.",
    "left": "Estás dejando este pase. Klubo tiene que invitarte de nuevo.",
    "failed": "Tu respuesta no se ha guardado. Recarga la página e inténtalo de nuevo."
