@@ -2545,6 +2545,16 @@
  "donate": {
   "title": "Donations",
   "lead": "Let your readers give you what they want, once, without subscribing. The money goes straight to your Stripe account.",
+  "row": "One-off donation",
+  "rowPrice": "{a}, {b}, {c} or the amount of their choice, once",
+  "rowOff": "Your readers support you once, without subscribing.",
+  "tag": {
+   "on": "Open",
+   "wait": "Waiting for Stripe",
+   "off": "Off"
+  },
+  "setup": "Offer donations",
+  "see": "View",
   "needStripe": "Donations go through Stripe: they will appear on your page once your Stripe account can take payments.",
   "enable": "Offer donations on my page",
   "purpose": "What will the money be used for?",

@@ -2545,6 +2545,16 @@
  "donate": {
   "title": "Las donaciones",
   "lead": "Deja que tus lectores te den lo que quieran, una vez, sin suscribirse. El dinero llega directamente a tu cuenta de Stripe.",
+  "row": "Donación puntual",
+  "rowPrice": "{a}, {b}, {c} o el importe que elijan, una sola vez",
+  "rowOff": "Tus lectores te apoyan una vez, sin suscribirse.",
+  "tag": {
+   "on": "Abierta",
+   "wait": "A la espera de Stripe",
+   "off": "Desactivada"
+  },
+  "setup": "Ofrecer donaciones",
+  "see": "Ver",
   "needStripe": "Las donaciones pasan por Stripe: aparecerán en tu página cuando tu cuenta de Stripe pueda cobrar.",
   "enable": "Ofrecer donaciones en mi página",
   "purpose": "¿Para qué servirá el dinero?",

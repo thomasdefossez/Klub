@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { intlLocale, isLocale } from "@/i18n/routing";
 import { setOfferActive } from "@/lib/actions/offers";
 import { canEditOffers, requireTenant } from "@/lib/dal";
+import { DONATION_COLUMNS, DONATION_DEFAULT, type DonationSettings } from "@/lib/donation-rules";
 import { euros, OFFER_COLUMNS, PER, PERIODS, type Offer } from "@/lib/offers";
 import { hasOption } from "@/lib/options";
 import { subscribeUrl } from "@/lib/paywall-config";
+import { stripeLive } from "@/lib/server-env";
 import { createClient } from "@/lib/supabase/server";
 import { CopyLink } from "@/components/CopyLink";
 import { Submit } from "@/components/Submit";
@@ -20,16 +22,20 @@ export default async function Offers({ params, searchParams }: { params: Promise
   const { tenant, role } = await requireTenant(locale);
   const t = await getTranslations({ locale });
   const supabase = await createClient();
-  const [{ data }, { data: tax }, print, delivery] = await Promise.all([
+  const [{ data }, { data: tax }, print, delivery, { data: gift }, { data: acc }] = await Promise.all([
     supabase.from("offers").select(OFFER_COLUMNS).eq("tenant_id", tenant.id).in("kind", PERIODS).order("active", { ascending: false }).order("created_at").order("kind"),
     supabase.from("tenants").select("vat_bps").eq("id", tenant.id).maybeSingle(),
     hasOption(tenant.id, "print"),
     hasOption(tenant.id, "delivery"),
+    supabase.from("donation_settings").select(DONATION_COLUMNS).eq("tenant_id", tenant.id).maybeSingle(),
+    supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
   ]);
   const offers = (data ?? []) as Offer[];
   const edit = canEditOffers(role);
   const page = `/${locale}/app/offers`;
-  const base = offers.some((o) => o.active && o.link_only) ? await subscribeUrl({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale) : "";
+  const don = (gift as DonationSettings | null) ?? DONATION_DEFAULT;
+  const donTag = !don.enabled ? "off" : (acc as { charges_enabled: boolean } | null)?.charges_enabled ? "on" : "wait";
+  const base = donTag === "on" || offers.some((o) => o.active && o.link_only) ? await subscribeUrl({ tenantId: tenant.id, name: tenant.name, slug: tenant.slug }, locale) : "";
   const money = (c: number) => euros(intlLocale[locale], c);
   const priceLine = (o: Offer) => {
     const normal = `${money(o.price_cents)} ${t(PER[o.kind])}`;
@@ -79,6 +85,18 @@ export default async function Offers({ params, searchParams }: { params: Promise
               </section>
             );
           })}
+          {/* Le don se règle comme une offre, mais n'est ni un abonnement ni un prix : sa ligne ferme la liste */}
+          <section className={`offer-row ${donTag === "off" ? "off" : ""}`} aria-label={t("donate.row")}>
+            <div>
+              <div className="row"><h2>{t("donate.row")}</h2><span className={`tag ${donTag === "on" ? "active" : donTag === "wait" ? "pending" : ""}`}>{t(`donate.tag.${donTag}`)}</span></div>
+              <p>{don.enabled ? t("donate.rowPrice", { a: money(don.amounts[0]), b: money(don.amounts[1]), c: money(don.amounts[2]) }) : t("donate.rowOff")}</p>
+              {donTag === "wait" && <p className="s">{t("donate.needStripe")}</p>}
+            </div>
+            <div className="row">
+              {donTag === "on" && <CopyLink url={`${base}#don`} label={t("offers.copyLink")} done={t("offers.copied")} />}
+              <Link className="ghost" href={`${page}/donation`} aria-label={`${t(!edit ? "donate.see" : don.enabled ? "offers.edit" : "donate.setup")}, ${t("donate.row")}`}>{t(!edit ? "donate.see" : don.enabled ? "offers.edit" : "donate.setup")}</Link>
+            </div>
+          </section>
         </div>
         <div className="side">
           <VatForm vat={tax?.vat_bps ?? null} canEdit={edit} />

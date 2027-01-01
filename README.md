@@ -44,7 +44,7 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
 
 ## Dons
 
-« Ma page », section Les dons : un lecteur donne une fois, sans s'abonner, sur la page publique du média (`#don`). Éteint au départ. Règles dans `src/lib/donation-rules.ts`.
+Onglet Offres, ligne « Don ponctuel » puis page `/app/offers/donation` : un lecteur donne une fois, sans s'abonner, sur la page publique du média (`#don`). Éteint au départ. Règles dans `src/lib/donation-rules.ts`.
 
 - **Paiement** : Stripe Checkout sur le compte du média, par carte, de 1 € à 1 000 €. Sans compte Stripe actif (Stancer ou PayPal seuls), le don ne s'affiche pas. Il est aussi caché sur le lien d'une offre réservée.
 - **But obligatoire** : Stripe exige qu'un don serve au but annoncé au donateur.
@@ -58,7 +58,7 @@ Onglet Offres (`/app/offers`) : le média crée autant d'offres qu'il veut, à p
   - `own` : le média déclare en avoir le droit (`receipt_issuers` : qui, quand, identité, signature ; une ligne par version, jamais modifiée). Klubo ne vérifie pas ce droit. Le donateur coche « Je veux un reçu fiscal », Stripe demande nom et adresse, puis le reçu PDF part avec le merci.
   - Registre (`donation_receipts`) : une suite par année, sans trou. Remboursement : reçu annulé, et remplacé par le numéro suivant si une partie du don est gardée. `sync_receipt` est le seul endroit qui émet ou annule. Effacé six ans après l'année du reçu (cron `pauses`). Avec Stripe en mode test, les reçus sont des spécimens, effacés au passage en réel.
   - PDF refait à la demande (`src/lib/receipt-pdf.ts`, `pdf-lib`), mentions du modèle 2041-RD pour un particulier. Pas de reçu pour une entreprise (autre modèle). Les lettres hors alphabet latin sont remplacées.
-  - Migration `20270101000091_donation_receipts.sql` à appliquer **avant** de déployer : sans elle, les dons disparaissent de la page publique et de « Ma page ».
+  - Migration `20270101000091_donation_receipts.sql` à appliquer **avant** de déployer : sans elle, les dons disparaissent de la page publique et de leur page de réglage.
 - Migration `20270101000092_donation_subscriber.sql` à appliquer **avant** de déployer : sans elle, un don payé n'est plus noté.
 - Migration `20270101000090_donations.sql` à appliquer **avant** de déployer le code. Sans elle, la section n'apparaît pas et la page publique ne change pas.
 

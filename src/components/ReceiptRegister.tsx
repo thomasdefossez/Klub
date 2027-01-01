@@ -13,7 +13,7 @@ export async function ReceiptRegister({ rows, locale }: { rows: RegisterRow[]; l
   const day = new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: "medium", timeZone: "Europe/Paris" });
   return (
     <div className="box">
-      <h3>{t("register")}</h3>
+      <h2>{t("register")}</h2>
       <p className="s">{t("registerHelp", { n: REGISTER_SHOWN })}</p>
       <div className="legal-table" tabIndex={0} role="group" aria-label={t("register")}>
         <table>
