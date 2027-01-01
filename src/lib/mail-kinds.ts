@@ -1,5 +1,5 @@
 // E-mails montrés dans « Ma page » (partagé serveur / navigateur).
-export const SAMPLE_KINDS = ["welcome", "failed", "reminder1", "reminder2", "reminder3", "cancelled", "ended", "offered"] as const;
+export const SAMPLE_KINDS = ["welcome", "failed", "reminder1", "reminder2", "reminder3", "cancelled", "ended", "offered", "donated"] as const;
 export type SampleKind = (typeof SAMPLE_KINDS)[number];
 export const isSampleKind = (v: unknown): v is SampleKind => (SAMPLE_KINDS as readonly unknown[]).includes(v);
 export type MailPreview = { kind: SampleKind; subject: string; html: string };

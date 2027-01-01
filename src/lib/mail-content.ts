@@ -97,6 +97,17 @@ export function offeredMail(t: T, o: { brand: string; page: string; email: strin
   };
 }
 
+/** Merci après un don. Le reçu de paiement, lui, vient de Stripe. */
+export function donatedMail(t: T, o: { brand: string; page: string; amount: string }): MailContent {
+  return {
+    subject: t("donated.subject", { brand: o.brand }),
+    title: t("donated.title"),
+    paragraphs: [t("donated.body", { amount: o.amount, brand: o.brand }), t("donated.tax")],
+    cta: { label: t("donated.cta"), url: o.page },
+    footer: o.brand, // « votre abonnement » serait faux
+  };
+}
+
 export function endedMail(t: T, o: { brand: string; page: string }): MailContent {
   return { subject: t("ended.subject", { brand: o.brand }), title: t("ended.title"), paragraphs: [t("ended.body", { brand: o.brand })], cta: { label: t("ended.cta"), url: o.page }, footer: t("footer", { brand: o.brand }) };
 }

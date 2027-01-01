@@ -687,6 +687,23 @@
    "waitingTitle": "Pagamento in corso",
    "waiting": "Attendiamo la conferma del pagamento. Riceverai un’email appena l’abbonamento sarà attivo.",
    "failed": "Il pagamento non è andato a buon fine e non è stato addebitato nulla. Puoi riprovare."
+  },
+  "give": {
+   "title": "Sostieni {brand}",
+   "amount": "Importo della tua donazione",
+   "other": "Un altro importo, in euro",
+   "give": "Fai una donazione",
+   "giveAmount": "Dona {amount}",
+   "note": "Pagamento unico, senza impegno. Una donazione non è un abbonamento. Con questa donazione non viene inviata alcuna ricevuta fiscale.",
+   "line": "Donazione a {brand}",
+   "thanksTitle": "Grazie!",
+   "thanksLead": "La tua donazione a {brand} è stata inviata.",
+   "back": "Torna alla pagina",
+   "err": {
+    "amount": "Scegli un importo tra 1 € e 1.000 €.",
+    "unavailable": "Le donazioni non sono disponibili al momento.",
+    "failed": "Si è verificato un errore, nessun addebito. Riprova."
+   }
   }
  },
  "brand": {
@@ -896,6 +913,13 @@
    "soonSubject": "Il tuo abbonamento a {brand} riprende presto",
    "soonTitle": "La tua pausa sta per finire",
    "soon": "Il tuo abbonamento a {brand} riprende il {date}, con il prossimo pagamento."
+  },
+  "donated": {
+   "subject": "Grazie per la tua donazione a {brand}",
+   "title": "Grazie!",
+   "body": "Abbiamo ricevuto la tua donazione di {amount}. Tutto il team di {brand} ti ringrazia.",
+   "tax": "È un pagamento unico: non verrà addebitato altro. Questo messaggio non è una ricevuta fiscale.",
+   "cta": "Vedi la nostra pagina"
   }
  },
  "rem": {
@@ -2073,7 +2097,8 @@
    "reminder3": "Promemoria 3",
    "cancelled": "Disdetta",
    "ended": "Fine abbonamento",
-   "offered": "Accesso offerto"
+   "offered": "Accesso offerto",
+   "donated": "Donazione"
   },
   "when": {
    "offered": "Inviata quando offri un accesso a una persona.",
@@ -2083,7 +2108,8 @@
    "reminder2": "Inviata 7 giorni dopo il rifiuto, se non è stato pagato.",
    "reminder3": "Inviata 12 giorni dopo il rifiuto, se non è stato pagato.",
    "cancelled": "Inviata quando un abbonato disdice dalla sua area.",
-   "ended": "Inviata quando l’abbonamento termina."
+   "ended": "Inviata quando l’abbonamento termina.",
+   "donated": "Inviata dopo una donazione, se le donazioni sono aperte."
   },
   "remindersOff": "I tuoi promemoria sono disattivati: questa email non parte. Puoi attivarli in Abbonati.",
   "send": "Inviami una prova",
@@ -2407,6 +2433,31 @@
    "done": "Non riceverai più il consiglio del lunedì.",
    "badTitle": "Questo link non funziona",
    "bad": "Disattiva questa e-mail in Il mio account, alla voce «Consiglio del lunedì»."
+  }
+ },
+ "donate": {
+  "title": "Le donazioni",
+  "lead": "Lascia che i lettori ti donino quanto vogliono, una volta, senza abbonarsi. Il denaro arriva direttamente sul tuo conto Stripe.",
+  "needStripe": "Le donazioni passano da Stripe: appariranno sulla tua pagina quando il tuo conto Stripe potrà incassare.",
+  "enable": "Proponi la donazione sulla mia pagina",
+  "purpose": "A cosa servirà il denaro?",
+  "purposeExample": "La tua donazione finanzia le nostre inchieste locali, che richiedono settimane di lavoro.",
+  "purposeHelp": "Mostrato così ai tuoi lettori. Sii preciso e rispettalo: Stripe richiede che le donazioni servano allo scopo annunciato.",
+  "amounts": "Tre importi proposti, in euro",
+  "amountN": "Importo {n}",
+  "amountsHelp": "Il lettore può anche scrivere il proprio importo, da 1 € a 1.000 €.",
+  "saved": "Salvato.",
+  "link": "Il tuo link per le donazioni",
+  "linkHelp": "Da mettere alla fine dei tuoi articoli o nella newsletter.",
+  "received": "Ricevute",
+  "month": "Questo mese ({n})",
+  "year": "Su 12 mesi ({n})",
+  "donors": "Klubo conserva solo importi e date. Le email dei donatori e i rimborsi sono nel tuo conto Stripe.",
+  "taxTitle": "Imposte",
+  "tax": "Klubo non aggiunge IVA alle donazioni e non emette ricevute fiscali. Verifica i due punti con il tuo commercialista prima di aprire le donazioni.",
+  "err": {
+   "purpose": "Indica a cosa servirà il denaro.",
+   "amounts": "Inserisci tre importi diversi, tra 1 € e 1.000 €."
   }
  }
 }

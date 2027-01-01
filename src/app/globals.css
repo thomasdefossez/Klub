@@ -544,3 +544,11 @@ a.chip{text-decoration:none}a.chip[aria-current=true]{background:var(--ink);colo
 .imp-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start}
 .imp-sample{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .imp-table{min-width:560px;font-size:14px}
+/* Dons : page publique et réglage dans « Ma page » */
+.pub-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}
+.pub-amounts .pub-chip{position:relative;justify-content:center;min-height:52px;font-size:17px}
+.pub-amounts input{position:absolute;opacity:0;pointer-events:none}
+.pub-amounts .pub-chip:has(input:checked){background:var(--txt);color:var(--bgc);border-color:var(--txt)}
+.pub-amounts .pub-chip:has(input:focus-visible){outline:3px solid var(--a);outline-offset:2px}
+.pub-card{scroll-margin-top:16px}
+.don-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:8px}.don-amounts input{width:100%;min-width:0}

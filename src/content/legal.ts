@@ -81,6 +81,7 @@ export const TERMS: LegalDoc = {
       blocks: [
         "Les paiements passent par Stripe ou, au choix du Client, par Stancer et, si le Client l’ajoute, par PayPal, sur les comptes que le Client y a ouverts. L’argent des Abonnés va directement sur ces comptes : Klubo ne l’encaisse pas et ne prélève pas de commission dessus.",
         "Le Client accepte les conditions de ces prestataires et paie leurs frais. Pour PayPal et Stancer, il confie à Klubo les clés de son compte, que Klubo n’utilise que pour ses abonnements ; il peut les retirer. Avec Stancer, Klubo demande chaque échéance pour le compte du Client. Les remboursements, les litiges et les paiements refusés relèvent de sa relation avec ces prestataires et avec ses Abonnés.",
+        "Si le Client propose le don sur sa page, il annonce à quoi l’argent servira et s’y tient. Il répond du traitement fiscal des dons : Klubo n’émet pas de reçu fiscal.",
       ],
     },
     {
@@ -217,7 +218,8 @@ export const PRIVACY: LegalDoc = {
             "quand vous êtes reconnu comme abonné : les articles lus, les paywalls affichés, vos connexions et le site d’où vous venez (son nom de domaine seulement) ;",
             "vos questions à l’assistant et à l’équipe, si l’organisation propose ces services ;",
             "votre e-mail d’inscription à l’infolettre, avec la phrase acceptée, la date et la page. Il n’entre dans la liste qu’après votre confirmation ;",
-            "si vous offrez un article à un ami : la date, une empreinte de l’article et le nombre d’amis qui l’ont ouvert. Si un abonné vous a offert un article : votre e-mail, comme pour l’infolettre, et une empreinte de cet e-mail, pour compter les lecteurs du lien et les abonnements qui suivent.",
+            "si vous offrez un article à un ami : la date, une empreinte de l’article et le nombre d’amis qui l’ont ouvert. Si un abonné vous a offert un article : votre e-mail, comme pour l’infolettre, et une empreinte de cet e-mail, pour compter les lecteurs du lien et les abonnements qui suivent ;",
+            "si vous faites un don : son montant et sa date. Votre e-mail sert à vous remercier, puis reste chez Stripe : Klubo ne le garde pas.",
           ],
         },
         "Si vous n’êtes pas connecté, le nombre d’articles offerts déjà lus est gardé dans un cookie de votre navigateur, avec les articles qu’un abonné vous a offerts. Klubo n’en garde pas de copie.",
