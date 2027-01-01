@@ -5,6 +5,8 @@ import { canEditOffers, canEditSubscribers, getMembership, requireUser } from "@
 import { defaultLocale, isLocale } from "@/i18n/routing";
 import { paywallSettingsSchema } from "@/lib/paywall-settings";
 import { createClient } from "@/lib/supabase/server";
+import type { InstallSeen } from "@/lib/install";
+import { installSeen } from "@/lib/install-seen";
 import { newSecretKey, normEmail, sha256 } from "@/lib/paywall";
 
 export type SecretState = { secret?: string; error?: "forbidden" | "genericError" } | undefined;
@@ -26,6 +28,16 @@ export async function generateSecret(_: SecretState, fd: FormData): Promise<Secr
   await db.from("audit_log").insert({ tenant_id: m.tenant.id, actor: (await requireUser(locale)).id, action: "paywall.secret" } as never);
   revalidatePath(`/${locale}/app/paywall`);
   return { secret };
+}
+
+/** Bouton « Vérifier » de l'assistant d'installation. Lecture seule, pour son propre média. `null` : vérification impossible. */
+export async function checkInstall(): Promise<InstallSeen | null> {
+  const m = await getMembership();
+  if (!m) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("paywall_keys").select("secret_created_at").eq("tenant_id", m.tenant.id).maybeSingle();
+  if (error) return null;
+  return installSeen(m.tenant.id, (data as { secret_created_at: string | null } | null)?.secret_created_at ?? null);
 }
 
 export type SettingsState = { ok?: true; error?: "forbidden" | "fixFields" | "genericError" } | undefined;
