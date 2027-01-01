@@ -28,3 +28,14 @@ test("l'économie de l'annuel ne compare que ce qui est comparable", () => {
   assert.equal(yearlySaving([y]), 0);
   assert.equal(yearlySaving([m, { ...y, price_cents: 12000 }]), 0);
 });
+
+test("mises en page : offres de même nom réunies, durées dans l'ordre, sans offre perdue", async () => {
+  const { groupOffers, periodsOf } = await import("../src/lib/offers.ts");
+  const o = (id, name, kind) => ({ id, name, kind });
+  const list = [o(1, "Premium", "year"), o(2, "Essentiel", "month"), o(3, "premium ", "month"), o(4, null, "year"), o(5, "Premium", "month")];
+  const g = groupOffers(list);
+  assert.deepEqual(g.map((x) => [x.name, x.offers.map((y) => y.id)]), [["Premium", [3, 5, 1]], ["Essentiel", [2]], [null, [4]]]);
+  assert.equal(g.flatMap((x) => x.offers).length, list.length);
+  assert.deepEqual(periodsOf(list), ["month", "year"]);
+  assert.deepEqual(groupOffers([]), []);
+});

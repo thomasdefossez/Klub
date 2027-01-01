@@ -17,7 +17,7 @@ import { stripeLive } from "@/lib/server-env";
 import { stancerOpen, stancerStatus } from "@/lib/stancer";
 import { createClient } from "@/lib/supabase/server";
 import { LangSwitch } from "@/components/LangSwitch";
-import { PubOffer } from "@/components/PubOffer";
+import { PubIntro, PubOffers } from "@/components/PubOffers";
 import { PubShell } from "@/components/PubShell";
 import { PrintCard } from "@/components/ReaderPrint";
 import { CancelRecap, planLabel, ReaderInvoices, SubCard, SwitchRecap, type Demo } from "@/components/ReaderScreens";
@@ -43,7 +43,7 @@ export default async function ReaderWalk({ params, searchParams }: Props) {
   const t = await getTranslations({ locale });
   const supabase = await createClient();
   const [{ data: look }, { data: rows, error }, { data: acc }, paper, paypal, stancer] = await Promise.all([
-    supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
+    supabase.from("brand_settings").select("primary_color, accent_color, bg_color, font, corners, layout, headline, tagline, logo_path").eq("tenant_id", tenant.id).maybeSingle(),
     supabase.from("offers").select(OFFER_COLUMNS).eq("tenant_id", tenant.id).eq("active", true).eq("link_only", false).in("kind", PERIODS).gt("price_cents", 0).order("created_at").order("kind"),
     supabase.from("stripe_accounts").select("charges_enabled").eq("tenant_id", tenant.id).eq("livemode", stripeLive()).maybeSingle(),
     hasOption(tenant.id, "print"),
@@ -122,16 +122,17 @@ export default async function ReaderWalk({ params, searchParams }: Props) {
     const save = yearlySaving(offers);
     return shell(
       <>
-        <h1>{brand.headline || t("pub.title", { brand: tenant.name })}</h1>
-        <p className="lead">{brand.tagline || t("pub.lead")}</p>
-        <div className="pub-offers">
-          {offers.map((o) => (
-            <PubOffer key={o.id} offer={{ ...o, print: paper && o.print }} save={save}>
+        <PubIntro layout={brand.layout} title={brand.headline || t("pub.title", { brand: tenant.name })} lead={brand.tagline || t("pub.lead")} />
+        <PubOffers
+          layout={brand.layout}
+          save={save}
+          items={offers.map((o) => ({ id: o.id, offer: { ...o, print: paper && o.print }, action: (
+            <>
               {card && <Link className="pub-btn" href={`/${locale}/reader?${new URLSearchParams({ step: "pay", offer: o.id })}`}>{t(paypal ? "pub.paypal.card" : "pub.subscribe")}</Link>}
               {paypal && <Link className={card ? "pub-btn alt walk-second" : "pub-btn"} href={`/${locale}/reader?${new URLSearchParams({ step: "pay", offer: o.id, pay: "paypal" })}`}>{t("pub.paypal.button")}</Link>}
-            </PubOffer>
-          ))}
-        </div>
+            </>
+          ) }))}
+        />
         <p className="note">{t(stancer ? (paypal ? "pub.secureStancerPayPal" : "pub.secureStancer") : card && paypal ? "pub.paypal.secureBoth" : paypal ? "pub.paypal.secure" : "pub.secure")}</p>
         {account}
       </>,
