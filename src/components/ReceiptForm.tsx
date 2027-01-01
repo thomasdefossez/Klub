@@ -20,7 +20,7 @@ export function ReceiptForm({ settings, issuer }: { settings: ReceiptSettings; i
     // onReset bloqué : après l'envoi, React remettrait les anciennes valeurs
     <form action={action} onReset={(e) => e.preventDefault()} className="box" id="receipt">
       <input type="hidden" name="locale" value={locale} />
-      <h3>{t("title")}</h3>
+      <h2>{t("title")}</h2>
       <fieldset className="offer-fields">
         <legend className="sr">{t("title")}</legend>
         {RECEIPT_MODES.map((m) => (

@@ -2545,6 +2545,16 @@
  "donate": {
   "title": "Le donazioni",
   "lead": "Lascia che i lettori ti donino quanto vogliono, una volta, senza abbonarsi. Il denaro arriva direttamente sul tuo conto Stripe.",
+  "row": "Donazione una tantum",
+  "rowPrice": "{a}, {b}, {c} o l’importo che preferiscono, una volta",
+  "rowOff": "I tuoi lettori ti sostengono una volta, senza abbonarsi.",
+  "tag": {
+   "on": "Aperta",
+   "wait": "In attesa di Stripe",
+   "off": "Disattivata"
+  },
+  "setup": "Proponi la donazione",
+  "see": "Vedi",
   "needStripe": "Le donazioni passano da Stripe: appariranno sulla tua pagina quando il tuo conto Stripe potrà incassare.",
   "enable": "Proponi la donazione sulla mia pagina",
   "purpose": "A cosa servirà il denaro?",

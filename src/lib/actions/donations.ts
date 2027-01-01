@@ -39,7 +39,8 @@ export async function saveDonations(_: DonationState, fd: FormData): Promise<Don
     return { error: "failed" };
   }
   await supabase.rpc("log_action", { tid: m.tenant.id, act: values.enabled ? "donations.on" : "donations.off", tgt: null });
-  revalidatePath(`/${locale}/app/brand`);
+  revalidatePath(`/${locale}/app/offers`);
+  revalidatePath(`/${locale}/app/offers/donation`);
   return { ok: true };
 }
 
@@ -91,7 +92,8 @@ export async function saveReceipts(_: ReceiptState, fd: FormData): Promise<Recei
     return { error: "failed" };
   }
   await supabase.rpc("log_action", { tid: tenant_id, act: `donations.receipt_${receipt}`, tgt: null });
-  revalidatePath(`/${locale}/app/brand`);
+  revalidatePath(`/${locale}/app/offers`);
+  revalidatePath(`/${locale}/app/offers/donation`);
   return { ok: true };
 }
 

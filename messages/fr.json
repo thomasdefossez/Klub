@@ -2545,6 +2545,16 @@
  "donate": {
   "title": "Les dons",
   "lead": "Laisse tes lecteurs te donner ce qu’ils veulent, en une fois, sans s’abonner. L’argent arrive directement sur ton compte Stripe.",
+  "row": "Don ponctuel",
+  "rowPrice": "{a}, {b}, {c} ou le montant de leur choix, en une fois",
+  "rowOff": "Tes lecteurs te soutiennent une fois, sans s’abonner.",
+  "tag": {
+   "on": "Ouvert",
+   "wait": "Attend Stripe",
+   "off": "Désactivé"
+  },
+  "setup": "Proposer le don",
+  "see": "Voir",
   "needStripe": "Les dons passent par Stripe : ils apparaîtront sur ta page quand ton compte Stripe pourra encaisser.",
   "enable": "Proposer le don sur ma page",
   "purpose": "À quoi servira l’argent ?",

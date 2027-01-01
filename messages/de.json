@@ -2545,6 +2545,16 @@
  "donate": {
   "title": "Spenden",
   "lead": "Lass deine Leser einmalig geben, was sie möchten, ohne Abo. Das Geld geht direkt auf dein Stripe-Konto.",
+  "row": "Einmalige Spende",
+  "rowPrice": "{a}, {b}, {c} oder ein freier Betrag, einmalig",
+  "rowOff": "Deine Leser unterstützen dich einmalig, ohne Abo.",
+  "tag": {
+   "on": "Aktiv",
+   "wait": "Wartet auf Stripe",
+   "off": "Aus"
+  },
+  "setup": "Spenden anbieten",
+  "see": "Ansehen",
   "needStripe": "Spenden laufen über Stripe: Sie erscheinen auf deiner Seite, sobald dein Stripe-Konto Zahlungen annehmen kann.",
   "enable": "Spenden auf meiner Seite anbieten",
   "purpose": "Wofür wird das Geld verwendet?",
