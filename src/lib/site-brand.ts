@@ -76,3 +76,62 @@ export function siteColors(html: string, css: string): { primary: string; accent
   const accent = ranked.slice(0, 8).find((h) => h !== primary && far(h) && contrast(h, primary) >= 3);
   return { primary, accent: accent ?? (contrast(primary, "#FFFFFF") >= 3 ? "#FFFFFF" : "#111111") };
 }
+
+export type SiteStyle = { colors: string[]; buttons: string[]; fonts: string[]; corners: string[] };
+
+const top = (m: Map<string, number>, n: number) => [...m].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
+const add = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
+/** Couleurs d'un texte CSS, en #RRGGBB : écritures # et rgb(), les transparentes sont ignorées. */
+function hexes(css: string): string[] {
+  const out: string[] = [];
+  for (const [all, r, g, b] of css.matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])|rgb\(\s{0,3}(\d{1,3})\s{0,3}[, ]\s{0,3}(\d{1,3})\s{0,3}[, ]\s{0,3}(\d{1,3})\s{0,3}\)/gi)) {
+    if (all[0] === "#") out.push(long(all));
+    else if ([r, g, b].every((v) => Number(v) < 256)) out.push(`#${[r, g, b].map((v) => Number(v).toString(16).padStart(2, "0")).join("")}`.toUpperCase());
+  }
+  return out;
+}
+const SYSTEM_FONTS = /^(inherit|initial|unset|revert|serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[\w-]+|-apple-system|blinkmacsystemfont|segoe ui|emoji|math)$/i;
+
+/** Ce que les styles d'une page disent d'elle : couleurs, boutons, polices, angles. Jamais un texte de la page. Null si rien n'est lisible. */
+export function siteStyle(html: string, css: string): SiteStyle | null {
+  const colors = new Map<string, number>(), buttons = new Map<string, number>(), fonts = new Map<string, number>(), corners = new Map<string, number>();
+  for (const hex of hexes(css)) if (!SHARED.has(hex)) add(colors, hex);
+  for (const rule of css.split("}")) {
+    const at = rule.lastIndexOf("{");
+    if (at < 0) continue;
+    const button = /button|btn|cta|submit/i.test(rule.slice(0, at));
+    for (const line of rule.slice(at + 1).split(";")) {
+      const colon = line.indexOf(":");
+      if (colon < 0) continue;
+      const prop = line.slice(0, colon).trim().toLowerCase(), value = line.slice(colon + 1, colon + 300).trim();
+      if (prop === "font-family") {
+        const name = value.split(",")[0].replace(/["']|!important/g, "").trim();
+        // Un nom de police court et ordinaire, ou rien : il part dans la question posée à l'IA.
+        if (/^[a-z][a-z0-9 _-]{1,39}$/i.test(name) && !SYSTEM_FONTS.test(name) && !/icon|awesome|glyph|swiper|slick/i.test(name)) add(fonts, name);
+      } else if (button && /^background(-color)?$/.test(prop)) {
+        for (const hex of hexes(value)) if (!SHARED.has(hex)) add(buttons, hex);
+      } else if (button && prop === "border-radius" && /^\d{0,4}(\.\d{1,3})?(px|r?em|%)?$/.test(value) && value) add(corners, value);
+    }
+  }
+  const theme = meta(html, "theme-color");
+  const said = /^#([0-9a-f]{6}|[0-9a-f]{3})$/i.test(theme) ? [long(theme)] : [];
+  // Les vraies couleurs d'abord : blancs, noirs et gris sont partout.
+  const all = top(colors, colors.size);
+  const list = [...new Set([...all.filter(vivid).slice(0, 8), ...said, ...all.filter((h) => !vivid(h)).slice(0, 5)])];
+  return list.some(vivid) || fonts.size ? { colors: list, buttons: top(buttons, 4), fonts: top(fonts, 4), corners: top(corners, 3) } : null;
+}
+
+/** La couleur relevée la plus proche : l'IA choisit parmi les vraies, elle n'en invente pas. */
+export function closest(hex: string, palette: string[]): string {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const far = (h: string) => rgb(h).reduce((s, v, i) => s + (v - rgb(hex)[i]) ** 2, 0);
+  return palette.reduce((best, h) => (far(h) < far(best) ? h : best), palette[0] ?? hex);
+}
+
+/** Lien collé dans une description : l'adresse, et les mots qui l'entourent. */
+export function findLink(text: string): { link: string; words: string } | null {
+  const m = /(?:https?:\/\/|www\.)[^\s<>"«»]+/i.exec(text) ?? /^\s*[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:\/\S*)?\s*$/i.exec(text);
+  if (!m) return null;
+  const link = m[0].trim().replace(/[.,;:!?)\]}'’]+$/, "");
+  return { link, words: text.replace(link, " ").replace(/\s+/g, " ").trim() };
+}

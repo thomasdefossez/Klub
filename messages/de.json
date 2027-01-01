@@ -729,14 +729,16 @@
   },
   "ai": {
    "title": "Beschreib deine Seite, wir gestalten sie ✨",
-   "hint": "Ton, Farben, Zielgruppe, Stimmung … Ein paar Worte reichen. Vor dem Speichern kannst du alles anpassen.",
+   "hint": "Ton, Farben, Zielgruppe, Stimmung … Ein paar Worte reichen. Vor dem Speichern kannst du alles anpassen. Oder füge den Link zu einer Seite ein, die dir gefällt: Wir übernehmen Farben und Stil, nicht das Layout.",
    "placeholder": "Z. B.: Ein unabhängiges Investigativmedium, seriös aber modern, Nachtblau mit einem Hauch Orange.",
    "go": "Meine Seite gestalten →",
    "done": "Sieh dir die Vorschau an, pass sie an und speichere.",
+   "fromSite": "Farben und Stil von {site} übernommen.",
    "err": {
     "forbidden": "Nur Inhaber und Admins können die Seite ändern.",
     "tooShort": "Erzähl uns etwas mehr über deine Marke.",
     "tooMany": "Du hast in dieser Stunde viele Versuche gemacht. Versuch es etwas später.",
+    "unreadable": "Wir konnten den Stil dieser Seite nicht lesen: Es wurde nichts geändert. Prüfe den Link oder beschreibe den Stil in Worten, ohne Link.",
     "unavailable": "Diese Funktion ist gerade nicht verfügbar."
    }
   }

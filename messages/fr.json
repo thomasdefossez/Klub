@@ -729,14 +729,16 @@
   },
   "ai": {
    "title": "Décris ta page, on la dessine ✨",
-   "hint": "Ton, couleurs, public, ambiance… Quelques mots suffisent. Tu pourras tout ajuster avant d’enregistrer.",
+   "hint": "Ton, couleurs, public, ambiance… Quelques mots suffisent. Tu pourras tout ajuster avant d’enregistrer. Ou colle le lien d’une page qui te plaît : on reprend ses couleurs et son style, pas sa mise en page.",
    "placeholder": "Ex. : Un média d’enquête indépendant, sérieux mais moderne, bleu nuit avec une touche d’orange.",
    "go": "Dessiner ma page →",
    "done": "Regarde l’aperçu, ajuste si tu veux, puis enregistre.",
+   "fromSite": "Couleurs et style relevés sur {site}.",
    "err": {
     "forbidden": "Seuls le propriétaire et les admins peuvent modifier la page.",
     "tooShort": "Dis-nous-en un peu plus sur ta marque.",
     "tooMany": "Tu as fait beaucoup d’essais cette heure-ci. Réessaie un peu plus tard.",
+    "unreadable": "On n’a pas réussi à lire le style de cette page : rien n’a été changé. Vérifie le lien, ou décris le style avec des mots, sans le lien.",
     "unavailable": "Cette fonction n’est pas disponible pour le moment."
    }
   }

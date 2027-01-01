@@ -56,7 +56,7 @@ export function BrandStudio({ initial, name, logo, offers, canEdit, aiReady }: {
               <textarea name="prompt" maxLength={600} required placeholder={t("brand.ai.placeholder")} />
             </label>
             <div><Submit>{t("brand.ai.go")}</Submit></div>
-            {ai?.ok && <p className="msg" role="status">{ai.why} {t("brand.ai.done")}</p>}
+            {ai?.ok && <p className="msg" role="status">{ai.site && `${t("brand.ai.fromSite", { site: ai.site })} `}{ai.why} {t("brand.ai.done")}</p>}
             {ai && !ai.ok && <p className="msg err" role="alert">{ai.error === "genericError" ? t("common.genericError") : t(`brand.ai.err.${ai.error}`)}</p>}
           </form>
         )}
