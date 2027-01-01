@@ -2113,14 +2113,14 @@
   "ruleEqual": "Le prix est partagé à égalité entre les médias.",
   "ruleNothing": "S’il n’a rien lu dans le mois, tout est partagé à égalité.",
   "ruleKlubo": "Klubo garde {pct} de ta part, hors taxes.",
+  "ruleSeller": "Klubo vend le pass et encaisse. Tu lui factures le reste, avec {vat} de TVA en plus.",
   "example": "Ce qu’un lecteur te rapporte par mois",
   "ex": {
    "onlyMe": "s’il ne lit que toi",
    "everyone": "s’il lit tout le monde autant",
    "onlyOthers": "s’il ne lit que les autres"
   },
-  "exampleHelp": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et ta TVA à {vat}. Les frais bancaires ne sont pas comptés.",
-  "exampleNoVat": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass et une TVA à {vat}, car tu n’as pas encore choisi la tienne (onglet Offres). Les frais bancaires ne sont pas comptés.",
+  "exampleHelp": "Hors taxes, une fois la part de Klubo retirée, avec {n} médias dans le pass. Les frais bancaires ne sont pas comptés.",
   "shares": "Tes parts",
   "col": {
    "month": "Mois",
@@ -2156,7 +2156,7 @@
   "emailsNone": "Aucun pour l’instant.",
   "err": {
    "changed": "Les règles viennent de changer. Relis-les avant de répondre.",
-   "vat": "Choisis d’abord ta TVA dans l’onglet Offres : ta part en dépend.",
+   "vat": "Le pass est réservé aux médias vendus à 2,1 % de TVA, reconnus par la CPPAP. Si c’est ton cas, règle ce taux dans l’onglet Offres.",
    "site": "Cette adresse n’est pas valide. Elle doit ressembler à www.lemedia.fr.",
    "left": "Tu quittes ce pass. Il faut une nouvelle invitation de Klubo.",
    "failed": "Ta réponse n’a pas été enregistrée. Recharge la page et réessaie."

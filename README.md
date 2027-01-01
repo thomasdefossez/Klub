@@ -373,11 +373,12 @@ Mise en service : appliquer la migration `20261229000049_stancer.sql` **avant** 
 Un lecteur s'abonne à plusieurs médias d'un coup, et Klubo calcule la part de chacun. **Rien n'est en vente** : un pass est « brouillon » ou « en essai », il n'existe pas d'état « ouvert ». Aucun paiement ni versement n'est écrit. L'éditeur le prépare dans `/fr/admin/pass`, un média ne voit l'onglet Pass qu'une fois invité, et seuls les lecteurs d'essai ajoutés à la main se connectent.
 
 - **Accord** : le propriétaire du média accepte des règles précises (prix, commission, partage). Toute modification redemande l'accord et ferme le pass chez lui en attendant. Un départ prend effet le 1er du mois suivant.
-- **Calcul** (`pass_month`) : par lecteur, une part à égalité, le reste selon les jours où il a lu chaque média. Rien lu : tout à égalité. Entiers exacts au centime. La TVA du média est dans le prix, la commission se prend sur le hors taxes, les frais bancaires ne sont pas comptés. Un mois fini est figé par le passage quotidien.
+- **Vendeur** : Klubo vend le pass en son nom à 2,1 % de TVA, et chaque média lui facture sa part (choix du 1er janvier 2027, à faire valider par un juriste). Ce taux est réservé à la presse reconnue par la CPPAP : un média réglé à un autre taux ne peut pas donner son accord, et le pass se ferme chez lui s'il en change.
+- **Calcul** (`pass_month`) : par lecteur, une part à égalité, le reste selon les jours où il a lu chaque média. Rien lu : tout à égalité. Entiers exacts au centime. La TVA du pass est dans le prix, la commission se prend sur le hors taxes, les frais bancaires ne sont pas comptés. Un mois fini est figé par le passage quotidien.
 - **Accès** : le lecteur se connecte chez Klubo, jamais sur le site d'un média, puis arrive avec un ticket à usage unique de 2 minutes (`#klubo-pass=`) que `paywall.js` échange contre un jeton valable pour ce seul média.
 - **Cloisonnement** : aucune table du pass n'est lisible directement. Un lecteur porte un identifiant différent chez chaque média, qui ne voit son e-mail que si le lecteur le donne. Les jours de lecture sont effacés après environ trois mois.
 - Données personnelles : `pass_readers`, `pass_access`, `pass_reads`, `pass_codes`.
-- La migration `20261231000075_media_pass.sql` doit être appliquée **avant** de déployer le code. L'ancien code continue de marcher avec elle.
+- Les migrations `20261231000075_media_pass.sql` et `20270101000081_pass_resale.sql` doivent être appliquées **avant** de déployer le code. L'ancien code continue de marcher avec elles.
 
 ## Conseil du lundi
 

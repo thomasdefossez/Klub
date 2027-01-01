@@ -61,9 +61,13 @@ reset role;
 do $$ begin assert (select target from public.audit_log where action = 'pass.accepted') like 'Pass indé v1, 1000 c%1500 bps%25 %', 'journal'; end $$;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000075b1');
 select public.pass_answer(:'tb', :'p', 1, false, null);
+select pg_temp.refused(format('select public.pass_answer(%L, %L, 1, true, ''https://b.fr'')', :'tb', :'p'), 'vat');
+reset role;
+update public.tenants set vat_bps = 210 where id = :'tb';
+select pg_temp.as_user('00000000-0000-0000-0000-0000000075b1');
 select public.pass_answer(:'tb', :'p', 1, true, 'https://b.fr/une');
 reset role;
--- sans TVA choisie
+-- sans TVA choisie, ou à un autre taux que le pass
 insert into public.pass_members(pass_id, tenant_id) values (:'p', :'tc');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000075c1');
 select pg_temp.refused(format('select public.pass_answer(%L, %L, 1, true, ''https://c.fr'')', :'tc', :'p'), 'vat');
@@ -155,7 +159,7 @@ do $$ declare a record; b record; d date := public.paris_today(); begin
   assert a.gross_cents + b.gross_cents = 3000, 'tout est réparti';
   assert a.gross_cents in (1312, 1313) and a.readers = 1 and a.days = 3 and a.pass_readers = 3 and a.members = 2, 'part de A : ' || a::text;
   assert b.readers = 2 and b.days = 3, 'part de B : ' || b::text;
-  assert a.vat_cents = a.gross_cents - round(a.gross_cents / 1.021) and b.vat_cents = b.gross_cents - round(b.gross_cents / 1.2), 'TVA de chacun';
+  assert a.vat_cents = a.gross_cents - round(a.gross_cents / 1.021) and b.vat_cents = b.gross_cents - round(b.gross_cents / 1.021), 'TVA du pass';
   assert a.commission_cents = round((a.gross_cents - a.vat_cents) * 0.15) and a.due_cents = a.gross_cents - a.vat_cents - a.commission_cents, 'commission sur le HT';
 end $$;
 -- Somme exacte au centime dans 300 cas tirés au sort
@@ -197,6 +201,19 @@ do $$ begin assert not public.pass_check(current_setting('t.ta')::uuid, current_
 select pg_temp.as_user('00000000-0000-0000-0000-0000000075a1'); select public.pass_answer(:'ta', :'p', 2, true, 'https://a.fr/'); reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000075b1'); select public.pass_answer(:'tb', :'p', 2, true, 'https://b.fr/'); reset role;
 do $$ begin assert public.pass_check(current_setting('t.ta')::uuid, current_setting('t.x')::uuid), 'rouvert'; end $$;
+
+-- P8 bis. Un média qui quitte le taux du pass : fermé chez lui, mois finis intacts ; rouvert par un nouvel accord au bon taux
+update public.tenants set vat_bps = 2000 where id = :'ta';
+do $$ begin
+  assert not public.pass_check(current_setting('t.ta')::uuid, current_setting('t.x')::uuid), 'taux changé : fermé';
+  assert (select count(*) from public.pass_live(current_setting('t.p')::uuid)) = 1, 'les autres restent';
+  assert (select sum(gross_cents) from public.pass_closings) = 3000, 'mois arrêté gardé';
+end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000075a1');
+select pg_temp.refused(format('select public.pass_answer(%L, %L, 2, true, ''https://a.fr'')', :'ta', :'p'), 'vat');
+reset role;
+update public.tenants set vat_bps = 210 where id = :'ta';
+select pg_temp.as_user('00000000-0000-0000-0000-0000000075a1'); select public.pass_answer(:'ta', :'p', 2, true, 'https://a.fr/'); reset role;
 
 -- P9. Départ : le mois commencé reste compté, puis fermé ; retour sur invitation seulement
 select pg_temp.as_user('00000000-0000-0000-0000-0000000075a1');

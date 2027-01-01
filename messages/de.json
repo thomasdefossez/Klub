@@ -2113,14 +2113,14 @@
   "ruleEqual": "Der Preis wird gleichmäßig auf die Medien verteilt.",
   "ruleNothing": "Hat er im Monat nichts gelesen, wird alles gleichmäßig verteilt.",
   "ruleKlubo": "Klubo behält {pct} deines Anteils ohne MwSt.",
+  "ruleSeller": "Klubo verkauft den Pass und kassiert. Du stellst Klubo den Rest zuzüglich {vat} MwSt. in Rechnung.",
   "example": "Was dir ein Leser pro Monat bringt",
   "ex": {
    "onlyMe": "wenn er nur dich liest",
    "everyone": "wenn er alle gleich viel liest",
    "onlyOthers": "wenn er nur die anderen liest"
   },
-  "exampleHelp": "Ohne MwSt., nach Abzug von Klubos Anteil, mit {n} Medien im Pass und deinem MwSt.-Satz von {vat}. Bankgebühren sind nicht enthalten.",
-  "exampleNoVat": "Ohne MwSt., nach Abzug von Klubos Anteil, mit {n} Medien im Pass und {vat} MwSt., da du deinen Satz noch nicht gewählt hast (Reiter Angebote). Bankgebühren sind nicht enthalten.",
+  "exampleHelp": "Ohne MwSt., nach Abzug von Klubos Anteil, mit {n} Medien im Pass. Bankgebühren sind nicht enthalten.",
   "shares": "Deine Anteile",
   "col": {
    "month": "Monat",
@@ -2156,7 +2156,7 @@
   "emailsNone": "Noch keine.",
   "err": {
    "changed": "Die Regeln haben sich gerade geändert. Lies sie noch einmal, bevor du antwortest.",
-   "vat": "Wähle zuerst deinen MwSt.-Satz im Reiter Angebote: Dein Anteil hängt davon ab.",
+   "vat": "Der Pass ist Medien mit 2,1 % MwSt. vorbehalten, die von der CPPAP anerkannt sind. Trifft das zu, stelle diesen Satz im Reiter Angebote ein.",
    "site": "Diese Adresse ist ungültig. Sie sollte aussehen wie www.dasmedium.de.",
    "left": "Du verlässt diesen Pass. Klubo muss dich neu einladen.",
    "failed": "Deine Antwort wurde nicht gespeichert. Lade die Seite neu und versuche es noch einmal."
