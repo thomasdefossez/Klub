@@ -1,8 +1,8 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Submit } from "@/components/Submit";
-import { connectSuperPdp, disconnectSuperPdp, followEInvoices, saveEInvoiceIban, sendEInvoice, type InvoiceValues } from "@/lib/actions/superpdp";
+import { connectSuperPdp, disconnectSuperPdp, followEInvoices, saveEInvoiceIban, saveEInvoicePrefix, sendEInvoice, type InvoiceValues } from "@/lib/actions/superpdp";
 
 const Locale = () => <input type="hidden" name="locale" value={useLocale()} />;
 
@@ -80,6 +80,23 @@ export function IbanForm({ iban }: { iban: string }) {
       <div><Submit className="ghost">{t("common.save")}</Submit></div>
       {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{state.error === "iban" ? t("einv.err.iban") : t("common.genericError")}</p>}
       {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("einv.ibanSaved")}</p>}
+    </form>
+  );
+}
+
+/** Mon compte : les lettres au début des numéros de facture, jusqu'à la première vraie facture. */
+export function PrefixForm({ prefix, year }: { prefix: string; year: string }) {
+  const t = useTranslations();
+  const [state, action] = useActionState(saveEInvoicePrefix, undefined);
+  const [v, setV] = useState(prefix);
+  return (
+    <form action={action} className="stack" autoComplete="off">
+      <Locale />
+      <label className="f">{t("einv.prefix")}<input type="text" name="prefix" required minLength={2} maxLength={8} spellCheck={false} autoCapitalize="characters" value={v} onChange={(e) => setV(e.target.value.toUpperCase())} /></label>
+      <p className="hint" style={{ margin: 0 }}>{t("einv.prefixHelp", { number: `${v.trim() || "…"}-${year}-0001` })}</p>
+      <div><Submit className="ghost">{t("common.save")}</Submit></div>
+      {state?.error && <p className="msg err" role="alert" style={{ margin: 0 }}>{state.error === "failed" ? t("common.genericError") : t(`einv.prefixErr.${state.error}`)}</p>}
+      {state?.ok && <p className="msg" role="status" style={{ margin: 0 }}>{t("einv.prefixSaved")}</p>}
     </form>
   );
 }

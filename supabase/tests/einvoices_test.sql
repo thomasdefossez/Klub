@@ -56,10 +56,39 @@ do $$ begin
   assert (select bool_and(iban = 'FR7630006000011234567890189') from public.einvoices), 'IBAN du média, pas celui passé à la facture';
   assert (select array_agg(number order by seq) from public.einvoices) = array['TEST-' || to_char(public.paris_today(), 'YYYY') || '-0001', 'TEST-' || to_char(public.paris_today(), 'YYYY') || '-0002'], 'numéros à la suite, sans trou';
 end $$;
--- Passage au réel : sa propre suite
+-- Le préfixe : choisi par la propriétaire, pas par un gestionnaire ni par le voisin ; forme vérifiée
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037d1');
+update public.tenants set einvoice_prefix = 'PIRATE' where id = :'ta';
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037b1');
+update public.tenants set einvoice_prefix = 'PIRATE' where id = :'ta';
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037a1');
+select pg_temp.refused(format('update public.tenants set einvoice_prefix = %L where id = %L', p, :'ta'), 'check constraint') from unnest(array['TEST', 'a', 'X', '1AB', 'TROPLONGG', 'A-B']) p;
+update public.tenants set einvoice_prefix = 'EVA' where id = :'ta';
+reset role;
+-- Passage au réel : sa propre suite, avec son préfixe, figé dès cette facture
 update public.superpdp_connections set sandbox = false;
 :reserve;
-do $$ begin assert (select number from public.einvoices where not sandbox) = 'KL-' || to_char(public.paris_today(), 'YYYY') || '-0001', 'suite réelle à part'; end $$;
+do $$ begin assert (select number from public.einvoices where not sandbox) = 'EVA-' || to_char(public.paris_today(), 'YYYY') || '-0001', 'suite réelle à part, avec le préfixe du média'; end $$;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000037a1');
+select pg_temp.refused(format('update public.tenants set einvoice_prefix = ''AUTRE'' where id = %L', :'ta'), 'prefix locked');
+reset role;
+-- Un autre espace de la même entreprise : pas le même préfixe, ni au réglage ni à l'envoi. Une autre entreprise : aucun souci
+insert into public.superpdp_connections(tenant_id, sandbox, company_name, company_number, address, postcode, city, country, secrets)
+  values (:'tb', false, 'Autre', '000000001', '1 rue du Test', '75001', 'Paris', 'FR', 'chiffré');
+update public.tenants set einvoice_iban = 'FR7630006000011234567890189', einvoice_prefix = 'EVA' where id = :'tb';
+select format('select public.einvoice_reserve(gen_random_uuid(), %L, %L, ''Tricatel'', 100, ''FR76'', current_date + 30)', :'tb', :'x') as reserve_b \gset
+:reserve_b;
+do $$ begin assert (select count(*) from public.einvoices where not sandbox and number = 'EVA-' || to_char(public.paris_today(), 'YYYY') || '-0001') = 2, 'deux entreprises, même numéro permis'; end $$;
+delete from public.einvoices where tenant_id = :'tb';
+update public.superpdp_connections set company_number = '000000002' where tenant_id = :'tb';
+select pg_temp.refused(:'reserve_b', 'prefix taken');
+update public.tenants set einvoice_prefix = 'TOM' where id = :'tb';
+select pg_temp.refused(format('update public.tenants set einvoice_prefix = ''EVA'' where id = %L', :'tb'), 'prefix taken');
+:reserve_b;
+delete from public.einvoices where tenant_id = :'tb';
+delete from public.superpdp_connections where tenant_id = :'tb';
 
 -- F2. Droits : jetons jamais lisibles, écriture par le serveur seulement, rien pour le voisin ni pour un lecteur seul
 select pg_temp.as_user('00000000-0000-0000-0000-0000000037a1');

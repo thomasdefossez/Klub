@@ -1969,6 +1969,7 @@
    "due": "La date de paiement ne peut pas être passée.",
    "iban": "Vérifie ton IBAN.",
    "noIban": "Avant la première facture, le propriétaire ou un admin indique l’IBAN dans Mon compte.",
+   "prefix": "Un autre espace Klubo de la même entreprise utilise déjà les mêmes numéros de facture. Le propriétaire ou un admin doit choisir d’autres lettres dans Mon compte.",
    "vat": "Choisis d’abord ton taux de TVA.",
    "busy": "Une autre facture est en cours d’envoi. Réessaie dans deux minutes.",
    "sent": "Cette facture est déjà partie. Recharge la page pour la voir.",
@@ -1977,6 +1978,14 @@
    "link": "Le lien avec Super PDP est coupé. Le propriétaire doit relier le compte de nouveau."
   },
   "ibanHelp": "Inscrit sur toutes les factures électroniques. Seuls le propriétaire et les admins peuvent le changer.",
+  "prefix": "Lettres au début de tes numéros de facture",
+  "prefixHelp": "Ta première facture sera {number}. Choisis des lettres que tu n’utilises pas déjà sur tes factures faites ailleurs. Elles ne changent plus après la première vraie facture.",
+  "prefixSaved": "Lettres enregistrées.",
+  "prefixErr": {
+   "format": "Mets 2 à 8 lettres ou chiffres, sans accent ni espace, en commençant par une lettre. TEST est réservé.",
+   "taken": "Un autre espace Klubo de la même entreprise utilise déjà ces lettres. Choisis-en d’autres.",
+   "locked": "Fixées depuis ta première vraie facture, pour que les numéros se suivent."
+  },
   "ibanSaved": "IBAN enregistré.",
   "ibanFixed": "Fixé dans Mon compte par le propriétaire ou un admin."
  },

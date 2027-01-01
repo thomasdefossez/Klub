@@ -7,7 +7,7 @@ import { z } from "zod";
 import { isLocale } from "@/i18n/routing";
 import { parseCompanyIds } from "@/lib/company-ids";
 import { canEditSubscribers, canManageTeam, getMembership, getUser } from "@/lib/dal";
-import { buildInvoice, frenchVat, isDay, parseAmount, parseEAddress, parseIban, vatCents } from "@/lib/einvoice-rules";
+import { buildInvoice, frenchVat, isDay, parseAmount, parseEAddress, parseIban, parsePrefix, vatCents } from "@/lib/einvoice-rules";
 import { parisDay } from "@/lib/options-rules";
 import { createClient } from "@/lib/supabase/server";
 import { authorizeUrl, disconnect, markPaid, NotConnected, sendInvoice, superpdpOpen, syncInvoices } from "@/lib/superpdp";
@@ -48,7 +48,7 @@ export async function disconnectSuperPdp(_: LinkState, fd: FormData): Promise<Li
 
 const FIELDS = ["name", "siren", "address", "line1", "postcode", "city", "label", "from", "to", "amount", "due"] as const;
 export type InvoiceValues = Record<(typeof FIELDS)[number], string>;
-export type InvoiceError = "name" | "siren" | "address" | "place" | "label" | "period" | "amount" | "due" | "iban" | "vat" | "busy" | "sent" | "uncertain" | "refused" | "link" | "failed";
+export type InvoiceError = "name" | "siren" | "address" | "place" | "label" | "period" | "amount" | "due" | "iban" | "vat" | "busy" | "sent" | "uncertain" | "refused" | "prefix" | "link" | "failed";
 export type InvoiceState = { ok?: string; error?: InvoiceError; detail?: string; typed?: InvoiceValues } | undefined;
 
 const line = (max: number) => z.string().trim().min(1).max(max);
@@ -150,6 +150,26 @@ export async function saveEInvoiceIban(_: IbanState, fd: FormData): Promise<Iban
   const { data, error } = await supabase.from("tenants").update({ einvoice_iban: iban } as never).eq("id", m.tenant.id).select("id");
   if (error || !data?.length) return { error: "failed", typed };
   await supabase.rpc("log_action", { tid: m.tenant.id, act: "einvoice.iban", tgt: `…${iban.slice(-4)}` });
+  revalidatePath(`/${locale}/app`, "layout");
+  return { ok: true };
+}
+
+export type PrefixState = { ok?: true; error?: "format" | "taken" | "locked" | "failed"; typed?: string } | undefined;
+
+/** Préfixe des numéros de facture. Propriétaire ou admin seulement ; la base refuse tout changement après la première vraie facture. */
+export async function saveEInvoicePrefix(_: PrefixState, fd: FormData): Promise<PrefixState> {
+  const locale = fd.get("locale");
+  const typed = String(fd.get("prefix") ?? "").slice(0, 20);
+  const m = await getMembership();
+  if (!isLocale(locale) || !m || !canManageTeam(m.role)) return { error: "failed", typed };
+  const prefix = parsePrefix(typed);
+  if (!prefix) return { error: "format", typed };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("tenants").update({ einvoice_prefix: prefix } as never).eq("id", m.tenant.id).select("id");
+  if (error?.message.includes("prefix locked")) return { error: "locked", typed };
+  if (error?.message.includes("prefix taken")) return { error: "taken", typed };
+  if (error || !data?.length) return { error: "failed", typed };
+  await supabase.rpc("log_action", { tid: m.tenant.id, act: "einvoice.prefix", tgt: prefix });
   revalidatePath(`/${locale}/app`, "layout");
   return { ok: true };
 }

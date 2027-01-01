@@ -158,7 +158,7 @@ type NewInvoice = {
   id: string; tenantId: string; subscriberId: string; buyerName: string; totalCents: number; iban: string; dueOn: string;
   build: (seller: Seller, number: string, issuedOn: string, sellerAddress: string) => object;
 };
-export type SendResult = { ok: string } | { error: "busy" | "sent" | "uncertain" } | { error: "refused" | "address"; detail: string };
+export type SendResult = { ok: string } | { error: "busy" | "sent" | "uncertain" | "prefix" } | { error: "refused" | "address"; detail: string };
 
 /** Une facture dont l'envoi a été coupé : partie ou non, Super PDP le sait. Vrai si la place est libre. */
 async function settle(tenantId: string, token: string): Promise<boolean> {
@@ -183,6 +183,7 @@ export async function sendInvoice(p: NewInvoice): Promise<SendResult> {
   const { data, error } = await db.rpc("einvoice_reserve", {
     p_id: p.id, p_tenant: p.tenantId, p_subscriber: p.subscriberId, p_buyer: p.buyerName, p_total: p.totalCents, p_iban: p.iban, p_due: p.dueOn,
   } as never);
+  if (error?.message.includes("prefix taken") || error?.message.includes("einvoices_seller_number")) return { error: "prefix" }; // autre espace de la même entreprise
   if (error?.code === "23505") return { error: error.message.includes("one_sending") ? "busy" : "sent" };
   if (error) throw new Error(error.message);
   const { number, issued_on } = (data as unknown as { number: string; issued_on: string }[])[0]!;

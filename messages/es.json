@@ -1969,6 +1969,7 @@
    "due": "La fecha de pago no puede ser pasada.",
    "iban": "Revisa tu IBAN.",
    "noIban": "Antes de la primera factura, el propietario o un admin indica el IBAN en Mi cuenta.",
+   "prefix": "Otro espacio de Klubo de la misma empresa ya usa los mismos números de factura. El propietario o un admin debe elegir otras letras en Mi cuenta.",
    "vat": "Elige primero tu tipo de IVA.",
    "busy": "Se está enviando otra factura. Inténtalo dentro de dos minutos.",
    "sent": "Esta factura ya se ha enviado. Recarga la página para verla.",
@@ -1977,6 +1978,14 @@
    "link": "Se ha perdido el vínculo con Super PDP. El propietario debe volver a vincular la cuenta."
   },
   "ibanHelp": "Figura en todas las facturas electrónicas. Solo el propietario y los admins pueden cambiarlo.",
+  "prefix": "Letras al principio de tus números de factura",
+  "prefixHelp": "Tu primera factura será {number}. Elige letras que no uses ya en facturas hechas en otro sitio. No se pueden cambiar después de la primera factura real.",
+  "prefixSaved": "Letras guardadas.",
+  "prefixErr": {
+   "format": "Usa de 2 a 8 letras o cifras, sin tildes ni espacios, empezando por una letra. TEST está reservado.",
+   "taken": "Otro espacio de Klubo de la misma empresa ya usa estas letras. Elige otras.",
+   "locked": "Fijas desde tu primera factura real, para que los números sean consecutivos."
+  },
   "ibanSaved": "IBAN guardado.",
   "ibanFixed": "Fijado en Mi cuenta por el propietario o un admin."
  },
