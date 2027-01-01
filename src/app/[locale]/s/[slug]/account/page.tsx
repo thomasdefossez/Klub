@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 import { stripeConfigured } from "@/lib/server-env";
 import { BRAND_DEFAULT, logoUrl, type Brand } from "@/lib/brand";
 import { emailConfigured } from "@/lib/email";
+import { mailDay } from "@/lib/mail-content";
 import { stripe } from "@/lib/stripe";
 import { applyNewCard } from "@/lib/reader-card";
 import { currentReader, loadAccount, readerUrls, siteBySlug, stripeAccountOf, type ReaderSub } from "@/lib/reader-account";
@@ -164,8 +165,8 @@ export default async function ReaderAccountPage({ params, searchParams }: Params
         notice !== "continued" && <PrepaidCard site={site} reader={reader} locale={locale} home={urls.home} hidden={hidden()} />
       ) : loaded.subs.length === 0 ? (
         <div className="pub-card">
-          <strong>{t(`reader.manual.${reader.status}`)}</strong>
-          <p>{t("reader.manualHelp", { brand: site.name })}</p>
+          <strong>{reader.gift ? t("reader.gift", { brand: site.name }) : t(`reader.manual.${reader.status}`)}</strong>
+          <p>{!reader.gift ? t("reader.manualHelp", { brand: site.name }) : reader.gift.until ? t("reader.giftUntil", { date: mailDay(locale).format(new Date(`${reader.gift.until}T12:00:00Z`)) }) : t("reader.giftHelp")}</p>
         </div>
       ) : (
         loaded.subs.map((s) => <SubCard key={s.id} s={s} locale={locale} home={urls.home} plan={plan(s)} hidden={hidden(s.id)} offer={offers.get(s.id) ?? null} />)

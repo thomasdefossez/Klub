@@ -10,6 +10,7 @@ import { initials } from "@/lib/initials";
 import { subscriberName } from "@/lib/subscriber-name";
 import { LicenceCards } from "@/components/LicenceCards";
 import { EInvoicesCard } from "@/components/EInvoicesCard";
+import { FreeUntilForm } from "@/components/FreeAccessForms";
 import { PayerCard } from "@/components/PayerCard";
 import { getInstitutions } from "@/lib/institutions";
 import { institutionState } from "@/lib/institutions-rules";
@@ -20,7 +21,7 @@ import { AddressCard } from "@/components/AddressCard";
 import { SentCopies } from "@/components/SentCopies";
 import { SubscriberActivity, type ActivityQuery } from "@/components/SubscriberActivity";
 
-const NOTICES = ["stripe", "paypal", "stancer", "ended"] as const;
+const NOTICES = ["stripe", "paypal", "stancer", "ended", "offered", "offeredNoMail"] as const;
 
 function StatusBtn({ id, locale, to, label, cls = "ghost" }: { id: string; locale: string; to: string; label: string; cls?: string }) {
   return (
@@ -38,7 +39,7 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const t = await getTranslations({ locale });
   const f = await getFormatter({ locale });
   const supabase = await createClient();
-  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, import_id, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
+  const { data: s } = await supabase.from("subscribers").select("id, email, first_name, last_name, org_name, kind, free, free_until, siren, vat_number, payer_id, offer_id, status, started_at, tracking, tracking_at, note, anonymized_at, stripe_customer_id, stripe_subscription_id, paypal_subscription_id, stancer_subscription_id, cancel_at_period_end, current_period_end, import_id, price_cents, offers(kind, name, price_cents, print)").eq("id", id).eq("tenant_id", tenant.id).maybeSingle();
   if (!s) notFound();
   const { data: pays } = await supabase.from("payments").select("id, amount_cents, status, paid_at").eq("subscriber_id", id).order("paid_at", { ascending: false }).limit(24);
   const { data: rest } = await supabase.from("subscriber_pauses").select("starts_at, ends_at").eq("subscriber_id", id).eq("replaced", false).gt("ends_at", new Date().toISOString()).maybeSingle();
@@ -52,7 +53,9 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
   const licence = open ? (await getInstitutions(tenant.id, [s.id]))[0] : undefined;
   const today = parisDay();
   const contact = org && [s.first_name, s.last_name].filter(Boolean).join(" ");
-  const ended = !!licence && institutionState(licence, today) === "ended"; // se prolonge, au lieu de se réactiver
+  const freeEnd = s.free_until && f.dateTime(new Date(`${s.free_until}T12:00:00Z`), { dateStyle: "long", timeZone: "Europe/Paris" });
+  const freeEnded = !!s.free_until && s.free_until < today;
+  const ended = freeEnded || (!!licence && institutionState(licence, today) === "ended"); // se prolonge, au lieu de se réactiver
   // Payé en ligne (Stripe, PayPal ou Stancer) : la période en cours va à son terme, et un abonnement fini ne se rouvre pas d'ici
   const billed = !!(s.stripe_subscription_id || s.paypal_subscription_id || s.stancer_subscription_id);
   const undo = !!(s.stripe_subscription_id || s.stancer_subscription_id); // PayPal ne sait pas annuler une résiliation
@@ -76,14 +79,16 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
               <span className={`tag ${s.status}`} style={{ fontSize: 14, padding: "6px 14px" }}>{t(`subs.status.${s.status}`)}</span>
             </div>
             {!org && <div className="facts">
-              <div className="fact"><span className="s">{t("subs.plan")}</span><b>{offer ? (offer.name ?? t(`offer.${offer.kind}`)) : "·"}</b></div>
-              <div className="fact"><span className="s">{t("subs.amount")}</span><b>{amount === undefined ? "·" : eur(amount)}</b></div>
+              <div className="fact"><span className="s">{t("subs.plan")}</span><b>{s.free ? t("free.name") : offer ? (offer.name ?? t(`offer.${offer.kind}`)) : "·"}</b></div>
+              {s.free
+                ? <div className="fact"><span className="s">{t("free.until")}</span><b>{freeEnd ?? t("free.noEnd")}</b></div>
+                : <div className="fact"><span className="s">{t("subs.amount")}</span><b>{amount === undefined ? "·" : eur(amount)}</b></div>}
             </div>}
             {s.import_id && s.status !== "cancelled" && <p className="note">{until ? t("subs.imported.until", { date: until }) : t("subs.imported.noEnd")}</p>}
             {org && !open && <p className="msg" style={{ margin: 0 }}>{t("inst.off")}</p>}
             {s.anonymized_at ? <p className="note">{t("subs.anon.done", { date: f.dateTime(new Date(s.anonymized_at), { dateStyle: "long" }) })}</p> : edit ? (
               <>
-                {notice && <p className="msg err" role="alert">{t(`subs.n.${notice}`)}</p>}
+                {notice && <p className={notice === "offered" ? "msg" : "msg err"} role={notice === "offered" ? "status" : "alert"}>{t(`subs.n.${notice}`, { email: s.email })}</p>}
                 {rest && <p className="msg" role="status">{t(s.status === "paused" ? "subs.restNow" : "subs.restSoon", { from: long(rest.starts_at), until: long(rest.ends_at) })}</p>}
                 {planned && <p className="msg" role="status">{until ? t("subs.endsOn", { date: until }) : t("subs.endsSoon")}</p>}
                 {s.status === "cancelled" ? (billed ? <p className="note">{t("subs.over")}</p> : !ended && <div><StatusBtn id={s.id} locale={locale} to="active" label={t("subs.reactivate")} /></div>) : confirm === "1" && !planned ? (
@@ -111,7 +116,13 @@ export default async function Subscriber({ params, searchParams }: { params: Pro
           {!s.anonymized_at && edit && (
             <>
               <AddressCard subscriberId={s.id} tenantId={tenant.id} locale={locale} edit={edit} name={s.org_name ?? [s.first_name, s.last_name].filter(Boolean).join(" ")} />
-              <PayerCard subscriberId={s.id} tenantId={tenant.id} payerId={s.payer_id} name={name} org={org ? { siren: s.siren ?? "", vat_number: s.vat_number ?? "" } : null} locale={locale} />
+              {s.free ? (
+                <section className="box">
+                  <h2>{t("free.name")}</h2>
+                  <p style={{ margin: 0 }}>{t(freeEnded ? "free.over" : "free.nobodyPays")}</p>
+                  <FreeUntilForm key={s.free_until ?? ""} id={s.id} until={s.free_until ?? ""} />
+                </section>
+              ) : <PayerCard subscriberId={s.id} tenantId={tenant.id} payerId={s.payer_id} name={name} org={org ? { siren: s.siren ?? "", vat_number: s.vat_number ?? "" } : null} locale={locale} />}
             </>
           )}
         </div>

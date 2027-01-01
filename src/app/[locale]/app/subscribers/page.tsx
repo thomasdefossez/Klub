@@ -15,10 +15,10 @@ import { hasOption } from "@/lib/options";
 import { parisDay } from "@/lib/options-rules";
 import { RemindersCard } from "@/components/RemindersCard";
 
-// Une ligne de la fonction SQL subscriber_lists (migration 42)
+// Une ligne de la fonction SQL subscriber_lists (migration 80)
 type Row = {
   id: string; kind: "individual" | "organization"; org_name: string | null; email: string; first_name: string | null; last_name: string | null; anonymized_at: string | null;
-  status: "active" | "paused" | "cancelled"; started_at: string; offer_kind: string | null;
+  status: "active" | "paused" | "cancelled"; started_at: string; offer_kind: string | null; // « free » : accès offert
   last_visit: string | null; quiet_since: string | null; failed_at: string | null; next_on: string | null;
   at_risk: boolean; failed: boolean; fresh: boolean;
 };
@@ -33,7 +33,7 @@ const ORDER: Record<List, { by: keyof Row; ascending: boolean }> = {
   failed: { by: "failed_at", ascending: false },
   new: { by: "started_at", ascending: false },
 };
-const TYPES = ["all", "individual", "organization"] as const;
+const TYPES = ["all", "individual", "organization", "free"] as const;
 type Type = (typeof TYPES)[number];
 const PER = 25;
 
@@ -54,16 +54,19 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
   const args = { p_tenant: tenant.id, p_month: monthStart.toISOString() };
   let query = supabase.rpc("subscriber_lists", args, { count: "exact" });
   if (list !== "all") query = query.eq(FILTER[list], true);
-  if (type !== "all") query = query.eq("kind", type);
+  if (type === "free") query = query.eq("offer_kind", "free");
+  else if (type !== "all") query = query.eq("kind", type);
   const term = likeSafe(q).replace(/[,()]/g, "");
   if (term) query = query.or(`email.ilike.%${term}%,last_name.ilike.%${term}%,first_name.ilike.%${term}%,org_name.ilike.%${term}%`);
-  const [rowsQ, countsQ, tenantQ, option, { count: orgs }] = await Promise.all([
+  const [rowsQ, countsQ, tenantQ, option, { count: orgs }, { count: frees }] = await Promise.all([
     query.order(ORDER[list].by, { ascending: ORDER[list].ascending }).order("id").range((page - 1) * PER, page * PER - 1),
     supabase.rpc("subscriber_list_counts", args),
     supabase.from("tenants").select("reminders_enabled").eq("id", tenant.id).maybeSingle(),
     hasOption(tenant.id, "institutions"),
     supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("kind", "organization"),
+    supabase.from("subscribers").select("id", { count: "exact", head: true }).eq("tenant_id", tenant.id).eq("free", true),
   ]);
+  const types = TYPES.filter((k) => k === "all" || (k === "free" ? !!frees : option || !!orgs));
   if (rowsQ.error) console.error("subscriber lists", rowsQ.error.code);
   const rows = (rowsQ.data ?? []) as Row[];
   const counts = countsQ.data as Record<List, number> | null;
@@ -114,6 +117,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
         <div><h1 style={{ fontSize: "clamp(26px,3.4vw,36px)" }}>{t("nav.subs")}</h1>{counts && <span className="s">{t("subs.total", { n: counts.all })}</span>}</div>
         <div className="row">
           {!none && canImport(role) && <Link className="ghost" href={`/${locale}/app/subscribers/import`}>{t("import.open")}</Link>}
+          {canEditSubscribers(role) && <Link className="ghost" href={`/${locale}/app/subscribers/free`}>{t("free.add")}</Link>}
           {option && canEditSubscribers(role) && <Link className="btn" href={`/${locale}/app/subscribers/organization`}>{t("inst.add")}</Link>}
         </div>
       </div>
@@ -132,9 +136,9 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
         ))}
       </nav>
       {list === "failed" && <RemindersCard tenantId={tenant.id} role={role} locale={locale} />}
-      {(option || !!orgs) && (
+      {types.length > 1 && (
         <nav className="chips" aria-label={t("subs.type.label")}>
-          {TYPES.map((k) => <Link key={k} className="chip" href={href(list, 1, q, k)} aria-current={k === type ? "true" : undefined}>{t(`subs.type.${k}`)}</Link>)}
+          {types.map((k) => <Link key={k} className="chip" href={href(list, 1, q, k)} aria-current={k === type ? "true" : undefined}>{t(`subs.type.${k}`)}</Link>)}
         </nav>
       )}
       <section className="box">
@@ -158,7 +162,7 @@ export default async function Subscribers({ params, searchParams }: { params: Pr
               const { payer, offer } = extra.get(s.id) ?? {};
               const licence = s.status === "active" ? licences.get(s.id) : undefined;
               const state = licence && institutionState(licence, today);
-              const plan = [offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
+              const plan = [s.offer_kind === "free" ? t("free.name") : offer ?? (s.offer_kind ? t(`offer.${s.offer_kind}`) : ""), payer ? t("payer.by", { name: payer }) : ""].filter(Boolean).join(" · ");
               return (
                 <Link key={s.id} className="li" href={`/${locale}/app/subscribers/${s.id}`}>
                   <span className="av">{initials(name)}</span>

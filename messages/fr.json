@@ -276,6 +276,8 @@
   "n": {
    "stripe": "Stripe n’a pas répondu comme prévu, donc rien n’a changé. Réessaie dans quelques minutes.",
    "ended": "Cet abonnement était déjà arrêté : il ne peut pas être rouvert d’ici.",
+   "offered": "L’accès est ouvert. Un e-mail vient de partir à {email}.",
+   "offeredNoMail": "L’accès est ouvert, mais l’e-mail n’est pas parti. Préviens cette personne : elle se connecte sur ton site avec {email}.",
    "paypal": "PayPal n’a pas confirmé le changement. Recharge la page dans quelques minutes pour vérifier le statut, puis réessaie si besoin.",
    "stancer": "Le changement n’a pas pu être enregistré, donc rien n’a changé. Réessaie dans quelques minutes."
   },
@@ -312,7 +314,8 @@
    "organization": "Organisations",
    "one": "Organisation",
    "label": "Type d’abonné",
-   "none": "Aucun abonné de ce type pour l’instant."
+   "none": "Aucun abonné de ce type pour l’instant.",
+   "free": "Accès offerts"
   },
   "paypalEnding": "Cette personne paie par PayPal : une résiliation ne s’annule pas. Pour revenir, elle se réabonne depuis ta page.",
   "imported": {
@@ -864,6 +867,12 @@
    "ignore": "Si ce n’est pas vous, ignorez cet e-mail : vous ne recevrez rien.",
    "footer": "Vous recevez cet e-mail parce que cette adresse a été saisie sur le site de {brand}."
   },
+  "offered": {
+   "subject": "{brand} vous offre un accès",
+   "title": "Votre accès est ouvert",
+   "body": "{brand} vous offre l’accès à ses articles réservés aux abonnés. Vous n’avez rien à payer.",
+   "until": "{brand} vous offre l’accès à ses articles réservés aux abonnés jusqu’au {date}. Vous n’avez rien à payer."
+  },
   "paypal": {
    "late": "PayPal n’a pas pu prélever {amount} pour votre abonnement à {brand}. Un nouvel essai aura lieu dans quelques jours. Pour garder votre accès, vérifiez que votre compte PayPal a un moyen de paiement valide.",
    "cutSubject": "Votre accès à {brand} est arrêté",
@@ -1075,6 +1084,9 @@
     "closed": "Signalement traité"
    }
   },
+  "gift": "{brand} vous offre votre accès.",
+  "giftUntil": "Il est ouvert jusqu’au {date}. Vous n’avez rien à payer.",
+  "giftHelp": "Vous n’avez rien à payer.",
   "payments": "Mes paiements",
   "paypal": {
    "method": "Payé par PayPal. Vos reçus sont dans votre compte PayPal.",
@@ -1878,6 +1890,31 @@
   "offManager": "Cet accès est désactivé. Active-le dans Mon compte, puis recommence depuis ton assistant.",
   "openAccount": "Ouvrir Mon compte"
  },
+ "free": {
+  "add": "Offrir un accès",
+  "lead": "Un journaliste, un partenaire, un membre de l’équipe : la personne lit tes articles réservés sans payer.",
+  "email": "Son e-mail",
+  "first": "Prénom (facultatif)",
+  "last": "Nom (facultatif)",
+  "until": "Dernier jour",
+  "untilHelp": "Laisse vide pour un accès sans date de fin.",
+  "give": "Offrir l’accès",
+  "how": "Comment ça marche",
+  "how1": "Un e-mail lui explique tout de suite comment se connecter sur ton site.",
+  "how2": "L’accès se ferme tout seul après le dernier jour. Tu peux aussi l’arrêter à tout moment.",
+  "how3": "Cette personne compte dans tes abonnés actifs.",
+  "name": "Accès offert",
+  "noEnd": "Sans date de fin",
+  "nobodyPays": "Personne ne paie pour cet accès.",
+  "over": "Le dernier jour est passé. Choisis une nouvelle date pour rouvrir l’accès.",
+  "err": {
+   "email": "Vérifie l’adresse e-mail.",
+   "taken": "Cette personne est déjà dans tes abonnés. Cherche-la dans la liste.",
+   "date": "Choisis une date entre aujourd’hui et dans dix ans, ou laisse vide.",
+   "tooMany": "Tu as offert 100 accès en 24 heures, c’est le maximum. Réessaie demain.",
+   "failed": "Une erreur est survenue. Réessaie."
+  }
+ },
  "offers": {
   "lead": "Ce que tes lecteurs peuvent acheter. Une offre, un prix.",
   "create": "Créer une offre",
@@ -2032,9 +2069,11 @@
    "reminder2": "Rappel 2",
    "reminder3": "Rappel 3",
    "cancelled": "Résiliation",
-   "ended": "Fin d’abonnement"
+   "ended": "Fin d’abonnement",
+   "offered": "Accès offert"
   },
   "when": {
+   "offered": "Envoyé quand tu offres un accès à une personne.",
    "welcome": "Envoyé dès que l’abonnement est actif.",
    "failed": "Envoyé dès qu’un paiement est refusé.",
    "reminder1": "Envoyé 3 jours après le refus, si rien n’est réglé.",

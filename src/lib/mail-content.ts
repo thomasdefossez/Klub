@@ -86,6 +86,17 @@ export function paymentMail(t: T, o: { brand: string; page: string; amount: stri
   };
 }
 
+/** Accès offert par le média. `until` : dernier jour, absent s'il n'y en a pas. */
+export function offeredMail(t: T, o: { brand: string; page: string; email: string; until: string | null }): MailContent {
+  return {
+    subject: t("offered.subject", { brand: o.brand }),
+    title: t("offered.title"),
+    paragraphs: [o.until ? t("offered.until", { brand: o.brand, date: o.until }) : t("offered.body", { brand: o.brand }), t("welcome.login", { email: o.email })],
+    cta: { label: t("cancelled.cta"), url: `${o.page}/account` },
+    footer: o.brand, // « votre abonnement » serait faux
+  };
+}
+
 export function endedMail(t: T, o: { brand: string; page: string }): MailContent {
   return { subject: t("ended.subject", { brand: o.brand }), title: t("ended.title"), paragraphs: [t("ended.body", { brand: o.brand })], cta: { label: t("ended.cta"), url: o.page }, footer: t("footer", { brand: o.brand }) };
 }

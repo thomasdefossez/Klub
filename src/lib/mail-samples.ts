@@ -1,6 +1,6 @@
 import "server-only";
 import type { Locale } from "@/i18n/routing";
-import { cancelMail, endedMail, mailDay, mailMoney, mailTexts, paymentMail, renderMail, welcomeMail, type MailBrand } from "@/lib/mail-content";
+import { cancelMail, endedMail, mailDay, mailMoney, mailTexts, offeredMail, paymentMail, renderMail, welcomeMail, type MailBrand } from "@/lib/mail-content";
 import { SAMPLE_KINDS, withoutLinks, type MailPreview, type SampleKind } from "@/lib/mail-kinds";
 import type { Offer } from "@/lib/offers";
 
@@ -14,6 +14,7 @@ export async function sampleMail(kind: SampleKind, locale: Locale, c: SampleCont
   const content = () => {
     if (kind === "welcome") return welcomeMail(t, { brand, page, email: c.email, offer: c.offer ?? { name: null, kind: "month" } });
     if (kind === "ended") return endedMail(t, { brand, page });
+    if (kind === "offered") return offeredMail(t, { brand, page, email: c.email, until: mailDay(locale).format(Date.now() + 365 * 86400_000) });
     if (kind === "cancelled") {
       const day = mailDay(locale);
       const now = Date.now();

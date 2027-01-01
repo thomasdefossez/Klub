@@ -1,7 +1,7 @@
 import "server-only";
 import { adminClient } from "@/lib/supabase/admin";
 import { emailConfigured, sendEmail } from "@/lib/email";
-import { endedMail, mailMoney, mailTexts, paymentMail, renderMail, welcomeMail } from "@/lib/mail-content";
+import { endedMail, mailDay, mailMoney, mailTexts, offeredMail, paymentMail, renderMail, welcomeMail } from "@/lib/mail-content";
 import { subscriberName } from "@/lib/subscriber-name";
 import { subscribeUrl } from "@/lib/paywall-config";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/routing";
@@ -10,7 +10,7 @@ import { defaultLocale, isLocale, type Locale } from "@/i18n/routing";
 // Inactifs tant que l'envoi d'e-mails n'est pas configuré. Une clé unique (type + référence) empêche tout doublon.
 // Ne lève jamais d'erreur : un e-mail raté ne doit pas faire échouer le traitement du paiement.
 
-export type MailKind = "welcome" | "payment_failed" | "payment_reminder" | "ended";
+export type MailKind = "welcome" | "payment_failed" | "payment_reminder" | "ended" | "offered";
 // skipped : personne à qui écrire (ou e-mails non configurés) ; duplicate : déjà parti.
 export type MailOutcome = "sent" | "duplicate" | "skipped" | "failed";
 type Input = {
@@ -22,6 +22,7 @@ type Input = {
   amountCents?: number;
   currency?: string;
   payUrl?: string | null; // page de paiement de la facture
+  until?: string | null; // accès offert : dernier jour, ou null
   step?: number; // rappel de paiement : 1, 2 ou 3
   paypal?: "late" | "cut"; // PayPal réessaie, ou a cessé d'essayer et l'accès est coupé
 };
@@ -30,12 +31,13 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
   if (!emailConfigured()) return "skipped";
   const db = adminClient();
   try {
-    const { data: sub } = await db.from("subscribers").select("email, first_name, last_name, org_name, anonymized_at, offers(name, kind), payers(email)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
-    const s = sub as { email: string; first_name: string | null; last_name: string | null; org_name: string | null; anonymized_at: string | null; offers: { name: string | null; kind: string } | { name: string | null; kind: string }[] | null; payers: { email: string } | null } | null;
+    const { data: sub } = await db.from("subscribers").select("email, first_name, last_name, org_name, anonymized_at, free, status, offers(name, kind), payers(email)").eq("id", i.subscriberId).eq("tenant_id", i.tenantId).maybeSingle();
+    const s = sub as { email: string; first_name: string | null; last_name: string | null; org_name: string | null; anonymized_at: string | null; free: boolean; status: string; offers: { name: string | null; kind: string } | { name: string | null; kind: string }[] | null; payers: { email: string } | null } | null;
     // Ce qui touche au paiement va au payeur, le reste à celui qui lit
     const payer = i.kind === "payment_failed" || i.kind === "payment_reminder" ? s?.payers?.email : null;
     const to = payer ?? s?.email;
     if (!s || !to || to.endsWith("@example.com")) return "skipped"; // jamais vers les données de démonstration
+    if (i.kind === "ended" && s.free && s.status === "active") return "skipped"; // l'ancien abonnement est fini, mais l'accès offert continue
     const { data: row, error: dup } = await db.from("subscriber_emails").insert({ tenant_id: i.tenantId, subscriber_id: i.subscriberId, kind: i.kind, ref: i.ref.slice(0, 120), to_payer: !!payer } as never).select("id").single();
     if (dup) {
       if (dup.code === "23505") return "duplicate"; // déjà envoyé (ou en cours)
@@ -57,6 +59,8 @@ export async function sendSubscriberEmail(i: Input): Promise<MailOutcome> {
       ? welcomeMail(t, { brand: brandName, page, email: s.email, offer: Array.isArray(s.offers) ? s.offers[0] : s.offers })
       : i.kind === "ended"
         ? endedMail(t, { brand: brandName, page })
+        : i.kind === "offered"
+          ? offeredMail(t, { brand: brandName, page, email: s.email, until: i.until ? mailDay(locale).format(new Date(`${i.until}T12:00:00Z`)) : null })
         : paymentMail(t, {
             brand: brandName,
             page,

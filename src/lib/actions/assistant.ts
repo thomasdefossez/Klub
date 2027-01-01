@@ -53,7 +53,7 @@ export async function askAssistant(prev: AssistantState, fd: FormData): Promise<
   try {
     const account = await loadAccount(c.site, c.reader);
     const offers = new Map(await Promise.all(account.subs.map(async (s) => [s.id, await nextOffer(c.site, s)] as const)));
-    const { facts, actions } = assistantFacts({ ...account, offers, manualStatus: c.reader.paidUntil && c.reader.status === "active" ? `active, paid until ${c.reader.paidUntil.slice(0, 10)} through the brand's previous subscription tool; the previous card was not transferred, the page explains what to do to continue` : c.reader.status, canContact: emailConfigured(), now: new Date() });
+    const { facts, actions } = assistantFacts({ ...account, offers, manualStatus: c.reader.gift ? `free access offered by the brand${c.reader.gift.until ? ` until ${c.reader.gift.until} included` : ", no end date"}: nothing to pay` : c.reader.paidUntil && c.reader.status === "active" ? `active, paid until ${c.reader.paidUntil.slice(0, 10)} through the brand's previous subscription tool; the previous card was not transferred, the page explains what to do to continue` : c.reader.status, canContact: emailConfigured(), now: new Date() });
     const reply = await askModel({ brand: c.site.name, locale: c.locale, knowledge: c.config.knowledge, facts, history: slot.messages, question });
     if (!reply) return failed("unavailable");
     const { data: saved, error: lost } = await adminClient().rpc("assistant_answer", { p_id: slot.id, p_question: question, p_answer: reply.answer } as never);

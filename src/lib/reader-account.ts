@@ -42,22 +42,22 @@ export async function closeReaderSession(tenantId: string) {
   (await cookies()).delete(cookieName(tenantId));
 }
 
-export type Reader = { id: string; email: string; status: "active" | "paused" | "cancelled"; customerId: string | null; subscriptionId: string | null; kind: string | null; offerId: string | null; /** repris d'un autre outil, et ne paie pas encore par Klubo */ imported: boolean; /** repris : dernier jour payé dans l'ancien outil */ paidUntil: string | null };
+export type Reader = { id: string; email: string; status: "active" | "paused" | "cancelled"; customerId: string | null; subscriptionId: string | null; kind: string | null; offerId: string | null; /** repris d'un autre outil, et ne paie pas encore par Klubo */ imported: boolean; /** repris : dernier jour payé dans l'ancien outil */ paidUntil: string | null; /** accès offert en cours, avec son dernier jour s'il en a un */ gift: { until: string | null } | null };
 
 export async function currentReader(tenantId: string): Promise<Reader | null> {
   const c = unseal(PURPOSE, (await cookies()).get(cookieName(tenantId))?.value);
   if (!c || c.t !== tenantId) return null;
   const { data } = await adminClient()
     .from("subscribers")
-    .select("id, email, status, stripe_customer_id, stripe_subscription_id, offer_id, import_id, current_period_end, offers(kind)")
+    .select("id, email, status, stripe_customer_id, stripe_subscription_id, offer_id, import_id, current_period_end, free, free_until, offers(kind)")
     .eq("id", c.s)
     .eq("tenant_id", tenantId)
     .is("anonymized_at", null)
     .maybeSingle();
-  const r = data as { id: string; email: string; status: Reader["status"]; stripe_customer_id: string | null; stripe_subscription_id: string | null; offer_id: string | null; import_id: string | null; current_period_end: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
+  const r = data as { id: string; email: string; status: Reader["status"]; stripe_customer_id: string | null; stripe_subscription_id: string | null; offer_id: string | null; import_id: string | null; current_period_end: string | null; free: boolean; free_until: string | null; offers: { kind: string } | { kind: string }[] | null } | null;
   if (!r) return null;
   const offer = Array.isArray(r.offers) ? r.offers[0] : r.offers;
-  return { id: r.id, email: r.email, status: r.status, customerId: r.stripe_customer_id, subscriptionId: r.stripe_subscription_id, kind: offer?.kind ?? null, offerId: r.offer_id, imported: !!r.import_id, paidUntil: r.import_id ? r.current_period_end : null };
+  return { id: r.id, email: r.email, status: r.status, customerId: r.stripe_customer_id, subscriptionId: r.stripe_subscription_id, kind: offer?.kind ?? null, offerId: r.offer_id, imported: !!r.import_id, paidUntil: r.import_id ? r.current_period_end : null, gift: r.free && r.status === "active" ? { until: r.free_until } : null };
 }
 
 export async function stripeAccountOf(tenantId: string): Promise<string | null> {
@@ -159,11 +159,11 @@ function toView(s: Stripe.Subscription): ReaderSub {
  */
 export async function loadAccount(site: Site, reader: Reader): Promise<Loaded> {
   const [s, p, x, pause] = await Promise.all([loadStripe(site, reader), loadPayPal(site, reader), loadStancer(site, reader), readPause(reader.id)]);
-  // Un abonnement fini n'est montré que s'il n'y en a pas d'autre
+  // Un abonnement fini n'est montré que s'il n'y en a pas d'autre, ni d'accès offert en cours
   const all = [...x.subs, ...p.subs, ...s.subs].map((sub) => applyPause(sub, pause, Date.now() / 1000));
   const live = all.filter((x) => x.state !== "ended");
   if (live.length > 1) for (const sub of live) sub.stayable = false; // une pause coupe l'accès de la personne : pas avec deux abonnements
-  return { account: s.account, subs: live.length ? live : all.slice(0, 1), invoices: [...x.invoices, ...p.invoices, ...s.invoices].sort((a, b) => b.date - a.date) };
+  return { account: s.account, subs: live.length || reader.gift ? live : all.slice(0, 1), invoices: [...x.invoices, ...p.invoices, ...s.invoices].sort((a, b) => b.date - a.date) };
 }
 
 type Loaded = { account: string | null; subs: ReaderSub[]; invoices: ReaderInvoice[] };

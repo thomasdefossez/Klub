@@ -276,6 +276,8 @@
   "n": {
    "stripe": "Stripe non ha risposto come previsto, quindi non è cambiato nulla. Riprova tra qualche minuto.",
    "ended": "Questo abbonamento era già fermo: non può essere riaperto da qui.",
+   "offered": "L’accesso è aperto. È appena partita un’email a {email}.",
+   "offeredNoMail": "L’accesso è aperto, ma l’email non è partita. Avvisa la persona: accede al tuo sito con {email}.",
    "paypal": "PayPal non ha confermato la modifica. Ricarica la pagina tra qualche minuto per verificare lo stato, poi riprova se serve.",
    "stancer": "La modifica non è stata salvata, quindi non è cambiato nulla. Riprova tra qualche minuto."
   },
@@ -312,7 +314,8 @@
    "organization": "Organizzazioni",
    "one": "Organizzazione",
    "label": "Tipo di abbonato",
-   "none": "Ancora nessun abbonato di questo tipo."
+   "none": "Ancora nessun abbonato di questo tipo.",
+   "free": "Accessi offerti"
   },
   "paypalEnding": "Questa persona paga con PayPal: una disdetta non si può annullare. Per tornare, si abbona di nuovo dalla tua pagina.",
   "imported": {
@@ -864,6 +867,12 @@
    "ignore": "Se non sei stato tu, ignora questa email: non riceverai nulla.",
    "footer": "Ricevi questa email perché questo indirizzo è stato inserito sul sito di {brand}."
   },
+  "offered": {
+   "subject": "{brand} ti offre un accesso",
+   "title": "Il tuo accesso è aperto",
+   "body": "{brand} ti offre l’accesso ai suoi articoli riservati agli abbonati. Non devi pagare nulla.",
+   "until": "{brand} ti offre l’accesso ai suoi articoli riservati agli abbonati fino al {date}. Non devi pagare nulla."
+  },
   "paypal": {
    "late": "PayPal non è riuscito ad addebitare {amount} per il tuo abbonamento a {brand}. Riproverà tra qualche giorno. Per mantenere l’accesso, verifica che il tuo conto PayPal abbia un metodo di pagamento valido.",
    "cutSubject": "Il tuo accesso a {brand} è interrotto",
@@ -1075,6 +1084,9 @@
     "closed": "Segnalazione chiusa"
    }
   },
+  "gift": "{brand} ti offre l’accesso.",
+  "giftUntil": "È aperto fino al {date}. Non devi pagare nulla.",
+  "giftHelp": "Non devi pagare nulla.",
   "payments": "I miei pagamenti",
   "paypal": {
    "method": "Pagato con PayPal. Le ricevute sono nel tuo conto PayPal.",
@@ -1878,6 +1890,31 @@
   "offManager": "Questo accesso è disattivato. Attivalo in Il mio account, poi ricomincia dal tuo assistente.",
   "openAccount": "Apri Il mio account"
  },
+ "free": {
+  "add": "Offri un accesso",
+  "lead": "Un giornalista, un partner, un membro del team: la persona legge i tuoi articoli riservati senza pagare.",
+  "email": "La sua email",
+  "first": "Nome (facoltativo)",
+  "last": "Cognome (facoltativo)",
+  "until": "Ultimo giorno",
+  "untilHelp": "Lascia vuoto per un accesso senza scadenza.",
+  "give": "Offri l’accesso",
+  "how": "Come funziona",
+  "how1": "Un’email le spiega subito come accedere al tuo sito.",
+  "how2": "L’accesso si chiude da solo dopo l’ultimo giorno. Puoi anche interromperlo in qualsiasi momento.",
+  "how3": "Questa persona conta tra i tuoi abbonati attivi.",
+  "name": "Accesso offerto",
+  "noEnd": "Senza scadenza",
+  "nobodyPays": "Nessuno paga per questo accesso.",
+  "over": "L’ultimo giorno è passato. Scegli una nuova data per riaprire l’accesso.",
+  "err": {
+   "email": "Controlla l’indirizzo email.",
+   "taken": "Questa persona è già tra i tuoi abbonati. Cercala nell’elenco.",
+   "date": "Scegli una data tra oggi e dieci anni, o lascia vuoto.",
+   "tooMany": "Hai offerto 100 accessi in 24 ore, il massimo. Riprova domani.",
+   "failed": "Si è verificato un errore. Riprova."
+  }
+ },
  "offers": {
   "lead": "Ciò che i tuoi lettori possono acquistare. Un’offerta, un prezzo.",
   "create": "Crea un’offerta",
@@ -2032,9 +2069,11 @@
    "reminder2": "Promemoria 2",
    "reminder3": "Promemoria 3",
    "cancelled": "Disdetta",
-   "ended": "Fine abbonamento"
+   "ended": "Fine abbonamento",
+   "offered": "Accesso offerto"
   },
   "when": {
+   "offered": "Inviata quando offri un accesso a una persona.",
    "welcome": "Inviata appena l’abbonamento è attivo.",
    "failed": "Inviata appena un pagamento viene rifiutato.",
    "reminder1": "Inviata 3 giorni dopo il rifiuto, se non è stato pagato.",

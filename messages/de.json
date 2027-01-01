@@ -276,6 +276,8 @@
   "n": {
    "stripe": "Stripe hat nicht wie erwartet geantwortet, daher hat sich nichts geändert. Versuche es in ein paar Minuten erneut.",
    "ended": "Dieses Abo war bereits beendet: Es lässt sich hier nicht wieder öffnen.",
+   "offered": "Der Zugang ist offen. Eine E-Mail an {email} ist gerade rausgegangen.",
+   "offeredNoMail": "Der Zugang ist offen, aber die E-Mail ging nicht raus. Sag der Person Bescheid: Sie meldet sich auf deiner Website mit {email} an.",
    "paypal": "PayPal hat die Änderung nicht bestätigt. Lade die Seite in einigen Minuten neu, prüfe den Status und versuche es bei Bedarf erneut.",
    "stancer": "Die Änderung konnte nicht gespeichert werden, es bleibt alles gleich. Versuche es in einigen Minuten erneut."
   },
@@ -312,7 +314,8 @@
    "organization": "Organisationen",
    "one": "Organisation",
    "label": "Art des Abonnenten",
-   "none": "Noch kein Abonnent dieser Art."
+   "none": "Noch kein Abonnent dieser Art.",
+   "free": "Geschenkte Zugänge"
   },
   "paypalEnding": "Diese Person zahlt mit PayPal: Eine Kündigung lässt sich nicht zurücknehmen. Um zurückzukehren, abonniert sie auf deiner Seite neu.",
   "imported": {
@@ -864,6 +867,12 @@
    "ignore": "Wenn du das nicht warst, ignoriere diese E-Mail: Du erhältst nichts.",
    "footer": "Du erhältst diese E-Mail, weil diese Adresse auf der Website von {brand} eingegeben wurde."
   },
+  "offered": {
+   "subject": "{brand} schenkt Ihnen einen Zugang",
+   "title": "Ihr Zugang ist offen",
+   "body": "{brand} schenkt Ihnen den Zugang zu den Artikeln für Abonnenten. Sie müssen nichts bezahlen.",
+   "until": "{brand} schenkt Ihnen bis zum {date} den Zugang zu den Artikeln für Abonnenten. Sie müssen nichts bezahlen."
+  },
   "paypal": {
    "late": "PayPal konnte {amount} für Ihr Abonnement bei {brand} nicht einziehen. In einigen Tagen folgt ein neuer Versuch. Prüfen Sie, ob Ihr PayPal-Konto eine gültige Zahlungsart hat, um Ihren Zugang zu behalten.",
    "cutSubject": "Ihr Zugang zu {brand} ist gesperrt",
@@ -1075,6 +1084,9 @@
     "closed": "Meldung bearbeitet"
    }
   },
+  "gift": "{brand} schenkt Ihnen den Zugang.",
+  "giftUntil": "Er ist bis zum {date} offen. Sie müssen nichts bezahlen.",
+  "giftHelp": "Sie müssen nichts bezahlen.",
   "payments": "Meine Zahlungen",
   "paypal": {
    "method": "Zahlung über PayPal. Ihre Belege finden Sie in Ihrem PayPal-Konto.",
@@ -1878,6 +1890,31 @@
   "offManager": "Dieser Zugriff ist aus. Aktiviere ihn in Mein Konto und beginne dann erneut in deinem Assistenten.",
   "openAccount": "Mein Konto öffnen"
  },
+ "free": {
+  "add": "Zugang schenken",
+  "lead": "Journalist, Partner oder Teammitglied: Die Person liest deine Abo-Artikel, ohne zu bezahlen.",
+  "email": "E-Mail der Person",
+  "first": "Vorname (optional)",
+  "last": "Nachname (optional)",
+  "until": "Letzter Tag",
+  "untilHelp": "Leer lassen für einen Zugang ohne Enddatum.",
+  "give": "Zugang schenken",
+  "how": "So funktioniert es",
+  "how1": "Eine E-Mail erklärt der Person sofort, wie sie sich auf deiner Website anmeldet.",
+  "how2": "Der Zugang endet nach dem letzten Tag von selbst. Du kannst ihn auch jederzeit beenden.",
+  "how3": "Diese Person zählt zu deinen aktiven Abonnenten.",
+  "name": "Geschenkter Zugang",
+  "noEnd": "Ohne Enddatum",
+  "nobodyPays": "Für diesen Zugang zahlt niemand.",
+  "over": "Der letzte Tag ist vorbei. Wähle ein neues Datum, um den Zugang wieder zu öffnen.",
+  "err": {
+   "email": "Prüfe die E-Mail-Adresse.",
+   "taken": "Diese Person gehört schon zu deinen Abonnenten. Suche sie in der Liste.",
+   "date": "Wähle ein Datum zwischen heute und in zehn Jahren oder lass es leer.",
+   "tooMany": "Du hast in 24 Stunden 100 Zugänge geschenkt, das ist das Maximum. Versuche es morgen erneut.",
+   "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  }
+ },
  "offers": {
   "lead": "Was deine Leser kaufen können. Ein Angebot, ein Preis.",
   "create": "Angebot erstellen",
@@ -2032,9 +2069,11 @@
    "reminder2": "Erinnerung 2",
    "reminder3": "Erinnerung 3",
    "cancelled": "Kündigung",
-   "ended": "Abo-Ende"
+   "ended": "Abo-Ende",
+   "offered": "Geschenkter Zugang"
   },
   "when": {
+   "offered": "Wird gesendet, wenn du jemandem einen Zugang schenkst.",
    "welcome": "Wird gesendet, sobald das Abo aktiv ist.",
    "failed": "Wird gesendet, sobald eine Zahlung abgelehnt wird.",
    "reminder1": "Wird 3 Tage nach der Ablehnung gesendet, wenn noch nicht bezahlt wurde.",

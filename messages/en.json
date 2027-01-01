@@ -276,6 +276,8 @@
   "n": {
    "stripe": "Stripe didn’t respond as expected, so nothing has changed. Try again in a few minutes.",
    "ended": "This subscription was already stopped: it can’t be reopened from here.",
+   "offered": "Access is open. An email has just gone to {email}.",
+   "offeredNoMail": "Access is open, but the email didn’t go out. Let this person know: they log in on your site with {email}.",
    "paypal": "PayPal didn’t confirm the change. Reload the page in a few minutes to check the status, then try again if needed.",
    "stancer": "The change couldn’t be saved, so nothing has changed. Try again in a few minutes."
   },
@@ -312,7 +314,8 @@
    "organization": "Organisations",
    "one": "Organisation",
    "label": "Type of subscriber",
-   "none": "No subscriber of this type yet."
+   "none": "No subscriber of this type yet.",
+   "free": "Free access"
   },
   "paypalEnding": "This person pays with PayPal: a cancellation can’t be undone. To come back, they subscribe again on your page.",
   "imported": {
@@ -864,6 +867,12 @@
    "ignore": "If this wasn’t you, ignore this email: you won’t receive anything.",
    "footer": "You are receiving this email because this address was entered on the {brand} website."
   },
+  "offered": {
+   "subject": "{brand} is giving you free access",
+   "title": "Your access is open",
+   "body": "{brand} is giving you free access to its subscriber-only articles. You have nothing to pay.",
+   "until": "{brand} is giving you free access to its subscriber-only articles until {date}. You have nothing to pay."
+  },
   "paypal": {
    "late": "PayPal couldn’t collect {amount} for your {brand} subscription. It will try again within a few days. To keep your access, check that your PayPal account has a valid payment method.",
    "cutSubject": "Your access to {brand} has stopped",
@@ -1075,6 +1084,9 @@
     "closed": "Report closed"
    }
   },
+  "gift": "{brand} is giving you free access.",
+  "giftUntil": "It is open until {date}. You have nothing to pay.",
+  "giftHelp": "You have nothing to pay.",
   "payments": "My payments",
   "paypal": {
    "method": "Paid with PayPal. Your receipts are in your PayPal account.",
@@ -1878,6 +1890,31 @@
   "offManager": "This access is off. Turn it on in My account, then start again from your assistant.",
   "openAccount": "Open My account"
  },
+ "free": {
+  "add": "Give free access",
+  "lead": "A journalist, a partner, someone on your team: they read your subscriber-only articles without paying.",
+  "email": "Their email",
+  "first": "First name (optional)",
+  "last": "Last name (optional)",
+  "until": "Last day",
+  "untilHelp": "Leave empty for access with no end date.",
+  "give": "Give access",
+  "how": "How it works",
+  "how1": "An email tells them right away how to log in on your site.",
+  "how2": "Access closes by itself after the last day. You can also stop it at any time.",
+  "how3": "This person counts as one of your active subscribers.",
+  "name": "Free access",
+  "noEnd": "No end date",
+  "nobodyPays": "Nobody pays for this access.",
+  "over": "The last day has passed. Choose a new date to reopen access.",
+  "err": {
+   "email": "Check the email address.",
+   "taken": "This person is already in your subscribers. Search for them in the list.",
+   "date": "Choose a date between today and ten years from now, or leave it empty.",
+   "tooMany": "You have given 100 accesses in 24 hours, the maximum. Try again tomorrow.",
+   "failed": "Something went wrong. Please try again."
+  }
+ },
  "offers": {
   "lead": "What your readers can buy. One offer, one price.",
   "create": "Create an offer",
@@ -2032,9 +2069,11 @@
    "reminder2": "Reminder 2",
    "reminder3": "Reminder 3",
    "cancelled": "Cancellation",
-   "ended": "End of subscription"
+   "ended": "End of subscription",
+   "offered": "Free access"
   },
   "when": {
+   "offered": "Sent when you give someone free access.",
    "welcome": "Sent as soon as the subscription is active.",
    "failed": "Sent as soon as a payment is declined.",
    "reminder1": "Sent 3 days after the declined payment, if it is still unpaid.",
