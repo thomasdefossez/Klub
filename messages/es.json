@@ -696,7 +696,8 @@
    "other": "Otro importe, en euros",
    "give": "Hacer una donación",
    "giveAmount": "Donar {amount}",
-   "note": "Pago único, sin compromiso. Una donación no es una suscripción. No se envía ningún certificado fiscal con esta donación.",
+   "note": "Pago único, sin compromiso. Una donación no es una suscripción.",
+   "noReceipt": "No se envía ningún certificado fiscal con esta donación.",
    "line": "Donación a {brand}",
    "thanksTitle": "¡Gracias!",
    "thanksLead": "Su donación a {brand} se ha enviado.",
@@ -704,7 +705,15 @@
    "err": {
     "amount": "Elija un importe entre 1 € y 1.000 €.",
     "unavailable": "Las donaciones no están disponibles ahora mismo.",
-    "failed": "Algo ha fallado, no se ha cobrado nada. Inténtelo de nuevo."
+    "failed": "Algo ha fallado, no se ha cobrado nada. Inténtelo de nuevo.",
+    "receipt": "El certificado fiscal ya no se ofrece aquí. No se ha cobrado nada. Aún puede donar, sin certificado."
+   },
+   "receipt": {
+    "ask": "Quiero un certificado fiscal francés",
+    "help": "Para la donación de un particular. Se pedirán su nombre y dirección al pagar, y {brand} debe guardarlos seis años.",
+    "want": "¿Quiere un certificado fiscal?",
+    "partner": "Done mejor en la página de {name}: es esta entidad la que lo emite y se lo envía.",
+    "partnerLink": "Donar a través de {name}"
    }
   }
  },
@@ -936,7 +945,15 @@
    "title": "¡Gracias!",
    "body": "Hemos recibido su donación de {amount}. Todo el equipo de {brand} se lo agradece.",
    "tax": "Es un pago único: no se cobrará nada más. Este mensaje no es un certificado fiscal.",
-   "cta": "Ver nuestra página"
+   "cta": "Ver nuestra página",
+   "receipt": "Es un pago único: no se cobrará nada más. Su certificado fiscal n.º {number} va adjunto: guárdelo para su declaración de la renta."
+  },
+  "receiptCancelled": {
+   "subject": "Su certificado fiscal n.º {number} queda anulado",
+   "title": "Su donación ha sido reembolsada",
+   "body": "{brand} le ha reembolsado toda o parte de su donación. Su certificado fiscal n.º {number} ya no es válido: no lo use en su declaración de la renta.",
+   "replaced": "El nuevo certificado n.º {number}, por el importe conservado, va adjunto.",
+   "none": "Ningún otro certificado lo sustituye."
   }
  },
  "rem": {
@@ -2115,7 +2132,9 @@
    "cancelled": "Baja",
    "ended": "Fin de la suscripción",
    "offered": "Acceso regalado",
-   "donated": "Donación"
+   "donated": "Donación",
+   "donatedReceipt": "Donación con certificado",
+   "receiptCancelled": "Certificado anulado"
   },
   "when": {
    "offered": "Se envía cuando regalas un acceso a una persona.",
@@ -2126,7 +2145,9 @@
    "reminder3": "Se envía 12 días después del rechazo, si sigue sin pagar.",
    "cancelled": "Se envía cuando un suscriptor se da de baja desde su área.",
    "ended": "Se envía cuando termina la suscripción.",
-   "donated": "Se envía tras una donación, si las donaciones están abiertas."
+   "donated": "Se envía tras una donación, si las donaciones están abiertas.",
+   "donatedReceipt": "Se envía tras una donación con certificado fiscal, si los emites. El PDF va adjunto.",
+   "receiptCancelled": "Se envía cuando reembolsas una donación con certificado fiscal."
   },
   "remindersOff": "Tus recordatorios están desactivados: este email no se envía. Puedes activarlos en Suscriptores.",
   "send": "Enviarme una prueba",
@@ -2466,15 +2487,96 @@
   "saved": "Guardado.",
   "link": "Tu enlace de donación",
   "linkHelp": "Ponlo al final de tus artículos o en tu boletín.",
-  "received": "Recibidas",
+  "received": "Donaciones recibidas",
   "month": "Este mes ({n})",
   "year": "En 12 meses ({n})",
   "donors": "Klubo solo guarda importes y fechas. Los emails de los donantes y los reembolsos están en tu cuenta de Stripe.",
   "taxTitle": "Impuestos",
-  "tax": "Klubo no añade IVA a las donaciones ni emite certificados fiscales. Comprueba ambos puntos con tu asesor antes de abrirlas.",
+  "tax": "Klubo no añade IVA a las donaciones. Comprueba esto, y quién puede emitir certificados fiscales por ti, con tu asesor antes de abrir las donaciones.",
   "err": {
    "purpose": "Indica para qué servirá el dinero.",
    "amounts": "Escribe tres importes distintos, entre 1 € y 1.000 €."
+  }
+ },
+ "receipt": {
+  "title": "Certificado fiscal",
+  "mode": {
+   "none": "Sin certificado",
+   "partner": "A través de una entidad habilitada",
+   "own": "Por nosotros, tenemos derecho"
+  },
+  "help": {
+   "none": "Tu página lo indica antes de donar.",
+   "partner": "Para la mayoría de las empresas de prensa. Quien quiere un certificado dona en la página de esa entidad, que cobra y lo emite.",
+   "own": "Para asociaciones de interés general. Klubo prepara el certificado PDF numerado y lo envía al donante."
+  },
+  "partnerHelp": "Tu página de recaudación en esa entidad.",
+  "warn": "Un certificado emitido sin tener derecho expone a una multa fiscal. En caso de duda, pregunta antes a Hacienda francesa: el procedimiento «rescrit mécénat» sirve para eso.",
+  "f": {
+   "partner_name": "Nombre de la entidad",
+   "partner_url": "Enlace a tu página allí",
+   "legal_name": "Nombre oficial",
+   "identifier": "Número SIREN o RNA",
+   "address": "Dirección",
+   "postcode": "Código postal",
+   "city": "Ciudad",
+   "object": "Objeto, como en tus estatutos",
+   "category": "Condición",
+   "category_detail": "Detalles",
+   "signer_name": "Nombre del firmante",
+   "signer_role": "Cargo",
+   "signature": "Imagen de la firma"
+  },
+  "signatureHelp": "PNG o JPEG, 200 KB como máximo. Se imprime en cada certificado.",
+  "signatureKept": "Déjalo vacío para conservar la actual. PNG o JPEG, 200 KB como máximo.",
+  "cat": {
+   "oig": "Entidad de interés general",
+   "rup": "Reconocida de utilidad pública",
+   "other": "Otra"
+  },
+  "detail": {
+   "rup": "Fecha del decreto y de su publicación",
+   "other": "Cuál, con las palabras del formulario fiscal"
+  },
+  "confirm": "Confirmo que nuestra entidad tiene derecho a emitir certificados fiscales por donaciones (artículo 200 del código fiscal francés) y que los donantes no reciben nada a cambio.",
+  "saved": "Guardado.",
+  "register": "Registro de certificados",
+  "registerHelp": "Los últimos {n}. Un certificado anulado conserva su número. El archivo los contiene todos: guárdalo cada año.",
+  "download": "Descargar el certificado {number}",
+  "export": "Descargar el registro",
+  "state": "Estado",
+  "isCancelled": "anulado",
+  "isSent": "enviado",
+  "notSent": "correo no enviado",
+  "test": "prueba",
+  "donors": "En las donaciones con certificado, Klubo guarda el nombre y la dirección del donante, como exige la ley. En las demás, solo importe y fecha.",
+  "declare": "Por declarar",
+  "declareYear": "{year} ({n, plural, one {# certificado} other {# certificados}})",
+  "declareHelp": "Cada año debes declarar a Hacienda el número de certificados y su total. Los anulados no cuentan.",
+  "csv": {
+   "number": "Número",
+   "donor": "Donante",
+   "address": "Dirección",
+   "amount": "Importe",
+   "paid": "Donado el",
+   "issued": "Emitido el",
+   "cancelled": "Anulado el",
+   "ref": "Pago de Stripe",
+   "test": "Prueba"
+  },
+  "err": {
+   "partner": "Escribe el nombre de la entidad y un enlace que empiece por https://.",
+   "confirm": "Confirma que tienes derecho a emitir certificados.",
+   "signature": "Añade una firma en imagen PNG o JPEG, 200 KB como máximo.",
+   "legal_name": "Escribe el nombre oficial de tu entidad.",
+   "identifier": "Este número SIREN o RNA no es válido.",
+   "address": "Escribe la dirección de tu entidad.",
+   "postcode": "Escribe un código postal de cinco cifras.",
+   "city": "Escribe la ciudad.",
+   "object": "Escribe el objeto de tu entidad.",
+   "category_detail": "Completa los detalles pedidos.",
+   "signer_name": "Escribe el nombre del firmante.",
+   "signer_role": "Escribe el cargo del firmante."
   }
  }
 }

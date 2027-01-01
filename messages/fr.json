@@ -696,7 +696,8 @@
    "other": "Un autre montant, en euros",
    "give": "Faire un don",
    "giveAmount": "Donner {amount}",
-   "note": "Paiement unique, sans engagement. Un don n’est pas un abonnement. Aucun reçu fiscal n’est envoyé avec ce don.",
+   "note": "Paiement unique, sans engagement. Un don n’est pas un abonnement.",
+   "noReceipt": "Aucun reçu fiscal n’est envoyé avec ce don.",
    "line": "Don à {brand}",
    "thanksTitle": "Merci !",
    "thanksLead": "Votre don à {brand} est bien parti.",
@@ -704,7 +705,15 @@
    "err": {
     "amount": "Choisissez un montant entre 1 € et 1 000 €.",
     "unavailable": "Les dons ne sont pas disponibles pour le moment.",
-    "failed": "Une erreur est survenue, rien n’a été débité. Réessayez."
+    "failed": "Une erreur est survenue, rien n’a été débité. Réessayez.",
+    "receipt": "Le reçu fiscal n’est plus proposé ici. Rien n’a été débité. Vous pouvez encore donner, sans reçu."
+   },
+   "receipt": {
+    "ask": "Je veux un reçu fiscal",
+    "help": "Pour le don d’un particulier. Votre nom et votre adresse seront demandés au moment de payer, et {brand} doit les garder six ans.",
+    "want": "Vous voulez un reçu fiscal ?",
+    "partner": "Donnez plutôt sur la page de {name} : c’est cet organisme qui le délivre et vous l’envoie.",
+    "partnerLink": "Donner par {name}"
    }
   }
  },
@@ -936,7 +945,15 @@
    "title": "Merci !",
    "body": "Nous avons bien reçu votre don de {amount}. Toute l’équipe de {brand} vous remercie.",
    "tax": "C’est un paiement unique : rien d’autre ne sera débité. Ce message n’est pas un reçu fiscal.",
-   "cta": "Voir notre page"
+   "cta": "Voir notre page",
+   "receipt": "C’est un paiement unique : rien d’autre ne sera débité. Votre reçu fiscal n° {number} est joint : gardez-le pour votre déclaration de revenus."
+  },
+  "receiptCancelled": {
+   "subject": "Votre reçu fiscal n° {number} est annulé",
+   "title": "Votre don a été remboursé",
+   "body": "{brand} vous a remboursé tout ou partie de votre don. Votre reçu fiscal n° {number} n’est plus valable : ne l’utilisez pas pour votre déclaration de revenus.",
+   "replaced": "Le nouveau reçu n° {number}, pour la somme gardée, est joint.",
+   "none": "Aucun autre reçu ne le remplace."
   }
  },
  "rem": {
@@ -2115,7 +2132,9 @@
    "cancelled": "Résiliation",
    "ended": "Fin d’abonnement",
    "offered": "Accès offert",
-   "donated": "Don"
+   "donated": "Don",
+   "donatedReceipt": "Don avec reçu",
+   "receiptCancelled": "Reçu annulé"
   },
   "when": {
    "offered": "Envoyé quand tu offres un accès à une personne.",
@@ -2126,7 +2145,9 @@
    "reminder3": "Envoyé 12 jours après le refus, si rien n’est réglé.",
    "cancelled": "Envoyé quand un abonné résilie depuis son espace.",
    "ended": "Envoyé quand l’abonnement prend fin.",
-   "donated": "Envoyé après un don, si tu as ouvert les dons."
+   "donated": "Envoyé après un don, si tu as ouvert les dons.",
+   "donatedReceipt": "Envoyé après un don avec reçu fiscal, si tu en délivres. Le reçu PDF est joint.",
+   "receiptCancelled": "Envoyé quand tu rembourses un don qui avait un reçu fiscal."
   },
   "remindersOff": "Tes relances sont coupées : cet e-mail ne part pas. Tu peux les activer dans Abonnés.",
   "send": "M’envoyer un test",
@@ -2466,15 +2487,96 @@
   "saved": "Enregistré.",
   "link": "Ton lien de don",
   "linkHelp": "À mettre à la fin de tes articles ou dans ton infolettre.",
-  "received": "Reçus",
+  "received": "Dons reçus",
   "month": "Ce mois-ci ({n})",
   "year": "Sur 12 mois ({n})",
   "donors": "Klubo ne garde que les montants et les dates. Les e-mails des donateurs et les remboursements sont dans ton compte Stripe.",
   "taxTitle": "Impôts",
-  "tax": "Klubo n’ajoute pas de TVA aux dons et n’émet pas de reçu fiscal. Vérifie ces deux points avec ton comptable avant d’ouvrir les dons.",
+  "tax": "Klubo n’ajoute pas de TVA aux dons. Vérifie ce point, et qui peut délivrer un reçu fiscal pour toi, avec ton comptable avant d’ouvrir les dons.",
   "err": {
    "purpose": "Dis à quoi servira l’argent.",
    "amounts": "Saisis trois montants différents, entre 1 € et 1 000 €."
+  }
+ },
+ "receipt": {
+  "title": "Reçu fiscal",
+  "mode": {
+   "none": "Pas de reçu",
+   "partner": "Par un organisme habilité",
+   "own": "Par nous, nous y avons droit"
+  },
+  "help": {
+   "none": "Ta page le dit avant le don.",
+   "partner": "Pour la plupart des sociétés de presse. Le lecteur qui veut un reçu donne sur la page de cet organisme, qui encaisse et délivre le reçu.",
+   "own": "Pour les associations d’intérêt général. Klubo prépare le reçu PDF numéroté et l’envoie au donateur."
+  },
+  "partnerHelp": "Ta page de collecte chez cet organisme.",
+  "warn": "Un reçu délivré sans y avoir droit expose à une amende fiscale. Dans le doute, demande d’abord aux impôts : la procédure du « rescrit mécénat » est faite pour ça.",
+  "f": {
+   "partner_name": "Nom de l’organisme",
+   "partner_url": "Lien de ta page chez lui",
+   "legal_name": "Nom officiel",
+   "identifier": "Numéro SIREN ou RNA",
+   "address": "Adresse",
+   "postcode": "Code postal",
+   "city": "Ville",
+   "object": "Objet, comme dans tes statuts",
+   "category": "Qualité",
+   "category_detail": "Précision",
+   "signer_name": "Nom du signataire",
+   "signer_role": "Fonction",
+   "signature": "Image de la signature"
+  },
+  "signatureHelp": "PNG ou JPEG, 200 Ko au plus. Imprimée sur chaque reçu.",
+  "signatureKept": "Laisse vide pour garder l’actuelle. PNG ou JPEG, 200 Ko au plus.",
+  "cat": {
+   "oig": "Œuvre ou organisme d’intérêt général",
+   "rup": "Reconnue d’utilité publique",
+   "other": "Autre"
+  },
+  "detail": {
+   "rup": "Date du décret et de sa publication au Journal officiel",
+   "other": "Laquelle, avec les mots du formulaire des impôts"
+  },
+  "confirm": "Je confirme que notre organisme a le droit de délivrer des reçus fiscaux pour les dons (article 200 du code général des impôts) et que les donateurs ne reçoivent rien en échange.",
+  "saved": "Enregistré.",
+  "register": "Registre des reçus",
+  "registerHelp": "Les {n} derniers. Un reçu annulé garde son numéro. Le fichier les contient tous : garde-le chaque année.",
+  "download": "Télécharger le reçu {number}",
+  "export": "Télécharger le registre",
+  "state": "État",
+  "isCancelled": "annulé",
+  "isSent": "envoyé",
+  "notSent": "e-mail pas parti",
+  "test": "essai",
+  "donors": "Pour les dons avec reçu, Klubo garde le nom et l’adresse du donateur, comme la loi le demande. Pour les autres, seulement le montant et la date.",
+  "declare": "À déclarer",
+  "declareYear": "{year} ({n, plural, one {# reçu} other {# reçus}})",
+  "declareHelp": "Chaque année, tu dois déclarer aux impôts le nombre de reçus et leur total. Les reçus annulés ne sont pas comptés.",
+  "csv": {
+   "number": "Numéro",
+   "donor": "Donateur",
+   "address": "Adresse",
+   "amount": "Montant",
+   "paid": "Don reçu le",
+   "issued": "Délivré le",
+   "cancelled": "Annulé le",
+   "ref": "Paiement Stripe",
+   "test": "Essai"
+  },
+  "err": {
+   "partner": "Saisis le nom de l’organisme et un lien qui commence par https://.",
+   "confirm": "Confirme que tu as le droit de délivrer des reçus.",
+   "signature": "Ajoute une signature en image PNG ou JPEG, 200 Ko au plus.",
+   "legal_name": "Saisis le nom officiel de ton organisme.",
+   "identifier": "Ce numéro SIREN ou RNA n’est pas valable.",
+   "address": "Saisis l’adresse de ton organisme.",
+   "postcode": "Saisis un code postal à cinq chiffres.",
+   "city": "Saisis la ville.",
+   "object": "Saisis l’objet de ton organisme.",
+   "category_detail": "Complète la précision demandée.",
+   "signer_name": "Saisis le nom du signataire.",
+   "signer_role": "Saisis la fonction du signataire."
   }
  }
 }

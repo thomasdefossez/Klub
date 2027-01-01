@@ -696,7 +696,8 @@
    "other": "Un altro importo, in euro",
    "give": "Fai una donazione",
    "giveAmount": "Dona {amount}",
-   "note": "Pagamento unico, senza impegno. Una donazione non è un abbonamento. Con questa donazione non viene inviata alcuna ricevuta fiscale.",
+   "note": "Pagamento unico, senza impegno. Una donazione non è un abbonamento.",
+   "noReceipt": "Con questa donazione non viene inviata alcuna ricevuta fiscale.",
    "line": "Donazione a {brand}",
    "thanksTitle": "Grazie!",
    "thanksLead": "La tua donazione a {brand} è stata inviata.",
@@ -704,7 +705,15 @@
    "err": {
     "amount": "Scegli un importo tra 1 € e 1.000 €.",
     "unavailable": "Le donazioni non sono disponibili al momento.",
-    "failed": "Si è verificato un errore, nessun addebito. Riprova."
+    "failed": "Si è verificato un errore, nessun addebito. Riprova.",
+    "receipt": "La ricevuta fiscale non è più disponibile qui. Nessun addebito. Puoi ancora donare, senza ricevuta."
+   },
+   "receipt": {
+    "ask": "Voglio una ricevuta fiscale francese",
+    "help": "Per la donazione di un privato. Nome e indirizzo saranno chiesti al momento del pagamento e {brand} deve conservarli per sei anni.",
+    "want": "Vuoi una ricevuta fiscale?",
+    "partner": "Dona invece sulla pagina di {name}: è questo ente che la rilascia e te la invia.",
+    "partnerLink": "Dona tramite {name}"
    }
   }
  },
@@ -936,7 +945,15 @@
    "title": "Grazie!",
    "body": "Abbiamo ricevuto la tua donazione di {amount}. Tutto il team di {brand} ti ringrazia.",
    "tax": "È un pagamento unico: non verrà addebitato altro. Questo messaggio non è una ricevuta fiscale.",
-   "cta": "Vedi la nostra pagina"
+   "cta": "Vedi la nostra pagina",
+   "receipt": "È un pagamento unico: non verrà addebitato altro. La tua ricevuta fiscale n. {number} è allegata: conservala per la dichiarazione dei redditi."
+  },
+  "receiptCancelled": {
+   "subject": "La tua ricevuta fiscale n. {number} è annullata",
+   "title": "La tua donazione è stata rimborsata",
+   "body": "{brand} ti ha rimborsato tutta o parte della donazione. La ricevuta fiscale n. {number} non è più valida: non usarla per la dichiarazione dei redditi.",
+   "replaced": "La nuova ricevuta n. {number}, per l’importo trattenuto, è allegata.",
+   "none": "Nessun’altra ricevuta la sostituisce."
   }
  },
  "rem": {
@@ -2115,7 +2132,9 @@
    "cancelled": "Disdetta",
    "ended": "Fine abbonamento",
    "offered": "Accesso offerto",
-   "donated": "Donazione"
+   "donated": "Donazione",
+   "donatedReceipt": "Donazione con ricevuta",
+   "receiptCancelled": "Ricevuta annullata"
   },
   "when": {
    "offered": "Inviata quando offri un accesso a una persona.",
@@ -2126,7 +2145,9 @@
    "reminder3": "Inviata 12 giorni dopo il rifiuto, se non è stato pagato.",
    "cancelled": "Inviata quando un abbonato disdice dalla sua area.",
    "ended": "Inviata quando l’abbonamento termina.",
-   "donated": "Inviata dopo una donazione, se le donazioni sono aperte."
+   "donated": "Inviata dopo una donazione, se le donazioni sono aperte.",
+   "donatedReceipt": "Inviata dopo una donazione con ricevuta fiscale, se le rilasci. La ricevuta PDF è allegata.",
+   "receiptCancelled": "Inviata quando rimborsi una donazione con ricevuta fiscale."
   },
   "remindersOff": "I tuoi promemoria sono disattivati: questa email non parte. Puoi attivarli in Abbonati.",
   "send": "Inviami una prova",
@@ -2466,15 +2487,96 @@
   "saved": "Salvato.",
   "link": "Il tuo link per le donazioni",
   "linkHelp": "Da mettere alla fine dei tuoi articoli o nella newsletter.",
-  "received": "Ricevute",
+  "received": "Donazioni ricevute",
   "month": "Questo mese ({n})",
   "year": "Su 12 mesi ({n})",
   "donors": "Klubo conserva solo importi e date. Le email dei donatori e i rimborsi sono nel tuo conto Stripe.",
   "taxTitle": "Imposte",
-  "tax": "Klubo non aggiunge IVA alle donazioni e non emette ricevute fiscali. Verifica i due punti con il tuo commercialista prima di aprire le donazioni.",
+  "tax": "Klubo non aggiunge IVA alle donazioni. Verifica questo punto, e chi può rilasciare ricevute fiscali per te, con il tuo commercialista prima di aprire le donazioni.",
   "err": {
    "purpose": "Indica a cosa servirà il denaro.",
    "amounts": "Inserisci tre importi diversi, tra 1 € e 1.000 €."
+  }
+ },
+ "receipt": {
+  "title": "Ricevuta fiscale",
+  "mode": {
+   "none": "Nessuna ricevuta",
+   "partner": "Tramite un ente abilitato",
+   "own": "Da noi, ne abbiamo diritto"
+  },
+  "help": {
+   "none": "La tua pagina lo indica prima della donazione.",
+   "partner": "Per la maggior parte delle società editrici. Chi vuole una ricevuta dona sulla pagina dell’ente, che incassa e la rilascia.",
+   "own": "Per le associazioni di interesse generale. Klubo prepara la ricevuta PDF numerata e la invia al donatore."
+  },
+  "partnerHelp": "La tua pagina di raccolta presso l’ente.",
+  "warn": "Una ricevuta rilasciata senza averne diritto espone a una multa fiscale. Nel dubbio, chiedi prima al fisco francese: la procedura «rescrit mécénat» serve a questo.",
+  "f": {
+   "partner_name": "Nome dell’ente",
+   "partner_url": "Link alla tua pagina",
+   "legal_name": "Nome ufficiale",
+   "identifier": "Numero SIREN o RNA",
+   "address": "Indirizzo",
+   "postcode": "CAP",
+   "city": "Città",
+   "object": "Oggetto, come nel tuo statuto",
+   "category": "Qualifica",
+   "category_detail": "Dettagli",
+   "signer_name": "Nome del firmatario",
+   "signer_role": "Carica",
+   "signature": "Immagine della firma"
+  },
+  "signatureHelp": "PNG o JPEG, massimo 200 KB. Stampata su ogni ricevuta.",
+  "signatureKept": "Lascia vuoto per mantenere quella attuale. PNG o JPEG, massimo 200 KB.",
+  "cat": {
+   "oig": "Ente di interesse generale",
+   "rup": "Riconosciuta di pubblica utilità",
+   "other": "Altro"
+  },
+  "detail": {
+   "rup": "Data del decreto e della pubblicazione",
+   "other": "Quale, con le parole del modulo fiscale"
+  },
+  "confirm": "Confermo che il nostro ente ha il diritto di rilasciare ricevute fiscali per le donazioni (articolo 200 del codice fiscale francese) e che i donatori non ricevono nulla in cambio.",
+  "saved": "Salvato.",
+  "register": "Registro delle ricevute",
+  "registerHelp": "Le ultime {n}. Una ricevuta annullata mantiene il suo numero. Il file le contiene tutte: salvalo ogni anno.",
+  "download": "Scarica la ricevuta {number}",
+  "export": "Scarica il registro",
+  "state": "Stato",
+  "isCancelled": "annullata",
+  "isSent": "inviata",
+  "notSent": "e-mail non inviata",
+  "test": "prova",
+  "donors": "Per le donazioni con ricevuta, Klubo conserva nome e indirizzo del donatore, come richiede la legge. Per le altre, solo importo e data.",
+  "declare": "Da dichiarare",
+  "declareYear": "{year} ({n, plural, one {# ricevuta} other {# ricevute}})",
+  "declareHelp": "Ogni anno devi dichiarare al fisco il numero di ricevute e il totale. Quelle annullate sono escluse.",
+  "csv": {
+   "number": "Numero",
+   "donor": "Donatore",
+   "address": "Indirizzo",
+   "amount": "Importo",
+   "paid": "Donato il",
+   "issued": "Rilasciata il",
+   "cancelled": "Annullata il",
+   "ref": "Pagamento Stripe",
+   "test": "Prova"
+  },
+  "err": {
+   "partner": "Inserisci il nome dell’ente e un link che inizi con https://.",
+   "confirm": "Conferma di avere il diritto di rilasciare ricevute.",
+   "signature": "Aggiungi una firma come immagine PNG o JPEG, massimo 200 KB.",
+   "legal_name": "Inserisci il nome ufficiale del tuo ente.",
+   "identifier": "Questo numero SIREN o RNA non è valido.",
+   "address": "Inserisci l’indirizzo del tuo ente.",
+   "postcode": "Inserisci un CAP di cinque cifre.",
+   "city": "Inserisci la città.",
+   "object": "Inserisci l’oggetto del tuo ente.",
+   "category_detail": "Completa i dettagli richiesti.",
+   "signer_name": "Inserisci il nome del firmatario.",
+   "signer_role": "Inserisci la carica del firmatario."
   }
  }
 }

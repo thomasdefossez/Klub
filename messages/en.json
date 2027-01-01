@@ -696,7 +696,8 @@
    "other": "Another amount, in euros",
    "give": "Donate",
    "giveAmount": "Donate {amount}",
-   "note": "One-off payment, no commitment. A donation is not a subscription. No tax receipt is sent with this donation.",
+   "note": "One-off payment, no commitment. A donation is not a subscription.",
+   "noReceipt": "No tax receipt is sent with this donation.",
    "line": "Donation to {brand}",
    "thanksTitle": "Thank you!",
    "thanksLead": "Your donation to {brand} has been sent.",
@@ -704,7 +705,15 @@
    "err": {
     "amount": "Choose an amount between €1 and €1,000.",
     "unavailable": "Donations aren’t available right now.",
-    "failed": "Something went wrong, nothing was charged. Please try again."
+    "failed": "Something went wrong, nothing was charged. Please try again.",
+    "receipt": "Tax receipts are no longer offered here. Nothing was charged. You can still donate without one."
+   },
+   "receipt": {
+    "ask": "I want a French tax receipt",
+    "help": "For a gift from a private individual. Your name and address will be asked for at payment, and {brand} must keep them for six years.",
+    "want": "Do you want a tax receipt?",
+    "partner": "Donate on the page of {name} instead: they issue it and send it to you.",
+    "partnerLink": "Donate through {name}"
    }
   }
  },
@@ -936,7 +945,15 @@
    "title": "Thank you!",
    "body": "We have received your donation of {amount}. The whole {brand} team thanks you.",
    "tax": "It is a one-off payment: nothing else will be charged. This message is not a tax receipt.",
-   "cta": "See our page"
+   "cta": "See our page",
+   "receipt": "It is a one-off payment: nothing else will be charged. Your tax receipt no. {number} is attached: keep it for your tax return."
+  },
+  "receiptCancelled": {
+   "subject": "Your tax receipt no. {number} is cancelled",
+   "title": "Your donation was refunded",
+   "body": "{brand} refunded all or part of your donation. Your tax receipt no. {number} is no longer valid: do not use it for your tax return.",
+   "replaced": "The new receipt no. {number}, for the amount kept, is attached.",
+   "none": "No other receipt replaces it."
   }
  },
  "rem": {
@@ -2115,7 +2132,9 @@
    "cancelled": "Cancellation",
    "ended": "End of subscription",
    "offered": "Free access",
-   "donated": "Donation"
+   "donated": "Donation",
+   "donatedReceipt": "Donation with receipt",
+   "receiptCancelled": "Receipt cancelled"
   },
   "when": {
    "offered": "Sent when you give someone free access.",
@@ -2126,7 +2145,9 @@
    "reminder3": "Sent 12 days after the declined payment, if it is still unpaid.",
    "cancelled": "Sent when a subscriber cancels from their account.",
    "ended": "Sent when the subscription ends.",
-   "donated": "Sent after a donation, if donations are open."
+   "donated": "Sent after a donation, if donations are open.",
+   "donatedReceipt": "Sent after a donation with a tax receipt, if you issue them. The PDF receipt is attached.",
+   "receiptCancelled": "Sent when you refund a donation that had a tax receipt."
   },
   "remindersOff": "Your reminders are off: this email isn’t sent. Turn them on in Subscribers.",
   "send": "Send me a test",
@@ -2466,15 +2487,96 @@
   "saved": "Saved.",
   "link": "Your donation link",
   "linkHelp": "Put it at the end of your articles or in your newsletter.",
-  "received": "Received",
+  "received": "Donations received",
   "month": "This month ({n})",
   "year": "Over 12 months ({n})",
   "donors": "Klubo only keeps amounts and dates. Donors’ email addresses and refunds are in your Stripe account.",
   "taxTitle": "Taxes",
-  "tax": "Klubo adds no VAT to donations and issues no tax receipts. Check both points with your accountant before you open donations.",
+  "tax": "Klubo adds no VAT to donations. Check this, and who can issue tax receipts for you, with your accountant before you open donations.",
   "err": {
    "purpose": "Say what the money will be used for.",
    "amounts": "Enter three different amounts, between €1 and €1,000."
+  }
+ },
+ "receipt": {
+  "title": "Tax receipt",
+  "mode": {
+   "none": "No receipt",
+   "partner": "Through an authorised body",
+   "own": "By us, we are entitled to"
+  },
+  "help": {
+   "none": "Your page says so before the donation.",
+   "partner": "For most press companies. Readers who want a receipt donate on that body’s page: it collects the money and issues the receipt.",
+   "own": "For non-profits of general interest. Klubo prepares the numbered PDF receipt and emails it to the donor."
+  },
+  "partnerHelp": "Your own collection page at that body.",
+  "warn": "A receipt issued without the right to do so is fined by the tax authorities. If in doubt, ask them first: the “rescrit mécénat” procedure is made for that.",
+  "f": {
+   "partner_name": "Name of the body",
+   "partner_url": "Link to your page there",
+   "legal_name": "Official name",
+   "identifier": "SIREN or RNA number",
+   "address": "Address",
+   "postcode": "Postcode",
+   "city": "Town",
+   "object": "Purpose, as in your articles of association",
+   "category": "Status",
+   "category_detail": "Details",
+   "signer_name": "Name of the signatory",
+   "signer_role": "Role",
+   "signature": "Signature image"
+  },
+  "signatureHelp": "PNG or JPEG, 200 KB at most. Printed on every receipt.",
+  "signatureKept": "Leave empty to keep the current one. PNG or JPEG, 200 KB at most.",
+  "cat": {
+   "oig": "General interest organisation",
+   "rup": "Recognised as being of public benefit",
+   "other": "Other"
+  },
+  "detail": {
+   "rup": "Date of the decree and of its publication",
+   "other": "Which one, in the words of the tax form"
+  },
+  "confirm": "I confirm that our organisation is entitled to issue tax receipts for donations (article 200 of the French tax code), and that donors get nothing in return.",
+  "saved": "Saved.",
+  "register": "Receipt register",
+  "registerHelp": "The last {n}. A cancelled receipt keeps its number. The file has them all: save it every year.",
+  "download": "Download receipt {number}",
+  "export": "Download the register",
+  "state": "Status",
+  "isCancelled": "cancelled",
+  "isSent": "sent",
+  "notSent": "email not sent",
+  "test": "test",
+  "donors": "For donations with a receipt, Klubo keeps the donor’s name and address, as the law requires. For the others, only the amount and date.",
+  "declare": "To declare",
+  "declareYear": "{year} ({n, plural, one {# receipt} other {# receipts}})",
+  "declareHelp": "Each year you must report to the tax authorities the number of receipts and their total. Cancelled receipts are left out.",
+  "csv": {
+   "number": "Number",
+   "donor": "Donor",
+   "address": "Address",
+   "amount": "Amount",
+   "paid": "Donated on",
+   "issued": "Issued on",
+   "cancelled": "Cancelled on",
+   "ref": "Stripe payment",
+   "test": "Test"
+  },
+  "err": {
+   "partner": "Enter the body’s name and a link that starts with https://.",
+   "confirm": "Confirm that you are entitled to issue receipts.",
+   "signature": "Add a signature as a PNG or JPEG image, 200 KB at most.",
+   "legal_name": "Enter the official name of your organisation.",
+   "identifier": "This SIREN or RNA number is not valid.",
+   "address": "Enter your organisation’s address.",
+   "postcode": "Enter a five-digit postcode.",
+   "city": "Enter the town.",
+   "object": "Enter your organisation’s purpose.",
+   "category_detail": "Fill in the details of this status.",
+   "signer_name": "Enter the name of the signatory.",
+   "signer_role": "Enter the signatory’s role."
   }
  }
 }

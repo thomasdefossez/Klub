@@ -81,7 +81,7 @@ export const TERMS: LegalDoc = {
       blocks: [
         "Les paiements passent par Stripe ou, au choix du Client, par Stancer et, si le Client l’ajoute, par PayPal, sur les comptes que le Client y a ouverts. L’argent des Abonnés va directement sur ces comptes : Klubo ne l’encaisse pas et ne prélève pas de commission dessus.",
         "Le Client accepte les conditions de ces prestataires et paie leurs frais. Pour PayPal et Stancer, il confie à Klubo les clés de son compte, que Klubo n’utilise que pour ses abonnements ; il peut les retirer. Avec Stancer, Klubo demande chaque échéance pour le compte du Client. Les remboursements, les litiges et les paiements refusés relèvent de sa relation avec ces prestataires et avec ses Abonnés.",
-        "Si le Client propose le don sur sa page, il annonce à quoi l’argent servira et s’y tient. Il répond du traitement fiscal des dons : Klubo n’émet pas de reçu fiscal.",
+        "Si le Client propose le don sur sa page, il annonce à quoi l’argent servira et s’y tient. Il répond du traitement fiscal des dons. S’il choisit de délivrer lui-même des reçus fiscaux, il déclare en avoir le droit : Klubo les prépare et les envoie en son nom, sans vérifier ce droit.",
       ],
     },
     {
@@ -140,7 +140,7 @@ export const TERMS: LegalDoc = {
           rows: [
             ["Objet", "Gérer les abonnements du Client et l’accès à ses contenus."],
             ["Opérations", "Collecte, enregistrement, consultation, envoi d’e-mails, anonymisation, effacement."],
-            ["Personnes", "Abonnés du Client, lecteurs inscrits à son infolettre."],
+            ["Personnes", "Abonnés du Client, lecteurs inscrits à son infolettre, donateurs."],
             ["Données", "Identité, e-mail, adresse postale, abonnement, paiements (sans numéro de carte), activité de lecture si le lecteur l’accepte (pages, clics, origine, appareil, navigateur), remise des e-mails, échanges avec l’assistant et l’équipe du Client."],
             ["Durée", "Celle du contrat, avec les durées plus courtes indiquées dans la politique de confidentialité."],
           ],
@@ -219,7 +219,7 @@ export const PRIVACY: LegalDoc = {
             "vos questions à l’assistant et à l’équipe, si l’organisation propose ces services ;",
             "votre e-mail d’inscription à l’infolettre, avec la phrase acceptée, la date et la page. Il n’entre dans la liste qu’après votre confirmation ;",
             "si vous offrez un article à un ami : la date, une empreinte de l’article et le nombre d’amis qui l’ont ouvert. Si un abonné vous a offert un article : votre e-mail, comme pour l’infolettre, et une empreinte de cet e-mail, pour compter les lecteurs du lien et les abonnements qui suivent ;",
-            "si vous faites un don : son montant et sa date. Votre e-mail sert à vous remercier, puis reste chez Stripe : Klubo ne le garde pas.",
+            "si vous faites un don : son montant et sa date. Votre e-mail sert à vous remercier, puis reste chez Stripe : Klubo ne le garde pas. Si vous demandez un reçu fiscal : votre nom et votre adresse, que la loi oblige l’organisation à conserver.",
           ],
         },
         "Si vous n’êtes pas connecté, le nombre d’articles offerts déjà lus est gardé dans un cookie de votre navigateur, avec les articles qu’un abonné vous a offerts. Klubo n’en garde pas de copie.",
@@ -277,6 +277,7 @@ export const PRIVACY: LegalDoc = {
             ["Articles offerts par un abonné à un ami, et empreinte de l’e-mail de l’ami", "12 mois"],
             ["Compte Klubo et fiches d’abonnés", "Durée du contrat, puis [[durée à fixer]]"],
             ["Journal des actions sensibles et codes de connexion", "[[durée à fixer]]"],
+            ["Reçus fiscaux des dons (nom et adresse du donateur, montant)", "6 ans après l’année du reçu"],
             ["Factures", "[[durée comptable légale à confirmer]]"],
           ],
         },

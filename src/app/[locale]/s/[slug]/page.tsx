@@ -11,6 +11,7 @@ import { euros, OFFER_COLUMNS, PER, PERIODS, yearlySaving, type Offer } from "@/
 import { hasOption } from "@/lib/options";
 import { readerUrls } from "@/lib/reader-account";
 import { DONATION_COLUMNS, type DonationSettings } from "@/lib/donation-rules";
+import { type ReceiptSettings } from "@/lib/receipt-rules";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { GiveCard } from "@/components/GiveCard";
 import { LangSwitch } from "@/components/LangSwitch";
@@ -41,7 +42,7 @@ async function load(slug: string) {
     hasOption(t.id, "print"),
     paypalStatus(t.id).then(async (p) => !!p?.ready && (await paypalOpen())),
     stancerStatus(t.id).then(async (s) => !!s?.ready && (await stancerOpen())),
-    db.from("donation_settings").select(DONATION_COLUMNS).eq("tenant_id", t.id).eq("enabled", true).maybeSingle(),
+    db.from("donation_settings").select(`${DONATION_COLUMNS}, receipt, partner_name, partner_url`).eq("tenant_id", t.id).eq("enabled", true).maybeSingle(),
   ]);
   return {
     id: t.id,
@@ -51,7 +52,7 @@ async function load(slug: string) {
     stancer: !t.suspended_at && stancer,
     stripe: !t.suspended_at && !!(acc as { charges_enabled: boolean } | null)?.charges_enabled,
     paypal: !t.suspended_at && paypal,
-    give: give as DonationSettings | null,
+    give: give as (DonationSettings & ReceiptSettings) | null,
     offers: (offers ?? []) as Offer[],
     brand: { ...BRAND_DEFAULT, ...((brand as Partial<Brand> | null) ?? {}) } as Brand,
   };
@@ -81,7 +82,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
   if (!data) notFound();
   const { id, name, paper, stripe, stancer, paypal, brand } = data;
   const card = stripe || stancer;
-  const give = stripe && data.give?.purpose ? { purpose: data.give.purpose, amounts: data.give.amounts } : null;
+  const give = stripe && data.give?.purpose ? { ...data.give, purpose: data.give.purpose } : null;
   const asked = uuidSchema.safeParse(query.pp); // retour de PayPal
   const back = asked.success ? await subscriptionResult(id, asked.data) : null;
   const charge = uuidSchema.safeParse(query.paid); // retour de Stancer
@@ -160,7 +161,7 @@ export default async function PublicPage({ params, searchParams }: Params & { se
             />
           )}
           {linked && listed.some((o) => o.id !== linked.id) && <a className="pub-link" href="?">{t("pub.allOffers")}</a>}
-          {give && !linked && <GiveCard slug={slug} brand={name} purpose={give.purpose} amounts={give.amounts} />}
+          {give && !linked && <GiveCard slug={slug} brand={name} purpose={give.purpose} amounts={give.amounts} own={give.receipt === "own"} partner={give.receipt === "partner" && give.partner_url ? { name: give.partner_name!, url: give.partner_url } : null} />}
           <p className="note">{t(onlyGifts ? "pub.secure" : stancer ? (paypal ? "pub.secureStancerPayPal" : "pub.secureStancer") : card && paypal ? "pub.paypal.secureBoth" : paypal ? "pub.paypal.secure" : "pub.secure")}</p>
         </>
       )}
